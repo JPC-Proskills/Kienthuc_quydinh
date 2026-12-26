@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Nhật Bản Du Ký · Kiến thức quy định",
+  "short_name": "Nhật Bản Du Ký",
+  "description": "Khóa HP05 · Kiến thức quy định: luật Nhật Bản, luật cư trú và luật Việt Nam.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6FE",
+  "theme_color": "#F4F6FE",
+  "categories": ["education"],
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

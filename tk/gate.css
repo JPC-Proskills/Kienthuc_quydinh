@@ -1,0 +1,15 @@
+/* Trang nhập mật khẩu (tk/gate.js) */
+.gate{max-width:440px;margin:0 auto;padding:4px 18px 24px;text-align:center}
+.gate__hero{position:relative;width:150px;height:140px;margin:0 auto 6px}
+.gate__hero>svg{position:absolute;left:50%;bottom:20px;width:112px;height:auto;transform:translateX(-50%)}
+.gate__hero>span{position:absolute;left:0;right:0;bottom:0}
+.gate__hero>span svg{display:block;width:100%;height:auto}
+.gate__k{margin:0;font-size:13.5px;font-weight:600;color:var(--c-d)}
+.gate h1{margin:2px 0 6px;font-family:var(--h);font-size:34px;line-height:1.15}
+.gate__d{margin:0 auto 18px;max-width:36ch;color:var(--ink-2);font-size:15px}
+.gate__f{text-align:left}
+.gate__r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gate__r>label{min-width:0}
+.gate__e{margin:10px 0;min-height:1.5em;font-size:14px;font-weight:500;color:#B23A2C}
+.gate__n{margin:16px 0 0;font-size:14px;color:var(--ink-2)}
+.gate__n button{border:0;background:none;padding:8px 4px;font-weight:600;color:var(--c-d);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
