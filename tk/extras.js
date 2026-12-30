@@ -1,4 +1,4 @@
-/* TK · Nhật Bản Du Ký · tk/extras.js · ÂM THANH · NHỊP HỌC · MỤC TIÊU · CHUYỂN CẢNH · THỐNG KÊ · CÀI ĐẶT · RƯƠNG KINH
+/* TK · Hành trang sang Nhật · tk/extras.js · ÂM THANH · NHỊP HỌC · MỤC TIÊU · CHUYỂN CẢNH · THỐNG KÊ · CÀI ĐẶT · THẺ GHI NHỚ
    Tách từ TK13 (một tệp) sang Proskills PS1.2.1. ES5, biến toàn cục dùng chung giữa các tệp tk/*.js; thứ tự nạp xem index.html. */
 /* =========================================================
    PHẦN 5d · ÂM THANH · ĐỌC TIẾNG NHẬT · DẠNG BÀI CÓ HÌNH
@@ -103,7 +103,7 @@ function scnTap(k){ var s=CUR.s, x=xs(CUR.id,CUR.i); x.seen=x.seen||[]; if(x.see
   if(x.seen.length===s.spots.length){ var g=addXP('scn.'+CUR.id+'.'+CUR.i,8,true); if(g) pointToast(g,0,'Đã xem hết căn phòng!'); } }
 
 /* =========================================================
-   PHẦN 5e · SỔ TAY NỔI · NHỊP HỌC · THẮNG ẢI · NGHI THỨC CUỐI
+   PHẦN 5e · SỔ TAY NỔI · NHỊP HỌC · XONG TRẠM · NGHI THỨC CUỐI
    ========================================================= */
 /* --- Tấm nổi (Sổ tay, Hỏi nhanh): nền mờ phía sau, vuốt xuống để đóng --- */
 function sheetBack(closeAct){ var b=document.createElement('div'); b.className='sheetback'; b.setAttribute('data-act',closeAct); document.body.appendChild(b); return b; }
@@ -124,32 +124,32 @@ function paceRing(){
 function paceLine(){
   var tgt=pace()*3, d=todayDone(), left=TOTAL_ACTS-doneCount();
   var days=Math.ceil(left/tgt), end=new Date(); end.setDate(end.getDate()+Math.max(0,days-(d>=tgt?0:0)));
-  return 'Hôm nay: <b>'+Math.min(d,tgt)+'/'+tgt+'</b> chặng theo nhịp '+pace()+' ải/ngày.'+(left>0?' Giữ nhịp này, bạn đến Phù Tang khoảng ngày <b>'+fmtDate(end)+'</b>.':' Bạn đã đến Phù Tang!');
+  return 'Hôm nay: <b>'+Math.min(d,tgt)+'/'+tgt+'</b> chặng theo nhịp '+pace()+' trạm/ngày.'+(left>0?' Giữ nhịp này, bạn về đích khoảng ngày <b>'+fmtDate(end)+'</b>.':' Bạn đã về đích!');
 }
 function paceHTML(){
-  return '<div class="card"><h3>Nhịp học</h3><p>Chọn số ải mỗi ngày. Dòng bên dưới cho biết hôm nay bạn đã đủ chỉ tiêu chưa.</p><div class="chips" style="margin-top:8px">'+
-    [1,2,3].map(function(n){ return '<button class="chp'+(pace()===n?' sel':'')+'" data-act="pace" data-n="'+n+'">'+n+' ải/ngày'+(n===1?' (mặc định)':'')+'</button>'; }).join('')+'</div><p class="small" style="margin:10px 0 0">'+paceLine()+'</p></div>';
+  return '<div class="card"><h3>Nhịp học</h3><p>Chọn số trạm mỗi ngày. Dòng bên dưới cho biết hôm nay bạn đã đủ chỉ tiêu chưa.</p><div class="chips" style="margin-top:8px">'+
+    [1,2,3].map(function(n){ return '<button class="chp'+(pace()===n?' sel':'')+'" data-act="pace" data-n="'+n+'">'+n+' trạm/ngày'+(n===1?' (mặc định)':'')+'</button>'; }).join('')+'</div><p class="small" style="margin:10px 0 0">'+paceLine()+'</p></div>';
 }
-/* --- Khoảnh khắc thắng ải --- */
+/* --- Khoảnh khắc xong trạm --- */
 function petals(n){ var h=''; for(var i=0;i<(n||18);i++){ h+='<i class="petal" style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*1.6).toFixed(2)+'s;animation-duration:'+(3+Math.random()*2.5).toFixed(2)+'s;transform:scale('+(0.6+Math.random()*0.7).toFixed(2)+')"></i>'; } return '<div class="petals" aria-hidden="true">'+h+'</div>'; }
 function victory(n){
   var a=aiOf(n); if(!a || !a.boss) return;
   var mood=a.boss==='yeu'?'deflated':'angry';
   var ov=document.createElement('div'); ov.className='ov vic'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
   ov.innerHTML=petals(22)+'<div class="ov__box"><div class="vic__boss"><div class="vic__av">'+av(a.boss,mood)+'</div><div class="vic__smoke"></div></div>'+
-    '<p class="kicker">CỬA ẢI '+pad(n)+' · '+esc(a.vn)+'</p><h2>'+T('[Tên] đã thắng '+CHAR[a.boss].n+'!')+'</h2>'+
-    '<p class="muted">Ba chặng đã xong. Rương bí kíp của ải đang chờ bạn.</p>'+
-    '<button class="btn btn--gold btn--full invite" data-act="chest" data-n="'+n+'">Mở rương bí kíp</button></div>';
+    '<p class="kicker">TRẠM '+pad(n)+' · '+esc(a.vn)+'</p><h2>'+T('[Tên] đã nhận ra '+CHAR[a.boss].n.charAt(0).toLowerCase()+CHAR[a.boss].n.slice(1)+'!')+'</h2>'+
+    '<p class="muted">Ba chặng đã xong. Thẻ ghi nhớ của trạm đang chờ bạn.</p>'+
+    '<button class="btn btn--gold btn--full invite" data-act="chest" data-n="'+n+'">Nhận thẻ ghi nhớ</button></div>';
   $$('.ov').forEach(function(o){ o.remove(); });
   document.body.appendChild(ov); sfx('stamp'); setTimeout(function(){ sfx('badge'); },900);
 }
-/* --- Nghi thức nhận bí kíp trọn bộ (Phù Tang) --- */
+/* --- Nghi thức nhận vé hoàn thành (Nhật Bản) --- */
 var CER={i:0,lines:[]};
 function ceremony(){
   var t=myKinh()||'Đi đến nơi, về đến chốn.';
   CER={i:0,lines:t.replace(/([.!?…])\s+/g,'$1\n').split('\n').filter(function(x){ return x.trim(); })};
   var ov=document.createElement('div'); ov.className='ov cer'; ov.id='cerOv'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
-  ov.innerHTML='<div class="cer__wrap"><p class="cer__k">Trang bí kíp cuối cùng</p><div class="cer__scroll" data-act="cerTap"><div class="cer__rod"></div><div class="cer__paper" id="cerPaper"><p class="cer__hint">Chạm vào trang giấy</p></div><div class="cer__rod"></div></div><div id="cerEnd"></div></div>';
+  ov.innerHTML='<div class="cer__wrap"><p class="cer__k">Lời hứa của bạn</p><div class="cer__scroll" data-act="cerTap"><div class="cer__rod"></div><div class="cer__paper" id="cerPaper"><p class="cer__hint">Chạm vào trang giấy</p></div><div class="cer__rod"></div></div><div id="cerEnd"></div></div>';
   $$('.ov').forEach(function(o){ o.remove(); });
   document.body.appendChild(ov); sfx('open');
 }
@@ -181,7 +181,7 @@ STEP.goal = {
       '<p class="small" style="margin:8px 0 0;color:var(--ink-2)">'+icon('bulb',14)+' Nhìn lại điều bạn đã viết ở ga Nhìn Xa và ga Ước Mơ trong khóa Career Design nhé.</p>'+
       '<details class="tip"'+((S.goal||{}).k?' open':'')+'><summary>Gợi ý nhỏ</summary><p class="small muted" style="margin:6px 0">Chạm một gợi ý để chép vào ô, rồi sửa lại theo cách của bạn.</p><div class="chips">'+
         GOALS.filter(function(o){ return o[0]!=='khac'; }).map(function(o){ return '<button class="chp" data-act="goalk" data-k="'+o[0]+'">'+esc(o[1])+'</button>'; }).join('')+'</div></details></div>'+
-      '<p class="small muted">Mình sẽ thỉnh thoảng "nhắc nhẹ" để bạn thấy mỗi lựa chọn ở các ngã rẽ sẽ ảnh hưởng đến mục tiêu của bạn như thế nào.</p>';
+      '<p class="small muted">Mình sẽ thỉnh thoảng "nhắc nhẹ" để bạn thấy mỗi lựa chọn trong các tình huống sẽ ảnh hưởng đến mục tiêu của bạn như thế nào.</p>';
   },
   state:function(){ var g=S.goal||{}; return words(g.t)>=5 ? {ok:true} : {ok:false,msg:'Viết mục tiêu của bạn (1–2 câu)',q:'#goalbox'}; },
   wire:function(){ var t=$('#goalT'); if(!t) return; t.addEventListener('input',function(){ S.goal=S.goal||{}; S.goal.t=t.value; save(); drawBar(); }); }
@@ -213,7 +213,7 @@ STEP.cost = {
       '<label class="cost__r"><span>Số năm Kỹ năng đặc định có thể mất (ước 18 man/tháng)</span><b>'+x.y+' năm</b><input type="range" min="0" max="5" value="'+x.y+'" data-c="y"></label>'+
       '<div class="cost__bars"><div><span>Tiền bán tài khoản</span><div class="cbar">'+bar(3,mx,'sm')+'</div><b>3 man</b></div>'+
       '<div><span>Thu nhập có thể mất</span><div class="cbar">'+bar(lost,mx,'lg')+'</div><b class="neg">'+lost.toLocaleString('vi-VN')+' man</b></div></div>'+
-      '<p class="cost__x">Gấp khoảng <b>'+ratio.toLocaleString('vi-VN')+' lần</b> số tiền Hồ Ly trả cho bạn.</p>'+goalHit(3)+'</div>';
+      '<p class="cost__x">Gấp khoảng <b>'+ratio.toLocaleString('vi-VN')+' lần</b> số tiền kẻ lừa đảo trả cho bạn.</p>'+goalHit(3)+'</div>';
     var r=x.q||{};
     h+='<div class="mcq" id="costq"><div class="mcq__q">Lương thực lĩnh 14 man, còn 12 tháng hợp đồng. Nếu bị cho về nước, riêng tiền lương bạn mất khoảng bao nhiêu?</div><div class="opts">'+
       ['Khoảng 17 man, vì chỉ mất một tháng lương','Khoảng 168 man','Khoảng 42 man, vì chỉ tính tiền tăng ca và thưởng'].map(function(o,j){ var cl=r.ok&&j===1?' good':((r.bad||[]).indexOf(j)>=0?' bad':''); return '<button class="opt'+cl+'" data-act="costq" data-j="'+j+'" '+(r.ok?'disabled':'')+'><i>'+'ABC'[j]+'</i><span>'+o+'</span></button>'; }).join('')+'</div>'+
@@ -227,7 +227,7 @@ function costAns(j){ var x=xs(CUR.id,CUR.i); x.q=x.q||{bad:[]}; if(x.q.ok) retur
 
 /* --- PDF khổ A4: dựng trang A4 thật (794×1123 px), rồi chụp từng trang --- */
 function a4Sections(){
-  var top='<section class="rsec rsec--top"><small>BẢN GHI CHÉP · '+esc(COURSE)+'</small><h1>Nhật Bản Du Ký</h1>'+
+  var top='<section class="rsec rsec--top"><small>BẢN GHI CHÉP · '+esc(COURSE)+'</small><h1>Hành trang sang Nhật</h1>'+
     '<div class="rgrid"><div><small>Học viên</small><b>'+esc(S.name)+'</b></div><div><small>Lớp · Diện</small><b>'+esc(S.cls)+' · '+esc(S.path)+'</b></div><div><small>Lên đường</small><b>'+fmtDate(S.created)+'</b></div></div>'+
     (goalText()?'<div class="rgoal"><small>Mục tiêu của tôi</small><p>'+esc(goalText())+'</p></div>':'')+
     '<div class="tiles rtiles"><div class="tl dau"><small>Con dấu</small><b>'+doneCount()+'<span>/'+TOTAL_ACTS+'</span></b></div><div class="tl xp"><small>XP</small><b>'+xpTotal()+'</b></div><div class="tl ins"><small>Insight</small><b>'+insTotal()+'</b></div><div class="tl fire"><small>Chuỗi ngày</small><b>'+streak()+'</b></div></div></section>';
@@ -240,7 +240,7 @@ function buildA4(){
   var old=$('#a4'); if(old) old.remove();
   var box=document.createElement('div'); box.id='a4'; document.body.appendChild(box);
   var secs=a4Sections(), pages=[], pg=null, body=null, n=0;
-  var head=function(){ return '<div class="a4h"><b>Nhật Bản Du Ký · '+esc(COURSE)+'</b><span>'+esc(S.name)+' · Lớp '+esc(S.cls)+'</span></div>'; };
+  var head=function(){ return '<div class="a4h"><b>Hành trang sang Nhật · '+esc(COURSE)+'</b><span>'+esc(S.name)+' · Lớp '+esc(S.cls)+'</span></div>'; };
   var newPage=function(){ n++; pg=document.createElement('div'); pg.className='a4page'; pg.innerHTML=head()+'<div class="a4b"></div><div class="a4f"><span>In ngày '+fmtDate(Date.now())+'</span><span>Trang '+n+'</span></div>'; box.appendChild(pg); body=pg.querySelector('.a4b'); pages.push(pg); };
   newPage();
   secs.forEach(function(html){
@@ -274,7 +274,7 @@ window.addEventListener('afterprint', function(){ document.body.classList.remove
 /* =========================================================
    PHẦN 5g · CHUYỂN CẢNH CÓ HAIKU · LÀM LẠI ĐỂ ÔN · THỐNG KÊ HỌC TẬP
    ========================================================= */
-/* --- Màn chuyển cảnh khi vào ải --- */
+/* --- Màn chuyển cảnh khi vào trạm --- */
 function lmkSolo(n){
   var p=MPOS[n], a=aiOf(n);
   return '<svg viewBox="'+(p[0]-70)+' '+(p[1]-108)+' 140 136" aria-hidden="true">'+mapDefs()+lmk(n,a.col||'#2F4BD8')+'</svg>';
@@ -282,12 +282,12 @@ function lmkSolo(n){
 var TRN=null;
 function aiTransition(n, cb){
   var a=aiOf(n); S.d.tr=S.d.tr||{}; var full=!S.d.tr[n] && !noMotion(); S.d.tr[n]=1; save();
-  var code = n===0?'CHUẨN BỊ':(n===8?'ĐIỂM ĐÍCH':'CỬA ẢI '+pad(n));
+  var code = n===0?'CHUẨN BỊ':(n===8?'ĐIỂM ĐÍCH':'TRẠM '+pad(n));
   var el=document.createElement('div'); el.className='trn'+(full?' full':' short'); el.id='trn'; el.setAttribute('role','dialog'); el.setAttribute('aria-label',a.vn);
   el.innerHTML='<div class="trn__fog f1"></div><div class="trn__fog f2"></div>'+
     '<div class="trn__in"><div class="trn__art" style="--ac:'+(a.col||'#F4B63B')+'">'+lmkSolo(n)+'</div>'+
     '<p class="trn__code">'+code+'</p><h2 class="trn__name">'+esc(a.vn)+'</h2>'+
-    (full && a.haiku ? '<div class="trn__hk">'+a.haiku.map(function(l,i){ return '<p style="animation-delay:'+(1.1+i*1.25)+'s">'+esc(l)+'</p>'; }).join('')+'</div><button class="btn btn--gold trn__go" data-act="trnSkip">Vào ải '+icon('next',16)+'</button>' : '')+
+    (full && a.haiku ? '<div class="trn__hk">'+a.haiku.map(function(l,i){ return '<p style="animation-delay:'+(1.1+i*1.25)+'s">'+esc(l)+'</p>'; }).join('')+'</div><button class="btn btn--gold trn__go" data-act="trnSkip">Vào trạm '+icon('next',16)+'</button>' : '')+
     '</div><button class="trn__skip" data-act="trnSkip">Bỏ qua '+icon('next',14)+'</button>';
   document.body.appendChild(el);
   if(full){ tone(98,0,1.2,'sine',1.4); noise(0,.9,300,.35,900); setTimeout(function(){ tone(73,0,1.4,'sine',1.2); },700); }
@@ -348,21 +348,21 @@ function statsHTML(){
 }
 
 /* =========================================================
-   PHẦN 5h · TK13: Cài đặt gọn · 5 tầng chạm mở · giữ để toàn màn hình · mở màn văn điệp
+   PHẦN 5h · TK13: Cài đặt gọn · 5 tầng chạm mở · giữ để toàn màn hình · mở màn sổ hành trình
    ========================================================= */
-/* Thẻ Cài đặt chuẩn của Proskills + phần riêng của TK: nhịp học và lời nhắc, Túi cứu viện */
+/* Thẻ Cài đặt chuẩn của Proskills + phần riêng của TK: nhịp học và lời nhắc, Túi liên hệ khẩn cấp */
 function nbSettings(){
   var r=remind();
-  var pc='<p class="small">Số ải mỗi ngày. Dòng bên dưới cho biết hôm nay bạn đã đủ chỉ tiêu chưa.</p><div class="chips">'+[1,2,3].map(function(n){ return '<button class="chp'+(pace()===n?' sel':'')+'" data-act="pace" data-n="'+n+'">'+n+' ải/ngày</button>'; }).join('')+'</div>'+
+  var pc='<p class="small">Số trạm mỗi ngày. Dòng bên dưới cho biết hôm nay bạn đã đủ chỉ tiêu chưa.</p><div class="chips">'+[1,2,3].map(function(n){ return '<button class="chp'+(pace()===n?' sel':'')+'" data-act="pace" data-n="'+n+'">'+n+' trạm/ngày</button>'; }).join('')+'</div>'+
     '<p class="small" id="paceLn" style="margin:8px 0 12px">'+paceLine()+'</p>'+
     remindHTML();
   var sos='<div class="form">'+SOS_FIELDS.map(function(f){ return '<label>'+esc(f[1])+'<input class="inp" data-sos="'+f[0]+'" maxlength="40" value="'+esc((S.d.sos||{})[f[0]]||'')+'"></label>'; }).join('')+'</div>'+sosCardHTML()+
     '<div class="btnrow"><button class="btn btn--sm" data-act="sosSave">'+icon('download',16)+' Lưu thẻ thành ảnh</button></div>';
-  var gate='<p class="ps-small">'+(openAll()?'Bạn đang ở chế độ mở sẵn tất cả các ải, chặng và hoạt động.':'Bạn đang học theo thứ tự: xong chặng trước thì mở chặng sau.')+' Muốn đổi, hãy nhập lại mật khẩu. Bài làm vẫn được giữ.</p>'+
+  var gate='<p class="ps-small">'+(openAll()?'Bạn đang ở chế độ mở sẵn tất cả các trạm, chặng và hoạt động.':'Bạn đang học theo thứ tự: xong chặng trước thì mở chặng sau.')+' Muốn đổi, hãy nhập lại mật khẩu. Bài làm vẫn được giữ.</p>'+
     '<div class="ps-btnrow"><button type="button" class="ps-btn ps-btn--sm ps-btn--soft" data-act="relock">'+icon('lock',16)+' Nhập lại mật khẩu</button></div>';
   return PS.settingsHTML({ ctx:'module', mod:TK_ID, ver:VERSION,
-    pace:{ status:pace()+' ải/ngày', body:pc },
-    extra:[{ k:'gate', ic:'lock', title:'Chế độ học', status:openAll()?'Mở tất cả':'Theo thứ tự', body:gate }, { k:'sos', ic:'phone', title:'Túi cứu viện', status:(S.d.sos&&S.d.sos.hd)?'Đã điền':'Chưa điền', body:sos }] });
+    pace:{ status:pace()+' trạm/ngày', body:pc },
+    extra:[{ k:'gate', ic:'lock', title:'Chế độ học', status:openAll()?'Mở tất cả':'Theo thứ tự', body:gate }, { k:'sos', ic:'phone', title:'Thẻ liên hệ khẩn cấp', status:(S.d.sos&&S.d.sos.hd)?'Đã điền':'Chưa điền', body:sos }] });
 }
 /* --- Năm tầng quy định: chạm để mở --- */
 var LAYERS5=[
@@ -405,13 +405,13 @@ function layerTap(i){ var x=xs(CUR.id,CUR.i); x.seen=x.seen||[]; x.open = x.open
   nav.addEventListener('contextmenu',function(e){ e.preventDefault(); });
 })();
 
-/* --- Mở màn văn điệp sau khi qua cổng --- */
+/* --- Mở màn sổ hành trình sau khi qua cổng --- */
 function gateIntro(done){
   if(noMotion()){ done(); return; }
   var el=document.createElement('div'); el.className='gin'; el.id='gin';
   el.innerHTML='<div class="gin__scroll"><div class="gin__rod"></div><div class="gin__paper"><div class="gin__in">'+
-    '<p class="gin__l l1 jp">通関文牒</p><p class="gin__l l2">Văn điệp thông quan</p><p class="gin__l l3">cấp cho người lữ hành</p><p class="gin__l l4"><b>'+esc(S.name)+'</b></p><p class="gin__l l5">từ JPC đến xứ Phù Tang</p>'+
-    '<div class="gin__seal">'+sealSVG('通',78)+'</div></div></div><div class="gin__rod"></div></div>'+
+    '<p class="gin__l l1 jp">旅のしおり</p><p class="gin__l l2">Sổ hành trình</p><p class="gin__l l3">của học viên</p><p class="gin__l l4"><b>'+esc(S.name)+'</b></p><p class="gin__l l5">từ Việt Nam sang Nhật Bản</p>'+
+    '<div class="gin__seal">'+sealSVG('旅',78)+'</div></div></div><div class="gin__rod"></div></div>'+
     '<button class="trn__skip" data-act="ginSkip">Bỏ qua '+icon('next',14)+'</button>';
   document.body.appendChild(el);
   tone(196,0,1.6,'sine',1.2); [523,587,659].forEach(function(f,i){ tone(f,.9+i*.45,.7,'sine',.35); });
@@ -432,7 +432,7 @@ function curtain(){
 }
 
 /* =========================================================
-   PHẦN 6 · RƯƠNG KINH
+   PHẦN 6 · THẺ GHI NHỚ
    ========================================================= */
 function openChest(n){
   var a=aiOf(n); if(!a.kinh || !(openAll() || a.acts.every(actDone))) return;
@@ -441,29 +441,29 @@ function openChest(n){
   var ov=document.createElement('div'); ov.className='ov chest'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
   ov.innerHTML='<div class="ov__box"><div class="badgeBig">'+sealSVG(a.badge.k,110)+'</div>'+
     '<p class="kicker">Huy hiệu mới</p><h2>'+esc(a.badge.n)+'</h2><p class="muted">'+esc(a.badge.d)+'</p>'+kinhHTML(a)+
-    '<button class="btn btn--gold btn--full" data-act="'+(got?'closeOv':'claim')+'" data-n="'+n+'">'+(got?'Đóng':(n===8?'Nhận vé hoàn thành':'Đóng dấu vào văn điệp'))+'</button></div>';
+    '<button class="btn btn--gold btn--full" data-act="'+(got?'closeOv':'claim')+'" data-n="'+n+'">'+(got?'Đóng':(n===8?'Nhận vé hoàn thành':'Đóng dấu vào sổ hành trình'))+'</button></div>';
   ov.addEventListener('click', function(e){ if(e.target===ov) ov.remove(); });
   document.body.appendChild(ov); sfx('open');
 }
 function kinhHTML(a){
   var k=a.kinh, col=a.col||'#C98A12';
-  return '<div class="bk" style="--kc:'+col+'"><div class="bk__h"><span class="bk__seal">'+sealSVG(a.badge?a.badge.k:a.k,40)+'</span><div><small>'+(a.n===8?'BÍ KÍP TRỌN BỘ':'CỬA ẢI '+pad(a.n)+' · '+esc(a.vn))+'</small><h3>'+esc(k.t)+'</h3></div></div>'+
+  return '<div class="bk" style="--kc:'+col+'"><div class="bk__h"><span class="bk__seal">'+sealSVG(a.badge?a.badge.k:a.k,40)+'</span><div><small>'+(a.n===8?'ĐỦ BỘ THẺ GHI NHỚ':'TRẠM '+pad(a.n)+' · '+esc(a.vn))+'</small><h3>'+esc(k.t)+'</h3></div></div>'+
     '<ul>'+k.p.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+
-    (a.n===8 && myKinh() ? '<div class="bk__mine"><small>Trang không chữ, bạn đã viết</small><p>"'+esc(myKinh())+'"</p></div>' : '')+
+    (a.n===8 && myKinh() ? '<div class="bk__mine"><small>Lời hứa bạn đã viết</small><p>"'+esc(myKinh())+'"</p></div>' : '')+
     '<div class="bk__prov"><span class="jp">'+k.jp+'</span> '+spk(k.jp)+'<small>'+esc(k.ro)+'</small><p>'+esc(k.vi)+'</p></div></div>';
 }
 function myKinh(){ var x=S.d['x.f3.1']||{}; return String(x.kinh||'').trim(); }
 function ticketHTML(){
   var seals=AIS.map(function(a){ return '<div class="seal on">'+sealSVG(a.badge?a.badge.k:a.k,40)+'</div>'; }).join('');
-  return '<div class="ticket" id="ticket"><div class="ticket__h"><small>VÉ HOÀN THÀNH · '+esc(COURSE)+'</small><b>Nhật Bản Du Ký</b></div><div class="ticket__b">'+
-    '<div class="row2"><div><small>Người lữ hành</small><strong>'+esc(S.name)+'</strong></div><div><small>Lớp · Diện</small><strong>'+esc(S.cls)+' · '+esc(S.path)+'</strong></div></div>'+
-    '<div class="row2" style="margin-top:6px"><div><small>Lên đường</small><strong>'+fmtDate(S.created)+'</strong></div><div><small>Đến Phù Tang</small><strong>'+fmtDate(S.seals[8]||Date.now())+'</strong></div></div>'+
+  return '<div class="ticket" id="ticket"><div class="ticket__h"><small>VÉ HOÀN THÀNH · '+esc(COURSE)+'</small><b>Hành trang sang Nhật</b></div><div class="ticket__b">'+
+    '<div class="row2"><div><small>Học viên</small><strong>'+esc(S.name)+'</strong></div><div><small>Lớp · Diện</small><strong>'+esc(S.cls)+' · '+esc(S.path)+'</strong></div></div>'+
+    '<div class="row2" style="margin-top:6px"><div><small>Lên đường</small><strong>'+fmtDate(S.created)+'</strong></div><div><small>Về đích</small><strong>'+fmtDate(S.seals[8]||Date.now())+'</strong></div></div>'+
     '<div class="seals">'+seals+'</div>'+
     (myKinh()?'<div class="ticket__q">"'+esc(myKinh())+'"</div>':'')+'</div></div>';
 }
 function openTicket(){
   var ov=document.createElement('div'); ov.className='ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
-  ov.innerHTML='<div class="ov__box"><div style="width:120px;margin:0 auto">'+av('hau','cheer')+'</div><h2>Đi đến nơi, về đến chốn</h2><p class="muted">'+T('Chúc mừng [Tên] đã đến xứ Phù Tang!')+'</p>'+ticketHTML()+
+  ov.innerHTML='<div class="ov__box"><div style="width:120px;margin:0 auto">'+av('hau','cheer')+'</div><h2>Đi đến nơi, về đến chốn</h2><p class="muted">'+T('Chúc mừng [Tên] đã đi hết hành trình!')+'</p>'+ticketHTML()+
     '<div class="btnrow" style="justify-content:center"><button class="btn" data-act="ticketSave">'+icon('download',18)+' Lưu vé thành ảnh</button><button class="btn btn--soft" data-act="closeOv">Đóng</button></div></div>';
   ov.addEventListener('click', function(e){ if(e.target===ov) ov.remove(); });
   document.body.appendChild(ov);
@@ -474,9 +474,9 @@ function ticketSave(){
     var gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#FFF9EA'); gr.addColorStop(1,'#FFEFC4'); g.fillStyle=gr; g.fillRect(0,0,W,H);
     g.fillStyle='#2F4BD8'; g.fillRect(0,0,W,150);
     g.fillStyle='#F4B63B'; g.font='700 24px "Be Vietnam Pro",sans-serif'; g.fillText('VÉ HOÀN THÀNH · '+COURSE,48,58);
-    g.fillStyle='#fff'; g.font='800 46px "Be Vietnam Pro",sans-serif'; g.fillText('Nhật Bản Du Ký',48,118);
-    g.fillStyle='#8A6A1F'; g.font='500 22px "Be Vietnam Pro",sans-serif'; g.fillText('Người lữ hành',48,206); g.fillText('Lớp · Diện',500,206);
-    g.fillText('Lên đường',48,296); g.fillText('Đến Phù Tang',500,296);
+    g.fillStyle='#fff'; g.font='800 46px "Be Vietnam Pro",sans-serif'; g.fillText('Hành trang sang Nhật',48,118);
+    g.fillStyle='#8A6A1F'; g.font='500 22px "Be Vietnam Pro",sans-serif'; g.fillText('Học viên',48,206); g.fillText('Lớp · Diện',500,206);
+    g.fillText('Lên đường',48,296); g.fillText('Về đích',500,296);
     g.fillStyle='#18203F'; g.font='700 32px "Be Vietnam Pro",sans-serif'; g.fillText(String(S.name),48,246); g.fillText(S.cls+' · '+S.path,500,246);
     g.fillText(fmtDate(S.created),48,336); g.fillText(fmtDate(S.seals[8]||Date.now()),500,336);
     AIS.forEach(function(a,i){ var cx=90+i*120, cy=440; g.save(); g.translate(cx,cy); g.rotate(-0.14);
@@ -492,7 +492,7 @@ function claim(n){
   var g=addXP('chest.'+n,n===8?100:50,true); save(true); sfx('badge');
   $$('.ov').forEach(function(o){ o.remove(); });
   go('home'); window.scrollTo(0,0);
-  if(n===8){ setTimeout(openTicket, noMotion()?50:600); if(g) setTimeout(function(){ pointToast(g,0,'Đã đến Phù Tang!'); }, 900); }
-  else if(g) setTimeout(function(){ pointToast(g,0,'Văn điệp đã có dấu Ải '+n+'!'); }, 700);
+  if(n===8){ setTimeout(openTicket, noMotion()?50:600); if(g) setTimeout(function(){ pointToast(g,0,'Đã về đích!'); }, 900); }
+  else if(g) setTimeout(function(){ pointToast(g,0,'Sổ hành trình đã có dấu Trạm '+n+'!'); }, 700);
 }
 

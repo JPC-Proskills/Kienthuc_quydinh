@@ -174,7 +174,7 @@
   };
   /* Module gọi đầu tiên. Thiếu hồ sơ hoặc chưa qua cổng thì về trang chủ để làm. */
   PS.guard = function (id) { return !PS.needProfile() && PS.isUnlocked(id); }; /* chưa qua cổng: tk/gate.js vẽ trang nhập mật khẩu */
-  /* mật khẩu passAll (config.js): mở sẵn mọi ải, chặng, bước */
+  /* mật khẩu passAll (config.js): mở sẵn mọi trạm, chặng, bước */
   PS.openAll = function () { return !!get('ps.openall', 0); };
   /* về trang nhập mật khẩu, giữ nguyên bài làm */
   PS.relock = function () { fire('beforeBackup'); W.PS_NOSAVE = 1; rawDel('ps.unlock'); rawDel('ps.openall'); W.location.reload(); };
@@ -250,7 +250,7 @@
   };
   /* ---------- PS1.3.58 · Thanh đáy chung trong khóa (PA3) ----------
      Phía trên để trống; thanh nổi ở đáy, cùng khuôn thanh trang chủ.
-     Chế độ ô (bản đồ, ga/bến/ải/bài): Trang chủ (icon nhà) | Bản đồ khóa | ô thêm | Sổ tay (ảnh đại diện).
+     Chế độ ô (bản đồ, ga/bến/trạm/bài): Trang chủ (icon nhà) | Bản đồ khóa | ô thêm | Sổ tay (ảnh đại diện).
      PS1.3.59: bỏ vòng tiến độ (m.ring, m.ok bỏ qua); ô đang chọn tô xám, icon đậm hơn, chữ 11px theo thanh Shin.
      Chế độ tập trung (o.act, trong hoạt động): ‹ nơi về | tiến độ n/t | ô thêm (chỉ icon) | ảnh đại diện.
      PS.navHTML({ back, title, act, step:[n, t], map:{ t, ic, ring, ok, on }, items:[{ act, ic, t, on, label }], dot })
@@ -430,7 +430,7 @@
   if (D.readyState !== 'loading') setTimeout(PS.applyFont, 0);
   else D.addEventListener('DOMContentLoaded', function () { PS.applyFont(); });
   W.addEventListener('load', function () { PS.applyFont(); });
-  /* tệp CSS tải muộn (game, phần mở thêm): áp lại khi có thẻ link/style mới */
+  /* tệp CSS tải muộn (phần mở thêm): áp lại khi có thẻ link/style mới */
   if (W.MutationObserver) {
     try {
       new MutationObserver(function (ms) {
@@ -1051,7 +1051,7 @@
     var p = PS.profile();
     PS.dialog({
       icon: 'edit', title: 'Sửa thông tin',
-      html: '<p class="ps-small">Họ tên hiện trên văn điệp, vé hoàn thành và bản ghi chép.</p>' +
+      html: '<p class="ps-small">Họ tên hiện trên sổ hành trình, vé hoàn thành và bản ghi chép.</p>' +
         '<div class="ps-form"><label>Họ và tên<input class="ps-inp" id="psFxName" maxlength="40" value="' + esc(p.name) + '"></label>' +
         '<label>Ngày sinh' + (PS.usesOfficialRoster ? ' (không bắt buộc)' : '') +
         '<input class="ps-inp" id="psFxDob" type="date" autocomplete="bday" value="' + esc(p.dob) + '"></label>' +

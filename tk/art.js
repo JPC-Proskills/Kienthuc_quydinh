@@ -1,42 +1,15 @@
-/* TK · Nhật Bản Du Ký · tk/art.js · HÌNH VẼ: nhân vật, minh họa, bản đồ (SVG vẽ gốc)
+/* TK · Hành trang sang Nhật · tk/art.js · HÌNH VẼ: nhân vật, minh họa, bản đồ (SVG vẽ gốc)
    Tách từ TK13 (một tệp) sang Proskills PS1.2.1. ES5, biến toàn cục dùng chung giữa các tệp tk/*.js; thứ tự nạp xem index.html. */
 /* =========================================================
    PHẦN 1 · HÌNH VẼ (nhân vật hư cấu, vẽ gốc bằng SVG)
    ========================================================= */
 var ART = {};
-/* ---- Ngộ Không: hi · cheer · think · wow · worry · soi ---- */
+/* ---- Shin: hi · cheer · think · wow · worry · soi (cầm kính lúp). Hình gốc ở core/shin.js ---- */
 function hau(mood){
   mood = mood||'hi';
-  var eyes;
-  if(mood==='cheer') eyes='<path d="M41 61q6-7 12 0M67 61q6-7 12 0" stroke="#2A1E14" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
-  else if(mood==='soi') eyes='<g class="blink"><circle cx="47" cy="60" r="6.8" fill="#FF8A1F"/><circle cx="73" cy="60" r="6.8" fill="#FF8A1F"/><circle cx="47" cy="60" r="3.4" fill="#FFE14D"/><circle cx="73" cy="60" r="3.4" fill="#FFE14D"/></g>'+
-    '<g class="flame"><path d="M44 50q3-7 3-11 4 5 3 11z" fill="#FF8A1F"/><path d="M70 50q3-7 3-11 4 5 3 11z" fill="#FF8A1F"/></g>';
-  else eyes='<g class="blink"><circle cx="47" cy="60" r="6.4" fill="#2A1E14"/><circle cx="73" cy="60" r="6.4" fill="#2A1E14"/>'+
-    '<circle cx="47" cy="60" r="6.4" fill="none" stroke="#F4B63B" stroke-width="1.6"/><circle cx="73" cy="60" r="6.4" fill="none" stroke="#F4B63B" stroke-width="1.6"/>'+
-    '<circle cx="49.2" cy="57.6" r="2" fill="#FFE9A8"/><circle cx="75.2" cy="57.6" r="2" fill="#FFE9A8"/></g>';
-  var brow='';
-  if(mood==='think') brow='<path d="M66 48q7-4 14 1" stroke="#7A4A22" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-  if(mood==='worry') brow='<path d="M40 51q6-1 11-5M80 51q-6-1-11-5" stroke="#7A4A22" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-  if(mood==='soi') brow='<path d="M39 49q8-4 15 0M66 49q8-4 15 0" stroke="#7A4A22" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-  var mouth;
-  if(mood==='wow') mouth='<ellipse cx="60" cy="82" rx="4.5" ry="5.5" fill="#7A2E1E"/>';
-  else if(mood==='soi') mouth='<ellipse cx="60" cy="82" rx="3" ry="3.4" fill="#7A2E1E"/>';
-  else if(mood==='think') mouth='<path d="M55 83q5 2 10-1" stroke="#7A2E1E" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
-  else if(mood==='worry') mouth='<path d="M51 84q4-3 9 0t9 0" stroke="#7A2E1E" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
-  else mouth='<path d="M50 79q10 10 20 0" stroke="#7A2E1E" stroke-width="3" fill="'+(mood==='cheer'?'#B5463A':'none')+'" stroke-linecap="round" stroke-linejoin="round"/>';
-  var hand = mood==='soi' ? '<g class="paw"><path d="M120 34q-14-2-22 6" stroke="#B9773E" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="90" cy="42" rx="14" ry="7" fill="#C98545" transform="rotate(-14 90 42)"/><path d="M80 44l-3 4M85 46l-2 4M90 46l-1 4" stroke="#8E5A2B" stroke-width="2" stroke-linecap="round"/></g>' : '';
-  return '<svg class="chr chr-hau m-'+mood+'" viewBox="0 0 120 120" aria-hidden="true">'+
-    '<circle cx="22" cy="63" r="14" fill="#B9773E"/><circle cx="22" cy="63" r="8" fill="#F3CFA6"/>'+
-    '<circle cx="98" cy="63" r="14" fill="#B9773E"/><circle cx="98" cy="63" r="8" fill="#F3CFA6"/>'+
-    '<circle cx="60" cy="63" r="38" fill="#C98545"/>'+
-    '<path d="M60 47c-6-8-27-6-27 10 0 6 2 10 5 13-3 4-4 8-4 11 0 12 12 18 26 18s26-6 26-18c0-3-1-7-4-11 3-3 5-7 5-13 0-16-21-18-27-10z" fill="#F6D7B0"/>'+
-    '<path d="M25 45c11-13 59-13 70 0" stroke="#F4B63B" stroke-width="6.5" fill="none" stroke-linecap="round"/>'+
-    '<path d="M25 45c11-13 59-13 70 0" stroke="#FFE08A" stroke-width="2" fill="none" stroke-linecap="round" transform="translate(0 -1.6)"/>'+
-    '<circle cx="60" cy="35.6" r="4.2" fill="#D9473B" stroke="#FFE08A" stroke-width="1.2"/>'+
-    eyes+brow+
-    '<circle cx="56.5" cy="71" r="1.7" fill="#7A4A22"/><circle cx="63.5" cy="71" r="1.7" fill="#7A4A22"/>'+
-    '<circle cx="38" cy="74" r="5" fill="#F2A08A" opacity=".55"/><circle cx="82" cy="74" r="5" fill="#F2A08A" opacity=".55"/>'+
-    mouth+hand+'</svg>';
+  var g=PSShin.svg(mood==='soi'?'focused':mood,{stg:2,fit:'coach'}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+  var lens = mood==='soi' ? '<g class="paw"><path d="M97 88l13 15" stroke="#8E5A2B" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="75" r="17" fill="#DFF1FF" fill-opacity=".55" stroke="#23306B" stroke-width="5"/><path d="M76 71q3-7 10-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>' : '';
+  return '<svg class="chr chr-hau m-'+mood+'" viewBox="0 0 120 124" aria-hidden="true">'+g+lens+'</svg>';
 }
 /* ---- Chú Tanaka: hi · serious · praise · worry (không râu) ---- */
 function tanaka(mood){
@@ -63,84 +36,47 @@ function tanaka(mood){
     brow+eyes+'<circle cx="43" cy="78" r="4.5" fill="#F2A08A" opacity=".45"/><circle cx="77" cy="78" r="4.5" fill="#F2A08A" opacity=".45"/>'+
     mouth+thumb+'</svg>';
 }
-/* ---- Hồ Ly Ba Mặt: sly · sweet · angry ---- */
+/* ---- Bẫy lừa đảo: điện thoại có tin nhắn và lưỡi câu. sly · sweet · angry (đã nhận ra) ---- */
 function holy(mood){
   mood=mood||'sly';
-  var eyes, mouth, extra='';
-  if(mood==='sweet'){
-    eyes='<path d="M38 62q8-8 16 0M66 62q8-8 16 0" stroke="#3A2316" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
-    mouth='<path d="M52 89q8 7 16 0" stroke="#3A2316" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
-    extra='<circle cx="36" cy="74" r="5" fill="#F46B5E" opacity=".45"/><circle cx="84" cy="74" r="5" fill="#F46B5E" opacity=".45"/>';
-  } else if(mood==='angry'){
-    eyes='<path d="M38 56l16 6M82 56l-16 6" stroke="#8E1F12" stroke-width="4" stroke-linecap="round"/><g class="blink"><path d="M41 64l11 3-11 1z" fill="#3A2316"/><path d="M79 64l-11 3 11 1z" fill="#3A2316"/></g>';
-    mouth='<path d="M48 88q12-8 24 0q-12 10-24 0z" fill="#3A2316"/><path d="M51 88l3 3 3-3 3 3 3-3 3 3 3-3" stroke="#fff" stroke-width="1.6" fill="none"/>';
-    extra='<path d="M92 34l6 6M98 34l-6 6M95 31v12M89 37h12" stroke="#E2372B" stroke-width="2.6" stroke-linecap="round"/>';
-  } else {
-    eyes='<g class="blink"><path d="M38 60q8-6 16 2" stroke="#3A2316" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M66 62q8-8 16-2" stroke="#3A2316" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>'+
-      '<path d="M44 52l10 4M76 52l-10 4" stroke="#B5531C" stroke-width="2.6" stroke-linecap="round"/>';
-    mouth='<path d="M50 91q8 7 20-3" stroke="#3A2316" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
-    extra='<path d="M86 30l3 6 6 1-4.4 4 1 6-5.6-3-5.6 3 1-6-4.4-4 6-1z" fill="#FFE08A" class="twinkle"/>';
-  }
+  var on = mood==='angry', scr = on?'#FDE4E1':'#EAF0FF', msg;
+  if(on) msg='<path d="M52 34L70 66H34z" fill="#D7322A" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 45v10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="60.5" r="2.3" fill="#fff"/><rect x="33" y="74" width="38" height="7" rx="3.5" fill="#F2A79F"/><rect x="33" y="85" width="26" height="7" rx="3.5" fill="#F2A79F"/>';
+  else msg='<path d="M32 32h34q5 0 5 5v11q0 5-5 5H44l-8 7v-7h-4z" fill="#fff" stroke="#B9C6EE" stroke-width="1.5"/>'+
+    (mood==='sweet'?'<path d="M50 36l2 4.3 4.7.6-3.5 3.2.9 4.7-4.1-2.3-4.1 2.3.9-4.7-3.5-3.2 4.7-.6z" fill="#F4B63B"/>':'<g class="dots" fill="#8C93B0"><circle cx="42" cy="43" r="2.6"/><circle cx="51" cy="43" r="2.6"/><circle cx="60" cy="43" r="2.6"/></g>')+
+    '<rect x="33" y="66" width="38" height="24" rx="5" fill="#14A874"/><circle cx="52" cy="78" r="7.5" fill="#fff"/><text x="52" y="82.5" text-anchor="middle" font-size="12" font-weight="800" fill="#0B7A53" font-family="sans-serif">¥</text>';
   return '<svg class="chr chr-ho m-'+mood+'" viewBox="0 0 120 120" aria-hidden="true">'+
-    '<g class="tail"><path d="M88 100q26-4 28-30q-10 10-22 8q-14 12-6 22z" fill="#E2752C"/><path d="M114 72q-6 8-14 8l4 6q10-4 10-14z" fill="#FFF3E6"/></g>'+
-    '<path d="M24 18l18 26-20 6z" fill="#E2752C"/><path d="M96 18L78 44l20 6z" fill="#E2752C"/>'+
-    '<path d="M28 27l9 15-10 3z" fill="#FFD9BF"/><path d="M92 27l-9 15 10 3z" fill="#FFD9BF"/>'+
-    '<path d="M18 52Q60 14 102 52Q98 88 60 106Q22 88 18 52z" fill="#F08A3C"/>'+
-    '<path d="M34 72Q60 60 86 72Q76 98 60 106Q44 98 34 72z" fill="#FFF3E6"/>'+
-    eyes+'<ellipse cx="60" cy="82" rx="5" ry="3.6" fill="#3A2316"/>'+mouth+extra+'</svg>';
+    '<rect x="24" y="10" width="56" height="100" rx="11" fill="#23306B"/><rect x="28.5" y="20" width="47" height="78" rx="4" fill="'+scr+'"/><path d="M46 15h12" stroke="#8C93B0" stroke-width="2.5" stroke-linecap="round"/><circle cx="52" cy="104" r="2.6" fill="#8C93B0"/>'+msg+
+    '<g class="tail"><path d="M98 4v66" stroke="#6B7390" stroke-width="2.5" stroke-dasharray="'+(on?'5 5':'none')+'"/><path d="M98 68v14a13 13 0 0 1-26 0v-6" stroke="'+(on?'#9AA6B8':'#C8373D')+'" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M72 74l-6 8 9-1z" fill="'+(on?'#9AA6B8':'#C8373D')+'"/><circle cx="98" cy="67" r="4" fill="none" stroke="'+(on?'#9AA6B8':'#C8373D')+'" stroke-width="3"/></g></svg>';
 }
-/* ---- Lão Đỏ Đen: smug · tempt · angry ---- */
+/* ---- Vòng xoáy nợ: smug · tempt · angry (đã nhận ra) ---- */
 function ngu(mood){
   mood=mood||'smug';
-  var eyes, extra='';
-  if(mood==='tempt'){
-    eyes='<path d="M40 57h14" stroke="#F4B63B" stroke-width="3.2" stroke-linecap="round"/><g class="blink"><path d="M66 57q6-6 14-1" stroke="#F4B63B" stroke-width="3.2" fill="none" stroke-linecap="round"/></g><path d="M66 48l12 3" stroke="#F4B63B" stroke-width="2.4" stroke-linecap="round"/>';
-    extra='<g class="coin"><circle cx="98" cy="96" r="12" fill="#F4B63B" stroke="#C98A12" stroke-width="2"/><text x="98" y="101" text-anchor="middle" font-size="13" font-weight="800" fill="#7A5300" font-family="sans-serif">¥</text></g>';
-  } else if(mood==='angry'){
-    eyes='<path d="M38 52l16 6M82 52l-16 6" stroke="#E2372B" stroke-width="4" stroke-linecap="round"/><g class="blink"><path d="M42 60h10M68 60h10" stroke="#FF5A4A" stroke-width="3.4" stroke-linecap="round"/></g>';
-    extra='<g class="puff"><circle cx="40" cy="98" r="6" fill="#E3E6EE"/><circle cx="33" cy="92" r="4.5" fill="#E3E6EE"/><circle cx="80" cy="98" r="6" fill="#E3E6EE"/><circle cx="87" cy="92" r="4.5" fill="#E3E6EE"/></g>';
-  } else {
-    eyes='<g class="blink"><path d="M40 56q8-5 14 1M66 57q6-6 14-1" stroke="#F4B63B" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>';
-    extra='<rect x="84" y="88" width="20" height="26" rx="4" fill="#fff" stroke="#C8373D" stroke-width="2" transform="rotate(14 94 101)"/>'+
-      '<text x="94" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#C8373D" font-family="sans-serif" transform="rotate(14 94 101)">A</text>';
-  }
-  return '<svg class="chr chr-ngu m-'+mood+'" viewBox="0 0 120 120" aria-hidden="true">'+
-    '<path d="M30 40Q10 34 8 14q14 12 30 16z" fill="#F1E6CF"/><path d="M90 40q20-6 22-26-14 12-30 16z" fill="#F1E6CF"/>'+
-    '<path d="M20 44q4-14 18-14l8 6 14-4 14 4 8-6q14 0 18 14l-8 4q2 30-32 48-34-18-32-48z" fill="#2C2730"/>'+
-    '<path d="M12 46q-4 8 8 12l6-12zM108 46q4 8-8 12l-6-12z" fill="#2C2730"/>'+
-    eyes+'<ellipse cx="60" cy="84" rx="20" ry="15" fill="'+(mood==='angry'?'#A82A30':'#C8373D')+'"/>'+
-    '<ellipse cx="53" cy="82" rx="3.2" ry="4.4" fill="#5A1418"/><ellipse cx="67" cy="82" rx="3.2" ry="4.4" fill="#5A1418"/>'+
-    '<g class="ring"><circle cx="60" cy="96" r="7" fill="none" stroke="#F4B63B" stroke-width="3.2"/></g>'+extra+'</svg>';
+  var on = mood==='angry', c1=on?'#9AA6B8':'#C8373D', c2=on?'#C9D0DE':'#F09A8E', extra='';
+  var coin=function(x,y,r){ return '<g><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(on?'#E3E6EE':'#F4B63B')+'" stroke="'+(on?'#9AA6B8':'#C98A12')+'" stroke-width="2.2"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" font-size="'+(r*1.1)+'" font-weight="800" fill="'+(on?'#6B7390':'#7A5300')+'" font-family="sans-serif">¥</text></g>'; };
+  if(mood==='tempt') extra='<g class="coin">'+coin(98,24,14)+'</g>'+coin(22,98,9);
+  else if(on) extra='<circle cx="94" cy="94" r="17" fill="#14A874" stroke="#fff" stroke-width="3"/><path d="M86 94l6 6 11-12" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  else extra=coin(98,30,10)+coin(20,92,10);
+  return '<svg class="chr chr-ngu m-'+mood+'" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="'+c2+'" opacity=".28"/>'+
+    '<path d="M60 60c0-7 11-7 11 3 0 13-25 14-25-3 0-22 40-24 40 3 0 33-56 32-56-3 0-41 72-41 74 3" fill="none" stroke="'+c1+'" stroke-width="7.5" stroke-linecap="round"/>'+
+    '<path d="M95 57l9 12 8-13z" fill="'+c1+'"/>'+coin(60,60,12)+extra+'</svg>';
 }
-/* ---- Yêu "Chắc Không Sao": sly · whisper · deflated ---- */
+/* ---- Suy nghĩ "Chắc không sao": bong bóng suy nghĩ. sly · whisper · deflated (đã bỏ qua) ---- */
 function yeu(mood){
   mood=mood||'sly';
-  if(mood==='deflated'){
-    return '<svg class="chr chr-yeu m-deflated" viewBox="0 0 120 120" aria-hidden="true">'+
-      '<path d="M60 70q-8 2-12-4" stroke="#7FA86A" stroke-width="4" fill="none" stroke-linecap="round"/>'+
-      '<path d="M16 96c0-14 18-24 44-24s44 10 44 24c0 10-20 14-44 14S16 106 16 96z" fill="#A9C79A"/>'+
-      '<path d="M40 86l8 8M48 86l-8 8M72 86l8 8M80 86l-8 8" stroke="#3E4D36" stroke-width="3" stroke-linecap="round"/>'+
-      '<path d="M50 102q5-3 10 0t10 0" stroke="#3E4D36" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+
-      '<g class="sweat"><path d="M100 70q4 6 0 9q-4-3 0-9z" fill="#8FC3F0"/></g></svg>';
-  }
-  var eyes = mood==='whisper' ?
-    '<ellipse cx="46" cy="66" rx="8" ry="7" fill="#fff"/><ellipse cx="74" cy="66" rx="8" ry="7" fill="#fff"/><g class="blink"><circle cx="42" cy="67" r="3.6" fill="#22301A"/><circle cx="70" cy="67" r="3.6" fill="#22301A"/></g><path d="M37 63h18M65 63h18" stroke="#5C9E3E" stroke-width="4.5" stroke-linecap="round"/>' :
-    '<ellipse cx="46" cy="66" rx="8" ry="7" fill="#fff"/><ellipse cx="74" cy="66" rx="8" ry="7" fill="#fff"/><g class="blink"><circle cx="47" cy="68" r="3.6" fill="#22301A"/><circle cx="75" cy="68" r="3.6" fill="#22301A"/></g><path d="M37 63h18M65 63h18" stroke="#5C9E3E" stroke-width="4.5" stroke-linecap="round"/>';
-  var mouth = mood==='whisper' ?
-    '<ellipse cx="54" cy="86" rx="4" ry="3" fill="#22301A"/><ellipse cx="34" cy="86" rx="9" ry="7" fill="#7CBE52"/><g class="dots"><circle cx="16" cy="78" r="2.4" fill="#5C9E3E"/><circle cx="10" cy="72" r="2" fill="#5C9E3E"/><circle cx="5" cy="66" r="1.6" fill="#5C9E3E"/></g>' :
-    '<path d="M46 86q14 8 28-2" stroke="#22301A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M57 88l3 6 3-5" fill="#fff" stroke="#22301A" stroke-width="1.4" stroke-linejoin="round"/>';
-  return '<svg class="chr chr-yeu m-'+mood+'" viewBox="0 0 120 120" aria-hidden="true">'+
-    '<path d="M60 14q4 6 0 12" stroke="#5C9E3E" stroke-width="4" fill="none" stroke-linecap="round"/>'+
-    '<g class="body"><path d="M24 74c0-26 14-46 36-46s36 20 36 46c0 22-16 32-36 32S24 96 24 74z" fill="#8CCB5E"/>'+
-    (mood==='whisper'?'':'<path d="M24 78q-14-2-16-14M96 78q14-2 16-14" stroke="#6FB04A" stroke-width="5" fill="none" stroke-linecap="round"/>')+
-    eyes+mouth+'</g></svg>';
+  var off = mood==='deflated';
+  var fill=off?'#EEF1F6':'#FFF6DC', line=off?'#C3CAD8':'#D9A53A', ink=off?'#9AA6B8':'#5A3B00';
+  var txt = '<g font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif" font-weight="800" text-anchor="middle" fill="'+ink+'" font-size="15"><text x="60" y="47">Chắc</text><text x="60" y="65">không sao'+(mood==='whisper'?'…':'')+'</text></g>';
+  return '<svg class="chr chr-yeu m-'+mood+'" viewBox="0 0 120 120" aria-hidden="true"><g class="body">'+
+    '<path d="M30 84Q9 82 10 62Q2 42 21 33Q27 13 48 18Q64 6 80 18Q101 15 104 35Q120 46 110 64Q109 83 88 83Q74 94 60 86Q44 94 30 84z" fill="'+fill+'" stroke="'+line+'" stroke-width="3.5" stroke-linejoin="round"'+(off?' stroke-dasharray="6 6"':'')+'/>'+txt+'</g>'+
+    '<g class="dots"><circle cx="38" cy="98" r="6.5" fill="'+fill+'" stroke="'+line+'" stroke-width="3"/><circle cx="26" cy="111" r="4" fill="'+fill+'" stroke="'+line+'" stroke-width="2.5"/></g>'+
+    (off?'<circle cx="94" cy="92" r="17" fill="#14A874" stroke="#fff" stroke-width="3"/><path d="M86 92l6 6 11-12" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
 }
 var CHAR = {
-  hau:{n:'Ngộ Không', draw:hau, moods:['hi','cheer','think','wow','worry','soi']},
+  hau:{n:'Shin', draw:hau, moods:['hi','cheer','think','wow','worry','soi']},
   tan:{n:'Chú Tanaka', draw:tanaka, moods:['hi','praise','serious','worry']},
-  ho:{n:'Hồ Ly Ba Mặt', draw:holy, moods:['sly','sweet','angry']},
-  ngu:{n:'Lão Đỏ Đen', draw:ngu, moods:['smug','tempt','angry']},
-  yeu:{n:'Yêu "Chắc Không Sao"', draw:yeu, moods:['sly','whisper','deflated']}
+  ho:{n:'Bẫy lừa đảo', draw:holy, moods:['sly','sweet','angry']},
+  ngu:{n:'Vòng xoáy nợ', draw:ngu, moods:['smug','tempt','angry']},
+  yeu:{n:'Suy nghĩ "Chắc không sao"', draw:yeu, moods:['sly','whisper','deflated']}
 };
 function av(id,mood){ return CHAR[id].draw(mood); }
 
@@ -149,7 +85,7 @@ function cloudSVG(fill){
   return '<svg viewBox="0 0 220 70" aria-hidden="true"><path d="M18 58c-10 0-14-12-6-18 2-12 16-16 24-8 6-14 28-18 38-4 10-14 34-12 40 4 8-8 24-6 28 6 12-4 26 4 24 16 10 2 12 16 0 18H18z" fill="'+fill+'" stroke="#DCE3FF" stroke-width="2"/>'+
     '<path d="M60 44q8-10 16 0q-6 6-12 2M128 42q8-9 16 0q-6 5-11 2" stroke="#C9D3FB" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
 }
-/* hoa văn mây cuộn (tường vân) cho văn điệp */
+/* hoa văn mây cuộn (tường vân) cho sổ hành trình */
 var CLOUDPAT = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23FFE08A' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M20 60c0-10 12-14 18-8 4-10 20-10 24 0 8-4 16 2 14 10H20z'/%3E%3Cpath d='M34 52q6-7 12 0q-4 4-8 1'/%3E%3Cpath d='M90 125c0-9 11-12 16-7 4-9 18-9 22 0 7-3 14 2 12 9H90z'/%3E%3Cpath d='M103 118q5-6 10 0q-3 3-7 1'/%3E%3C/g%3E%3C/svg%3E\")";
 
 /* bộ icon nét đều */
@@ -167,8 +103,7 @@ var IC = {
   house:'<path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M8 20v-5h8v5M8 15h8"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
   bike:'<circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="16" r="3.6"/><path d="M6 16l4-7h5l3 7M10 9l3 7h-7M14 6h3"/>',
-  fox:'<path d="M4 4l4 6h8l4-6v8c0 4-4 8-8 8s-8-4-8-8z"/><path d="M9 13l1.5 1M15 13l-1.5 1M11 17h2"/>',
-  dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+  coin:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 7.5l3.5 5 3.5-5M12 12.5V17M9 12.5h6M9 14.8h6"/>',
   peak:'<path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2.4"/>',
   seal:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/>',
   scroll:'<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M6 4a2 2 0 0 0-2 2v1h4V6a2 2 0 0 0-2-2zM7 20a2 2 0 0 1-2-2V8"/><path d="M10 9h6M10 12.5h6M10 16h4"/>',
@@ -196,7 +131,7 @@ var IC = {
 };
 function icon(k,sz,sw){ sz=sz||22; return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[k]||'')+'</svg>'; }
 
-/* con dấu đỏ son trên văn điệp */
+/* con dấu đỏ son trên sổ hành trình */
 function sealSVG(k, sz){
   sz=sz||48; var fs = k.length>1 ? 30 : 44;
   return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-8 50 50)">'+
@@ -326,8 +261,8 @@ function streetSVG(){
 }
 
 /* =========================================================
-   PHẦN 1c · BẢN ĐỒ DU KÝ · phong cách giấy cắt dán + thủy mặc
-   Đất Việt (Tràng An) ở trên, vượt biển, xuống dần tới xứ Phù Tang.
+   PHẦN 1c · BẢN ĐỒ HÀNH TRÌNH · phong cách giấy cắt dán + thủy mặc
+   Việt Nam ở trên, bay qua biển, xuống dần tới Nhật Bản.
    ========================================================= */
 var MAPW=360, MAPH=1240;
 var MPOS={0:[100,140],1:[262,226],2:[104,520],3:[258,618],4:[102,718],5:[258,818],6:[102,918],7:[258,1006],8:[170,1168]};
@@ -370,7 +305,7 @@ function sakura(x,y,s){ s=s||1; return '<g transform="translate('+x+' '+y+') sca
 function pine(x,y){ return '<g transform="translate('+x+' '+y+')"><path d="M0 20v-8" stroke="#6B4A2E" stroke-width="3"/><path d="M-14 12h28l-14-12zM-11 4h22l-11-11zM-8-4h16l-8-10z" fill="#3E6B4E"/></g>'; }
 function lmk(n,c){
   var x=MPOS[n][0], y=MPOS[n][1], g='<g filter="url(#stk)" transform="translate('+x+' '+(y-28)+') scale(.8)">';
-  if(n===0){ /* Tràng An · Hoa Lư · cờ đỏ sao vàng */
+  if(n===0){ /* Tràng An, Ninh Bình */
     g+='<path d="M-64 28Q-62-24-46-40Q-34-52-28-24Q-24-6-16 28Z" fill="#5C8A66"/><path d="M-22 28Q-18-46-2-72Q16-50 20 28Z" fill="#3F6B4C"/><path d="M14 28Q20-20 36-38Q52-26 58 28Z" fill="#6E9A72"/>'+
       '<path d="M-44-34q6 10 2 30M-4-62q8 20 4 52M34-30q6 12 2 30" stroke="#2E5238" stroke-width="2" fill="none" opacity=".55"/>'+
       '<path d="M-68 22Q0 10 68 22V34H-68Z" fill="#8EC1CF"/><path d="M-50 27q8-3 16 0M10 26q8-3 16 0" stroke="#fff" stroke-width="1.4" fill="none"/>'+
@@ -378,18 +313,16 @@ function lmk(n,c){
       '<g transform="translate(-40 6)"><rect x="-12" y="-4" width="24" height="18" fill="#C9B79A"/><path d="M-4 14v-9q4-5 8 0v9z" fill="#4A3A2A"/><path d="M-17-4h34l-5-7h-24z" fill="#8E3A2B"/><path d="M-12-11h24l-4-6h-16z" fill="#A9453A"/></g>'+
       '';
   }
-  if(n===1){ /* Cổng làng + lũy tre */
-    g+=bamboo(-62,28,52)+bamboo(44,28,56)+
-      '<rect x="-34" y="-12" width="68" height="40" fill="#E8DCC4"/><path d="M-12 28v-20q12-14 24 0v20z" fill="#5B4632"/>'+
-      '<path d="M-44-10Q0-24 44-10L38-20Q0-32-38-20Z" fill="#8E5A2B"/><path d="M-26-24Q0-34 26-24L20-34Q0-42-20-34Z" fill="#A86A36"/>'+
-      '<g stroke="#6B4220" stroke-width="1"><path d="M-30-17l2-6M-18-20l1-6M-6-21v-6M6-21v-6M18-20l-1-6M30-17l-2-6"/></g>'+
-      '<rect x="-12" y="-6" width="24" height="9" rx="1.5" fill="#F4E3C3" stroke="#8E5A2B"/><path d="M-7-1.5h14" stroke="#8E5A2B" stroke-width="1.4"/>';
+  if(n===1){ /* Trường học và máy bay sắp đi */
+    g+=bamboo(-66,28,40)+
+      '<rect x="-48" y="-12" width="84" height="40" fill="#FFF7E3" stroke="#B9A98A"/><path d="M-54-12h96l-8-13h-80z" fill="#2F6FA8"/><rect x="-14" y="8" width="16" height="20" fill="#8E5A2B"/><path d="M-6 8v20" stroke="#5B3A1C"/>'+
+      '<g fill="#8FC3F0" stroke="#fff"><rect x="-41" y="-5" width="10" height="9"/><rect x="-27" y="-5" width="10" height="9"/><rect x="5" y="-5" width="10" height="9"/><rect x="19" y="-5" width="10" height="9"/><rect x="-41" y="11" width="10" height="9"/><rect x="19" y="11" width="10" height="9"/></g>'+
+      '<g transform="translate(26 -48) rotate(-16)"><path d="M-30 0q0-6 8-6h38q12 0 16 6-4 6-16 6h-38q-8 0-8-6z" fill="#fff" stroke="#6B7FA8" stroke-width="1.6"/><path d="M-28-4l-8-14h8l10 13zM-4 3l-12 17h9L10 3z" fill="'+c+'"/><g fill="#8FC3F0"><circle cx="-8" cy="-1" r="1.7"/><circle cx="0" cy="-1" r="1.7"/><circle cx="8" cy="-1" r="1.7"/><path d="M19-4h6l4 4h-10z"/></g></g>';
   }
-  if(n===2){ /* Torii treo tấm thẻ */
-    g+='<rect x="-30" y="-36" width="8" height="64" fill="#D23B2B"/><rect x="22" y="-36" width="8" height="64" fill="#D23B2B"/>'+
-      '<path d="M-44-46Q0-56 44-46L42-38Q0-47-42-38Z" fill="#2A2A2A"/><path d="M-40-38Q0-46 40-38V-33H-40Z" fill="#D23B2B"/><rect x="-36" y="-26" width="72" height="6" fill="#D23B2B"/><rect x="-3" y="-33" width="6" height="8" fill="#D23B2B"/>'+
-      '<path d="M-6-20v6M6-20v6" stroke="#6B4A2E" stroke-width="1.2"/><rect x="-14" y="-14" width="28" height="20" rx="2.5" fill="#fff" stroke="'+c+'" stroke-width="2"/><rect x="-10" y="-10" width="9" height="11" rx="1.5" fill="#C9D3FB"/><path d="M1-8h9M1-4h7M1 0h8" stroke="'+c+'" stroke-width="1.4"/>'+
-      '<rect x="-34" y="26" width="16" height="4" fill="#9AA6B8"/><rect x="18" y="26" width="16" height="4" fill="#9AA6B8"/>';
+  if(n===2){ /* Quầy nhận thẻ cư trú ở sân bay */
+    g+='<rect x="-46" y="-34" width="92" height="62" rx="4" fill="#EAF0FA" stroke="#9FB2E6" stroke-width="2"/><rect x="-46" y="-46" width="92" height="15" rx="3" fill="#23306B"/><text y="-35" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif">入国審査</text>'+
+      '<circle cx="-24" cy="-10" r="7" fill="#F7D5B5"/><path d="M-31-11q7-11 14 0z" fill="#23306B"/><path d="M-36 12q2-14 12-14t12 14z" fill="#2F4BD8"/><rect x="-52" y="10" width="104" height="18" rx="2" fill="#B98A5A"/><rect x="-52" y="10" width="104" height="5" fill="#D6A878"/>'+
+      '<g transform="translate(16 -12) rotate(6)"><rect x="-21" y="-14" width="42" height="28" rx="3" fill="#fff" stroke="'+c+'" stroke-width="2.4"/><rect x="-16" y="-9" width="12" height="16" rx="1.5" fill="#C9D3FB"/><path d="M1-7h15M1-1h12M1 5h14" stroke="'+c+'" stroke-width="2"/></g>';
   }
   if(n===3){ /* Nhà mái tranh Shirakawa-go */
     g+='<path d="M-46 22L0-54L46 22Z" fill="#9A7B4F"/><g stroke="#7A5E38" stroke-width="1.2" opacity=".8"><path d="M-36 14L0-44M-24 18L0-30M36 14L0-44M24 18L0-30M-40 8h80M-30-6h60M-18-22h36"/></g>'+
@@ -397,13 +330,11 @@ function lmk(n,c){
       '<rect x="-32" y="6" width="64" height="24" fill="#F4EFE4"/><g stroke="#4A3A2A" stroke-width="2"><path d="M-32 6h64M-32 18h64M-16 6v24M0 6v24M16 6v24"/></g>'+
       '<rect x="-12" y="-14" width="10" height="9" fill="#FFE08A"/><rect x="2" y="-14" width="10" height="9" fill="#FFE08A"/><path d="M-44 20l-6 6M44 20l6 6" stroke="#fff" stroke-width="2" opacity=".8"/>';
   }
-  if(n===4){ /* Lò rèn kiếm Seki */
-    g+='<rect x="-36" y="-12" width="58" height="40" fill="#D9CBB6"/><path d="M-42-10h70l-12-16h-46z" fill="#3E3A44"/><rect x="10" y="-46" width="10" height="30" fill="#6B6B78"/>'+
-      '<g class="smoke"><circle cx="15" cy="-54" r="6" fill="#E3E6EE"/><circle cx="21" cy="-64" r="5" fill="#E3E6EE"/><circle cx="16" cy="-74" r="4" fill="#E3E6EE"/></g>'+
-      '<path d="M-24 28v-22h20v22z" fill="#2C2730"/><path d="M-21 26q7-12 14 0z" fill="#FF8A1F" class="glow"/>'+
-      '<path d="M26 28h18l-3-8h-12z" fill="#4A5275"/><path d="M28 20h14v-4h-14z" fill="#6B6B78"/>'+
-      '<g class="spark"><circle cx="33" cy="10" r="1.6" fill="#FFD54A"/><circle cx="38" cy="6" r="1.2" fill="#FFB020"/><circle cx="29" cy="5" r="1.2" fill="#FFD54A"/></g>'+
-      '<g transform="translate(-6 -2) rotate(-18)"><path d="M0 0l30-2" stroke="#C9D3E6" stroke-width="3" stroke-linecap="round"/><path d="M-2-3v6" stroke="#8E5A2B" stroke-width="3"/><path d="M-10 0h8" stroke="#2C2730" stroke-width="3" stroke-linecap="round"/></g>';
+  if(n===4){ /* Nhà máy */
+    g+='<rect x="22" y="-52" width="11" height="42" fill="#9AA6B8"/><rect x="22" y="-46" width="11" height="6" fill="#E8604F"/><g class="smoke"><circle cx="27" cy="-60" r="6" fill="#E3E6EE"/><circle cx="34" cy="-69" r="5" fill="#E3E6EE"/></g>'+
+      '<path d="M-50 28V-10l24-16v16l24-16v16l24-16v16h20v38z" fill="#DCE3EE" stroke="#6B7FA8" stroke-width="2" stroke-linejoin="round"/><g fill="#8FC3F0"><rect x="-42" y="-2" width="14" height="9"/><rect x="-22" y="-2" width="14" height="9"/><rect x="22" y="-2" width="14" height="9"/></g>'+
+      '<rect x="-4" y="4" width="20" height="24" fill="#4A5275"/><path d="M-4 10h20M-4 16h20M-4 22h20" stroke="#8C93B0"/>'+
+      '<g transform="translate(-32 20)"><path d="M-13 4q0-15 13-15t13 15z" fill="#F4B63B" stroke="#C98A12" stroke-width="1.6"/><path d="M-17 4h34v4h-34z" fill="#F4B63B" stroke="#C98A12" stroke-width="1.4"/><path d="M0-11v9" stroke="#C98A12" stroke-width="2"/></g>';
   }
   if(n===5){ /* Phố có tháp Tokyo */
     g+='<g transform="translate(18 0)"><path d="M-14 28L-2-74h4L14 28z" fill="#E8533A"/><g fill="#fff"><path d="M-10 6h20l-1-6h-18zM-6-26h12l-1-6h-10zM-3-52h6l-.5-6h-5z"/></g><path d="M-14 28L0-16 14 28M-9 8L0-40 9 8" stroke="#B23A28" stroke-width="1" fill="none"/><rect x="-8" y="-20" width="16" height="5" fill="#C9D3E6"/></g>'+
@@ -412,18 +343,14 @@ function lmk(n,c){
       '<path d="M40 28V2" stroke="#4A5275" stroke-width="2"/><rect x="36" y="-12" width="8" height="16" rx="2" fill="#2C2730"/><circle cx="40" cy="-8" r="2" fill="#E8604F"/><circle cx="40" cy="0" r="2" fill="#14A874"/>'+
       '<g stroke="#2F4BD8" stroke-width="1.6" fill="none"><circle cx="-44" cy="34" r="4"/><circle cx="-32" cy="34" r="4"/><path d="M-44 34l5-6h5l3 6"/></g>';
   }
-  if(n===6){ /* Cổng đỏ nối dài · cáo đá */
-    g+='<path d="M-50 28q-4-34 10-48q6-20 26-16q12-16 30-2q20 0 22 20q14 12 10 46z" fill="#3F6B45"/>';
-    [[22,-30,.55],[10,-18,.72],[-4,-4,.9]].forEach(function(t){ var s=t[2]; g+='<g transform="translate('+t[0]+' '+t[1]+') scale('+s+')"><rect x="-22" y="-20" width="6" height="48" fill="#E23D2A"/><rect x="16" y="-20" width="6" height="48" fill="#E23D2A"/><path d="M-30-26Q0-32 30-26V-20H-30Z" fill="#2A2A2A"/><rect x="-24" y="-14" width="48" height="5" fill="#E23D2A"/></g>'; });
-    g+='<circle cx="-5" cy="16" r="2.4" fill="#FFD54A" class="glow"/><circle cx="5" cy="16" r="2.4" fill="#FFD54A" class="glow"/>'+
-      '<g transform="translate(-40 10)"><path d="M-8 18v-14q0-10 8-14l2-10 3 9q6 4 6 15v14z" fill="#E9E4DA"/><path d="M-6 0h14l-2 6h-10z" fill="#E23D2A"/><circle cx="2" cy="-12" r="1.2" fill="#2C2730"/></g>';
+  if(n===6){ /* Kōban và tấm khiên */
+    g+='<rect x="-46" y="-20" width="66" height="48" fill="#F1F4FA" stroke="#8C93B0" stroke-width="1.6"/><path d="M-52-20h78l-6-12h-66z" fill="#23306B"/><circle cx="-13" cy="-26" r="4" fill="#F4B63B"/><rect x="-36" y="-14" width="46" height="11" rx="2" fill="#2F4BD8"/><text x="-13" y="-5.5" text-anchor="middle" font-size="8.5" font-weight="8" fill="#fff" font-family="sans-serif">KOBAN</text>'+
+      '<rect x="-38" y="3" width="16" height="13" fill="#8FC3F0"/><rect x="-14" y="2" width="17" height="26" fill="#8FC3F0" stroke="#6B7FA8"/><circle cx="12" cy="4" r="3.5" fill="#E8604F" class="glow"/>'+
+      '<path d="M38-22l19 7v15q0 18-19 27Q19 18 19 0v-15z" fill="'+c+'" stroke="#fff" stroke-width="3"/><path d="M29 0l7 7 12-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   }
-  if(n===7){ /* Phố đèn neon Dōtonbori */
-    g+='<rect x="-50" y="-30" width="30" height="58" fill="#2C2730"/><rect x="-18" y="-46" width="34" height="74" fill="#3A3442"/><rect x="18" y="-22" width="30" height="50" fill="#2C2730"/>'+
-      '<g class="neon"><rect x="-46" y="-24" width="8" height="34" rx="2" fill="#FF4FA3"/><rect x="-12" y="-40" width="22" height="10" rx="2" fill="#35D0E0"/><rect x="-12" y="-24" width="22" height="10" rx="2" fill="#FFD54A"/><rect x="24" y="-16" width="18" height="18" rx="3" fill="#FF6B3D"/></g>'+
-      '<g fill="#fff"><circle cx="29" cy="-11" r="1.6"/><circle cx="37" cy="-3" r="1.6"/><circle cx="33" cy="-7" r="1.6"/></g>'+
-      '<path d="M-58 28h116v6h-116z" fill="#4C6E8A"/><path d="M-40 31h10M-6 31h14M26 31h10" stroke="#FFD54A" stroke-width="1.6" opacity=".7"/>'+
-      '<g class="lantern"><ellipse cx="-30" cy="-36" rx="5" ry="7" fill="#E8604F"/><ellipse cx="34" cy="-30" rx="5" ry="7" fill="#E8604F"/></g>';
+  if(n===7){ /* Ngân hàng và heo tiết kiệm */
+    g+='<path d="M-50-18L-14-44L22-18z" fill="#2F6FA8"/><circle cx="-14" cy="-28" r="6" fill="#F4B63B"/><rect x="-46" y="-18" width="64" height="6" fill="#23506F"/><g fill="#EAF0FA" stroke="#9FB2E6"><rect x="-42" y="-12" width="9" height="32"/><rect x="-27" y="-12" width="9" height="32"/><rect x="-11" y="-12" width="9" height="32"/><rect x="4" y="-12" width="9" height="32"/></g><rect x="-50" y="20" width="72" height="8" fill="#23506F"/>'+
+      '<g transform="translate(36 10)"><path d="M-12 12v7h6v-6M8 12v7h6v-9" fill="#E58AA8"/><ellipse rx="21" ry="15" fill="#F6AFC2" stroke="#D9799A" stroke-width="1.8"/><path d="M8-14l3-8 6 9z" fill="#E58AA8"/><ellipse cx="19" cy="1" rx="5" ry="6" fill="#E58AA8"/><circle cx="10" cy="-4" r="1.8" fill="#4A2A3A"/><path d="M-7-13h12" stroke="#8E3A5A" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="35" cy="-22" r="8" fill="#F4B63B" stroke="#C98A12" stroke-width="2"/><text x="35" y="-18.5" text-anchor="middle" font-size="9.5" font-weight="8" fill="#7A53" font-family="sans-serif">¥</text>';
   }
   if(n===8){ /* Núi Phú Sĩ · mặt trời mọc */
     g+='<circle cx="26" cy="-46" r="22" fill="#E8533A"/><path d="M-66 28L-16-40Q0-52 16-40L66 28Z" fill="url(#fuji)"/><path d="M-16-40Q0-52 16-40L8-30L2-36L-4-28L-10-34Z" fill="#fff"/>'+
@@ -437,19 +364,18 @@ function fogSVG(n){ var x=MPOS[n][0], y=MPOS[n][1]-52;
 function segPath(a,b){ var A=MPOS[a],B=MPOS[b], my=(A[1]+B[1])/2; return 'M'+A[0]+' '+(A[1]+10)+' C'+A[0]+' '+my+' '+B[0]+' '+my+' '+B[0]+' '+(B[1]-76); }
 function mapBg(){
   var h='<rect width="360" height="1240" fill="#E8D9B5"/><rect width="360" height="1240" filter="url(#paper)"/>'+
-    /* Đất Việt: đồng lúa, thủy mặc */
+    /* Việt Nam: đồng lúa, thủy mặc */
     '<path d="M0 0H360V320Q270 300 180 316T0 312Z" fill="#DCE6C2" opacity=".85"/>'+
     inkRange(-30,250,260,120,4,'inkf',2)+inkRange(150,262,240,110,3,'inkf',5)+inkRange(-20,300,200,96,3,'inkg',3)+inkRange(190,306,190,86,3,'inkgn',7)+
     '<rect x="0" y="260" width="360" height="40" fill="url(#mist)"/>'+birds(40,70)+birds(250,120,'b2')+
     '<g stroke="#B9CE93" stroke-width="2" opacity=".9">'+[0,1,2,3,4].map(function(i){ return '<path d="M150 '+(272+i*8)+'h90"/>'; }).join('')+'</g>'+
     /* Biển */
     '<path d="M0 312Q90 296 180 314T360 306V486Q270 470 180 484T0 480Z" fill="url(#sea)"/>'+waves()+''+
-    '<g class="boat"><path d="M150 404h44l-7 12h-30z" fill="#8E5A2B"/><path d="M172 404v-30l18 26z" fill="#FFF7E3" stroke="#B9A98A"/><path d="M168 404v-22l-14 20z" fill="#F4E3C3" stroke="#B9A98A"/></g>'+
-    '<g class="shark s1"><path d="M70 372l12-20 6 20z" fill="#3E4A5A"/><path d="M60 374q18 4 34 0" stroke="#fff" stroke-width="1.6" fill="none"/></g>'+
-    '<g class="shark s2"><path d="M268 432l11-18 6 18z" fill="#3E4A5A"/><path d="M258 434q16 4 32 0" stroke="#fff" stroke-width="1.6" fill="none"/></g>'+
+    '<g class="boat"><g transform="translate(172 398) rotate(24)"><path d="M-32 0q0-6 8-6h40q12 0 17 6-5 6-17 6h-40q-8 0-8-6z" fill="#fff" stroke="#6B7FA8" stroke-width="1.6"/><path d="M-29-4l-9-14h8l11 13zM-4 3l-13 19h10L11 3z" fill="#2F4BD8"/><path d="M0-5l-7-11h7L9-5z" fill="#8FA4EA"/><g fill="#8FC3F0"><circle cx="-10" cy="-1" r="1.6"/><circle cx="-3" cy="-1" r="1.6"/><circle cx="4" cy="-1" r="1.6"/><circle cx="11" cy="-1" r="1.6"/></g></g></g>'+
+    '<g fill="#fff" opacity=".8"><path d="M52 384q-12 0-12-9t11-9q3-11 14-9 8-6 15 2 12-1 13 9 7 1 6 9t-11 7z"/><path d="M240 446q-10 0-10-7t9-7q3-9 12-7 7-5 13 2 10-1 11 7 6 1 5 7t-9 5z"/></g>'+
     /* La bàn */
     '<g transform="translate(312 358)" opacity=".85"><circle r="22" fill="#F7EED6" stroke="#8E6A3A" stroke-width="1.5"/><path d="M0-20L5 0 0 20-5 0z" fill="#8E3A2B"/><path d="M-20 0L0 5 20 0 0-5z" fill="#4A5275"/><text y="-24" text-anchor="middle" font-size="9" font-weight="700" fill="#8E3A2B" class="mtxt">B</text></g>'+
-    /* Phù Tang: núi thủy mặc, rừng thông, hoa anh đào */
+    /* Nhật Bản: núi thủy mặc, rừng thông, hoa anh đào */
     '<path d="M0 480Q120 464 240 484T360 476V1240H0Z" fill="#EEE6CC"/>'+
     inkRange(-40,640,170,140,3,'inkf',4)+inkRange(-30,690,140,100,2,'inkn',6)+inkRange(230,750,170,150,3,'inkf',8)+inkRange(250,800,140,100,2,'inkn',3)+
     inkRange(-40,950,170,140,3,'inkf',9)+inkRange(-30,1000,140,96,2,'inkn',2)+inkRange(220,1060,180,140,3,'inkf',5)+inkRange(250,1110,140,90,2,'inkn',7)+
@@ -459,11 +385,11 @@ function mapBg(){
     '<path d="M300 1200Q270 1150 300 1110Q320 1080 300 1050" stroke="#9CC5D2" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>'+
     /* Khung bản đồ */
     '<rect width="360" height="1240" fill="url(#vig)"/>'+
-    '<g transform="translate(318 1150) rotate(-6)"><rect x="-22" y="-22" width="44" height="44" rx="4" fill="none" stroke="#B8322A" stroke-width="2.4"/><rect x="-18" y="-18" width="36" height="36" rx="2" fill="#B8322A" opacity=".9"/><g fill="#FFF3E6" font-size="14" font-weight="800" text-anchor="middle" font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif"><text x="8" y="-2">日</text><text x="8" y="14">本</text><text x="-8" y="-2">遊</text><text x="-8" y="14">記</text></g></g>'+
+    '<g transform="translate(318 1150) rotate(-6)"><rect x="-22" y="-22" width="44" height="44" rx="4" fill="none" stroke="#B8322A" stroke-width="2.4"/><rect x="-18" y="-18" width="36" height="36" rx="2" fill="#B8322A" opacity=".9"/><g fill="#FFF3E6" font-size="14" font-weight="800" text-anchor="middle" font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif"><text x="8" y="-2">日</text><text x="8" y="14">本</text><text x="-8" y="-2">旅</text><text x="-8" y="14">行</text></g></g>'+
     '<rect x="6" y="6" width="348" height="1228" rx="14" fill="none" stroke="#6B4A22" stroke-width="3"/><rect x="12" y="12" width="336" height="1216" rx="10" fill="none" stroke="#8E6A3A" stroke-width=".8" stroke-dasharray="3 4"/>'+
-    '<g transform="translate(180 30)"><path d="M-58-12h116l-8 12 8 12h-116l8-12z" fill="#8E3A2B"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF3D6" class="mtxt">ĐẤT VIỆT</text></g>'+
-    '<g transform="translate(180 1218)"><path d="M-66-12h132l-8 12 8 12h-132l8-12z" fill="#8E3A2B"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF3D6" class="mtxt">XỨ PHÙ TANG</text></g>'+
-    '<text x="180" y="338" text-anchor="middle" font-size="11" font-weight="800" fill="#2E5A70" class="mtxt" opacity=".85">VƯỢT BIỂN</text>';
+    '<g transform="translate(180 30)"><path d="M-58-12h116l-8 12 8 12h-116l8-12z" fill="#8E3A2B"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF3D6" class="mtxt">VIỆT NAM</text></g>'+
+    '<g transform="translate(180 1218)"><path d="M-66-12h132l-8 12 8 12h-132l8-12z" fill="#8E3A2B"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF3D6" class="mtxt">NHẬT BẢN</text></g>'+
+    '<text x="96" y="344" text-anchor="middle" font-size="11" font-weight="800" fill="#2E5A70" class="mtxt" opacity=".85">BAY SANG NHẬT</text>';
   return h;
 }
 function mapHTML(){
@@ -478,12 +404,12 @@ function mapHTML(){
   var h='<div class="dmap" id="dmap">'+svg;
   for(var i=0;i<=8;i++){
     var a=aiOf(i), p=MPOS[i], open=reached(i)&&(i===0||BUILT[i]), sealed=i===0?startDone():!!S.seals[i];
-    var code = i===0?'CHUẨN BỊ':(i===8?'ĐÍCH':'CỬA ẢI '+pad(i));
+    var code = i===0?'CHUẨN BỊ':(i===8?'ĐÍCH':'TRẠM '+pad(i));
     var act=(open?'ai':'locked');
     h+='<button class="mhit" style="left:'+((p[0]-50)/MAPW*100)+'%;top:'+((p[1]-96)/MAPH*100)+'%;width:'+(100/MAPW*100)+'%;height:'+(82/MAPH*100)+'%" data-act="'+act+'" data-n="'+i+'" aria-label="'+esc(a.vn)+'"></button>';
     var cls='mnode'+(open?'':' lock')+(i===cur&&!sealed?' cur':'')+(sealed?' done':'');
     h+='<button class="'+cls+'" style="left:'+(p[0]/MAPW*100)+'%;top:'+(p[1]/MAPH*100)+'%;--nc:'+(a.col||'#2F4BD8')+';--nc2:'+shade(a.col||'#2F4BD8')+'" data-act="'+act+'" data-n="'+i+'">'+
-      '<small>'+code+'</small><b>'+esc(i===0?'Lên đường':a.vn.replace('Ải ',''))+'</b>'+
+      '<small>'+code+'</small><b>'+esc(i===0?'Lên đường':a.vn)+'</b>'+
       (sealed&&i>0?'<span class="mseal">'+sealSVG(a.badge?a.badge.k:a.k,30)+'</span>':'')+
       (!open?'<span class="mlock">'+icon('lock',12)+'</span>':'')+'</button>';
     if(open && !sealed && a.boss && i===cur){ h+='<span class="mboss" style="left:'+((p[0]+(p[0]<180?52:-52))/MAPW*100)+'%;top:'+((p[1]-62)/MAPH*100)+'%">'+av(a.boss)+'</span>'; }

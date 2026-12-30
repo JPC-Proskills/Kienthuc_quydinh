@@ -1,4 +1,4 @@
-/* TK · Nhật Bản Du Ký · tk/actions.js · THAO TÁC: một bộ nghe click cho cả module
+/* TK · Hành trang sang Nhật · tk/actions.js · THAO TÁC: một bộ nghe click cho cả module
    Tách từ TK13 (một tệp) sang Proskills PS1.2.1. ES5, biến toàn cục dùng chung giữa các tệp tk/*.js; thứ tự nạp xem index.html. */
 /* =========================================================
    PHẦN 8 · THAO TÁC
@@ -38,7 +38,7 @@ document.addEventListener('click', function(e){
     case 'home': if(nbOpen) closeNb(true); V.scroll=0; go('home'); break;
     case 'ai': go('ai',{n:n}); break;
     case 'open': go('act',{id:t.getAttribute('data-id')}); break;
-    case 'locked': toast(!BUILT[n] ? 'Ải này đang được xây dựng, sẽ mở ở bản sau.' : (!startDone() ? 'Hoàn thành điểm Lên đường để mở ải này.' : 'Qua '+aiOf(n-1).vn+' và nhận con dấu để mở ải này.')); break;
+    case 'locked': toast(!BUILT[n] ? 'Trạm này đang được xây dựng, sẽ mở ở bản sau.' : (!startDone() ? 'Hoàn thành điểm Lên đường để mở trạm này.' : 'Qua trạm '+aiOf(n-1).vn+' và nhận con dấu để mở trạm này.')); break;
     case 'lockedAct': toast('Xong chặng trước để mở chặng này nhé.'); break;
     case 'nextStep': nextStep(); break;
     case 'prevStep': prevStep(); break;
@@ -49,7 +49,7 @@ document.addEventListener('click', function(e){
     case 'tf': var x=xs(CUR.id,CUR.i); x.a=x.a||{}; x.a[i]=t.getAttribute('data-v')==='1'; sfx(x.a[i]===CUR.s.items[i].a?'ok':'no'); save(); drawStep(); break;
     case 'speak': speak(t.getAttribute('data-t')); break;
     case 'pace': S.d.pace=n; save(true); updateNav();
-      if($('#nbBody .ps-set')){ $$('#nbBody [data-act="pace"]').forEach(function(b){ b.classList.toggle('sel', +b.getAttribute('data-n')===n); }); var pl=$('#paceLn'); if(pl) pl.innerHTML=paceLine(); var pst=$('.ps-srow[data-k="pace"] .ps-srow__st'); if(pst) pst.textContent=pace()+' ải/ngày'; }
+      if($('#nbBody .ps-set')){ $$('#nbBody [data-act="pace"]').forEach(function(b){ b.classList.toggle('sel', +b.getAttribute('data-n')===n); }); var pl=$('#paceLn'); if(pl) pl.innerHTML=paceLine(); var pst=$('.ps-srow[data-k="pace"] .ps-srow__st'); if(pst) pst.textContent=pace()+' trạm/ngày'; }
       else drawNb(S.d.seen); break;
     case 'cerTap': cerTap(); break;
     case 'veh': vehAns(i,t.getAttribute('data-v')); break;

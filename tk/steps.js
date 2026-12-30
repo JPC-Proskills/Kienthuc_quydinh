@@ -1,4 +1,4 @@
-/* TK · Nhật Bản Du Ký · tk/steps.js · CÁC DẠNG BÀI (view, state, wire)
+/* TK · Hành trang sang Nhật · tk/steps.js · CÁC DẠNG BÀI (view, state, wire)
    Tách từ TK13 (một tệp) sang Proskills PS1.2.1. ES5, biến toàn cục dùng chung giữa các tệp tk/*.js; thứ tự nạp xem index.html. */
 /* =========================================================
    PHẦN 5 · CÁC DẠNG BÀI
@@ -6,7 +6,7 @@
    ========================================================= */
 function lawHTML(L,mood){
   var by=L.by||'tan';
-  return '<div class="law"'+(by==='hau'?' style="border-left-color:var(--c)"':'')+'><div class="law__h"><div class="av">'+av(by, mood||(by==='tan'?'serious':'think'))+'</div><div><small'+(by==='hau'?' style="color:var(--c)"':'')+'>'+(by==='tan'?'Chú Tanaka giải thích':'Ngộ Không ghi chú')+'</small><b>'+esc(L.t)+'</b></div></div>'+
+  return '<div class="law"'+(by==='hau'?' style="border-left-color:var(--c)"':'')+'><div class="law__h"><div class="av">'+av(by, mood||(by==='tan'?'serious':'think'))+'</div><div><small'+(by==='hau'?' style="color:var(--c)"':'')+'>'+(by==='tan'?'Chú Tanaka giải thích':'Shin ghi chú')+'</small><b>'+esc(L.t)+'</b></div></div>'+
     (L.img==='veh'?vehRow():(L.img==='rec'?okReceipt():''))+'<ul>'+L.p.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+srcLine(L.src)+'</div>';
 }
 function ladderHTML(hit){
@@ -17,7 +17,7 @@ function ladderHTML(hit){
   }
   return h+'</div>';
 }
-function revealHTML(s,ok){ if((s.foe||'ho')!=='ho' || !s.from) return ''; return '<div class="reveal"><div class="av">'+av('ho',ok?'angry':'sly')+'</div><span>"'+esc(s.from)+'" chính là một lốt của Hồ Ly Ba Mặt.</span></div>'; }
+function revealHTML(s,ok){ if((s.foe||'ho')!=='ho' || !s.from) return ''; return '<div class="reveal"><div class="av">'+av('ho',ok?'angry':'sly')+'</div><span>"'+esc(s.from)+'" là một kiểu bẫy lừa đảo.</span></div>'; }
 function fixHTML(t){ return '<div class="fix"><b>Nếu lỡ rồi thì sao?</b><p>'+esc(t)+'</p></div>'; }
 function srcLine(t){ if(!t) return ''; return '<div class="src">'+icon('scroll',15)+'<span>Căn cứ: '+esc(t)+'</span></div>'; }
 
@@ -35,11 +35,11 @@ STEP.cast = {
     var cards=CAST.map(function(c,i){ var ch=CHAR[c.id];
       return '<article class="ccard" data-i="'+i+'"><button class="av avbtn" data-act="mood" data-c="'+c.id+'" data-m="0" aria-label="Đổi biểu cảm">'+av(c.id)+'</button><small style="background:'+c.bg+';color:'+c.fg+'">'+esc(c.role)+'</small><h3>'+esc(ch.n)+'</h3><p>'+esc(c.d)+'</p></article>'; }).join('');
     var dots=CAST.map(function(c,i){ return '<i class="'+(i===(x.cur||0)?'on':'')+'"></i>'; }).join('');
-    return '<p class="hint">Vuốt sang để gặp đủ 5 nhân vật.</p><div class="car" id="car">'+cards+'</div>'+
-      '<div class="cnav"><button data-act="carPrev" aria-label="Nhân vật trước">'+icon('back',18)+'</button><span class="dots" id="carDots">'+dots+'</span><button data-act="carNext" aria-label="Nhân vật sau">'+icon('next',18)+'</button></div>'+
-      '<p class="small muted" style="text-align:center">Chạm vào từng nhân vật để xem các biểu cảm. '+esc(s.note)+'</p>';
+    return '<p class="hint">Vuốt sang để xem đủ 5 thẻ: hai người đồng hành và ba cái bẫy.</p><div class="car" id="car">'+cards+'</div>'+
+      '<div class="cnav"><button data-act="carPrev" aria-label="Thẻ trước">'+icon('back',18)+'</button><span class="dots" id="carDots">'+dots+'</span><button data-act="carNext" aria-label="Thẻ sau">'+icon('next',18)+'</button></div>'+
+      '<p class="small muted" style="text-align:center">Chạm vào hình để xem các biểu cảm. '+esc(s.note)+'</p>';
   },
-  state:function(s,x){ var m=x.max||0; return m>=CAST.length-1 ? {ok:true} : {ok:false, msg:'Đã gặp '+(m+1)+'/5 nhân vật', q:'#car'}; },
+  state:function(s,x){ var m=x.max||0; return m>=CAST.length-1 ? {ok:true} : {ok:false, msg:'Đã xem '+(m+1)+'/5 thẻ', q:'#car'}; },
   wire:function(s,x){
     var car=$('#car'); if(!car) return;
     var upd=function(){
@@ -60,7 +60,7 @@ function safeList(){
     '<li>Dùng một máy và một trình duyệt (Chrome, Safari…) suốt khóa.</li>'+
     '<li>Không mở khóa học trong Zalo hay Messenger, không dùng tab ẩn danh.</li>'+
     '<li>Thêm khóa học vào màn hình chính ngay hôm nay. Trên iPhone, bài làm trong biểu tượng và trong Safari lưu riêng nhau.</li>'+
-    '<li>Sau mỗi ải, vào Sổ tay › Cài đặt để tải tập tin sao lưu.</li></ul>';
+    '<li>Sau mỗi trạm, vào Sổ tay › Cài đặt để tải tập tin sao lưu.</li></ul>';
 }
 STEP.safe = {
   view:function(){ return '<div class="card"><h3>Giữ bài làm an toàn</h3><p class="hint" style="margin-top:4px">Bài làm của bạn lưu ngay trên máy này, không cần tài khoản.</p>'+safeList()+'</div>'+
@@ -115,7 +115,7 @@ function clsPick(i,j){
 /* --- thang hậu quả --- */
 STEP.ladder = {
   view:function(){
-    return '<h3>Thang hậu quả</h3><p class="hint" style="margin-top:4px">Ở mỗi ải, khi bạn chọn sai, Chú Tanaka sẽ chỉ ra bạn có thể bị nhắc nhở hay xử phạt mức độ nào trên thang này.</p>'+
+    return '<h3>Thang hậu quả</h3><p class="hint" style="margin-top:4px">Ở mỗi trạm, khi bạn chọn sai, Chú Tanaka sẽ chỉ ra bạn có thể bị nhắc nhở hay xử phạt mức độ nào trên thang này.</p>'+
       ladderHTML(null)+
 
       sayHTML('hau','cheer',T('Nhưng [Tên] đừng lo. Biết trước chiếc "thang hậu quả" này là để bạn tránh không bao giờ phải bước lên nó.'));
@@ -139,7 +139,7 @@ STEP.tf = {
     return left ? {ok:false, msg:'Còn '+left+' câu', q:'#tf'+s.items.findIndex(function(it,i){ return x.a[i]==null; })} : {ok:true}; }
 };
 
-/* --- ngã rẽ --- */
+/* --- tình huống --- */
 STEP.branch = {
   view:function(s,x){
     x.tried=x.tried||[];
@@ -147,10 +147,10 @@ STEP.branch = {
     var h='<h3>'+esc(s.title)+'</h3>'+(s.img?'<div class="bimg">'+illus(s.img)+'</div>':'')+(s.real?'<span class="real">Dựa trên chuyện đã từng xảy ra</span>':'')+'<p class="ctx">'+T(s.ctx)+'</p>'+
       (s.msgs && s.msgs.length ? '<div class="phone"><div class="phone__top"><div class="pav">'+esc(s.from.split(' ').pop().charAt(0))+'</div><div><b>'+esc(s.from)+'</b><small>'+esc(s.sub)+'</small></div></div>'+
       s.msgs.map(function(m){ return '<div class="bub">'+T(m)+'</div>'; }).join('')+'</div>' : '')+
-      (s.whisper ? (x.solved ? sayHTML('yeu','deflated', '<span>"'+T(s.whisper)+'"</span><br><b style="font-style:normal;color:#3F7A22">Xì… Yêu xẹp lép rồi!</b>') : sayHTML('yeu','whisper', '<span>"'+T(s.whisper)+'"</span>')) : '');
+      (s.whisper ? (x.solved ? sayHTML('yeu','deflated', '<span>"'+T(s.whisper)+'"</span><br><b style="font-style:normal;color:#3F7A22">Bạn đã bỏ qua suy nghĩ này!</b>') : sayHTML('yeu','whisper', '<span>"'+T(s.whisper)+'"</span>')) : '');
     if(!x.solved){
-      h+= x.soi ? sayHTML('hau','soi','<b>Hỏa nhãn soi thấy:</b><ul class="soi__ul">'+s.flags.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>','say--soi')
-               : '<button class="soi" data-act="soi">'+icon('eye',20)+'<span>Soi bằng hỏa nhãn: xem dấu hiệu đáng ngờ</span></button>';
+      h+= x.soi ? sayHTML('hau','soi','<b>Shin thấy những dấu hiệu này:</b><ul class="soi__ul">'+s.flags.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>','say--soi')
+               : '<button class="soi" data-act="soi">'+icon('eye',20)+'<span>Soi kỹ cùng Shin: xem dấu hiệu đáng ngờ</span></button>';
     }
     h+='<p class="hint" style="margin-top:4px"><b>Bạn sẽ làm gì?</b></p><div class="opts" id="opts">';
     s.opts.forEach(function(o,i){
@@ -192,7 +192,7 @@ function branchRetry(){
   setTimeout(function(){ var o=$('#opts'); if(o) o.scrollIntoView({behavior:noMotion()?'auto':'smooth', block:'center'}); }, 60);
 }
 
-/* --- hỏa nhãn: tìm dấu hiệu trong bài đăng --- */
+/* --- soi dấu hiệu: tìm dấu hiệu trong bài đăng --- */
 STEP.flags = {
   view:function(s,x){
     x.f=x.f||[]; x.c=x.c||[];
@@ -268,7 +268,7 @@ function swNext(){
   if(!x.q.length){ var g=addXP('sw.'+CUR.id+'.'+CUR.i, 10, true); if(g) pointToast(g,0,'Phân loại xong!'); }
 }
 
-/* --- bản đồ cứu viện --- */
+/* --- bản đồ liên hệ khẩn cấp --- */
 STEP.channels = {
   view:function(){
     var C=[
@@ -279,8 +279,8 @@ STEP.channels = {
       ['siren','Cảnh sát 110 · Cứu thương, cứu hỏa 119','Khi có nguy hiểm trước mắt.','em'],
       ['siren','Cảnh sát tư vấn #9110','Khi cần hỏi cảnh sát nhưng chưa khẩn cấp.']
     ];
-    return sayHTML('hau','hi',T('Trong truyện, mỗi khi gặp yêu quái quá mạnh, Ngộ Không biết đi cầu cứu đúng người. [Tên] cũng cần biết gọi ai.'))+
-      '<div class="dial"><div class="dial__top"><span>9:41</span><b>Danh bạ cứu viện</b><span>'+icon('phone',14)+'</span></div><div class="dial__sos"><div><b>110</b><small>Cảnh sát</small></div><div><b>119</b><small>Cứu thương · cứu hỏa</small></div></div><div class="chan">'+C.map(function(c){ return '<div class="'+(c[3]||'')+'"><span class="ic">'+icon(c[0],20)+'</span><span><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></span></div>'; }).join('')+'</div></div>'+
+    return sayHTML('hau','hi',T('Gặp chuyện khó thì không cần tự xử lý một mình. [Tên] xem trước nên gọi ai trong từng trường hợp nhé.'))+
+      '<div class="dial"><div class="dial__top"><span>9:41</span><b>Danh bạ khẩn cấp</b><span>'+icon('phone',14)+'</span></div><div class="dial__sos"><div><b>110</b><small>Cảnh sát</small></div><div><b>119</b><small>Cứu thương · cứu hỏa</small></div></div><div class="chan">'+C.map(function(c){ return '<div class="'+(c[3]||'')+'"><span class="ic">'+icon(c[0],20)+'</span><span><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></span></div>'; }).join('')+'</div></div>'+
       '<div class="fix"><b>Bỏ túi nhanh</b><p>Thường thì báo từng bước, bắt đầu từ người gần mình nhất. Nhưng khi bị bạo lực, đe dọa hay bị giữ giấy tờ, bạn được gọi thẳng cảnh sát hoặc OTIT. Luật cấm công ty, Hiệp hội xử lý bất lợi với bạn vì đã tố cáo vi phạm.</p></div>'+
       '<p class="small muted">Khi chế độ Ikusei Shuro bắt đầu (4/2027), tên tổ chức và số điện thoại có thể thay đổi. Esuhai sẽ cập nhật cho bạn.</p>'+
       srcLine(L_TTKN+', Điều 49 (quyền tố cáo) · '+SRC_SOTAY+', mục 13–14');
@@ -386,7 +386,7 @@ STEP.rcard = {
   },
   state:function(s,x){ x.seen=x.seen||[]; var l=RC_FIELDS.length-x.seen.length; return l ? {ok:false,msg:'Còn '+l+' ô chưa đọc',q:'#rcard'} : {ok:true}; }
 };
-function rcTap(k){ var x=xs(CUR.id,CUR.i); x.seen=x.seen||[]; if(x.seen.indexOf(k)<0){ x.seen.push(k); sfx('tap'); save(); drawStep(); if(x.seen.length===RC_FIELDS.length){ var g=addXP('rc.'+CUR.id+'.'+CUR.i,10,true); if(g) pointToast(g,0,'Đọc xong thẻ bài!'); } } }
+function rcTap(k){ var x=xs(CUR.id,CUR.i); x.seen=x.seen||[]; if(x.seen.indexOf(k)<0){ x.seen.push(k); sfx('tap'); save(); drawStep(); if(x.seen.length===RC_FIELDS.length){ var g=addXP('rc.'+CUR.id+'.'+CUR.i,10,true); if(g) pointToast(g,0,'Đọc xong thẻ cư trú!'); } } }
 
 /* --- sắp thứ tự --- */
 STEP.order = {
@@ -512,7 +512,7 @@ STEP.street = {
       var p=s.spots.filter(function(z){ return z.k===x.cur; })[0], d=x.done[p.k], bad=x.bad[p.k]||[];
       h+='<div class="mcq spotq" id="spotq"><div class="spotq__h"><b class="jp">'+p.jp+'</b> '+esc(p.name)+'</div><div class="mcq__q">'+esc(p.q)+'</div><div class="opts">'+
         p.o.map(function(o,j){ var cl=d&&j===p.a?' good':(bad.indexOf(j)>=0?' bad':''); return '<button class="opt'+cl+'" data-act="spa" data-j="'+j+'" '+(d?'disabled':'')+'><i>'+'ABC'[j]+'</i><span>'+esc(o)+'</span></button>'; }).join('')+'</div>'+
-        (d?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> '+esc(p.why)+'</div>'+srcLine(p.src):(bad.length?'<div class="fb no"><span class="verdict">Thử lại nhé.</span> Yêu "Chắc Không Sao" vừa thắng một ván. Chọn lại đi!</div>':''))+
+        (d?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> '+esc(p.why)+'</div>'+srcLine(p.src):(bad.length?'<div class="fb no"><span class="verdict">Thử lại nhé.</span> Bạn đọc lại tình huống rồi chọn cách khác xem sao.</div>':''))+
         (d && nd<s.spots.length?'<p class="small muted" style="margin:8px 0 0">Chạm vào một điểm khác trên bản đồ để đi tiếp.</p>':'')+'</div>';
     } else h+='<p class="small muted" style="text-align:center">Chạm vào một điểm trên bản đồ để bắt đầu.</p>';
     return h;
@@ -587,7 +587,7 @@ STEP.calc = {
       ['Khoảng 20% một năm','Khoảng 60% một năm','Khoảng 240% một năm'].map(function(o,j){ var cl=r.ok&&j===2?' good':((r.bad||[]).indexOf(j)>=0?' bad':''); return '<button class="opt'+cl+'" data-act="cq" data-j="'+j+'" '+(r.ok||!x.slid?'disabled':'')+'><i>'+'ABC'[j]+'</i><span>'+o+'</span></button>'; }).join('')+'</div>'+
       (!x.slid?'<p class="small muted" style="margin:8px 0 0">Kéo thanh trượt trước để mở câu hỏi.</p>':'')+
       (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> 3 man mỗi tháng là 20%/tháng, tức 240%/năm. Ở Nhật, lãi suất cho vay bị giới hạn khoảng 15 đến 20% một năm. Cho vay như vậy là cho vay nặng lãi bất hợp pháp.</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Chưa đúng.</span> Lấy 3 chia 15, rồi nhân 12 tháng.</div>':''))+'</div>';
-    if(r.ok) h+=lawHTML({t:'Vay nóng là cái bẫy của Lão Đỏ Đen.', p:[
+    if(r.ok) h+=lawHTML({t:'Vay nóng là cái bẫy khiến nợ tăng rất nhanh.', p:[
       'Lãi suất cho vay ở Nhật bị luật giới hạn khoảng 15 đến 20% một năm. Vượt mức đó là cho vay nặng lãi bất hợp pháp.',
       'Năm 2026, một TTS nghiện game, nghỉ làm, vay nóng 15 man rồi không trả nổi, bị thu cả thẻ ngân hàng, phải bán máy tính, cuối cùng phải về nước.',
       'Bị đòi nợ, đe dọa: báo cảnh sát, Hiệp hội, Esuhai. Đừng vay chỗ mới để đắp chỗ cũ, đừng cầm cố giấy tờ.'],
@@ -620,25 +620,25 @@ STEP.check = {
 };
 function chkTap(i){ var x=xs(CUR.id,CUR.i); x.c=x.c||[]; var k=x.c.indexOf(i); if(k>=0) x.c.splice(k,1); else x.c.push(i); save(); drawStep(); }
 
-/* --- Túi cứu viện: thẻ cá nhân lưu thành ảnh --- */
+/* --- Túi liên hệ khẩn cấp: thẻ cá nhân lưu thành ảnh --- */
 var SOS_FIX=[['110','Cảnh sát (khẩn cấp)'],['119','Cứu thương, cứu hỏa'],['#9110','Cảnh sát tư vấn (không khẩn cấp)'],['0120-250-168','OTIT, tiếng Việt, miễn phí · khẩn cấp bấm 1']];
 var SOS_FIELDS=[['hd','Người hướng dẫn ở công ty'],['hh','Hiệp hội'],['es','Esuhai tại Nhật']];
 STEP.sos = {
   view:function(s,x){
     S.d.sos=S.d.sos||{};
-    var h=sayHTML('hau','cheer',T('Mình làm cho [Tên] một tấm thẻ cứu viện, gọn như một trang sổ tay. Điền số bạn đã biết, chưa biết thì để trống, sau này sửa trong Sổ tay › Cài đặt.'))+
+    var h=sayHTML('hau','cheer',T('Mình làm cho [Tên] một tấm thẻ liên hệ khẩn cấp, gọn như một trang sổ tay. Điền số bạn đã biết, chưa biết thì để trống, sau này sửa trong Sổ tay › Cài đặt.'))+
       '<div class="card form" id="sosform" style="margin-top:0">'+SOS_FIELDS.map(function(f){ return '<label>'+esc(f[1])+'<input class="inp" data-sos="'+f[0]+'" maxlength="40" value="'+esc(S.d.sos[f[0]]||'')+'" placeholder="Tên hoặc số điện thoại"></label>'; }).join('')+'</div>'+
       sosCardHTML()+
       '<div class="btnrow" style="justify-content:center"><button class="btn" data-act="sosSave">'+icon('download',18)+' Lưu thẻ thành ảnh</button></div>'+
       '<p class="small muted" style="text-align:center">Đặt ảnh làm hình nền khóa màn hình hoặc lưu vào album để mở được cả khi không có mạng.</p>';
     return h;
   },
-  state:function(s,x){ return x.saved?{ok:true}:{ok:false,msg:'Lưu thẻ cứu viện thành ảnh',q:'[data-act=sosSave]'}; },
+  state:function(s,x){ return x.saved?{ok:true}:{ok:false,msg:'Lưu thẻ liên hệ thành ảnh',q:'[data-act=sosSave]'}; },
   wire:function(s,x){ $$('[data-sos]').forEach(function(el){ el.addEventListener('input',function(){ S.d.sos[el.getAttribute('data-sos')]=el.value; save(); var c=$('#sosCard'); if(c) c.outerHTML=sosCardHTML(); }); }); }
 };
 function sosCardHTML(){
   var d=S.d.sos||{};
-  return '<div class="sos" id="sosCard"><div class="sos__h"><b>Túi cứu viện</b><span>'+esc(S.name)+'</span></div>'+
+  return '<div class="sos" id="sosCard"><div class="sos__h"><b>Thẻ liên hệ khẩn cấp</b><span>'+esc(S.name)+'</span></div>'+
     SOS_FIX.map(function(r){ return '<div class="sos__r"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>'; }).join('')+
     SOS_FIELDS.map(function(f){ return '<div class="sos__r mine"><b>'+esc(d[f[0]]||'…')+'</b><span>'+esc(f[1])+'</span></div>'; }).join('')+
     '<div class="sos__f">Thường thì báo từng bước. Bị bạo lực, đe dọa, bị giữ giấy tờ: gọi thẳng 110 hoặc OTIT.</div></div>';
@@ -648,7 +648,7 @@ function sosSave(){
   var rows=SOS_FIX.map(function(r){ return [r[0],r[1],0]; }).concat(SOS_FIELDS.map(function(f){ return [(S.d.sos||{})[f[0]]||'…',f[1],1]; }));
   drawPNG(720, 160+rows.length*92+120, function(g,W,H){
     g.fillStyle='#2F4BD8'; g.fillRect(0,0,W,130);
-    g.fillStyle='#F4B63B'; g.font='700 40px "Be Vietnam Pro",sans-serif'; g.fillText('Túi cứu viện',40,62);
+    g.fillStyle='#F4B63B'; g.font='700 40px "Be Vietnam Pro",sans-serif'; g.fillText('Thẻ liên hệ khẩn cấp',40,62);
     g.fillStyle='#fff'; g.font='500 26px "Be Vietnam Pro",sans-serif'; g.fillText(String(S.name||''),40,104);
     rows.forEach(function(r,i){ var y=160+i*92; g.fillStyle=r[2]?'#FFF5DC':'#ECF0FF'; roundRect(g,30,y,W-60,78,16); g.fill();
       if(r[2]){ g.fillStyle='#4A5275'; g.font='500 21px "Be Vietnam Pro",sans-serif'; g.fillText(r[1],54,y+28);
@@ -657,8 +657,8 @@ function sosSave(){
         g.fillStyle='#4A5275'; g.font='500 22px "Be Vietnam Pro",sans-serif'; wrapText(g,r[1],300,y+34,W-340,28); } });
     g.fillStyle='#4A5275'; g.font='500 21px "Be Vietnam Pro",sans-serif';
     wrapText(g,'Bị bạo lực, đe dọa, bị giữ giấy tờ: gọi thẳng 110 hoặc OTIT. · '+COURSE,40,H-80,W-80,28);
-  }, 'Tui-cuu-vien_'+norm(S.name)+'.png');
-  if(CUR && ACTS[CUR.id].steps[CUR.i].k==='sos'){ x.saved=1; save(); var g2=addXP('sos',10,true); if(g2) pointToast(g2,0,'Đã lưu thẻ cứu viện!'); drawBar(); }
+  }, 'The-lien-he-khan-cap_'+norm(S.name)+'.png');
+  if(CUR && ACTS[CUR.id].steps[CUR.i].k==='sos'){ x.saved=1; save(); var g2=addXP('sos',10,true); if(g2) pointToast(g2,0,'Đã lưu thẻ liên hệ!'); drawBar(); }
 }
 function roundRect(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
 function wrapText(g,t,x,y,mw,lh){ var w=String(t).split(' '), line=''; for(var i=0;i<w.length;i++){ var tt=line+w[i]+' '; if(g.measureText(tt).width>mw && line){ g.fillText(line,x,y); line=w[i]+' '; y+=lh; } else line=tt; } g.fillText(line,x,y); return y; }

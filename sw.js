@@ -1,13 +1,13 @@
-/* Nhật Bản Du Ký (HP05) · service worker: mở nhanh và học được khi mất mạng.
+/* Hành trang sang Nhật (HP05) · service worker: mở nhanh và học được khi mất mạng.
    Mỗi lần sửa khóa: đổi VERSION cho trùng APP_VER trong config.js và các ?v= trong index.html. */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'nbdk-' + encodeURIComponent(BASE.pathname) + '-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const RUNTIME = PREFIX + 'runtime';
 const CORE = ['./', 'offline.html', 'manifest.webmanifest', 'config.js?v=' + VERSION,
-  ...['core/core.css', 'core/core.js', 'core/pwa.js', 'core/avatar.js', 'tk/tk.css', 'tk/gate.css', 'tk/art.js', 'tk/content.js',
-    'tk/engine.js', 'tk/steps.js', 'tk/report.js', 'tk/extras.js', 'tk/notebook.js', 'tk/actions.js', 'tk/gate.js', 'tk/game-entry.js'].map(p => p + '?v=' + VERSION),
+  ...['core/core.css', 'core/core.js', 'core/pwa.js', 'core/avatar.js', 'core/shin.js', 'tk/tk.css', 'tk/gate.css', 'tk/art.js', 'tk/content.js',
+    'tk/engine.js', 'tk/steps.js', 'tk/report.js', 'tk/extras.js', 'tk/notebook.js', 'tk/actions.js', 'tk/gate.js', 'tk/start.js'].map(p => p + '?v=' + VERSION),
   'icons/app-192.png'];
 const abs = p => new URL(p, BASE).href;
 
