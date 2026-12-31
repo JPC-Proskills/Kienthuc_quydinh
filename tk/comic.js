@@ -1,0 +1,41 @@
+/* Truyện tranh ngắn: hai khung kể chuyện, học viên chọn khung cuối.
+   s.comic = {f:[{v:'mã cảnh', t:'lời kể'} x2], pick:[câu chọn theo thứ tự opts], th:['mã hình nhỏ'], end:[{v:'mã cảnh', t, p}]} */
+var CMX = (function(){
+  var L=function(d,w,c){ return '<path d="'+d+'" stroke="'+(c||'#3A2A24')+'" stroke-width="'+(w||2)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }, P=function(d,c,e){ return '<path d="'+d+'" fill="'+c+'"'+(e||'')+'/>'; };
+  var G=function(x,y,s,h,c){ return '<g transform="translate('+x+' '+y+') scale('+s+')"'+(c?' class="'+c+'"':'')+'>'+h+'</g>'; };
+  var cap=function(c){ return P('M22 36q-1-5 1-8h34q2 3 1 8l-3-5h-29z','#2B2220')+P('M21.500 30Q20 13 40 12.500 60 13 58.500 30q-18-4-37 0z',c)+P('M20 29.500q20-6 40 0 5 2 5.500 5-12-3.500-25-3.500T18 33z','rgba(20,50,80,.28)')+P('M20 29q20-6 40 0 5 2 5.500 4.500-12-3.500-25-3.500T18 32.500z',c)+'<circle cx="40" cy="21" r="3.600" fill="#fff" opacity=".9"/>'; };
+  var BODY='M11 84q1-19 18-21.500 11 5 22 0Q68 65 69 84l1 40H10z', W=function(o){ return P(BODY,o.cl)+L('M40 70v54',1.500,'rgba(20,40,60,.25)')+FACE_F(o); };
+  var col=P('M29 62.500l11 9 11-9-4-3-7 6-7-6z','#E9F1F7'), ko=L('M35 52q5-3.500 10 0',2), lo='M28.500 34.500q3-.5 7-2.500M44.500 32q4 2 7 2.500';
+  var mo=P('M34.500 49.500q5.500 1.500 11 0-1 6-5.500 6t-5.500-6z','#8E3A32')+P('M35.500 50q4.500 1.200 9 0l-.500 1.800q-4 .900-8 0z','#fff');
+  /* người học (đồng phục xanh, mũ), đồng nghiệp, quản lý */
+  var ban=function(m){ return W({sk:'#EDBE95',cl:'#5B8FBE',col:col,hair:cap('#8FBCE0'),blush:m!=='lo',eye:m==='vui'?'cuoi':0,mouth:m==='lo'?ko:m==='vui'?mo:0,brow:m==='lo'?lo:0}); };
+  var dn=function(m){ return W({sk:'#F0C8A2',cl:'#5B8FBE',col:col,hair:cap('#8FBCE0'),eye:m==='vui'?'cuoi':'hep',mouth:m==='vui'?mo:ko,x:'<g fill="none" stroke="#3B4A5C" stroke-width="1.700"><circle cx="32.500" cy="40.500" r="6"/><circle cx="47.500" cy="40.500" r="6"/><path d="M38.500 40h3"/></g>'}); };
+  var ql=function(){ return W({sk:'#E6B58C',cl:'#3D5570',col:P('M31 61.500l9 11 9-11-3-2-6 5-6-5z','#fff')+P('M38 66h4l2 16h-8z','#C0893A'),eye:'hep',mouth:ko,hair:P('M22 36Q19 15 40 13.500 61 15 58 36q-2-8-5-11-13-4-26 0-3 3-5 11z','#6E6A68')}); };
+  var tay=function(d,c){ return L(d,13,c||'#5B8FBE'); }, ban_tay=function(x,y,c){ return '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(c||'#EDBE95')+'"/>'; };
+  /* đồ vật */
+  var may=function(t){ return P('M4 0h44q4 0 4 4v60q0 4-4 4H4q-4 0-4-4V4q0-4 4-4z','#5F7F9B')+P('M8 7h36q2 0 2 2v15q0 2-2 2H8q-2 0-2-2V9q0-2 2-2z','#E9F6EE')+'<text x="26" y="21.500" text-anchor="middle" font-size="13.500" font-weight="700" fill="#20405A" font-family="sans-serif">'+t+'</text>'+P('M10 34h32v5H10z','#2F4A61')+P('M15 37h22v17q0 2-2 2H17q-2 0-2-2z','#FFF6DC')+L('M19 43h14M19 48h9',1.800,'#C98A12')+'<circle cx="26" cy="62" r="2.500" fill="#F2B63C"/>'; };
+  var lv=function(){ return P('M5 0h70q5 0 5 5v38q0 5-5 5H5q-5 0-5-5V5q0-5 5-5z','#586879')+P('M9 7h44q3 0 3 3v28q0 3-3 3H9q-3 0-3-3V10q0-3 3-3z','#F7C764',' class="cm-lo"')+P('M17 27h28q-1 9-9 9h-10q-8 0-9-9z','#fff')+L('M25 23q-3-4 0-7M31 23q-3-4 0-7M37 23q-3-4 0-7',1.800,'#fff')+'<circle cx="68" cy="14" r="4" fill="#fff"/><circle cx="68" cy="27" r="4" fill="#fff"/>'+P('M63 36h10v4H63z','#9FE0B4'); };
+  var goi=function(c,d){ return P('M2 3q13-3 26 0l1 34q-14 3-28 0z',c)+P('M2 3q13-3 26 0v4q-13-3-26 0zM1 33q14 3 28 0v4q-14 3-28 0z',d)+'<circle cx="15" cy="20" r="8" fill="#fff"/>'+P('M9.500 20h11q-1 5-5.500 5t-5.500-5z',d); };
+  var hop=P('M1 8h34v13q0 4-4 4H5q-4 0-4-4z','#3F9C7C')+P('M2 2h32q3 0 3 3v4H-1V5q0-3 3-3z','#7CC7A8')+P('M14 6h8v7h-8z','#EAF7F1');
+  var dh=function(x,y,h,m){ var a=(h%12+m/60)*30*Math.PI/180,b=m*6*Math.PI/180; return '<circle cx="'+x+'" cy="'+y+'" r="15" fill="#fff" stroke="#45566C" stroke-width="2.500"/>'+L('M'+x+' '+y+'l'+(8*Math.sin(a)).toFixed(1)+' '+(-8*Math.cos(a)).toFixed(1),2.600,'#2E4258')+L('M'+x+' '+y+'l'+(11*Math.sin(b)).toFixed(1)+' '+(-11*Math.cos(b)).toFixed(1),2,'#D2453A'); };
+  var nen=function(w,h,a,b,y){ return '<rect width="'+w+'" height="'+h+'" fill="'+a+'"/>'+P('M0 '+y+'q'+w/2+'-4 '+w+' 0V'+h+'H0z',b); };
+  var S={
+    cham:[160,128,nen(160,128,'#DCEAF5','#BCD0DE',108)+P('M8 34h26q3 0 3 3v72H5V37q0-3 3-3z','#B7D3E8')+P('M11 41h20v24H11z','#EAF4FB')+G(100,18,1,may('12:00'))+G(22,34,.92,ban())+tay('M88 122q12-8 14-20')+ban_tay(103,97)],
+    lo:[160,128,nen(160,128,'#FCE8CB','#E3C595',108)+P('M78 78h82v7H78z','#B98A55')+P('M86 85h6v43h-6zM148 85h6v43h-6z','#A67A49')+G(80,30,.96,lv())+G(-2,34,.92,ban('vui'))+G(56,98,.9,hop)+ban_tay(56,112)],
+    dung:[320,150,nen(320,150,'#E3F1E6','#BFD9C6',124)+P('M20 14h70q3 0 3 3v40q0 3-3 3H20q-3 0-3-3V17q0-3 3-3z','#F4FBFF')+L('M55 14v46M17 37h76',2,'#B8D2C4')+dh(160,32,13,0)+G(66,44,1.050,ban('vui'))+G(178,44,1.050,dn('vui'))+tay('M190 146q-12-12-10-30')+ban_tay(180,108,'#F0C8A2')+L('M180 104v-13',6.500,'#F0C8A2')+P('M0 128h320v22H0z','#7F97A8')+P('M0 128h320v5H0z','#A9BDCA')+[30,150,270].map(function(x){ return P('M'+x+' 108h28q2 0 2 2v18h-32v-18q0-2 2-2z','#E9B765')+P('M'+(x+11)+' 108h6v9h-6z','#C98F3B'); }).join('')],
+    camket:[320,150,nen(320,150,'#E8E6F0','#CBC6DA',124)+dh(160,30,12,7)+P('M248 18h50v44h-50z','#fff')+L('M256 30h34M256 39h34M256 48h22',3,'#C9CFDA')+G(28,40,1.080,ban('lo'))+G(200,38,1.080,ql())+P('M0 126q160-6 320 0v24H0z','#B98A55')+P('M0 126q160-6 320 0v5q-160-6-320 0z','#D5A971')+G(132,96,1,'<g transform="rotate(-5)">'+P('M0 0h54v38H0z','#fff')+'<text x="27" y="12" text-anchor="middle" font-size="8.500" font-weight="700" fill="#B23A28" font-family="sans-serif">CAM KẾT</text>'+L('M7 19h40M7 25h40M7 31h20',2,'#B9C3CE')+'</g>')+tay('M96 146q20-4 34-14')+ban_tay(134,130)+L('M138 131l12-15',3.500,'#2E4258')],
+    cam:[320,150,nen(320,150,'#F3EBDC','#D9CBB0',128)+P('M196 26h112v6H196zM196 74h112v6H196zM196 120h112v6H196z','#A67A49')+P('M196 26h5v104h-5zM303 26h5v104h-5z','#8F683C')+G(208,36,.95,goi('#F29A5E','#B4551F'))+G(240,36,.95,goi('#7FBF8E','#3F8A55'))+G(272,36,.95,goi('#F29A5E','#B4551F'))+G(208,82,.95,goi('#8FBCE0','#2C6E9F'))+G(272,82,.95,goi('#8FBCE0','#2C6E9F'))+
+      P('M44 28L190 72 118 150H8z','#F2D25C',' opacity=".3" class="cm-tia"')+P('M10 8h8v18h-8z','#6B7785')+G(14,12,1,'<g transform="rotate(20)">'+P('M0 0h30q3 0 3 3v11q0 3-3 3H0z','#3F4B59')+'<circle cx="32" cy="8.500" r="6" fill="#22303D"/><circle cx="33" cy="8.500" r="2.500" fill="#8FC3EA"/><circle cx="6" cy="5" r="2.300" fill="#E5483A" class="cm-den"/></g>')+G(74,42,1.080,ban('lo'))+tay('M144 142q16-2 20-14')+tay('M92 142q-14-4-16-14')+G(148,86,1,goi('#7FBF8E','#3F8A55'))+G(58,86,1,goi('#8FBCE0','#2C6E9F'))+ban_tay(163,124)+ban_tay(75,124)],
+    t_may:[80,72,nen(80,72,'#DCEAF5','#BCD0DE',62)+G(14,2,.98,may('12:00'))], t_lo:[80,72,nen(80,72,'#FCE8CB','#E3C595',58)+G(4,12,.9,lv())], t_goi:[80,72,nen(80,72,'#F3EBDC','#D9CBB0',58)+G(10,16,1.050,goi('#7FBF8E','#3F8A55'))+G(38,16,1.050,goi('#8FBCE0','#2C6E9F'))]
+  };
+  return function(k){ var a=S[k]; return '<svg viewBox="0 0 '+a[0]+' '+a[1]+'" aria-hidden="true">'+a[2]+'</svg>'; };
+})();
+function comicHTML(s,x){
+  var c=s.comic, e=x.pick!=null?c.end[x.pick]:null, ok=x.solved, h='<h3>'+esc(s.title)+'</h3>'+(s.real?'<span class="real">Dựa trên chuyện đã từng xảy ra</span>':'')+
+    '<div class="cm'+(x.cm?'':' cm--moi')+'"><div class="cm__f"><p>'+T(c.f[0].t)+'</p>'+CMX(c.f[0].v)+'</div><div class="cm__f"><p>'+T(c.f[1].t)+'</p>'+CMX(c.f[1].v)+(s.whisper?'<i class="cm__d">'+av('yeu',ok?'deflated':'whisper')+'</i>':'')+'</div>'+
+    '<div class="cm__f cm__e'+(e?(ok?' ok':' no'):'')+'" id="outc">'+(e?CMX(e.v)+'<div class="cm__t"><b>'+(ok?icon('check',18,3)+' ':'')+esc(e.t)+'</b><p>'+T(e.p)+'</p>'+(!ok&&s.opts[x.pick].out.r!=null?lvHTML(s.opts[x.pick].out.r):'')+'</div>':'<span class="cm__q"><b>?</b>Khung cuối do bạn chọn</span>')+'</div></div>';
+  x.cm=1;
+  if(ok) return h+lawEnd(s);
+  if(e) return h+'<div id="opts"><button class="btn btn--gold btn--full invite" data-act="retry">'+icon('redo',18)+' Đổi khung cuối</button></div>'+lawFold(s,'Vì sao sai? Xem luật');
+  return h+'<p class="chat__q">Chuyện gì xảy ra tiếp theo? Bạn chọn nhé.</p><div class="cm__o" id="opts">'+c.pick.map(function(t,i){ return '<button data-act="pick" data-i="'+i+'"'+(x.tried.indexOf(i)>=0?' disabled':'')+'>'+CMX(c.th[i])+'<span>'+T(t)+'</span></button>'; }).join('')+'</div>'+soiFold(s,x);
+}
