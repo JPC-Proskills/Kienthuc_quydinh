@@ -1,19 +1,20 @@
 /* Gương mặt của từng người nhắn tin (hình tròn 80x80). Thêm người: thêm một dòng vào FACE theo đúng tên `from` trong content.js. */
-var FACE = (function(){
+var FACE_F, FACE = (function(){
   var K='#3A2A24';
   var L=function(d,w,c){ return '<path d="'+d+'" stroke="'+(c||K)+'" stroke-width="'+(w||2)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }, P=function(d,c){ return '<path d="'+d+'" fill="'+c+'"/>'; };
   /* o = {bg, sk màu da, cl màu áo, col cổ áo, back tóc sau, hair tóc trước, brow, eye, mouth, x thêm} */
   var f=function(o){
     var e=o.eye==='cuoi'?L('M29.500 40.500q3-3.500 6 0M44.500 40.500q3-3.500 6 0',2.2):o.eye==='hep'?L('M29.500 39.500q3-1.500 6 .500M44.500 40q3-2 6-.500',2.3)+'<circle cx="33" cy="41" r="1.500" fill="'+K+'"/><circle cx="47.500" cy="41" r="1.500" fill="'+K+'"/>':
       '<ellipse cx="32.500" cy="40.500" rx="2.200" ry="2.700" fill="'+K+'"/><ellipse cx="47.500" cy="40.500" rx="2.200" ry="2.700" fill="'+K+'"/><circle cx="33.300" cy="39.500" r=".800" fill="#fff"/><circle cx="48.300" cy="39.500" r=".800" fill="#fff"/>';
-    return '<rect width="80" height="80" fill="'+o.bg+'"/>'+(o.back||'')+
-      P('M11 84q1-19 18-21.500 11 5 22 0Q68 65 69 84z',o.cl)+P('M33.500 53h13v10q-6.500 7-13 0z',o.sk)+P('M33.500 57q6.500 5 13 0v3q-6.500 5-13 0z','rgba(120,60,30,.16)')+(o.col||'')+
+    return (o.bg?'<rect width="80" height="80" fill="'+o.bg+'"/>':'')+(o.back||'')+
+      (o.bg?P('M11 84q1-19 18-21.500 11 5 22 0Q68 65 69 84z',o.cl):'')+P('M33.500 53h13v10q-6.500 7-13 0z',o.sk)+P('M33.500 57q6.500 5 13 0v3q-6.500 5-13 0z','rgba(120,60,30,.16)')+(o.col||'')+
       '<circle cx="22.500" cy="42" r="3.600" fill="'+o.sk+'"/><circle cx="57.500" cy="42" r="3.600" fill="'+o.sk+'"/>'+
       P(o.jaw||'M23 34q0-16 17-16t17 16v7q-1 17-17 18-16-1-17-18z',o.sk)+
       e+L(o.brow||'M28.500 34.500q3.500-2.500 7-.500M44.500 34q3.500-2 7 .500',2)+L('M40 43q-1.500 3.500.500 4',1.500,'rgba(140,75,45,.7)')+
       (o.blush?'<ellipse cx="28.500" cy="47" rx="3.300" ry="2" fill="#F08A7C" opacity=".45"/><ellipse cx="51.500" cy="47" rx="3.300" ry="2" fill="#F08A7C" opacity=".45"/>':'')+
       (o.mouth||L('M35.500 50.500q4.500 3.500 9 0',2))+(o.hair||'')+(o.x||'');
   };
+  FACE_F=f;   /* tk/comic.js dùng lại, không có nền */
   var MO=P('M34.500 49.500q5.500 1.500 11 0-1 6-5.500 6t-5.500-6z','#8E3A32')+P('M35.500 50q4.500 1.200 9 0l-.500 1.800q-4 .900-8 0z','#fff');
   var smirk=L('M35 51q5 2.500 10-1.500',2);
   /* nhóm chat: ba gương mặt nhỏ */

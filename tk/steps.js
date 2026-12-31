@@ -143,7 +143,7 @@ STEP.tf = {
 STEP.branch = {
   wire:function(s,x){ if(s.chat) chatPlay(s,x); },
   view:function(s,x){
-    x.tried=x.tried||[]; if(s.chat) return chatHTML(s,x);
+    x.tried=x.tried||[]; if(s.chat) return chatHTML(s,x); if(s.comic) return comicHTML(s,x);
     var L='ABC';
     var h='<h3>'+esc(s.title)+'</h3>'+(s.img?'<div class="bimg">'+illus(s.img)+'</div>':'')+(s.real?'<span class="real">Dựa trên chuyện đã từng xảy ra</span>':'')+'<p class="ctx">'+T(s.ctx)+'</p>'+
       (s.msgs && s.msgs.length ? '<div class="phone"><div class="phone__top">'+faceHTML(s.from)+'<div><b>'+esc(s.from)+'</b><small>'+esc(s.sub)+'</small></div></div>'+
@@ -174,6 +174,7 @@ STEP.branch = {
   state:function(s,x){
     if(x.solved) return {ok:true};
     if(s.chat) return {ok:false, msg:(x.pick!=null||x.b2)?'Quay lại lúc nhắn tin và trả lời khác đi':'Trả lời tin nhắn để đi tiếp', q:'#opts'};
+    if(s.comic) return {ok:false, msg:x.pick!=null?'Đổi khung cuối để đi tiếp':'Chọn khung cuối để đi tiếp', q:'#opts'};
     if(x.pick!=null) return {ok:false, msg:'Bấm "Thử chọn lại" để chọn lối khác', q:'[data-act=retry]'};
     return {ok:false, msg:'Chọn một lối đi', q:'#opts'};
   }
@@ -205,7 +206,7 @@ function chatItems(s,x){
   var c=s.chat, L=[{k:'note',h:T(c.note)}], ok=s.opts.findIndex(function(o){ return o.ok; });
   var them=function(a){ (a||[]).forEach(function(m){ L.push({k:'them',h:T(m),w:m.length}); }); }, me=function(m){ L.push({k:'me',h:T(m)}); };
   var bad=function(r,lv){ them(r.them); if(r.when) L.push({k:'when',h:esc(r.when)});
-    L.push({k:'bad',h:'<b>'+esc(r.t)+'</b><p>'+T(r.p)+'</p>'+(lv==null?'':'<span class="chat__lv"><i>Nấc '+(lv+1)+'/'+LADDER.length+'</i>'+esc(LADDER[lv])+'</span>')}); };
+    L.push({k:'bad',h:'<b>'+esc(r.t)+'</b><p>'+T(r.p)+'</p>'+(lv==null?'':lvHTML(lv))}); };
   them(s.msgs); if(s.whisper) L.push({k:'foe',h:'<i>'+av('yeu','whisper')+'</i><span>"'+T(s.whisper)+'"</span>'});   /* suy nghĩ "Một lần thôi" chen vào */
   if(x.solved || x.r1){ me(c.rep[ok]); them(c.push);
     if(x.solved){ me(c.good); L.push({k:'good',h:'<b>'+icon('check',18,3)+' '+esc(c.okt||'Bạn đã giữ vững lời từ chối')+'</b><p>'+T(c.end)+'</p>'}); }
@@ -220,19 +221,22 @@ function chatHTML(s,x){
     '<div class="chat__b" id="chatB" role="log" aria-live="polite" tabindex="0">'+L.slice(0,n).map(chatLine).join('')+'</div></div><div id="opts">'+(n===L.length?chatEnd(s,x):'')+'</div>';
 }
 function chatLine(m){ return '<div class="chat__'+m.k+(m.k==='them'?' bub':'')+'">'+m.h+'</div>'; }
+/* dùng chung cho trò chuyện và truyện tranh */
+function lawFold(s,n){ return '<details class="chat__d"><summary>'+n+'</summary><ul>'+s.law.p.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>'+srcLine(s.law.src)+'</details>'; }
+function lawEnd(s){ return '<div class="chat__law"><small>Nhớ một điều</small><b>'+esc(s.law.t)+'</b></div>'+lawFold(s,'Xem luật')+'<details class="chat__d"><summary>Nếu lỡ rồi thì sao?</summary><p>'+esc(s.fix)+'</p></details>'; }
+function lvHTML(lv){ return '<span class="chat__lv"><i>Nấc '+(lv+1)+'/'+LADDER.length+'</i>'+esc(LADDER[lv])+'</span>'; }
+function soiFold(s,x){ return x.soi?sayHTML('hau','soi','<b>Shin thấy mấy điểm lạ:</b><ul class="soi__ul">'+s.flags.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>','say--soi')
+    :'<button class="chat__ask" data-act="soi">'+icon('eye',18)+'<span>Hỏi Shin xem có gì đáng ngờ</span></button>'; }
 function chatEnd(s,x){
-  var c=s.chat, h='', luat=function(n){ return '<details class="chat__d"><summary>'+n+'</summary><ul>'+s.law.p.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>'+srcLine(s.law.src)+'</details>'; };
-  if(x.solved) return '<div class="chat__law"><small>Nhớ một điều</small><b>'+esc(s.law.t)+'</b></div>'+
-    luat('Xem luật')+
-    '<details class="chat__d"><summary>Nếu lỡ rồi thì sao?</summary><p>'+esc(s.fix)+'</p></details>';
-  if(x.pick!=null || x.b2) return '<button class="btn btn--gold btn--full invite" data-act="retry">'+icon('redo',18)+' Quay lại lúc nhắn tin</button>'+luat('Vì sao sai? Xem luật');
+  var c=s.chat, h='';
+  if(x.solved) return lawEnd(s);
+  if(x.pick!=null || x.b2) return '<button class="btn btn--gold btn--full invite" data-act="retry">'+icon('redo',18)+' Quay lại lúc nhắn tin</button>'+lawFold(s,'Vì sao sai? Xem luật');
   h='<p class="chat__q">Bạn trả lời thế nào?</p><div class="chat__o">';
   if(x.r1){ var o=[['1',c.good],['0',c.bad]]; if(c.swap) o.reverse();
     h+=o.map(function(q){ return '<button data-act="ch2" data-i="'+q[0]+'"'+(q[0]==='0'&&x.b2n?' disabled':'')+'>'+T(q[1])+'</button>'; }).join('');
   } else h+=c.rep.map(function(t,i){ return '<button data-act="pick" data-i="'+i+'"'+(x.tried.indexOf(i)>=0?' disabled':'')+'>'+T(t)+'</button>'; }).join('');
   h+='</div>';
-  return h+(x.soi?sayHTML('hau','soi','<b>Shin thấy mấy điểm lạ:</b><ul class="soi__ul">'+s.flags.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>','say--soi')
-    :'<button class="chat__ask" data-act="soi">'+icon('eye',18)+'<span>Hỏi Shin xem có gì đáng ngờ</span></button>');
+  return h+soiFold(s,x);
 }
 var CHT=null;
 function chatPlay(s,x){

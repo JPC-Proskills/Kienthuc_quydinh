@@ -515,7 +515,12 @@ a41:{ai:4, t:'Đọc phiếu lương', d:'Từ tổng thu nhập đến số ti�
     src:L_LD+' · '+L_XNC}
 ]},
 a42:{ai:4, t:'Ba tình huống ở xưởng', d:'Trung thực với Công ty, lên tiếng khi bị xâm phạm', mins:7, steps:[
-  {k:'branch', img:'clock', title:'Tình huống 1 · Năm phút giờ nghỉ', real:1, foe:'yeu',
+  {k:'branch', img:'clock', title:'Tình huống 1 · Năm phút giờ nghỉ',
+    comic:{f:[{v:'cham',t:'Giờ nghỉ trưa, ai ra khỏi xưởng phải chấm công.'},{v:'lo',t:'"Hâm đồ ăn trước, chấm công sau. Một lần thôi mà!"'}],
+      pick:['Chấm công đúng giờ rồi mới đi ăn','Hâm đồ ăn trước, chỉ hôm nay thôi','Lấy thêm một gói đồ ăn của Công ty cho bõ mệt'], th:['t_may','t_lo','t_goi'],
+      end:[{v:'dung',t:'Giờ nào việc nấy',p:'Bạn nghỉ đủ và vào ca đúng giờ. Đồng nghiệp tin bạn, Công ty dễ giao việc mới cho bạn.'},
+        {v:'camket',t:'Một lần thành nhiều lần',p:'Một bạn TTS từng làm vậy, bị nhắc rồi vẫn tái phạm. Đồng nghiệp báo lên Công ty, bạn ấy phải viết cam kết.'},
+        {v:'cam',t:'Một gói đồ ăn, mất cả lòng tin',p:'Một bạn lấy hai gói đồ ăn nhưng chỉ trả tiền gói rẻ. Camera ghi lại được, Công ty không còn tin bạn ấy như trước.'}]}, real:1, foe:'yeu',
     ctx:'Giờ nghỉ trưa, ai ra khỏi xưởng phải chấm công. Bạn nghĩ: "Mình đi hâm đồ ăn trước, lát nữa quay lại chấm công sau. Vậy là được nghỉ thêm vài phút."',
     whisper:'Có năm phút thôi, ai mà để ý. Một lần thôi mà.',
     flags:['Chấm công là lời hứa về thời gian của bạn với Công ty','Đồng nghiệp người Nhật để ý rất kỹ','Lòng tin mất rồi rất khó lấy lại'],
