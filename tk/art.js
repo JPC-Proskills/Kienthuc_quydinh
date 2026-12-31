@@ -264,7 +264,10 @@ function streetSVG(){
    PHẦN 1c · BẢN ĐỒ HÀNH TRÌNH · màu dịu, hai dải đất rộng: Việt Nam ở trên, Nhật Bản ở dưới
    ========================================================= */
 var MAPW=360, MAPH=1130, MNAVY='#1F4FA8';
-var MPOS={0:[94,134],1:[256,228],2:[104,470],3:[256,562],4:[104,654],5:[256,746],6:[104,838],7:[256,930],8:[180,1060]};
+/* các trạm rải lệch nhau như đường đi thật, không xếp thành hai cột; đổi vị trí trạm thì vẽ lại MSEG và dời cây cho khỏi đè */
+var MPOS={0:[92,134],1:[258,222],2:[126,482],3:[270,528],4:[184,648],5:[74,742],6:[226,784],7:[286,912],8:[142,1052]};
+/* đường đi từ trạm n sang trạm n+1 */
+var MSEG=['M104 172C116 206 166 184 210 204','M252 260C250 322 178 312 168 352S150 392 150 422','M180 476C196 500 202 486 222 508','M274 568C278 604 262 622 238 624','M170 688C168 718 148 724 128 714','M104 780C124 806 150 786 176 766','M224 824C222 852 206 866 236 884','M284 952C284 990 232 966 194 1004'];
 function mapDefs(){
   return '<defs>'+
    '<filter id="stk" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.7" result="d"/><feFlood flood-color="#fff" flood-opacity=".95"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
@@ -394,7 +397,7 @@ function lmArt(n){
   }
   return g;
 }
-function segPath(a,b){ var A=MPOS[a],B=b===8?[228,1012]:MPOS[b], /* đoạn cuối dừng cạnh cổng Đích */ y0=A[1]+34, y1=B[1]-4, m=(y0+y1)/2; return 'M'+A[0]+' '+y0+' C'+A[0]+' '+(m+16)+' '+B[0]+' '+(m-22)+' '+B[0]+' '+y1; }
+function segPath(a){ return MSEG[a]; }
 function mapBg(){
   var name=function(x,y,t){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13" font-weight="800" fill="'+MNAVY+'" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" class="mtxt">'+t+'</text>'; };
   return treeDefs()+'<rect width="360" height="'+MAPH+'" fill="url(#msea)"/>'+
@@ -408,9 +411,9 @@ function mapBg(){
     /* Việt Nam: lũy tre, cây xanh */
     tr('Tre',46,240,1.15)+tr('Tre',80,254,.75)+tr('Cay',296,106,1.05)+
     /* Nhật Bản: anh đào, thông, cây tán tròn; rải lệch nhau, to nhỏ khác nhau */
-    tr('Sak',316,474,1.2)+tr('Tro',42,556,.8)+tr('Sak',200,654,.78)+tr('Mat',56,750,1.1)+tr('Tro',322,812,1.1)+tr('Sak',194,852,.88)+tr('Sak',66,956,1.3)+tr('Mat',304,1022,.9)+tr('Tro',84,1084,.75)+
+    tr('Sak',42,446,1.15)+tr('Tro',56,566,.85)+tr('Sak',108,616,.8)+tr('Mat',318,622,1.05)+tr('Tro',326,806,.9)+tr('Sak',58,878,1.25)+tr('Mat',152,900,.95)+tr('Tro',40,984,.8)+tr('Sak',306,1050,1.15)+
     wave1(36,322)+wave1(150,330)+wave1(318,316)+wave1(92,360)+wave1(226,386)+fish(38,324,.8,'')+fish(58,364,.66,'fsh--b')+sail()+
-    name(180,32,'VIỆT NAM')+name(222,430,'NHẬT BẢN');
+    name(180,32,'VIỆT NAM')+name(236,428,'NHẬT BẢN');
 }
 function mapHTML(){
   var cur = !startDone() ? 0 : (nextTarget()?nextTarget().n:8);
@@ -421,7 +424,7 @@ function mapHTML(){
     svg+= sealed(n) ? '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+MNAVY+'" stroke-width="6.5" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="1.7" stroke-dasharray="6 5"/>' :
       '<path d="'+d+'" fill="none" stroke="#7485AE" stroke-width="3.6" stroke-dasharray=".5 8.5" stroke-linecap="round"/>'; }
   for(var k=0;k<=8;k++){ svg+=lmk(k); }
-  svg+=crane(210,694,.8)+'</svg>';
+  svg+=crane(286,668,.8)+'</svg>';
   var h='<div class="dmap" id="dmap">'+svg;
   for(var i=0;i<=8;i++){
     var a=aiOf(i), p=MPOS[i], open=reached(i)&&(i===0||BUILT[i]), ok=sealed(i);
