@@ -4,8 +4,8 @@
    Trang tĩnh nên ai mở mã nguồn cũng đọc được mật khẩu; đây chỉ là khóa nhẹ.
    ========================================================= */
 var PS_CONFIG = {
-  APP: 'Hành trang sang Nhật',
-  APP_VER: '1.4.0',          /* sửa khóa thì đổi số này, VERSION trong sw.js và các ?v= trong index.html */
+  APP: 'Hành trình NB',
+  APP_VER: '1.4.1',          /* sửa khóa thì đổi số này, VERSION trong sw.js và các ?v= trong index.html */
   KEY: 'hp05.',              /* tiền tố nơi lưu bài trên máy; đổi là mất bài đã lưu */
   DEMO_PASS: '',
   TEACHERS: [],
