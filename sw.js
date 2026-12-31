@@ -1,6 +1,6 @@
 /* Hành trang sang Nhật (HP05) · service worker: mở nhanh và học được khi mất mạng.
    Mỗi lần sửa khóa: đổi VERSION cho trùng APP_VER trong config.js và các ?v= trong index.html. */
-const VERSION = '1.3.5';
+const VERSION = '1.3.6';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'nbdk-' + encodeURIComponent(BASE.pathname) + '-';
 const SHELL = PREFIX + 'shell-' + VERSION;
@@ -65,7 +65,7 @@ async function cacheFirst(event) {
   const hit = await caches.match(request);
   if (hit) return hit;
   let r;
-  /* PS1.3.54: mất mạng mà chưa có đúng ?v= → dùng bản đã lưu cùng tệp (khác ?v=, hoặc tải sẵn không có ?v=) */
+  /* PS1.3.64: mất mạng mà chưa có đúng ?v= → dùng bản đã lưu cùng tệp (khác ?v=, hoặc tải sẵn không có ?v=) */
   try { r = await fetch(request); } catch (e) { const old = await caches.match(request, { ignoreSearch: true }); if (old) return old; throw e; }
   if (r && r.ok && r.type === 'basic') {
     const copy = r.clone();

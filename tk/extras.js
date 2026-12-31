@@ -217,7 +217,7 @@ STEP.cost = {
     var r=x.q||{};
     h+='<div class="mcq" id="costq"><div class="mcq__q">Lương thực lĩnh 14 man, còn 12 tháng hợp đồng. Nếu bị cho về nước, riêng tiền lương bạn mất khoảng bao nhiêu?</div><div class="opts">'+
       ['Khoảng 17 man, vì chỉ mất một tháng lương','Khoảng 168 man','Khoảng 42 man, vì chỉ tính tiền tăng ca và thưởng'].map(function(o,j){ var cl=r.ok&&j===1?' good':((r.bad||[]).indexOf(j)>=0?' bad':''); return '<button class="opt'+cl+'" data-act="costq" data-j="'+j+'" '+(r.ok?'disabled':'')+'><i>'+'ABC'[j]+'</i><span>'+o+'</span></button>'; }).join('')+'</div>'+
-      (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> 14 man × 12 tháng = 168 man, chưa kể tiền vé tự trả và cơ hội quay lại Nhật.</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Chưa đúng.</span> Nhân lương mỗi tháng với số tháng còn lại.</div>':''))+'</div>';
+      (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> 14 man × 12 tháng = 168 man, chưa kể cơ hội quay lại Nhật.</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Chưa đúng.</span> Nhân lương mỗi tháng với số tháng còn lại.</div>':''))+'</div>';
     return h;
   },
   state:function(s,x){ return (x.q&&x.q.ok)?{ok:true}:{ok:false,msg:'Trả lời câu hỏi tính toán',q:'#costq'}; },
@@ -349,7 +349,7 @@ var LAYERS5=[
 STEP.layers = {
   view:function(s,x){
     x.seen=x.seen||[];
-    var h=sayHTML('tan','hi','Sang Nhật, cháu giữ <b>năm tầng quy định</b> cùng một lúc. Làm sai một việc có thể vi phạm nhiều quy định cùng lúc. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.','say--tan')+
+    var h=sayHTML('tan','hi','Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Làm sai một việc có thể vi phạm nhiều quy định cùng lúc. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.','say--tan')+
       '<p class="hint">Chạm vào từng tầng để xem tầng đó quy định gì. Trong khóa, TTS là Thực tập sinh, KTX là ký túc xá, 1 man là 10.000 yên.</p><div class="counter">'+icon('eye',18)+' Đã xem '+x.seen.length+'/5 tầng</div><div class="layers" id="layers">';
     LAYERS5.forEach(function(l,i){
       var op=x.open===i, sn=x.seen.indexOf(i)>=0;
@@ -357,7 +357,7 @@ STEP.layers = {
         (op?'<div class="layer2__b"><p><b>Là gì:</b> '+esc(l[1])+'</p><p><b>Ví dụ:</b> '+esc(l[2])+'</p><p><b>Vi phạm thì sao:</b> '+esc(l[3])+'</p></div>':'')+'</div>';
     });
     h+='</div>';
-    if(x.seen.length>=5) h+='<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ.</p></div>';
+    if(x.seen.length>=5) h+='<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Ai đang là Thực tập sinh vào ngày đó vẫn được thực tập tiếp. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ.</p></div>';
     return h;
   },
   state:function(s,x){ x.seen=x.seen||[]; var n=5-x.seen.length; return n>0?{ok:false,msg:'Còn '+n+' tầng chưa xem',q:'#layers'}:{ok:true}; }
