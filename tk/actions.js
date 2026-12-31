@@ -6,7 +6,7 @@
 /* PS1.4.46 · Thời gian đọc lời giải: từ lúc bấm chọn đáp án tới lúc bấm sang bước tiếp (hoặc "Thử chọn lại").
    Chỉ tính khi màn hình đang mở; quá 5 phút thì tính 5 phút. Lưu theo bước: x.rd tổng giây, x.rdn số lần, x.rdw giây đọc sau khi chọn sai (Thử chọn lại).
    Không gửi giờ bấm, chỉ gửi tổng giây trong hồ sơ (tk/evidence.js · reads). */
-var RD_ANS={cls:1,tf:1,veh:1,sign:1,pick:1,sw:1,mcq:1,spa:1,vans:1,cq:1,costq:1,sitCheck:1}, RD_END={nextStep:1,swNext:1,vnext:1,retry:1}, RD_MARK=null;
+var RD_ANS={cls:1,tf:1,veh:1,sign:1,pick:1,ch2:1,sw:1,mcq:1,spa:1,vans:1,cq:1,costq:1,sitCheck:1}, RD_END={nextStep:1,swNext:1,vnext:1,retry:1}, RD_MARK=null;
 function rdPause(){
   if(!RD_MARK || RD_MARK.at===null) return;
   RD_MARK.ms+=performance.now()-RD_MARK.at;
@@ -60,6 +60,7 @@ document.addEventListener('click', function(e){
     case 'soi': xs(CUR.id,CUR.i).soi=1; save(); drawStep(); break;
     case 'pick': branchPick(i); break;
     case 'retry': branchRetry(); break;
+    case 'ch2': chatTwo(i); break;
     case 'seg': segTap(i); break;
     case 'sw': swAnswer(t.getAttribute('data-v')); break;
     case 'swNext': swNext(); break;

@@ -1,13 +1,13 @@
 /* Hành trang sang Nhật (HP05) · service worker: mở nhanh và học được khi mất mạng.
    Mỗi lần sửa khóa: đổi VERSION cho trùng APP_VER trong config.js và các ?v= trong index.html. */
-const VERSION = '1.5.2';
+const VERSION = '1.6.0';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'nbdk-' + encodeURIComponent(BASE.pathname) + '-';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const RUNTIME = PREFIX + 'runtime';
 const CORE = ['./', 'offline.html', 'manifest.webmanifest', 'config.js?v=' + VERSION,
   ...['core/core.css', 'core/core.js', 'core/pwa.js', 'core/avatar.js', 'core/shin.js', 'core/shin-live.js', 'core/shin-live.css', 'tk/tk.css', 'tk/plus.css', 'tk/gate.css', 'tk/art.js', 'tk/content.js', 'tk/device.js',
-    'tk/engine.js', 'tk/steps.js', 'tk/report.js', 'tk/extras.js', 'tk/scene.js', 'tk/covers.js', 'tk/book.js', 'tk/notebook.js', 'tk/actions.js', 'tk/gate.js', 'tk/start.js'].map(p => p + '?v=' + VERSION),
+    'tk/engine.js', 'tk/steps.js', 'tk/report.js', 'tk/extras.js', 'tk/scene.js', 'tk/covers.js', 'tk/faces.js', 'tk/book.js', 'tk/notebook.js', 'tk/actions.js', 'tk/gate.js', 'tk/start.js'].map(p => p + '?v=' + VERSION),
   'icons/app-192.png?v=2'];
 const abs = p => new URL(p, BASE).href;
 
@@ -65,7 +65,7 @@ async function cacheFirst(event) {
   const hit = await caches.match(request);
   if (hit) return hit;
   let r;
-  /* PS1.5.24: mất mạng mà chưa có đúng ?v= → dùng bản đã lưu cùng tệp (khác ?v=, hoặc tải sẵn không có ?v=) */
+  /* PS1.6.04: mất mạng mà chưa có đúng ?v= → dùng bản đã lưu cùng tệp (khác ?v=, hoặc tải sẵn không có ?v=) */
   try { r = await fetch(request); } catch (e) { const old = await caches.match(request, { ignoreSearch: true }); if (old) return old; throw e; }
   if (r && r.ok && r.type === 'basic') {
     const copy = r.clone();
