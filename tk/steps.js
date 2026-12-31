@@ -141,11 +141,12 @@ STEP.tf = {
 
 /* --- tình huống --- */
 STEP.branch = {
+  wire:function(s,x){ if(s.chat) chatPlay(s,x); },
   view:function(s,x){
-    x.tried=x.tried||[];
+    x.tried=x.tried||[]; if(s.chat) return chatHTML(s,x);
     var L='ABC';
     var h='<h3>'+esc(s.title)+'</h3>'+(s.img?'<div class="bimg">'+illus(s.img)+'</div>':'')+(s.real?'<span class="real">Dựa trên chuyện đã từng xảy ra</span>':'')+'<p class="ctx">'+T(s.ctx)+'</p>'+
-      (s.msgs && s.msgs.length ? '<div class="phone"><div class="phone__top"><div class="pav">'+esc(s.from.split(' ').pop().charAt(0))+'</div><div><b>'+esc(s.from)+'</b><small>'+esc(s.sub)+'</small></div></div>'+
+      (s.msgs && s.msgs.length ? '<div class="phone"><div class="phone__top">'+faceHTML(s.from)+'<div><b>'+esc(s.from)+'</b><small>'+esc(s.sub)+'</small></div></div>'+
       s.msgs.map(function(m){ return '<div class="bub">'+T(m)+'</div>'; }).join('')+'</div>' : '')+
       (s.whisper ? (x.solved ? sayHTML('yeu','deflated', '<span>"'+T(s.whisper)+'"</span><br><b style="font-style:normal;color:#3F7A22">Bạn đã bỏ qua suy nghĩ này!</b>') : sayHTML('yeu','whisper', '<span>"'+T(s.whisper)+'"</span>')) : '');
     if(!x.solved){
@@ -172,24 +173,89 @@ STEP.branch = {
   },
   state:function(s,x){
     if(x.solved) return {ok:true};
+    if(s.chat) return {ok:false, msg:(x.pick!=null||x.b2)?'Quay lại lúc nhắn tin và trả lời khác đi':'Trả lời tin nhắn để đi tiếp', q:'#opts'};
     if(x.pick!=null) return {ok:false, msg:'Bấm "Thử chọn lại" để chọn lối khác', q:'[data-act=retry]'};
     return {ok:false, msg:'Chọn một lối đi', q:'#opts'};
   }
 };
 function branchPick(i){
   var s=CUR.s, x=xs(CUR.id,CUR.i); if(x.solved||x.pick!=null) return;
-  x.tried=x.tried||[]; x.pick=i;
+  x.tried=x.tried||[];
+  if(s.chat && s.opts[i].ok){ x.r1=1; save(); drawStep(); return; }   /* trả lời đúng, nhưng người kia còn nài thêm */
+  x.pick=i;
   if(s.opts[i].ok){
     x.solved=1; sfx('ok');
     var g=addXP('br.'+CUR.id+'.'+CUR.i, x.tried.length?10:20, true);
     pointToast(g,0, x.tried.length?'Đúng rồi!':'Đúng ngay lần đầu!');
   } else { x.tried.push(i); sfx('no'); }
-  save(); drawStep();
+  save(); drawStep(); if(s.chat) return;
   setTimeout(function(){ var o=$('#outc'); if(o) o.scrollIntoView({behavior:noMotion()?'auto':'smooth', block:'start'}); }, 60);
 }
 function branchRetry(){
-  var x=xs(CUR.id,CUR.i); x.pick=null; x.fixSeen=1; save(); drawStep();
+  var x=xs(CUR.id,CUR.i); x.pick=null; x.fixSeen=1;
+  if(CUR.s.chat){ x.b2=0; x.n=chatItems(CUR.s,x).length; save(); drawStep(); return; }
+  save(); drawStep();
   setTimeout(function(){ var o=$('#opts'); if(o) o.scrollIntoView({behavior:noMotion()?'auto':'smooth', block:'center'}); }, 60);
+}
+
+/* --- Tình huống dạng trò chuyện (s.chat): tin nhắn hiện từng cái, học viên chọn câu trả lời, người kia nài thêm một lần nữa ---
+   s.chat = {note, rep:[câu trả lời theo thứ tự opts], res:[{them:[…], when, t, p}] cho lối sai (lối đúng để null), push:[…], good, bad, bres:{them:[…], t, p}, end, swap}
+   x.r1 đã trả lời đúng lần một, x.b2 đã mềm lòng ở lần hai, x.n số dòng đã hiện */
+function chatItems(s,x){
+  var c=s.chat, L=[{k:'note',h:T(c.note)}], ok=s.opts.findIndex(function(o){ return o.ok; });
+  var them=function(a){ (a||[]).forEach(function(m){ L.push({k:'them',h:T(m),w:m.length}); }); }, me=function(m){ L.push({k:'me',h:T(m)}); };
+  var bad=function(r,lv){ them(r.them); if(r.when) L.push({k:'when',h:esc(r.when)});
+    L.push({k:'bad',h:'<b>'+esc(r.t)+'</b><p>'+T(r.p)+'</p>'+(lv==null?'':'<span class="chat__lv"><i>Nấc '+(lv+1)+'/'+LADDER.length+'</i>'+esc(LADDER[lv])+'</span>')}); };
+  them(s.msgs);
+  if(x.solved || x.r1){ me(c.rep[ok]); them(c.push);
+    if(x.solved){ me(c.good); L.push({k:'good',h:'<b>'+icon('check',18,3)+' Bạn đã giữ vững lời từ chối</b><p>'+T(c.end)+'</p>'}); }
+    else if(x.b2){ me(c.bad); bad(c.bres,null); }
+  } else if(x.pick!=null){ me(c.rep[x.pick]); bad(c.res[x.pick], s.opts[x.pick].out.r); }
+  return L;
+}
+function chatHTML(s,x){
+  var L=chatItems(s,x), n=(x.solved&&x.n==null)||noMotion()?L.length:Math.min(x.n||1,L.length); x.n=n;
+  return '<h3>'+esc(s.title)+'</h3>'+(s.real?'<span class="real">Dựa trên chuyện đã từng xảy ra</span>':'')+
+    '<div class="phone chat"><div class="phone__top">'+faceHTML(s.from)+'<div><b>'+esc(s.from)+'</b><small>'+esc(s.sub)+'</small></div></div>'+
+    '<div class="chat__b" id="chatB" role="log" aria-live="polite" tabindex="0">'+L.slice(0,n).map(chatLine).join('')+'</div></div><div id="opts">'+(n===L.length?chatEnd(s,x):'')+'</div>';
+}
+function chatLine(m){ return '<div class="chat__'+m.k+(m.k==='them'?' bub':'')+'">'+m.h+'</div>'; }
+function chatEnd(s,x){
+  var c=s.chat, h='';
+  if(x.solved) return '<div class="chat__law"><small>Nhớ một điều</small><b>'+esc(s.law.t)+'</b></div>'+
+    '<details class="chat__d"><summary>Xem luật</summary><ul>'+s.law.p.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>'+srcLine(s.law.src)+'</details>'+
+    '<details class="chat__d"><summary>Nếu lỡ rồi thì sao?</summary><p>'+esc(s.fix)+'</p></details>';
+  if(x.pick!=null || x.b2) return '<button class="btn btn--gold btn--full invite" data-act="retry">'+icon('redo',18)+' Quay lại lúc nhắn tin</button>';
+  h='<p class="chat__q">Bạn trả lời thế nào?</p><div class="chat__o">';
+  if(x.r1){ var o=[['1',c.good],['0',c.bad]]; if(c.swap) o.reverse();
+    h+=o.map(function(q){ return '<button data-act="ch2" data-i="'+q[0]+'"'+(q[0]==='0'&&x.b2n?' disabled':'')+'>'+T(q[1])+'</button>'; }).join('');
+  } else h+=c.rep.map(function(t,i){ return '<button data-act="pick" data-i="'+i+'"'+(x.tried.indexOf(i)>=0?' disabled':'')+'>'+T(t)+'</button>'; }).join('');
+  h+='</div>';
+  return h+(x.soi?sayHTML('hau','soi','<b>Shin thấy mấy điểm lạ:</b><ul class="soi__ul">'+s.flags.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>','say--soi')
+    :'<button class="chat__ask" data-act="soi">'+icon('eye',18)+'<span>Hỏi Shin xem có gì đáng ngờ</span></button>');
+}
+var CHT=null;
+function chatPlay(s,x){
+  clearTimeout(CHT); var B=$('#chatB'), L=chatItems(s,x), me=CUR; if(!B) return;
+  var down=function(){ B.scrollTop=B.scrollHeight; }, live=function(){ return CUR===me && document.body.contains(B); };
+  var dots=function(){ var d=B.querySelector('.chat__dots'); if(d) d.remove(); };
+  var add=function(){ dots(); var m=L[x.n]; B.insertAdjacentHTML('beforeend',chatLine(m)); B.lastElementChild.classList.add('in'); x.n++; down(); go(); };
+  var go=function(){
+    if(x.n>=L.length){ save(); $('#opts').innerHTML=chatEnd(s,x); var r=$('#opts').getBoundingClientRect(); if(r.bottom>innerHeight-90) window.scrollBy({top:Math.min(r.bottom-innerHeight+90, B.getBoundingClientRect().top-70),behavior:noMotion()?'auto':'smooth'}); return; }
+    var m=L[x.n], t=m.k==='them'?Math.min(1500,500+m.w*14):(m.k==='me'?250:900);
+    if(m.k==='them') CHT=setTimeout(function(){ if(!live()) return; B.insertAdjacentHTML('beforeend','<div class="bub chat__dots" aria-hidden="true"><i></i><i></i><i></i></div>'); down(); CHT=setTimeout(function(){ if(live()) add(); },t); },300);
+    else CHT=setTimeout(function(){ if(live()) add(); },t);
+  };
+  down(); if(x.n<L.length) go();
+  /* chạm vào khung chat thì tin tiếp theo hiện ngay */
+  B.onclick=function(){ if(x.n<L.length){ clearTimeout(CHT); add(); } };
+}
+function chatTwo(i){
+  var s=CUR.s, x=xs(CUR.id,CUR.i); if(x.solved||!x.r1||x.b2) return;
+  if(i){ x.solved=1; x.pick=s.opts.findIndex(function(o){ return o.ok; }); sfx('ok');
+    pointToast(addXP('br.'+CUR.id+'.'+CUR.i, x.tried.length||x.b2n?10:20, true),0, x.tried.length||x.b2n?'Đúng rồi!':'Đúng ngay lần đầu!');
+  } else { x.b2=1; x.b2n=1; sfx('no'); }
+  save(); drawStep();
 }
 
 /* --- soi dấu hiệu: tìm dấu hiệu trong bài đăng --- */
@@ -200,7 +266,7 @@ STEP.flags = {
     var h='<p class="hint">'+esc(s.intro)+'</p>'+
       '<div class="counter" id="flagCount">'+icon('eye',18)+' Đã soi ra <span class="dots">'+s.segs.filter(function(g){return g.f;}).map(function(g,k){ return '<i class="'+(k<x.f.length?'on':'')+'"></i>'; }).join('')+'</span> '+x.f.length+'/'+total+'</div>'+
       (x.msg?'<p class="small" style="margin:6px 0 0;color:var(--ink-2)">'+esc(x.msg)+'</p>':'')+
-      (s.doc ? '<div class="receipt" id="post"><h4>GIẤY BIÊN NHẬN</h4><div class="post__t">' : '<div class="post" id="post"><div class="post__h"><div class="pav">VL</div><div><b>'+esc(s.from)+'</b><small>'+esc(s.sub)+'</small></div></div><div class="post__t">')+
+      (s.doc ? '<div class="receipt" id="post"><h4>GIẤY BIÊN NHẬN</h4><div class="post__t">' : '<div class="post" id="post"><div class="post__h">'+faceHTML(s.from)+'<div><b>'+esc(s.from)+'</b><small>'+esc(s.sub)+'</small></div></div><div class="post__t">')+
       s.segs.map(function(g,i){
         var c = x.f.indexOf(i)>=0 ? ' found' : (x.c.indexOf(i)>=0 ? ' calm' : '');
         return '<span role="button" tabindex="0" class="seg'+c+'" data-act="seg" data-i="'+i+'">'+esc(g.t.trim())+'</span> ';
