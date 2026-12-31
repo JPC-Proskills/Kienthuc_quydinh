@@ -54,7 +54,7 @@
 .x-msg{transform-origin:0 50%;animation:x-msg 2.2s ease-in-out infinite}@keyframes x-msg{0%,35%{transform:none;opacity:1}55%,80%{transform:translateX(-14px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
 .scn .m-coin{transform-origin:50% 50%;animation:x-coin 2.8s ease-in-out infinite}@keyframes x-coin{0%,40%,100%{transform:none}55%{transform:translateY(-7px) scaleX(.12)}70%{transform:translateY(-7px) scaleX(-1)}85%{transform:scaleX(-.12)}}
 .x-drop{animation:x-drop 2.7s cubic-bezier(.4,0,.7,1) infinite}.x-drop.x-d1{animation-delay:-.9s}.x-drop.x-d2{animation-delay:-1.8s}@keyframes x-drop{0%{transform:translateY(-44px) rotate(-90deg);opacity:0}18%{opacity:1}62%{transform:translateY(0)}72%{transform:translateY(-6px)}82%{transform:none;opacity:1}100%{opacity:0}}
-.scn .m-sun{animation:x-sun 7s ease-in-out infinite}@keyframes x-sun{0%,100%{transform:translateY(26px)}35%,78%{transform:none}}
+.scn .m-sun,.lm8 .m-sun{animation:x-sun 6s ease-in-out infinite alternate}@keyframes x-sun{from{transform:translate(3px,7px)}to{transform:translate(-3px,-4px)}}
 .scn .m-arm{transform-origin:100% 100%;animation:x-arm .9s ease-in-out infinite alternate}@keyframes x-arm{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 .scn .m-pass{animation:x-pass 2.4s ease-in-out infinite}@keyframes x-pass{0%,55%,100%{transform:none}72%,85%{transform:translateY(-5px) rotate(-6deg)}}
 .scn .m-case{transform-origin:50% 100%;animation:x-hop 2.2s ease-in-out .4s infinite}
@@ -118,10 +118,9 @@
 .fsh{animation:fsh 15s ease-in-out infinite}.fsh--b{animation-duration:19s;animation-delay:-11s}
 @keyframes fsh{0%{transform:translate(0,0) scaleX(-1)}12%{transform:translate(20px,-5px) scaleX(-1)}30%{transform:translate(56px,4px) scaleX(-1)}46%{transform:translate(82px,-1px) scaleX(-1)}50%{transform:translate(84px,0) scaleX(1)}64%{transform:translate(58px,5px) scaleX(1)}82%{transform:translate(20px,-4px) scaleX(1)}96%{transform:translate(1px,0) scaleX(1)}100%{transform:translate(0,0) scaleX(-1)}}
 .fsh__t{transform-box:fill-box;transform-origin:0 50%;animation:fshT .45s ease-in-out infinite alternate}@keyframes fshT{from{transform:scaleX(1) skewY(-9deg)}to{transform:scaleX(.6) skewY(9deg)}}}
-/* đích Sẵn sàng: vầng sáng, vẫy tay, cánh hoa rơi */
-.gl{opacity:.35}.gl--b,.gp{opacity:0}
+/* đích Sẵn sàng: mặt trời nhích nhẹ, vẫy tay, cánh hoa rơi */
+.gp{opacity:0}
 @media(prefers-reduced-motion:no-preference){
-.gl{transform-box:fill-box;transform-origin:50% 50%;animation:gl 4.4s ease-out infinite}.gl--b{animation-delay:-2.2s}@keyframes gl{0%{transform:scale(.85);opacity:0}25%{opacity:.6}100%{transform:scale(1.6);opacity:0}}
 .lm8 .m-arm{transform-box:fill-box;transform-origin:100% 100%;animation:lmArm 1.1s ease-in-out infinite alternate}@keyframes lmArm{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
 .lm8 .m-ok{transform-box:fill-box;transform-origin:50% 50%;animation:lmOk 3s ease-in-out infinite}@keyframes lmOk{0%,60%,100%{transform:none}72%{transform:scale(1.18)}84%{transform:scale(.96)}}
 .gp{animation:gp 5.6s linear infinite}@keyframes gp{0%{transform:translate(0,0) rotate(0);opacity:0}12%,80%{opacity:1}50%{transform:translate(-9px,42px) rotate(160deg)}100%{transform:translate(5px,88px) rotate(330deg);opacity:0}}}
