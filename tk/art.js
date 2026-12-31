@@ -9,7 +9,7 @@ function hau(mood,q){
   mood = mood||'hi';
   if(mood!=='soi') return ShinLive.svg(mood,q).replace('class="shn"','class="chr chr-hau m-'+mood+' shn"');
   var g=PSShin.svg('focused',{stg:2,fit:'coach'}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
-  var lens = '<g class="paw"><path d="M97 88l13 15" stroke="#8E5A2B" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="75" r="17" fill="#DFF1FF" fill-opacity=".55" stroke="#23306B" stroke-width="5"/><path d="M76 71q3-7 10-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+  var lens = '<g class="paw"><path d="M97 88l13 15" stroke="#8E5A2B" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="75" r="17" fill="#DFF1FF" fill-opacity=".55" stroke="#1D3F66" stroke-width="5"/><path d="M76 71q3-7 10-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
   return '<svg class="chr chr-hau m-soi" viewBox="0 0 120 124" aria-hidden="true">'+g+lens+'</svg>';
 }
 /* ---- Chú Tanaka: hi · serious · praise · worry (không râu) ---- */
@@ -27,10 +27,10 @@ function tanaka(mood){
   var thumb = mood==='praise' ? '<g class="thumb"><rect x="89" y="96" width="16" height="15" rx="6" fill="#F7D5B5" stroke="#E2B48F" stroke-width="1.4"/><rect x="88" y="80" width="5" height="19" rx="2.5" fill="#F7D5B5" stroke="#E2B48F" stroke-width="1.2" transform="rotate(-14 90.5 98)"/><rect x="97" y="80" width="5" height="19" rx="2.5" fill="#F7D5B5" stroke="#E2B48F" stroke-width="1.2" transform="rotate(12 99.5 98)"/><path d="M90 103h12" stroke="#E2B48F" stroke-width="1.2"/></g>' : '';
   return '<svg class="chr chr-tan m-'+mood+'" viewBox="0 0 120 120" aria-hidden="true">'+
     '<path d="M24 120c2-18 18-26 36-26s34 8 36 26z" fill="#9DB8E8"/>'+
-    '<path d="M60 94l-9 7 9 19 9-19z" fill="#23306B"/><path d="M42 98l18-4 18 4-6 9-12-6-12 6z" fill="#BFD1F1"/>'+
+    '<path d="M60 94l-9 7 9 19 9-19z" fill="#1D3F66"/><path d="M42 98l18-4 18 4-6 9-12-6-12 6z" fill="#BFD1F1"/>'+
     '<circle cx="27" cy="68" r="7" fill="#EDC19C"/><circle cx="93" cy="68" r="7" fill="#EDC19C"/>'+
     '<circle cx="60" cy="66" r="33" fill="#F7D5B5"/>'+
-    '<path d="M24 52Q60 10 96 52z" fill="#23306B"/>'+
+    '<path d="M24 52Q60 10 96 52z" fill="#1D3F66"/>'+
     '<path d="M18 54q42-12 84 0q-42 10-84 0z" fill="#18214D"/>'+
     '<path d="M24 50q36-9 72 0" stroke="#F4B63B" stroke-width="2.2" fill="none"/>'+
     '<path d="M60 26l3.4 6.9 7.6 1.1-5.5 5.4 1.3 7.6L60 43.4 53.2 47l1.3-7.6-5.5-5.4 7.6-1.1z" fill="#F4B63B"/>'+
@@ -82,7 +82,7 @@ function av(id,mood){ return CHAR[id].draw(mood); }
 
 function cloudSVG(fill){
   fill = fill||'#fff';
-  return '<svg viewBox="0 0 220 70" aria-hidden="true"><path d="M18 58c-10 0-14-12-6-18 2-12 16-16 24-8 6-14 28-18 38-4 10-14 34-12 40 4 8-8 24-6 28 6 12-4 26 4 24 16 10 2 12 16 0 18H18z" fill="'+fill+'" stroke="#DCE3FF" stroke-width="2"/>'+
+  return '<svg viewBox="0 0 220 70" aria-hidden="true"><path d="M18 58c-10 0-14-12-6-18 2-12 16-16 24-8 6-14 28-18 38-4 10-14 34-12 40 4 8-8 24-6 28 6 12-4 26 4 24 16 10 2 12 16 0 18H18z" fill="'+fill+'" stroke="#CDE0F0" stroke-width="2"/>'+
     '<path d="M60 44q8-10 16 0q-6 6-12 2M128 42q8-9 16 0q-6 5-11 2" stroke="#C9D3FB" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
 }
 /* hoa văn mây cuộn (tường vân) cho sổ hành trình */
@@ -142,24 +142,24 @@ function sealSVG(k, sz){
 /* =========================================================
    PHẦN 1b · HÌNH MINH HỌA (vẽ gốc bằng SVG)
    ========================================================= */
-function wheel(cx,cy,r){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#23306B" stroke-width="4"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r-7)+'" fill="none" stroke="#C9D3FB" stroke-width="1.5"/><circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#23306B"/>'; }
-function bikeFrame(c,w){ c=c||'#2F4BD8'; w=w||4; return '<g stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M38 78L80 80L66 42L38 78M66 42L112 44L80 80M112 44L132 78"/><path d="M112 44L110 30L124 28"/></g><ellipse cx="64" cy="37" rx="11" ry="4" fill="#23306B"/><circle cx="80" cy="80" r="6" fill="none" stroke="#23306B" stroke-width="3"/><path d="M80 80l8 8M76 88h10" stroke="#23306B" stroke-width="3" stroke-linecap="round"/>'; }
+function wheel(cx,cy,r){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#1D3F66" stroke-width="4"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r-7)+'" fill="none" stroke="#C9D3FB" stroke-width="1.5"/><circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#1D3F66"/>'; }
+function bikeFrame(c,w){ c=c||'#1F67AE'; w=w||4; return '<g stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M38 78L80 80L66 42L38 78M66 42L112 44L80 80M112 44L132 78"/><path d="M112 44L110 30L124 28"/></g><ellipse cx="64" cy="37" rx="11" ry="4" fill="#1D3F66"/><circle cx="80" cy="80" r="6" fill="none" stroke="#1D3F66" stroke-width="3"/><path d="M80 80l8 8M76 88h10" stroke="#1D3F66" stroke-width="3" stroke-linecap="round"/>'; }
 function vehSVG(k){
   var h='<svg viewBox="0 0 170 110" aria-hidden="true">';
   if(k==='bike') h+=wheel(38,78,22)+wheel(132,78,22)+bikeFrame();
   else if(k==='assist') h+=wheel(38,78,22)+wheel(132,78,22)+bikeFrame()+
     '<rect x="86" y="50" width="14" height="30" rx="4" fill="#F4B63B" stroke="#C98A12" stroke-width="2" transform="rotate(-48 93 65)"/><path d="M95 58l-4 7h5l-4 7" stroke="#5A3B00" stroke-width="2" fill="none" stroke-linejoin="round"/>'+
-    '<circle cx="80" cy="80" r="8" fill="#23306B"/>';
-  else if(k==='moped') h+=wheel(38,78,22)+wheel(132,78,22)+bikeFrame('#23306B',5)+
-    '<rect x="26" y="60" width="26" height="18" rx="4" fill="#4A5275"/><path d="M30 66h18M30 71h18" stroke="#8C93B0" stroke-width="1.5"/>'+
+    '<circle cx="80" cy="80" r="8" fill="#1D3F66"/>';
+  else if(k==='moped') h+=wheel(38,78,22)+wheel(132,78,22)+bikeFrame('#1D3F66',5)+
+    '<rect x="26" y="60" width="26" height="18" rx="4" fill="#45566C"/><path d="M30 66h18M30 71h18" stroke="#8C93B0" stroke-width="1.5"/>'+
     '<rect x="118" y="25" width="10" height="7" rx="2" fill="#E8604F"/>'+
-    '<rect x="8" y="40" width="22" height="15" rx="2" fill="#fff" stroke="#18203F" stroke-width="2"/><path d="M12 46h14M12 50h10" stroke="#18203F" stroke-width="1.5"/>'+
+    '<rect x="8" y="40" width="22" height="15" rx="2" fill="#fff" stroke="#1A2B42" stroke-width="2"/><path d="M12 46h14M12 50h10" stroke="#1A2B42" stroke-width="1.5"/>'+
     '<circle cx="122" cy="46" r="4" fill="#FFE08A" stroke="#C98A12" stroke-width="1.5"/>';
   else if(k==='scooter') h+=wheel(42,84,17)+wheel(130,84,17)+
-    '<path d="M28 80Q26 56 52 54L74 54Q78 70 94 70L116 70L112 40L120 40L126 72Q132 80 130 84" fill="#2F4BD8" stroke="#1D2F9E" stroke-width="2.5" stroke-linejoin="round"/>'+
-    '<path d="M44 54Q46 44 66 46L72 54z" fill="#23306B"/><path d="M112 40l-2-12 14-2" stroke="#23306B" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<path d="M28 80Q26 56 52 54L74 54Q78 70 94 70L116 70L112 40L120 40L126 72Q132 80 130 84" fill="#1F67AE" stroke="#174A80" stroke-width="2.5" stroke-linejoin="round"/>'+
+    '<path d="M44 54Q46 44 66 46L72 54z" fill="#1D3F66"/><path d="M112 40l-2-12 14-2" stroke="#1D3F66" stroke-width="4" fill="none" stroke-linecap="round"/>'+
     '<rect x="122" y="24" width="9" height="6" rx="2" fill="#E8604F"/>'+
-    '<rect x="10" y="58" width="22" height="15" rx="2" fill="#fff" stroke="#18203F" stroke-width="2"/><path d="M14 64h14M14 68h10" stroke="#18203F" stroke-width="1.5"/>'+
+    '<rect x="10" y="58" width="22" height="15" rx="2" fill="#fff" stroke="#1A2B42" stroke-width="2"/><path d="M14 64h14M14 68h10" stroke="#1A2B42" stroke-width="1.5"/>'+
     '<circle cx="118" cy="48" r="4" fill="#FFE08A" stroke="#C98A12" stroke-width="1.5"/>';
   return h+'</svg>';
 }
@@ -173,8 +173,8 @@ function signSVG(k){
   else if(k==='hodo') h+='<circle cx="50" cy="50" r="44" fill="#1F5FB8" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="46" fill="none" stroke="#1F5FB8" stroke-width="1.5"/>'+
     '<g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="62" r="8"/><circle cx="58" cy="62" r="8"/><path d="M34 62l8-12h12l4 12M42 50l-2-5"/></g>'+
     '<circle cx="72" cy="30" r="4.5" fill="#fff"/><path d="M72 36v14M72 50l-5 12M72 50l5 12M65 42h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
-  else if(k==='kinshi') h+='<rect x="8" y="22" width="84" height="56" rx="5" fill="#fff" stroke="#D7322A" stroke-width="5"/><text x="50" y="56" text-anchor="middle" font-size="18" font-weight="800" fill="#D7322A" font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif">立入禁止</text><text x="50" y="70" text-anchor="middle" font-size="7" font-weight="700" fill="#18203F" font-family="sans-serif">KEEP OUT</text>';
-  else if(k==='churin') h+='<circle cx="50" cy="44" r="34" fill="#fff" stroke="#D7322A" stroke-width="6"/><g stroke="#18203F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="50" r="8"/><circle cx="64" cy="50" r="8"/><path d="M36 50l9-13h11l8 13M45 37l-2-5"/></g><path d="M26 20l48 48" stroke="#D7322A" stroke-width="6" stroke-linecap="round"/><rect x="20" y="82" width="60" height="15" rx="3" fill="#fff" stroke="#18203F" stroke-width="1.5"/><text x="50" y="93.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#D7322A" font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif">駐輪禁止</text>';
+  else if(k==='kinshi') h+='<rect x="8" y="22" width="84" height="56" rx="5" fill="#fff" stroke="#D7322A" stroke-width="5"/><text x="50" y="56" text-anchor="middle" font-size="18" font-weight="800" fill="#D7322A" font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif">立入禁止</text><text x="50" y="70" text-anchor="middle" font-size="7" font-weight="700" fill="#1A2B42" font-family="sans-serif">KEEP OUT</text>';
+  else if(k==='churin') h+='<circle cx="50" cy="44" r="34" fill="#fff" stroke="#D7322A" stroke-width="6"/><g stroke="#1A2B42" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="50" r="8"/><circle cx="64" cy="50" r="8"/><path d="M36 50l9-13h11l8 13M45 37l-2-5"/></g><path d="M26 20l48 48" stroke="#D7322A" stroke-width="6" stroke-linecap="round"/><rect x="20" y="82" width="60" height="15" rx="3" fill="#fff" stroke="#1A2B42" stroke-width="1.5"/><text x="50" y="93.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#D7322A" font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif">駐輪禁止</text>';
   return h+'</svg>';
 }
 function roomSVG(){
@@ -182,22 +182,22 @@ function roomSVG(){
     '<rect width="360" height="230" fill="#F7F3EA"/><rect y="150" width="360" height="80" fill="#E7D7BC"/>'+
     '<g stroke="#D6C29F" stroke-width="1.5"><path d="M0 170h360M0 190h360M0 210h360"/></g>'+
     '<rect x="0" y="120" width="72" height="110" fill="#CDBD9F"/><rect x="6" y="40" width="54" height="80" rx="3" fill="#B98A5A"/><circle cx="52" cy="82" r="3" fill="#F4B63B"/>'+
-    '<path d="M10 170q8-6 18 0v6H10zM32 172q8-6 18 0v6H32z" fill="#2F4BD8"/>'+
+    '<path d="M10 170q8-6 18 0v6H10zM32 172q8-6 18 0v6H32z" fill="#1F67AE"/>'+
     '<rect x="92" y="96" width="96" height="54" rx="4" fill="#fff" stroke="#C9C1B0" stroke-width="2"/><rect x="92" y="90" width="96" height="10" rx="3" fill="#DCD3C2"/>'+
-    '<circle cx="118" cy="95" r="9" fill="#4A5275"/><circle cx="148" cy="95" r="9" fill="#4A5275"/><path d="M112 95h12M142 95h12" stroke="#FF8A1F" stroke-width="2"/>'+
-    '<path d="M164 86q0-12 12-12t12 12z" fill="#E8604F"/><rect x="172" y="68" width="8" height="8" rx="2" fill="#4A5275"/>'+
+    '<circle cx="118" cy="95" r="9" fill="#45566C"/><circle cx="148" cy="95" r="9" fill="#45566C"/><path d="M112 95h12M142 95h12" stroke="#FF8A1F" stroke-width="2"/>'+
+    '<path d="M164 86q0-12 12-12t12 12z" fill="#E8604F"/><rect x="172" y="68" width="8" height="8" rx="2" fill="#45566C"/>'+
     '<rect x="200" y="14" width="74" height="20" rx="5" fill="#fff" stroke="#C9C1B0" stroke-width="2"/><path d="M206 28h62" stroke="#C9C1B0" stroke-width="2"/>'+
     '<g stroke="#8FC3F0" stroke-width="2" stroke-linecap="round"><path d="M214 40v8M234 40v10M254 40v8"/></g>'+
     '<rect x="206" y="58" width="72" height="56" rx="3" fill="#D8ECFB" stroke="#B98A5A" stroke-width="4"/><path d="M242 58v56" stroke="#B98A5A" stroke-width="3"/>'+
     '<rect x="294" y="30" width="62" height="130" rx="3" fill="#E4F2FC" stroke="#B98A5A" stroke-width="4"/><path d="M300 54h50" stroke="#9AA6B8" stroke-width="2"/>'+
     '<path d="M310 54v10l-8 14h20l-8-14M334 54v10" stroke="#E8604F" stroke-width="2" fill="none"/><rect x="326" y="64" width="16" height="18" rx="2" fill="#F4B63B"/>'+
-    '<g><rect x="232" y="168" width="22" height="30" rx="3" fill="#2F4BD8"/><rect x="258" y="168" width="22" height="30" rx="3" fill="#14A874"/><rect x="284" y="168" width="22" height="30" rx="3" fill="#F07A3E"/><path d="M232 172h22M258 172h22M284 172h22" stroke="rgba(255,255,255,.6)" stroke-width="2"/></g>'+
+    '<g><rect x="232" y="168" width="22" height="30" rx="3" fill="#1F67AE"/><rect x="258" y="168" width="22" height="30" rx="3" fill="#14A874"/><rect x="284" y="168" width="22" height="30" rx="3" fill="#F07A3E"/><path d="M232 172h22M258 172h22M284 172h22" stroke="rgba(255,255,255,.6)" stroke-width="2"/></g>'+
     '</svg>';
 }
 function spiralSVG(labels){
   var cx=150, cy=150, pts=[], path='';
   for(var t=0;t<=1.0001;t+=0.01){ var a=t*Math.PI*3.4 - Math.PI/2, r=128-t*104; var x=cx+r*Math.cos(a), y=cy+r*Math.sin(a); path+=(t===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1); }
-  var n=labels.length, h='<svg viewBox="0 0 300 300" class="spiral" aria-hidden="true"><path d="'+path+'" fill="none" stroke="#E3E7F5" stroke-width="14" stroke-linecap="round"/><path d="'+path+'" fill="none" stroke="url(#sg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>'+
+  var n=labels.length, h='<svg viewBox="0 0 300 300" class="spiral" aria-hidden="true"><path d="'+path+'" fill="none" stroke="#DFE7E8" stroke-width="14" stroke-linecap="round"/><path d="'+path+'" fill="none" stroke="url(#sg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>'+
     '<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4B63B"/><stop offset="1" stop-color="#C8373D"/></linearGradient></defs>';
   for(var i=0;i<n;i++){ var t=(i+0.5)/n, a=t*Math.PI*3.4 - Math.PI/2, r=128-t*104, x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
     var col=['#F4B63B','#F09A3A','#EA7A3E','#E25C42','#D24444','#B8323C'][i%6];
@@ -217,17 +217,17 @@ function okReceipt(){
    ========================================================= */
 function illus(k){
   var s='<svg viewBox="0 0 64 64" aria-hidden="true">';
-  if(k==='remit') s+='<rect x="8" y="22" width="30" height="32" rx="3" fill="#DCE3FF"/><path d="M6 24l17-12 17 12z" fill="#2F4BD8"/><rect x="18" y="38" width="10" height="16" fill="#2F4BD8"/><circle cx="46" cy="24" r="12" fill="#F4B63B"/><text x="46" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#5A3B00" font-family="sans-serif">¥</text><path d="M40 44h16l-5-5M56 44l-5 5" stroke="#14A874" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  if(k==='remit') s+='<rect x="8" y="22" width="30" height="32" rx="3" fill="#CDE0F0"/><path d="M6 24l17-12 17 12z" fill="#1F67AE"/><rect x="18" y="38" width="10" height="16" fill="#1F67AE"/><circle cx="46" cy="24" r="12" fill="#F4B63B"/><text x="46" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#5A3B00" font-family="sans-serif">¥</text><path d="M40 44h16l-5-5M56 44l-5 5" stroke="#14A874" stroke-width="3" fill="none" stroke-linecap="round"/>';
   if(k==='cash') s+='<rect x="10" y="16" width="40" height="22" rx="3" fill="#BFE6D3" stroke="#14A874" stroke-width="2"/><circle cx="30" cy="27" r="6" fill="none" stroke="#14A874" stroke-width="2"/><path d="M6 44q10-8 22-2h14q4 0 4 4t-4 4H26" stroke="#B9773E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 44v12h20" stroke="#B9773E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 12l6-6M54 18l7-2" stroke="#E8604F" stroke-width="2.4" stroke-linecap="round"/>';
-  if(k==='tiktok') s+='<rect x="18" y="6" width="28" height="52" rx="6" fill="#18203F"/><rect x="21" y="12" width="22" height="38" rx="2" fill="#2C2730"/><path d="M34 20v14a5 5 0 1 1-4-5" stroke="#35D0E0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 20q2 6 7 6" stroke="#FF4FA3" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="50" cy="14" r="8" fill="#F4B63B"/><text x="50" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#5A3B00" font-family="sans-serif">¥</text>';
-  if(k==='iphone') s+='<rect x="12" y="8" width="26" height="48" rx="6" fill="#4A5275"/><rect x="15" y="14" width="20" height="34" rx="2" fill="#C9D3FB"/><path d="M36 30l14-8 10 10-14 14z" fill="#E8604F"/><circle cx="51" cy="28" r="2" fill="#fff"/><text x="47" y="41" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif" transform="rotate(-30 47 38)">-50%</text>';
-  if(k==='bank') s+='<path d="M6 24L32 8l26 16z" fill="#2F4BD8"/><rect x="10" y="24" width="44" height="4" fill="#1D2F9E"/><g fill="#DCE3FF"><rect x="13" y="30" width="6" height="18"/><rect x="25" y="30" width="6" height="18"/><rect x="37" y="30" width="6" height="18"/><rect x="47" y="30" width="5" height="18"/></g><rect x="8" y="48" width="48" height="6" fill="#1D2F9E"/><circle cx="50" cy="14" r="9" fill="#14A874"/><path d="M45.5 14l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-  if(k==='quake') s+='<path d="M10 30L30 14l20 16v24H10z" fill="#F4E3C3" stroke="#8E5A2B" stroke-width="2"/><path d="M28 30l4 6-5 5 4 6" stroke="#E8604F" stroke-width="2.4" fill="none"/><path d="M4 58q6-5 12 0t12 0 12 0 12 0 12 0" stroke="#2F4BD8" stroke-width="2.4" fill="none"/><circle cx="52" cy="12" r="8" fill="#FFE08A" stroke="#C98A12"/><text x="52" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#7A5300" font-family="sans-serif">?</text>';
+  if(k==='tiktok') s+='<rect x="18" y="6" width="28" height="52" rx="6" fill="#1A2B42"/><rect x="21" y="12" width="22" height="38" rx="2" fill="#2C2730"/><path d="M34 20v14a5 5 0 1 1-4-5" stroke="#35D0E0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 20q2 6 7 6" stroke="#FF4FA3" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="50" cy="14" r="8" fill="#F4B63B"/><text x="50" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#5A3B00" font-family="sans-serif">¥</text>';
+  if(k==='iphone') s+='<rect x="12" y="8" width="26" height="48" rx="6" fill="#45566C"/><rect x="15" y="14" width="20" height="34" rx="2" fill="#C9D3FB"/><path d="M36 30l14-8 10 10-14 14z" fill="#E8604F"/><circle cx="51" cy="28" r="2" fill="#fff"/><text x="47" y="41" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="sans-serif" transform="rotate(-30 47 38)">-50%</text>';
+  if(k==='bank') s+='<path d="M6 24L32 8l26 16z" fill="#1F67AE"/><rect x="10" y="24" width="44" height="4" fill="#174A80"/><g fill="#CDE0F0"><rect x="13" y="30" width="6" height="18"/><rect x="25" y="30" width="6" height="18"/><rect x="37" y="30" width="6" height="18"/><rect x="47" y="30" width="5" height="18"/></g><rect x="8" y="48" width="48" height="6" fill="#174A80"/><circle cx="50" cy="14" r="9" fill="#14A874"/><path d="M45.5 14l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  if(k==='quake') s+='<path d="M10 30L30 14l20 16v24H10z" fill="#F4E3C3" stroke="#8E5A2B" stroke-width="2"/><path d="M28 30l4 6-5 5 4 6" stroke="#E8604F" stroke-width="2.4" fill="none"/><path d="M4 58q6-5 12 0t12 0 12 0 12 0 12 0" stroke="#1F67AE" stroke-width="2.4" fill="none"/><circle cx="52" cy="12" r="8" fill="#FFE08A" stroke="#C98A12"/><text x="52" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#7A5300" font-family="sans-serif">?</text>';
   if(k==='idcard') s+='<rect x="6" y="14" width="52" height="36" rx="4" fill="#EAF4FF" stroke="#9FB2E6" stroke-width="2"/><rect x="11" y="20" width="14" height="18" rx="2" fill="#C9D3FB"/><circle cx="18" cy="26" r="3.5" fill="#8C93B0"/><path d="M12 37q6-6 12 0" fill="#8C93B0"/><path d="M30 22h22M30 28h18M30 34h20M12 44h40" stroke="#9FB2E6" stroke-width="2"/>';
-  if(k==='credit') s+='<rect x="6" y="16" width="52" height="32" rx="4" fill="#2F4BD8"/><rect x="6" y="22" width="52" height="6" fill="#1D2F9E"/><rect x="12" y="34" width="12" height="8" rx="1.5" fill="#F4B63B"/><path d="M30 38h22" stroke="#DCE3FF" stroke-width="2"/>';
+  if(k==='credit') s+='<rect x="6" y="16" width="52" height="32" rx="4" fill="#1F67AE"/><rect x="6" y="22" width="52" height="6" fill="#174A80"/><rect x="12" y="34" width="12" height="8" rx="1.5" fill="#F4B63B"/><path d="M30 38h22" stroke="#CDE0F0" stroke-width="2"/>';
   if(k==='broom') s+='<path d="M40 6L24 34" stroke="#8E5A2B" stroke-width="4" stroke-linecap="round"/><path d="M18 30l14 8-8 18q-10-2-16-10z" fill="#F4B63B" stroke="#C98A12" stroke-width="1.5"/><path d="M14 44l6 4M18 40l8 6" stroke="#C98A12" stroke-width="1.4"/><g fill="#8FC3F0"><circle cx="46" cy="44" r="3"/><circle cx="52" cy="36" r="2"/></g>';
   if(k==='coin') s+='<circle cx="26" cy="38" r="16" fill="#F4B63B" stroke="#C98A12" stroke-width="2"/><text x="26" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#7A5300" font-family="sans-serif">¥</text><circle cx="44" cy="22" r="12" fill="#FFE08A" stroke="#C98A12" stroke-width="2"/><path d="M38 22h12M44 16v12" stroke="#7A5300" stroke-width="2"/>';
-  if(k==='clock') s='<svg viewBox="0 0 160 110" aria-hidden="true"><rect x="40" y="8" width="62" height="94" rx="8" fill="#DCE3FF" stroke="#4A5275" stroke-width="2.5"/><circle cx="71" cy="36" r="20" fill="#fff" stroke="#4A5275" stroke-width="2.5"/><path d="M71 36V22M71 36l11 6" stroke="#18203F" stroke-width="3" stroke-linecap="round"/><rect x="54" y="66" width="34" height="8" rx="2" fill="#18203F"/><rect x="62" y="48" width="18" height="24" rx="2" fill="#FFF7E3" stroke="#C98A12" transform="rotate(-8 71 60)"/><path d="M66 54h10M66 58h8" stroke="#C98A12" stroke-width="1.5" transform="rotate(-8 71 60)"/>'+
+  if(k==='clock') s='<svg viewBox="0 0 160 110" aria-hidden="true"><rect x="40" y="8" width="62" height="94" rx="8" fill="#CDE0F0" stroke="#45566C" stroke-width="2.5"/><circle cx="71" cy="36" r="20" fill="#fff" stroke="#45566C" stroke-width="2.5"/><path d="M71 36V22M71 36l11 6" stroke="#1A2B42" stroke-width="3" stroke-linecap="round"/><rect x="54" y="66" width="34" height="8" rx="2" fill="#1A2B42"/><rect x="62" y="48" width="18" height="24" rx="2" fill="#FFF7E3" stroke="#C98A12" transform="rotate(-8 71 60)"/><path d="M66 54h10M66 58h8" stroke="#C98A12" stroke-width="1.5" transform="rotate(-8 71 60)"/>'+
     '<rect x="112" y="20" width="36" height="74" rx="4" fill="#F7F3EA" stroke="#9AA6B8" stroke-width="2"/><g fill="#fff" stroke="#C9C1B0"><rect x="116" y="26" width="12" height="16"/><rect x="132" y="26" width="12" height="16"/><rect x="116" y="46" width="12" height="16"/><rect x="132" y="46" width="12" height="16"/><rect x="116" y="66" width="12" height="16"/></g>'+
     '<g transform="translate(16 40)"><circle r="14" fill="#FFE08A" stroke="#C98A12" stroke-width="2"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#7A5300" font-family="sans-serif">5′</text></g>';
   return s+'</svg>';
@@ -239,16 +239,16 @@ function suitcaseSVG(items){
   return h+'</svg>';
 }
 function streetSVG(){
-  var st=function(x,y){ return '<g transform="translate('+x+' '+y+')"><rect x="-30" y="22" width="76" height="6" fill="#9AA6B8"/><path d="M-30 30h76" stroke="#6B6B78" stroke-width="2" stroke-dasharray="4 3"/><rect x="-26" y="4" width="28" height="18" fill="#FFF7E3" stroke="#B98A5A"/><path d="M-30 5l16-10 16 10z" fill="#8E3A2B"/><rect x="-21" y="9" width="18" height="7" rx="1" fill="#2F4BD8"/><text x="-12" y="15" text-anchor="middle" font-size="6" font-weight="800" fill="#fff" font-family="sans-serif">駅</text>'+
+  var st=function(x,y){ return '<g transform="translate('+x+' '+y+')"><rect x="-30" y="22" width="76" height="6" fill="#9AA6B8"/><path d="M-30 30h76" stroke="#6B6B78" stroke-width="2" stroke-dasharray="4 3"/><rect x="-26" y="4" width="28" height="18" fill="#FFF7E3" stroke="#B98A5A"/><path d="M-30 5l16-10 16 10z" fill="#8E3A2B"/><rect x="-21" y="9" width="18" height="7" rx="1" fill="#1F67AE"/><text x="-12" y="15" text-anchor="middle" font-size="6" font-weight="800" fill="#fff" font-family="sans-serif">駅</text>'+
       '<rect x="6" y="8" width="38" height="14" rx="5" fill="#14A874"/><rect x="6" y="15" width="38" height="3" fill="#fff"/><g fill="#DCF5EB"><rect x="10" y="10" width="7" height="4" rx="1"/><rect x="20" y="10" width="7" height="4" rx="1"/><rect x="30" y="10" width="7" height="4" rx="1"/></g></g>'; };
   var sp=function(x,y){ return '<g transform="translate('+x+' '+y+')"><rect x="-26" y="10" width="52" height="24" fill="#fff" stroke="#C9C1B0"/><rect x="-28" y="-2" width="56" height="10" rx="2" fill="#F07A3E"/><text x="0" y="6" text-anchor="middle" font-size="7" font-weight="800" fill="#fff" font-family="M PLUS Rounded 1c,sans-serif">スーパー</text>'+
       '<g>'+[0,1,2,3,4,5].map(function(i){ return '<rect x="'+(-26+i*8.7)+'" y="8" width="8.7" height="5" fill="'+(i%2?'#fff':'#E8604F')+'"/>'; }).join('')+'</g><rect x="-7" y="20" width="14" height="14" fill="#BFE0F5"/>'+
-      '<g transform="translate(32 26)" stroke="#4A5275" stroke-width="1.6" fill="none"><path d="M-6-6h3l3 8h8l2-6h-12"/><circle cx="1" cy="5" r="1.6"/><circle cx="7" cy="5" r="1.6"/></g></g>'; };
+      '<g transform="translate(32 26)" stroke="#45566C" stroke-width="1.6" fill="none"><path d="M-6-6h3l3 8h8l2-6h-12"/><circle cx="1" cy="5" r="1.6"/><circle cx="7" cy="5" r="1.6"/></g></g>'; };
   var fd=function(x,y){ var h='<g transform="translate('+x+' '+y+')">'; for(var i=0;i<4;i++){ h+='<rect x="-34" y="'+(6+i*8)+'" width="68" height="5" rx="2.5" fill="#B98A5A"/>'; for(var j=0;j<5;j++){ h+='<path d="M'+(-28+j*14)+' '+(6+i*8)+'q-4-6 0-8q4 2 0 8z" fill="#5E9A4A"/>'; } } return h+'<ellipse cx="22" cy="36" rx="7" ry="4" fill="#9B4F8E" transform="rotate(-20 22 36)"/></g>'; };
   var pk=function(x,y){ return '<g transform="translate('+x+' '+y+')"><path d="M-22 34v-14" stroke="#7A5A48" stroke-width="3"/><circle cx="-22" cy="12" r="12" fill="#8CC06F"/><circle cx="-14" cy="18" r="8" fill="#9ACB7E"/>'+
       '<path d="M2 34L10 8L18 34M28 34L20 8" stroke="#8E5A2B" stroke-width="2.4" fill="none"/><path d="M10 8h10" stroke="#8E5A2B" stroke-width="2.4"/><path d="M13 9v14M17 9v14" stroke="#9AA6B8" stroke-width="1"/><rect x="11" y="23" width="8" height="2.5" fill="#E8604F"/>'+
       '<rect x="-6" y="28" width="14" height="3" fill="#B98A5A"/><path d="M-5 31v4M7 31v4" stroke="#8E5A2B" stroke-width="1.5"/></g>'; };
-  var bc=function(x,y){ return '<g transform="translate('+x+' '+y+')"><ellipse cx="0" cy="24" rx="40" ry="12" fill="#F2E2B8"/><path d="M-20 22q4-8 8 0zM-22 22h12" fill="#F4B6A8" stroke="#E08A78" stroke-width="1"/><path d="M6 26q4-7 8 0z" fill="#FFE0B8" stroke="#E0A878" stroke-width="1"/><path d="M18 14h10l-2 12h-6z" fill="#E8604F"/><path d="M19 14q4-6 8 0" stroke="#4A5275" stroke-width="1.2" fill="none"/></g>'; };
+  var bc=function(x,y){ return '<g transform="translate('+x+' '+y+')"><ellipse cx="0" cy="24" rx="40" ry="12" fill="#F2E2B8"/><path d="M-20 22q4-8 8 0zM-22 22h12" fill="#F4B6A8" stroke="#E08A78" stroke-width="1"/><path d="M6 26q4-7 8 0z" fill="#FFE0B8" stroke="#E0A878" stroke-width="1"/><path d="M18 14h10l-2 12h-6z" fill="#E8604F"/><path d="M19 14q4-6 8 0" stroke="#45566C" stroke-width="1.2" fill="none"/></g>'; };
   var bw=function(x,y){ var h='<g transform="translate('+x+' '+y+')"><path d="M-40 30L30 12" stroke="#9AA6B8" stroke-width="8" stroke-linecap="round"/>'; [-30,-16,-2,12].forEach(function(t,i){ h+='<g transform="translate('+t+' '+(27-i*4)+')" fill="#C9CED8" stroke="#8C93B0" stroke-width="1"><path d="M0 0l-6 5M0 0l6 5M0 0v-7"/><circle r="2.4"/></g>'; });
       return h+'<rect x="30" y="-14" width="10" height="28" fill="#fff" stroke="#8C93B0"/><rect x="30" y="-6" width="10" height="5" fill="#E8604F"/><rect x="30" y="4" width="10" height="5" fill="#E8604F"/><path d="M28-14h14l-7-8z" fill="#E8604F"/><circle cx="35" cy="-17" r="2" fill="#FFE08A"/></g>'; };
   return '<svg viewBox="0 0 360 230" class="smap__bg" preserveAspectRatio="none" aria-hidden="true">'+

@@ -11,7 +11,7 @@ var COURSE = 'HP05 · Kiến thức quy định';
 /* Câu hỏi qua cổng và mật khẩu: nằm ở config.js của Proskills (module 'tk'). */
 var BUILT = {start:1, 1:1, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1};   /* TK04: đủ 7 trạm và Sẵn sàng */
 
-var START = {n:0, gain:'Chào [Tên], mình là Shin! Xong phần này, bạn sẽ có một mục tiêu của riêng mình và biết năm tầng quy định nào đang bảo vệ bạn ở Nhật.', k:'出発', kana:'しゅっぱつ', ro:'Shuppatsu · Lên đường', vn:'Lên đường', d:'Gặp Shin, chú Tanaka và năm tầng quy định', ic:'start', col:'#2F4BD8',
+var START = {n:0, gain:'Chào [Tên], mình là Shin! Xong phần này, bạn sẽ có một mục tiêu của riêng mình và biết năm tầng quy định nào đang bảo vệ bạn ở Nhật.', k:'出発', kana:'しゅっぱつ', ro:'Shuppatsu · Lên đường', vn:'Lên đường', d:'Gặp Shin, chú Tanaka và năm tầng quy định', ic:'start', col:'#1F67AE',
   intro:'[Tên] làm quen với Shin và chú Tanaka trước nhé. Sau đó, bạn viết mục tiêu của mình và xem những quy định nào sẽ bảo vệ bạn tại Nhật.',
   acts:['s1','s2']};
 var AIS = [
@@ -124,8 +124,8 @@ var SOTAY24 = 'Sổ tay hướng dẫn cư trú và lao động 2024 (Cơ quan Q
 var NOIQUY = 'Quy định của Công ty, Hiệp hội (tùy nơi)';
 
 var CAST = [
-  {id:'hau', role:'Bạn đồng hành', bg:'#ECF0FF', fg:'#1D2F9E', d:'Chú gà nhỏ đi cùng bạn suốt khóa. Shin sẽ nhắc bạn xem kỹ dấu hiệu trước mỗi lần chọn.'},
-  {id:'tan', role:'Cảnh sát ở Kōban (đồn cảnh sát nhỏ gần nhà dân)', bg:'#E7ECF8', fg:'#23306B', d:'Giải thích luật pháp của Nhật và cho bạn biết điều gì xảy ra sau mỗi lựa chọn. Chú ấy nghiêm, nhưng rất tử tế.'},
+  {id:'hau', role:'Bạn đồng hành', bg:'#E7F1F9', fg:'#174A80', d:'Chú gà nhỏ đi cùng bạn suốt khóa. Shin sẽ nhắc bạn xem kỹ dấu hiệu trước mỗi lần chọn.'},
+  {id:'tan', role:'Cảnh sát ở Kōban (đồn cảnh sát nhỏ gần nhà dân)', bg:'#E8F1F8', fg:'#1D3F66', d:'Giải thích luật pháp của Nhật và cho bạn biết điều gì xảy ra sau mỗi lựa chọn. Chú ấy nghiêm, nhưng rất tử tế.'},
   {id:'ho', role:'Bẫy từ người khác', bg:'#FFF0E6', fg:'#A84A16', d:'Quà, tiền hay việc nhẹ tự nhiên đến tay, thường từ người tỏ ra thân quen, tốt bụng. Họ không bảo bạn làm điều xấu ngay, chỉ nhờ bạn "giúp một chút".'},
   {id:'ngu', role:'Bẫy tiền bạc', bg:'#FBEAEC', fg:'#8E2433', d:'Bắt đầu từ cờ bạc, cá độ, vay nóng. Lúc đầu có thể thắng, sau đó nợ chồng lên nợ và rất khó dừng.'},
   {id:'yeu', role:'Bẫy từ chính mình', bg:'#EAF6E2', fg:'#3F7A22', d:'Một việc nhỏ "chỉ lần này thôi" làm đổ việc lớn hơn, rồi lớn hơn nữa. Nó hay đi cùng những câu tự nhủ như "ai cũng làm mà", "chắc không sao đâu".'}

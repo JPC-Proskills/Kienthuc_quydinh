@@ -139,7 +139,7 @@ function fallbackCopy(t){ var a=document.createElement('textarea'); a.value=t; a
 function vdPNG(){
   var seals=AIS.map(function(a){ return [a, !!S.seals[a.n]]; });
   drawPNG(900,620,function(g,W,H){
-    var gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#3653E6'); gr.addColorStop(1,'#1F309A'); g.fillStyle=gr; g.fillRect(0,0,W,430);
+    var gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#3B85C6'); gr.addColorStop(1,'#235784'); g.fillStyle=gr; g.fillRect(0,0,W,430);
     g.fillStyle='#F4B63B'; g.font='700 30px "Be Vietnam Pro",sans-serif'; g.fillText('Sổ hành trình',50,72);
     g.fillStyle='rgba(255,255,255,.75)'; g.font='500 20px "M PLUS Rounded 1c","Be Vietnam Pro",sans-serif'; g.fillText('旅のしおり · '+COURSE,50,104);
     g.fillStyle='#fff'; g.font='800 46px "Be Vietnam Pro",sans-serif'; g.fillText('Việt Nam',50,180); g.textAlign='right'; g.fillText('Nhật Bản',W-50,180); g.textAlign='left';
@@ -190,7 +190,7 @@ function brag(){
   if(!S.seals[8]){ toast('Đi hết hành trình rồi mới có ảnh khoe vé nhé.'); return; }
   var img=new Image();
   img.onload=function(){ drawPNG(1080,1350,function(g,W,H){
-    var gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#3653E6'); gr.addColorStop(1,'#1F309A'); g.fillStyle=gr; g.fillRect(0,0,W,H);
+    var gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#3B85C6'); gr.addColorStop(1,'#235784'); g.fillStyle=gr; g.fillRect(0,0,W,H);
     g.strokeStyle='rgba(244,182,59,.7)'; g.lineWidth=4; roundRect(g,40,40,W-80,H-80,40); g.stroke();
     g.drawImage(img,W/2-150,110,300,300);
     g.textAlign='center'; g.fillStyle='#F4B63B'; g.font='700 40px "Be Vietnam Pro",sans-serif'; g.fillText('Mình đã sẵn sàng sang Nhật!',W/2,470);
