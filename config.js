@@ -5,7 +5,7 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Hành trang sang Nhật',
-  APP_VER: '1.3.3',          /* sửa khóa thì đổi số này, VERSION trong sw.js và các ?v= trong index.html */
+  APP_VER: '1.3.4',          /* sửa khóa thì đổi số này, VERSION trong sw.js và các ?v= trong index.html */
   KEY: 'hp05.',              /* tiền tố nơi lưu bài trên máy; đổi là mất bài đã lưu */
   DEMO_PASS: '',
   TEACHERS: [],
