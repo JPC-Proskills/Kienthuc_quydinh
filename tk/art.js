@@ -37,18 +37,18 @@ function tanaka(mood){
     brow+eyes+'<circle cx="43" cy="78" r="4.5" fill="#F2A08A" opacity=".45"/><circle cx="77" cy="78" r="4.5" fill="#F2A08A" opacity=".45"/>'+
     mouth+thumb+'</svg>';
 }
-/* ---- Bẫy lừa đảo: điện thoại có tin nhắn và lưỡi câu. sly · sweet · angry (đã nhận ra) ---- */
-function holy(mood){
-  mood=mood||'sly';
-  var on = mood==='angry', scr = on?'#FDE4E1':'#EAF0FF', msg;
-  if(on) msg='<path d="M52 34L70 66H34z" fill="#D7322A" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 45v10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="60.5" r="2.3" fill="#fff"/><rect x="33" y="74" width="38" height="7" rx="3.5" fill="#F2A79F"/><rect x="33" y="85" width="26" height="7" rx="3.5" fill="#F2A79F"/>';
-  else msg='<path d="M32 32h34q5 0 5 5v11q0 5-5 5H44l-8 7v-7h-4z" fill="#fff" stroke="#B9C6EE" stroke-width="1.5"/>'+
-    (mood==='sweet'?'<path d="M50 36l2 4.3 4.7.6-3.5 3.2.9 4.7-4.1-2.3-4.1 2.3.9-4.7-3.5-3.2 4.7-.6z" fill="#F4B63B"/>':'<g class="dots" fill="#8C93B0"><circle cx="42" cy="43" r="2.6"/><circle cx="51" cy="43" r="2.6"/><circle cx="60" cy="43" r="2.6"/></g>')+
-    '<rect x="33" y="66" width="38" height="24" rx="5" fill="#14A874"/><circle cx="52" cy="78" r="7.5" fill="#fff"/><text x="52" y="82.5" text-anchor="middle" font-size="12" font-weight="800" fill="#0B7A53" font-family="sans-serif">¥</text>';
-  return '<svg class="chr chr-ho m-'+mood+'" viewBox="0 0 120 120" aria-hidden="true">'+
-    '<rect x="24" y="10" width="56" height="100" rx="11" fill="#23306B"/><rect x="28.5" y="20" width="47" height="78" rx="4" fill="'+scr+'"/><path d="M46 15h12" stroke="#8C93B0" stroke-width="2.5" stroke-linecap="round"/><circle cx="52" cy="104" r="2.6" fill="#8C93B0"/>'+msg+
-    '<g class="tail"><path d="M98 4v66" stroke="#6B7390" stroke-width="2.5" stroke-dasharray="'+(on?'5 5':'none')+'"/><path d="M98 68v14a13 13 0 0 1-26 0v-6" stroke="'+(on?'#9AA6B8':'#C8373D')+'" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M72 74l-6 8 9-1z" fill="'+(on?'#9AA6B8':'#C8373D')+'"/><circle cx="98" cy="67" r="4" fill="none" stroke="'+(on?'#9AA6B8':'#C8373D')+'" stroke-width="3"/></g></svg>';
-}
+/* ---- Khung chung của hai cái bẫy; off = đã nhận ra ---- */
+function trapWrap(id,m,off,s){ return '<svg class="chr chr-'+id+' m-'+m+'" viewBox="0 0 120 120" aria-hidden="true"><g'+(off?' style="filter:grayscale(1) opacity(.55)"':'')+'>'+s+'</g>'+(off?'<circle cx="95" cy="95" r="17" fill="#14A874" stroke="#fff" stroke-width="3"/><path d="M87 95l6 6 11-12" stroke="#fff" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>'; }
+function trapStar(x,y,k){ return '<path d="M'+x+' '+(y-8*k)+'q'+k+' '+7*k+' '+8*k+' '+8*k+'-'+7*k+' '+k+'-'+8*k+' '+8*k+'-'+k+'-'+7*k+'-'+8*k+'-'+8*k+' '+7*k+'-'+k+' '+8*k+'-'+8*k+'z" fill="#F4B63B"/>'; }
+/* ---- Hộp quà 0 đồng (bẫy lừa đảo): sly · sweet · angry (đã nhận ra) ---- */
+function holy(m){ m=m||'sly'; var off=m==='angry';
+ return trapWrap('ho',m,off,'<circle cx="60" cy="60" r="54" fill="#FFE9D6"/>'+
+ '<path d="M16 83Q15 79 20 78L98 73Q102 73 104 76L113 91Q114 95 110 96L20 103Q15 103 14 99Z" fill="#D9A368" stroke="#8E5A2B" stroke-width="2.600" stroke-linejoin="round"/><path d="M14 98L20 103 110 96 113 91V97Q113 101 109 102L21 110Q15 110 14 105Z" fill="#A87038" stroke="#8E5A2B" stroke-width="2.200" stroke-linejoin="round"/>'+
+ '<path d="M76 85q2-5 5 0t5 0 5 0 5 0" stroke="#6B7390" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+ (off?'<path d="M96 86L42 82M96 95L42 96M42 82q-5 7 0 14" stroke="#6B7390" stroke-width="4.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M78 85Q88 52 104 32M94 88Q102 62 114 44M104 32q7 3 10 12" stroke="#C8373D" stroke-width="4.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')+
+ '<g transform="translate('+(off?'-12 -22) rotate(-14 40 66)':'0 0)')+'"><g class="gift"><path d="M20 58Q43 55 66 58 67 74 65 88 43 91 21 88 19 74 20 58Z" fill="#4F86D0" stroke="#254C86" stroke-width="2.400" stroke-linejoin="round"/><path d="M17 50Q43 46 69 50 70 56 68 60 43 62 18 60 16 56 17 50Z" fill="#6FA0E2" stroke="#254C86" stroke-width="2.400" stroke-linejoin="round"/><path d="M39 48h8V90h-8z" fill="#F9C440"/><path d="M43 48Q30 47 28 40 31 33 38 38 42 42 43 48 45 41 49 37 57 33 58 40 56 47 43 48Z" fill="#F9C440" stroke="#C98A12" stroke-width="2" stroke-linejoin="round"/><path d="M27 72q2-2.500 4 0M54 72q2-2.500 4 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>'+
+ (off?'':'<g transform="rotate(-9 34 26)"><path d="M12 15q22-3 44 0 3 9 0 19-9 1-15 1l-6 7-4-7q-10 0-19-1-3-10 0-19z" fill="#fff" stroke="#C8373D" stroke-width="2.200" stroke-linejoin="round"/><text x="34" y="29.500" text-anchor="middle" font-size="10.800" font-weight="800" fill="#C8373D" font-family="M PLUS Rounded 1c,sans-serif">0 đồng!</text></g>')+
+ (m==='sweet'?trapStar(76,22,1.05)+trapStar(90,12,.6):'')); }
 /* ---- Vòng xoáy nợ: smug · tempt · angry (đã nhận ra) ---- */
 function ngu(mood){
   mood=mood||'smug';
@@ -61,23 +61,22 @@ function ngu(mood){
     '<path d="M60 60c0-7 11-7 11 3 0 13-25 14-25-3 0-22 40-24 40 3 0 33-56 32-56-3 0-41 72-41 74 3" fill="none" stroke="'+c1+'" stroke-width="7.5" stroke-linecap="round"/>'+
     '<path d="M95 57l9 12 8-13z" fill="'+c1+'"/>'+coin(60,60,12)+extra+'</svg>';
 }
-/* ---- Suy nghĩ "Chắc không sao": bong bóng suy nghĩ. sly · whisper · deflated (đã bỏ qua) ---- */
-function yeu(mood){
-  mood=mood||'sly';
-  var off = mood==='deflated';
-  var fill=off?'#EEF1F6':'#FFF6DC', line=off?'#C3CAD8':'#D9A53A', ink=off?'#9AA6B8':'#5A3B00';
-  var txt = '<g font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif" font-weight="800" text-anchor="middle" fill="'+ink+'" font-size="15"><text x="60" y="47">Chắc</text><text x="60" y="65">không sao'+(mood==='whisper'?'…':'')+'</text></g>';
-  return '<svg class="chr chr-yeu m-'+mood+'" viewBox="0 0 120 120" aria-hidden="true"><g class="body">'+
-    '<path d="M30 84Q9 82 10 62Q2 42 21 33Q27 13 48 18Q64 6 80 18Q101 15 104 35Q120 46 110 64Q109 83 88 83Q74 94 60 86Q44 94 30 84z" fill="'+fill+'" stroke="'+line+'" stroke-width="3.5" stroke-linejoin="round"'+(off?' stroke-dasharray="6 6"':'')+'/>'+txt+'</g>'+
-    '<g class="dots"><circle cx="38" cy="98" r="6.5" fill="'+fill+'" stroke="'+line+'" stroke-width="3"/><circle cx="26" cy="111" r="4" fill="'+fill+'" stroke="'+line+'" stroke-width="2.5"/></g>'+
-    (off?'<circle cx="94" cy="92" r="17" fill="#14A874" stroke="#fff" stroke-width="3"/><path d="M86 92l6 6 11-12" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
-}
+/* ---- Domino "Một lần thôi": sly · whisper · deflated (đã bỏ qua) ---- */
+function yeu(m){ m=m||'sly'; var off=m==='deflated';
+ var d=function(x,h,wd,rot,c,e,dots){ return '<g transform="translate('+x+' 96) rotate('+(off?0:rot)+' '+wd+' 0)"><path d="M1 0Q-.500-'+h/2+' 1-'+h+' '+wd/2+'-'+(h+2.500)+' '+(wd-1)+'-'+h+' '+(wd+.500)+'-'+h/2+' '+(wd-1)+' 0 '+wd/2+' 1.500 1 0Z" fill="'+c+'" stroke="'+e+'" stroke-width="2.200" stroke-linejoin="round"/>'+dots+'</g>'; };
+ return trapWrap('yeu',m,off,'<circle cx="60" cy="60" r="54" fill="#EAF6E2"/><path d="M8 97q52-6 104 0 1 5-3 7-50 6-98 0-4-2-3-7z" fill="#A6C26B"/>'+
+ '<g class="d0">'+d(12,25,14,24,'#FFF6DC','#C98A12','<path d="M3.500-16q1.500-2 3 0M8-16q1.500-2 3 0" stroke="#5A3B00" stroke-width="1.700" fill="none" stroke-linecap="round"/><path d="M4-10q3 3 6 0" stroke="#5A3B00" stroke-width="1.700" fill="none" stroke-linecap="round"/>')+'</g>'+
+ d(34,40,16,14,'#FFD98A','#C98A12','<g fill="#8A5A00"><circle cx="8" cy="-29" r="2.400"/><circle cx="8" cy="-12" r="2.400"/></g><path d="M3-20.500h10" stroke="#C98A12" stroke-width="1.500"/>')+
+ d(57,57,18,7,'#F29A5E','#B4551F','<g fill="#fff"><circle cx="9" cy="-46" r="2.700"/><circle cx="9" cy="-36" r="2.700"/><circle cx="9" cy="-18" r="2.700"/><circle cx="9" cy="-9" r="2.700"/></g><path d="M3-27.500h12" stroke="#B4551F" stroke-width="1.700"/>')+
+ d(82,76,23,0,'#D2453A','#8E2A20','<path d="M11.500-62v27" stroke="#fff" stroke-width="6.500" stroke-linecap="round"/><circle cx="11.500" cy="-19" r="4.200" fill="#fff"/>')+
+ (off?'':'<path d="M8 62q3-12 13-15M14 45.500l8 .500-3 7" stroke="#5F8F3A" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')+
+ (m==='whisper'?'<path d="M14 12h30q7 0 7 7v6q0 7-7 7H30l-8 8 1-8h-9q-7 0-7-7v-6q0-7 7-7z" fill="#FFF6DC" stroke="#D9A53A" stroke-width="2.200" stroke-linejoin="round"/><g fill="#5A3B00"><circle cx="20" cy="22" r="2.300"/><circle cx="29" cy="22" r="2.300"/><circle cx="38" cy="22" r="2.300"/></g>':'')); }
 var CHAR = {
   hau:{n:'Shin', draw:hau, moods:['hi','cheer','think','wow','worry','soi']},
   tan:{n:'Chú Tanaka', draw:tanaka, moods:['hi','praise','serious','worry']},
-  ho:{n:'Bẫy lừa đảo', draw:holy, moods:['sly','sweet','angry']},
+  ho:{n:'Hộp quà 0\u00a0đồng', draw:holy, moods:['sly','sweet','angry']},
   ngu:{n:'Vòng xoáy nợ', draw:ngu, moods:['smug','tempt','angry']},
-  yeu:{n:'Suy nghĩ "Chắc không sao"', draw:yeu, moods:['sly','whisper','deflated']}
+  yeu:{n:'Domino "Một lần thôi"', draw:yeu, moods:['sly','whisper','deflated']}
 };
 function av(id,mood){ return CHAR[id].draw(mood); }
 
@@ -297,6 +296,8 @@ function treeDefs(){
 }
 function tr(k,x,y,z){ return '<use href="#t'+k+'" transform="translate('+x+' '+y+') scale('+(z||1)+')"/>'; }
 function fish(x,y){ return '<g transform="translate('+x+' '+y+')"><path d="M-18 0Q-4-10 14 0l9-6-2 7 3 6-10-4Q-4 9-18 0z" fill="#4F7FB8"/><circle cx="-11" cy="-1" r="1.2" fill="#fff"/><path d="M-4 3l3 4 4-4z" fill="#3A6699"/></g>'; }
+/* thuyền buồm, chạy chậm trên biển (.sail trong tk/plus.css) */
+function sail(){ return '<g class="sail"><g><path d="M-1-6V-40" stroke="#7A4A24" stroke-width="1.8" stroke-linecap="round"/><path d="M1-39Q19-26 20-9 10-6 1-8 5-22 1-39Z" fill="#FFFDF6" stroke="#8C7350" stroke-width="1.1" stroke-linejoin="round"/><path d="M-3-35Q-5-20-3-8-10-7-16-9-13-23-3-35Z" fill="#E0694E" stroke="#A03E29" stroke-width="1.1" stroke-linejoin="round"/><path d="M4-20q8 0 14 2" stroke="#D9C9A2" stroke-width="1.2" fill="none"/><path d="M-20-5Q0-2 23-5 20 4 12 6-2 7-13 5-18 2-20-5Z" fill="#9A6233" stroke="#63401F" stroke-width="1.1" stroke-linejoin="round"/><path d="M-17-1Q2 2 20-1" stroke="#D9A368" stroke-width="1.3" fill="none"/></g><path d="M-27 8q6-3 12 0t12 0 12 0 12 0" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>'; }
 /* hạc đầu đỏ, bay chậm từ phải sang trái */
 function crane(x,y,k,cls){ return '<g class="crane '+(cls||'')+'"><g transform="translate('+x+' '+y+') scale('+(-k)+' '+k+')"><g class="cwing"><path d="M-3-1Q-5-13-15-19q7-1 13 4 5 5 8 13z" fill="#fff" stroke="#1A2A5E" stroke-width=".8" stroke-linejoin="round"/><path d="M-15-19q7-1 13 4l-4 1.5q-5-2.5-9-5.5z" fill="#1A2A5E"/></g><path d="M-9 1q-9 2-15 5.5M-9 2q-8 3-13 6.5" stroke="#1A2A5E" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M-11 1.5Q-5-4 4-3q7 0 13-4 2 1 .5 2.5Q10 1 3 2.5-5 4-11 1.5z" fill="#fff" stroke="#1A2A5E" stroke-width=".8" stroke-linejoin="round"/><path d="M8-3q5-1 9.5-4 1.5 1 .3 2.2Q14-1.5 9.5-.6z" fill="#1A2A5E"/><circle cx="18" cy="-6.3" r="2.5" fill="#fff" stroke="#1A2A5E" stroke-width=".7"/><path d="M15.9-7.6q2-2.6 4.3-.3z" fill="#D8321F"/><path d="M20.3-6.6l6-.6-5.8 2z" fill="#D99A0B"/><circle cx="18.7" cy="-6.2" r=".6" fill="#0F1B3D"/><g class="cwing"><path d="M-6 0Q-2-13-6-22q8 4 10 11 2 6 1 11z" fill="#fff" stroke="#1A2A5E" stroke-width=".8" stroke-linejoin="round"/><path d="M-6-22q8 4 10 11l-4-.5q-3-5-6-10.5z" fill="#1A2A5E"/></g></g></g>'; }
 function sakura(x,y,s){ s=s||1; return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 22q2-14-6-24M0 10q6-8 14-10" stroke="#7A5A48" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
@@ -405,7 +406,7 @@ function mapBg(){
     tr('Tre',46,240,1.15)+tr('Tre',80,254,.75)+tr('Cay',296,106,1.05)+
     /* Nhật Bản: anh đào, thông, cây tán tròn; rải lệch nhau, to nhỏ khác nhau */
     tr('Sak',316,474,1.2)+tr('Tro',42,556,.8)+tr('Sak',200,654,.78)+tr('Mat',56,750,1.1)+tr('Tro',322,812,1.1)+tr('Sak',194,852,.88)+tr('Sak',66,956,1.3)+tr('Mat',304,1022,.9)+tr('Tro',84,1084,.75)+
-    wave1(36,322)+wave1(150,330)+wave1(318,316)+wave1(92,360)+wave1(286,364)+fish(66,340)+
+    wave1(36,322)+wave1(150,330)+wave1(318,316)+wave1(92,360)+wave1(286,364)+fish(74,366)+sail()+
     name(180,32,'VIỆT NAM')+name(222,430,'NHẬT BẢN');
 }
 function mapHTML(){
@@ -417,7 +418,7 @@ function mapHTML(){
     svg+= sealed(n) ? '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+MNAVY+'" stroke-width="6.5" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="1.7" stroke-dasharray="6 5"/>' :
       '<path d="'+d+'" fill="none" stroke="#7485AE" stroke-width="3.6" stroke-dasharray=".5 8.5" stroke-linecap="round"/>'; }
   for(var k=0;k<=8;k++){ svg+=lmk(k); }
-  svg+=crane(250,346,.95,'c1')+crane(210,694,.8,'c2')+'</svg>';
+  svg+=crane(210,694,.8)+'</svg>';
   var h='<div class="dmap" id="dmap">'+svg;
   for(var i=0;i<=8;i++){
     var a=aiOf(i), p=MPOS[i], open=reached(i)&&(i===0||BUILT[i]), ok=sealed(i);

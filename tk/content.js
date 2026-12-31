@@ -29,7 +29,7 @@ var AIS = [
   {n:2, gain:'Đố [Tên] nhé: thẻ cư trú có những ô nào cần nhớ, lỡ làm mất thì làm gì trước? Hết trạm này là bạn trả lời được ngay.', k:'在留', kana:'ざいりゅう', ro:'Zairyū · Cư trú', vn:'Thẻ cư trú', d:'Giữ thẻ an toàn và những việc được phép làm', ic:'card', col:'#14A874', boss:'yeu',
     intro:'Thẻ cư trú cho biết [Tên] đang ở Nhật hợp pháp. Giữ thẻ an toàn, và đọc kỹ để hiểu trên thẻ ghi những gì.',
     shield:'Không ai được giữ thẻ cư trú, hộ chiếu của bạn, kể cả công ty: tấm thẻ ấy luôn nằm trong tay bạn.',
-    bossLine:'Trong đầu mình hay có những câu như: "quên thẻ một hôm chắc không sao", "cho bạn mượn tí thôi", "bật kiếm tiền TikTok/Youtube ai biết".',
+    bossLine:'Trong đầu mình hay có những câu như: "quên thẻ một hôm thôi mà", "cho bạn mượn một lần thôi", "bật kiếm tiền TikTok/Youtube ai biết".',
     acts:['a21','a22','a23'], warm:'w2',
     badge:{k:'証', n:'Giữ Thẻ', d:'Bạn biết giữ và đọc thẻ cư trú đúng cách.'},
     kinh:{t:'Thẻ ghi nhớ số 2 · Giữ Thẻ', p:[
@@ -40,7 +40,7 @@ var AIS = [
   {n:3, gain:'Ở chung vui lắm, mà cũng dễ giận nhau lắm! Xong trạm này, bạn sẽ nắm nội quy KTX và biết cách sống êm ấm với cả phòng.', k:'寮', kana:'りょう', ro:'Ryō · Ký túc xá', vn:'Nhà chung', d:'Sống chung đúng nội quy', ic:'house', col:'#7C5CE0', boss:'yeu',
     intro:'KTX là nhà của [Tên] suốt những năm ở Nhật, và cũng là nhà của các em Kohai sau này. Sống đúng nội quy là giữ nhà cho cả người đi sau.',
     shield:'Hợp đồng thuê nhà và nội quy giúp bạn có chỗ ở ổn định, yên tĩnh, và giữ chỗ ở cho các em Kohai sau này.',
-    bossLine:'Ở KTX, suy nghĩ này xuất hiện ngay trong phòng: "ngủ nhờ một đêm chắc không sao", "ai cũng vứt rác vậy mà".',
+    bossLine:'Ở KTX, suy nghĩ này xuất hiện ngay trong phòng: "ngủ nhờ một đêm thôi mà", "ai cũng vứt rác vậy mà".',
     acts:['a31','a32','a33'], warm:'w3',
     badge:{k:'和', n:'Hòa Khí', d:'Bạn giữ được nhà chung yên ổn cho mình và cho Kohai.'},
     kinh:{t:'Thẻ ghi nhớ số 3 · Hòa Khí', p:[
@@ -126,9 +126,9 @@ var NOIQUY = 'Quy định của công ty, Hiệp hội (tùy nơi)';
 var CAST = [
   {id:'hau', role:'Bạn đồng hành', bg:'#ECF0FF', fg:'#1D2F9E', d:'Chú gà nhỏ đi cùng bạn suốt khóa. Shin sẽ nhắc bạn xem kỹ dấu hiệu trước mỗi lần chọn.'},
   {id:'tan', role:'Cảnh sát ở đồn Kōban', bg:'#E7ECF8', fg:'#23306B', d:'Giải thích luật pháp của Nhật và cho bạn biết điều gì xảy ra sau mỗi lựa chọn. Chú ấy nghiêm, nhưng rất tử tế.'},
-  {id:'ho', role:'Bẫy từ người khác', bg:'#FFF0E6', fg:'#A84A16', d:'Thường đến từ người tỏ ra thân quen, tốt bụng, hoặc đồng hương. Họ không bảo bạn làm điều xấu ngay, chỉ nhờ bạn "giúp một chút".'},
+  {id:'ho', role:'Bẫy từ người khác', bg:'#FFF0E6', fg:'#A84A16', d:'Quà, tiền hay việc nhẹ tự nhiên đến tay, thường từ người tỏ ra thân quen, tốt bụng. Họ không bảo bạn làm điều xấu ngay, chỉ nhờ bạn "giúp một chút".'},
   {id:'ngu', role:'Bẫy tiền bạc', bg:'#FBEAEC', fg:'#8E2433', d:'Bắt đầu từ cờ bạc, cá độ, vay nóng. Lúc đầu có thể thắng, sau đó nợ chồng lên nợ và rất khó dừng.'},
-  {id:'yeu', role:'Bẫy từ chính mình', bg:'#EAF6E2', fg:'#3F7A22', d:'Là những câu mình tự nhủ: "ai cũng làm mà", "chắc không sao đâu", "em không biết", "chỉ một lần này thôi". Bạn có thấy quen?'}
+  {id:'yeu', role:'Bẫy từ chính mình', bg:'#EAF6E2', fg:'#3F7A22', d:'Một việc nhỏ "chỉ lần này thôi" làm đổ việc lớn hơn, rồi lớn hơn nữa. Nó hay đi cùng những câu tự nhủ như "ai cũng làm mà", "chắc không sao đâu".'}
 ];
 
 /* ---------------- CÁC CHẶNG ---------------- */
@@ -258,11 +258,11 @@ a21:{ai:2, t:'Đọc thẻ cư trú', d:'Mỗi dòng trên thẻ cư trú nói g
   {k:'rcard', intro:'Chạm vào từng ô trên thẻ để đọc ý nghĩa. Có 6 ô, kể cả mặt sau.'},
   {k:'say', who:'tan', mood:'', text:'Ngoài thẻ cư trú, cháu còn có thẻ My Number dùng cho thuế, an sinh xã hội và khi có thiên tai. Từ 14/6/2026, cháu có thể đăng ký "Thẻ cư trú đặc định" gộp hai thẻ làm một. Việc này là tự nguyện, giữ hai thẻ riêng như cũ vẫn được.'}
 ]},
-a22:{ai:2, t:'Ba lần "chắc không sao"', d:'Ba lúc mình dễ chủ quan với tấm thẻ', mins:6, steps:[
-  {k:'say', who:'hau', mood:'think', text:'Có cái bẫy không đến từ ai cả, mà từ chính suy nghĩ của mình. Khi [Tên] thấy trong đầu có câu "chắc không sao", hãy dừng lại một nhịp.'},
+a22:{ai:2, t:'Ba lúc tự nhủ "một lần thôi"', d:'Ba lúc mình dễ chủ quan với tấm thẻ', mins:6, steps:[
+  {k:'say', who:'hau', mood:'think', text:'Có cái bẫy không đến từ ai cả, mà từ chính suy nghĩ của mình. Khi [Tên] nghe trong đầu câu "một lần thôi", hãy dừng lại một nhịp. Quân domino đầu tiên nhỏ xíu, nhưng nó làm đổ cả hàng phía sau đấy.'},
   {k:'branch', title:'Tình huống 1 · Quên thẻ ở nhà', real:1, foe:'yeu',
     ctx:'Sáng Chủ nhật, bạn đạp xe ra siêu thị cách KTX 10 phút. Ra đến cổng mới nhớ ví để quên trên bàn.',
-    whisper:'Gần mà, quay về mất công. Chắc không sao đâu.',
+    whisper:'Gần mà, quay về mất công. Quên một lần thôi.',
     flags:['Thẻ cư trú phải mang theo người mọi lúc','Cảnh sát hay kiểm tra người đi xe đạp','Mất 20 phút còn hơn mất cả buổi ở đồn cảnh sát'],
     opts:[
       {t:'Đi tiếp, mua nhanh rồi về, chắc không ai hỏi.', ok:0, out:{t:'Cảnh sát hỏi giấy tờ', p:'Ở bãi xe, cảnh sát kiểm tra xe đạp và hỏi giấy tờ. Bạn không có thẻ cư trú. Bạn được đưa về đồn chờ người công ty đến xác nhận. Mất hết một ngày Chủ nhật cuối tuần, công ty phải giải trình nữa.', r:3}},
@@ -279,7 +279,7 @@ a22:{ai:2, t:'Ba lần "chắc không sao"', d:'Ba lúc mình dễ chủ quan v�
     ctx:'Bạn cùng phòng muốn làm hợp đồng điện thoại trả góp, nhưng thẻ của bạn ấy đang chờ gia hạn. Bạn ấy nhắn:',
     from:'Minh', sub:'Bạn cùng phòng',
     msgs:['Cho tớ mượn thẻ cư trú đi làm hợp đồng điện thoại nhé, mai trả liền.'],
-    whisper:'Bạn cùng phòng mà, giúp một lần chắc không sao.',
+    whisper:'Bạn cùng phòng mà, giúp một lần thôi.',
     flags:['Thẻ mang tên bạn, hợp đồng sẽ đứng tên bạn','Không ai được dùng thẻ cư trú của người khác','Có cách hợp lệ: hỏi người hướng dẫn'],
     opts:[
       {t:'Không cho mượn thẻ; cùng bạn đi hỏi người hướng dẫn cách làm.', ok:1, out:{t:'Người hướng dẫn có cách', p:'Người hướng dẫn giải thích thủ tục, giúp bạn ấy chờ gia hạn xong rồi làm hợp đồng bằng thẻ của chính mình.'}},
@@ -296,7 +296,7 @@ a22:{ai:2, t:'Ba lần "chắc không sao"', d:'Ba lúc mình dễ chủ quan v�
     ctx:'Video nấu món Việt của bạn trên TikTok được 10.000 lượt xem. Một người lạ nhắn:',
     from:'Người lạ', sub:'Tin nhắn TikTok',
     msgs:['Kênh em hay quá, bật chế độ kiếm tiền đi, tháng được vài man đó!'],
-    whisper:'Chỉ là quay video thôi, đâu phải đi làm thêm bên ngoài. Chắc không sao.',
+    whisper:'Chỉ là quay video thôi, đâu phải đi làm thêm bên ngoài. Thử một lần thôi.',
     flags:['Tiền từ mạng xã hội là thu nhập','Thẻ cư trú của bạn ghi rõ hạn chế làm việc','Đã có TTS phải về nước vì việc này'],
     opts:[
       {t:'Bật kiếm tiền, chỉ là video vui thôi mà.', ok:0, out:{t:'Thu nhập ngoài tư cách lưu trú', p:'Tiền từ TikTok là thu nhập ngoài công việc thực tập. Đã có bạn TTS phải về nước vì việc này.', r:2}},
@@ -342,7 +342,7 @@ a31:{ai:3, t:'Ba đêm ở ký túc xá', d:'Ba tình huống dễ chủ quan �
     ctx:'Bạn thân từ tỉnh khác đến thăm, lỡ chuyến tàu cuối lúc 23 giờ. Bạn ấy nhắn:',
     from:'Tuấn', sub:'Bạn thân, làm ở tỉnh khác',
     msgs:['Lỡ tàu rồi, cho tớ ngủ nhờ một đêm nhé, sáng sớm tớ về.'],
-    whisper:'Một đêm thôi, ai biết đâu. Chắc không sao.',
+    whisper:'Một đêm thôi, ai biết đâu.',
     flags:['KTX là nhà công ty thuê, hợp đồng ghi rõ số người ở','Người ngoài không được vào ở','Có thể gọi hỏi người hướng dẫn ngay'],
     opts:[
       {t:'Cho ngủ nhờ, sáng sớm bạn về là được.', ok:0, out:{t:'Chủ nhà biết chuyện', p:'Hàng xóm thấy người lạ ra vào lúc nửa đêm và báo chủ nhà. Hợp đồng thuê nhà ghi rõ bao nhiêu người ở. Công ty bị chủ nhà gọi làm việc, bạn nhận biên bản nhắc nhở.', r:1}},
@@ -359,7 +359,7 @@ a31:{ai:3, t:'Ba đêm ở ký túc xá', d:'Ba tình huống dễ chủ quan �
     ctx:'Kỳ nghỉ lễ Obon 5 ngày. Nhóm đồng hương rủ đi Osaka, ngủ lại nhà một người bạn.',
     from:'Nhóm Đi Chơi Obon', sub:'Nhóm chat 6 người',
     msgs:['Đi 3 ngày thôi, nộp giấy xin phép làm gì cho phiền.'],
-    whisper:'Nghỉ lễ là thời gian của mình. Chắc không sao.',
+    whisper:'Nghỉ lễ là thời gian của mình. Đi một lần thôi mà.',
     flags:['Ngủ lại ở bên ngoài phải xin phép trước','Công ty, Hiệp hội cần biết bạn ở đâu khi có chuyện','Đi xa không báo, mọi người sẽ lo lắng nếu không liên lạc được'],
     opts:[
       {t:'Đi, nhưng gửi bạn cùng phòng địa chỉ, số điện thoại để có chuyện gì còn liên lạc được ngay.', ok:0, out:{t:'Bạn cùng phòng không phải công ty', p:'Công ty và Hiệp hội vẫn không biết bạn ở đâu. Có anh chị đi chơi bị tai nạn, phải tự trả gần 50 triệu viện phí vì đã vi phạm quy định đi chơi không xin phép.', r:1}},
@@ -374,7 +374,7 @@ a31:{ai:3, t:'Ba đêm ở ký túc xá', d:'Ba tình huống dễ chủ quan �
     fix:'Lỡ đi rồi mới nhớ: gọi ngay cho người hướng dẫn, báo bạn đang ở đâu và ngày nào về.'},
   {k:'branch', title:'Đêm 3 · Camera trong phòng', real:1, foe:'yeu',
     ctx:'Bạn nghi bạn cùng phòng hay lục đồ của mình. Trên mạng bán loại camera mini rất rẻ.',
-    whisper:'Gắn lén một cái camera, có bằng chứng là xong. Chắc không sao.',
+    whisper:'Gắn lén một cái camera, có bằng chứng là xong. Một lần này thôi.',
     flags:['Phòng là nơi người khác sinh hoạt riêng tư','Gắn camera phải xin phép công ty và người ở chung','Mâu thuẫn có người hướng dẫn hỗ trợ'],
     opts:[
       {t:'Đối chất thẳng trước mặt cả phòng cho bạn ấy xấu hổ.', ok:0, out:{t:'Từ nghi ngờ thành đánh nhau', p:'Cuộc đối chất thành cãi nhau rồi xô xát. Gây thương tích hay cầm đến dao là bị cho về nước ngay.', r:2}},
@@ -462,7 +462,7 @@ a41:{ai:4, t:'Đọc phiếu lương', d:'Từ tổng thu nhập đến số ti�
 a42:{ai:4, t:'Ba tình huống ở xưởng', d:'Trung thực với công ty, lên tiếng khi bị xâm phạm', mins:7, steps:[
   {k:'branch', img:'clock', title:'Tình huống 1 · Năm phút giờ nghỉ', real:1, foe:'yeu',
     ctx:'Giờ nghỉ trưa, ai ra khỏi xưởng phải chấm công. Bạn đang buồn ngủ, nghĩ: nếu đi vòng qua chỗ hâm đồ ăn trước rồi mới quay lại chấm công sau, mình sẽ có thêm vài phút để ăn và nghỉ trưa.',
-    whisper:'Có năm phút thôi, ai mà để ý. Chắc không sao.',
+    whisper:'Có năm phút thôi, ai mà để ý. Một lần thôi mà.',
     flags:['Chấm công là lời hứa về thời gian của bạn với công ty','Đồng nghiệp người Nhật để ý rất kỹ','Lòng tin mất rồi rất khó lấy lại'],
     opts:[
       {t:'Chấm công đúng giờ, tranh thủ ngủ trưa trong giờ nghỉ.', ok:1, out:{t:'Giờ nào việc nấy', p:'Bạn nghỉ đủ, vào ca đúng giờ với đồ bảo hộ chỉnh tề. Đồng nghiệp tin bạn, công ty dễ giao việc mới cho bạn.'}},
@@ -477,7 +477,7 @@ a42:{ai:4, t:'Ba tình huống ở xưởng', d:'Trung thực với công ty, l�
     fix:'Lỡ làm rồi: chủ động xin lỗi người hướng dẫn, nói rõ và hứa không tái phạm. Tự nhận còn hơn để đợi check lại camera.'},
   {k:'branch', title:'Tình huống 2 · Câu nói của Senpai', real:1, foe:'yeu',
     ctx:'Mấy tuần nay, một Senpai trong tổ ngày nào cũng nói trước mặt mọi người: "Chậm thế. Không cho tăng ca nữa. Về nước đi." Bạn thấy rất nặng nề.',
-    whisper:'Cứ chịu đựng đi, nói ra lại mất việc. Chắc rồi sẽ qua.',
+    whisper:'Cứ chịu thêm lần này thôi, nói ra lại mất việc. Chắc rồi sẽ qua.',
     flags:['Lời đe dọa lặp lại, dọa cắt tăng ca, đuổi về nước','Khác với nhắc nhở về cách làm việc','Người thực lòng muốn giúp bạn tiến bộ sẽ không đe dọa vậy'],
     opts:[
       {t:'Im lặng chịu đựng, cố làm nhanh hơn.', ok:0, out:{t:'Một năm rưỡi im lặng', p:'Một bạn TTS đã chịu đựng như vậy suốt một năm rưỡi, đến khi không chịu nổi thì đòi chuyển vị trí hoặc về nước. Lúc đó mọi chuyện đã khó gỡ hơn rất nhiều.', r:2}},
@@ -492,7 +492,7 @@ a42:{ai:4, t:'Ba tình huống ở xưởng', d:'Trung thực với công ty, l�
     fix:'Nếu đã chịu đựng lâu rồi: vẫn chưa muộn. Kể với anh chị Esuhai, mang theo những gì bạn đã ghi lại.'},
   {k:'branch', title:'Tình huống 3 · Giữ hộ hộ chiếu', real:1, foe:'yeu',
     ctx:'Một buổi sáng, quản lý thu hộ chiếu và thẻ cư trú của cả nhóm TTS, nói là "giữ hộ cho khỏi mất".',
-    whisper:'Công ty giữ hộ thì càng an toàn. Chắc không sao.',
+    whisper:'Công ty giữ hộ thì càng an toàn. Lần này cứ đưa thôi.',
     flags:['Thẻ cư trú phải luôn mang theo người','Giữ hộ chiếu, thẻ cư trú của TTS là vi phạm','Có kênh báo cáo, không cần làm căng'],
     opts:[
       {t:'Cả nhóm cùng tự ý nghỉ làm một ngày để công ty thấy mình phản đối việc này.', ok:0, out:{t:'Đúng ý, sai cách', p:'Nghỉ làm không báo là vi phạm nội quy, chuyện giấy tờ chưa được giải quyết mà cả nhóm còn bị nhắc nhở.', r:0}},
@@ -581,7 +581,7 @@ a52:{ai:5, t:'Hai bánh xe', d:'Xe đạp ở Nhật: tiện, nhưng có luật'
     ctx:'Anh họ ở tỉnh bên sắp về nước, bán lại chiếc "xe đạp điện" giá 2 man. Xe có tay ga, không cần đạp vẫn chạy được 30 km/h.',
     from:'Anh họ', sub:'Sắp về nước',
     msgs:['Xe đạp điện thôi em, ở đây ai cũng đi được, không cần bằng lái đâu.'],
-    whisper:'Anh họ ở Nhật lâu rồi, chắc không sao.',
+    whisper:'Anh họ ở Nhật lâu rồi. Đi thử một lần thôi, chắc không sao.',
     flags:['Xe tự chạy bằng ga, không cần đạp','"Ai cũng đi được" chưa chắc là điều đó đúng luật','Hỏi Hiệp hội trước khi mua chỉ mất có một tin nhắn'],
     opts:[
       {t:'Mua, nhưng chỉ đi đường làng vắng, không đi qua chỗ đông người.', ok:0, out:{t:'Đường vắng vẫn là đường', p:'Cảnh sát tuần tra dừng xe. Đường vắng hay đông thì xe máy không bằng lái vẫn là vi phạm.', r:3}},
