@@ -115,6 +115,10 @@
 @media(prefers-reduced-motion:no-preference){.bko__curl{animation:bku 2.6s ease-in-out infinite}@keyframes bku{0%,55%,100%{scale:1}78%{scale:1.16}}
 .bko__fly{animation:bkf 6s ease-in-out infinite}@keyframes bkf{0%,100%{translate:-6px 1px}50%{translate:14px -2px}}
 .bko__c1{animation:bkc 11s ease-in-out infinite alternate}.bko__c2{animation:bkc 9s ease-in-out infinite alternate-reverse}@keyframes bkc{from{translate:-6px 0}to{translate:16px 0}}
+.bko__bt{animation:bkbt 5s ease-in-out infinite alternate}@keyframes bkbt{from{translate:-5px 0;rotate:-1.5deg}to{translate:6px .8px;rotate:1.5deg}}
+.bko__tr{animation:bktr 9s ease-in-out infinite alternate}@keyframes bktr{from{translate:-7px .6px}to{translate:7px 0}}
+.bko__wh{transform-box:fill-box;transform-origin:50% 50%;animation:bkwh 40s linear infinite}@keyframes bkwh{to{rotate:360deg}}
+.bko__fa{animation:bkfa 1.6s linear infinite}@keyframes bkfa{to{stroke-dashoffset:-15}}
 .bko__w{animation:bkc2 3.4s ease-in-out infinite alternate}@keyframes bkc2{from{translate:-4px 0}to{translate:5px 1.5px}}
 .bko__b{transform-box:fill-box;transform-origin:35% 100%;animation:bkb 4.6s ease-in-out infinite alternate}@keyframes bkb{from{rotate:-1.6deg}to{rotate:2.2deg}}
 .bko__pt{transform-box:fill-box;transform-origin:50% 50%;animation:bkp 7s linear infinite}@keyframes bkp{0%{translate:0 0;opacity:0}12%{opacity:1}80%{opacity:1}100%{translate:-34px 78px;rotate:20deg;opacity:0}}
