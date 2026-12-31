@@ -261,48 +261,27 @@ function streetSVG(){
 }
 
 /* =========================================================
-   PHẦN 1c · BẢN ĐỒ HÀNH TRÌNH · phong cách giấy cắt dán + thủy mặc
-   Việt Nam ở trên, bay qua biển, xuống dần tới Nhật Bản.
+   PHẦN 1c · BẢN ĐỒ HÀNH TRÌNH · màu dịu, hai dải đất rộng: Việt Nam ở trên, Nhật Bản ở dưới
    ========================================================= */
-var MAPW=360, MAPH=1240;
-var MPOS={0:[100,140],1:[262,226],2:[104,520],3:[258,618],4:[102,718],5:[258,818],6:[102,918],7:[258,1006],8:[170,1168]};
+var MAPW=360, MAPH=1130, MNAVY='#1F4FA8';
+var MPOS={0:[94,134],1:[256,228],2:[104,470],3:[256,562],4:[104,654],5:[256,746],6:[104,838],7:[256,930],8:[180,1060]};
 function mapDefs(){
   return '<defs>'+
-   '<filter id="stk" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="#FFFDF6"/><feComposite in2="d" operator="in" result="w"/>'+
-     '<feGaussianBlur in="d" stdDeviation="2.4" result="b"/><feOffset in="b" dx="1.5" dy="3.5" result="o"/><feFlood flood-color="#3A2A10" flood-opacity=".3"/><feComposite in2="o" operator="in" result="sh"/>'+
-     '<feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
-   '<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .2 0 0 0 .09 0"/></filter>'+
-   '<linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E5D6C" stop-opacity=".55"/><stop offset="1" stop-color="#4E5D6C" stop-opacity="0"/></linearGradient>'+
-   '<linearGradient id="inkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F6B4C" stop-opacity=".5"/><stop offset="1" stop-color="#3F6B4C" stop-opacity="0"/></linearGradient>'+
-   '<linearGradient id="inkf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7D8B97" stop-opacity=".38"/><stop offset=".75" stop-color="#7D8B97" stop-opacity=".06"/><stop offset="1" stop-color="#7D8B97" stop-opacity="0"/></linearGradient>'+
-   '<linearGradient id="inkn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34414D" stop-opacity=".6"/><stop offset=".7" stop-color="#34414D" stop-opacity=".12"/><stop offset="1" stop-color="#34414D" stop-opacity="0"/></linearGradient>'+
-   '<linearGradient id="inkgn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5A3E" stop-opacity=".62"/><stop offset=".7" stop-color="#2F5A3E" stop-opacity=".14"/><stop offset="1" stop-color="#2F5A3E" stop-opacity="0"/></linearGradient>'+
-   '<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#6B4A1E" stop-opacity="0"/><stop offset="1" stop-color="#6B4A1E" stop-opacity=".38"/></radialGradient>'+
-   '<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
-   '<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CFD3"/><stop offset="1" stop-color="#7FB2BC"/></linearGradient>'+
-   '<linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A6FA8"/><stop offset="1" stop-color="#8FA0C9"/></linearGradient>'+
-     '</defs>';
+   '<filter id="stk" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.7" result="d"/><feFlood flood-color="#fff" flood-opacity=".95"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+   '<linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5673B8"/><stop offset="1" stop-color="#9DB3DE"/></linearGradient>'+
+   '<radialGradient id="msea" cx=".5" cy=".5" r=".8"><stop offset="0" stop-color="#D2E8FA"/><stop offset="1" stop-color="#A3CDF0"/></radialGradient>'+
+   '<linearGradient id="mland" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9F0CC"/><stop offset="1" stop-color="#DCE8B6"/></linearGradient>'+
+   '</defs>';
 }
-function inkRange(x,y,w,h,peaks,grad,seed){
-  /* dãy núi khép kín, chân núi thoải dần xuống, không cắt thẳng */
-  var pts=[[x,y]], n=peaks, s=seed||1;
-  for(var i=0;i<n;i++){ var px=x+w*(i+.5)/n, ph=h*(0.6+0.4*Math.abs(Math.sin((i+1)*s*1.7))); var vx=x+w*(i+1)/n;
-    pts.push([px-w/(n*3.2), y-ph*.55],[px, y-ph],[px+w/(n*3.2), y-ph*.5]); if(i<n-1) pts.push([vx, y-ph*.32]); }
-  pts.push([x+w,y]);
-  var d='M'+pts[0][0]+' '+pts[0][1];
-  for(var k=1;k<pts.length;k++){ var p=pts[k], q=pts[k-1]; d+=' Q'+((q[0]+p[0])/2).toFixed(1)+' '+(Math.min(q[1],p[1])-2).toFixed(1)+' '+p[0].toFixed(1)+' '+p[1].toFixed(1); }
-  d+=' Q'+(x+w/2)+' '+(y+10)+' '+x+' '+y+'Z';
-  return '<path d="'+d+'" fill="url(#'+grad+')"/><path d="'+d.replace(/Z$/,'')+'" fill="none" stroke="#3E4A55" stroke-opacity=".22" stroke-width="1.2"/>';
-}
-function birds(x,y,cls){ return '<g class="bird '+(cls||'')+'" transform="translate('+x+' '+y+')"><g fill="none" stroke="#3E4A55" stroke-width="1.6" stroke-linecap="round"><path d="M0 0q4-4 8 0q4-4 8 0"/><path d="M14 8q3-3 6 0q3-3 6 0"/><path d="M-10 10q3-3 6 0q3-3 6 0"/></g></g>'; }
-function waves(){ var h='<g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7">'; var rows=[[340,[20,110,200,290]],[366,[60,150,245,320]],[392,[30,100,215,300]],[418,[70,170,260,330]],[446,[25,120,210,305]]];
-  rows.forEach(function(r){ r[1].forEach(function(x){ h+='<path class="wv" d="M'+x+' '+r[0]+'q5-4 10 0t10 0"/>'; }); }); return h+'</g>'; }
-function star5(cx,cy,r,fill){ var p=''; for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*.4:r; p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(2)+' '+(cy+rr*Math.sin(a)).toFixed(2); } return '<path d="'+p+'Z" fill="'+fill+'"/>'; }
-function bamboo(x,y,h){ var s=''; for(var i=0;i<3;i++){ var xx=x+i*6; s+='<path d="M'+xx+' '+y+'v-'+(h-i*6)+'" stroke="#5E8F4A" stroke-width="2.6" stroke-linecap="round"/>'; for(var k=1;k<4;k++){ var yy=y-k*(h/4)-i*2; s+='<path d="M'+xx+' '+yy+'q8-4 13 1q-8 3-13-1zM'+xx+' '+(yy+3)+'q-8-4-12 1q7 3 12-1z" fill="#7DB35F"/>'; } } return '<g>'+s+'</g>'; }
+function land(d){ return '<path d="'+d+'" fill="none" stroke="#E4F2FC" stroke-width="13" stroke-linejoin="round" opacity=".75"/><path d="'+d+'" fill="url(#mland)" stroke="#F8FAEA" stroke-width="3" stroke-linejoin="round"/>'; }
+function wave1(x,y){ return '<path class="wv" d="M'+x+' '+y+'q4-4 8 0t8 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>'; }
+function tree(x,y,k,pink){ return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><path d="M0 6v8" stroke="#A98E6A" stroke-width="2.4" stroke-linecap="round"/><circle r="8" fill="'+(pink?'#F3D3DA':'#BFD59A')+'"/></g>'; }
+function fish(x,y){ return '<g transform="translate('+x+' '+y+')"><path d="M-18 0Q-4-10 14 0l9-6-2 7 3 6-10-4Q-4 9-18 0z" fill="#4F7FB8"/><circle cx="-11" cy="-1" r="1.2" fill="#fff"/><path d="M-4 3l3 4 4-4z" fill="#3A6699"/></g>'; }
+/* hạc đầu đỏ, bay chậm từ phải sang trái */
+function crane(x,y,k,cls){ return '<g class="crane '+(cls||'')+'"><g transform="translate('+x+' '+y+') scale('+(-k)+' '+k+')"><g class="cwing"><path d="M-3-1Q-5-13-15-19q7-1 13 4 5 5 8 13z" fill="#fff" stroke="#1A2A5E" stroke-width=".8" stroke-linejoin="round"/><path d="M-15-19q7-1 13 4l-4 1.5q-5-2.5-9-5.5z" fill="#1A2A5E"/></g><path d="M-9 1q-9 2-15 5.5M-9 2q-8 3-13 6.5" stroke="#1A2A5E" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M-11 1.5Q-5-4 4-3q7 0 13-4 2 1 .5 2.5Q10 1 3 2.5-5 4-11 1.5z" fill="#fff" stroke="#1A2A5E" stroke-width=".8" stroke-linejoin="round"/><path d="M8-3q5-1 9.5-4 1.5 1 .3 2.2Q14-1.5 9.5-.6z" fill="#1A2A5E"/><circle cx="18" cy="-6.3" r="2.5" fill="#fff" stroke="#1A2A5E" stroke-width=".7"/><path d="M15.9-7.6q2-2.6 4.3-.3z" fill="#D8321F"/><path d="M20.3-6.6l6-.6-5.8 2z" fill="#D99A0B"/><circle cx="18.7" cy="-6.2" r=".6" fill="#0F1B3D"/><g class="cwing"><path d="M-6 0Q-2-13-6-22q8 4 10 11 2 6 1 11z" fill="#fff" stroke="#1A2A5E" stroke-width=".8" stroke-linejoin="round"/><path d="M-6-22q8 4 10 11l-4-.5q-3-5-6-10.5z" fill="#1A2A5E"/></g></g></g>'; }
 function sakura(x,y,s){ s=s||1; return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 22q2-14-6-24M0 10q6-8 14-10" stroke="#7A5A48" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
   '<circle cx="-8" cy="-6" r="9" fill="#F6BFD0"/><circle cx="4" cy="-10" r="10" fill="#F9CCDA"/><circle cx="15" cy="-3" r="8" fill="#F6BFD0"/><circle cx="-1" cy="2" r="7" fill="#FBD8E3"/>'+
   '<g fill="#E58AA8"><circle cx="-6" cy="-8" r="1.4"/><circle cx="6" cy="-12" r="1.4"/><circle cx="14" cy="-4" r="1.4"/><circle cx="0" cy="0" r="1.2"/></g></g>'; }
-function pine(x,y){ return '<g transform="translate('+x+' '+y+')"><path d="M0 20v-8" stroke="#6B4A2E" stroke-width="3"/><path d="M-14 12h28l-14-12zM-11 4h22l-11-11zM-8-4h16l-8-10z" fill="#3E6B4E"/></g>'; }
 function lmk(n,c){
   var x=MPOS[n][0], y=MPOS[n][1], g='<g filter="url(#stk)" transform="translate('+x+' '+(y-28)+') scale(.8)">';
   if(n===0){ /* Tràng An, Ninh Bình */
@@ -313,44 +292,50 @@ function lmk(n,c){
       '<g transform="translate(-40 6)"><rect x="-12" y="-4" width="24" height="18" fill="#C9B79A"/><path d="M-4 14v-9q4-5 8 0v9z" fill="#4A3A2A"/><path d="M-17-4h34l-5-7h-24z" fill="#8E3A2B"/><path d="M-12-11h24l-4-6h-16z" fill="#A9453A"/></g>'+
       '';
   }
-  if(n===1){ /* Trường học và máy bay sắp đi */
-    g+=bamboo(-66,28,40)+
-      '<rect x="-48" y="-12" width="84" height="40" fill="#FFF7E3" stroke="#B9A98A"/><path d="M-54-12h96l-8-13h-80z" fill="#2F6FA8"/><rect x="-14" y="8" width="16" height="20" fill="#8E5A2B"/><path d="M-6 8v20" stroke="#5B3A1C"/>'+
-      '<g fill="#8FC3F0" stroke="#fff"><rect x="-41" y="-5" width="10" height="9"/><rect x="-27" y="-5" width="10" height="9"/><rect x="5" y="-5" width="10" height="9"/><rect x="19" y="-5" width="10" height="9"/><rect x="-41" y="11" width="10" height="9"/><rect x="19" y="11" width="10" height="9"/></g>'+
-      '<g transform="translate(26 -48) rotate(-16)"><path d="M-30 0q0-6 8-6h38q12 0 16 6-4 6-16 6h-38q-8 0-8-6z" fill="#fff" stroke="#6B7FA8" stroke-width="1.6"/><path d="M-28-4l-8-14h8l10 13zM-4 3l-12 17h9L10 3z" fill="'+c+'"/><g fill="#8FC3F0"><circle cx="-8" cy="-1" r="1.7"/><circle cx="0" cy="-1" r="1.7"/><circle cx="8" cy="-1" r="1.7"/><path d="M19-4h6l4 4h-10z"/></g></g>';
+  if(n===1){ /* Trường học, máy bay cất cánh */
+    g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
+      '<path d="M-44 26Q-46 4-43-10-6-16 32-10 35 8 33 26-6 31-44 26Z" fill="#FBF5E6" stroke="#B9A98A" stroke-width="1.6"/><path d="M-52-8Q-44-14-39-26-6-34 28-26 33-14 41-8 38-4 32-5-6-14-43-5-49-3-52-8Z" fill="#3F6FB5"/><path d="M-22-10Q-10-16-6-28 0-16 11-10 12 8 10 27-6 30-20 27-23 8-22-10Z" fill="#FFFBF0" stroke="#B9A98A" stroke-width="1.5"/><path d="M-27-9Q-12-18-6-32 2-18 16-9 12-7 9-9-2-15-6-20-11-14-20-8-24-6-27-9Z" fill="#5E8ACB"/><circle cx="-6" cy="-6" r="4.6" fill="#fff" stroke="#7F97C6" stroke-width="1.4"/><path d="M-6-9v3l2 1" stroke="#3B4C7E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M-13 27q-1-14 1-18 6-6 12 0 2 5 1 18-7 1.5-14 0z" fill="#B98A5E" stroke="#8F6A45" stroke-width="1.3"/><path d="M-6 6v21" stroke="#8F6A45" stroke-width="1.2"/><g fill="#BFDDF5" stroke="#7F97C6" stroke-width="1.2"><path d="M-38 -1q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M-38 13q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M18 -1q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M18 13q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/></g><path d="M-60 29q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/><path d="M34 30q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/>'+
+      '<path d="M-26-46Q0-46 16-58" stroke="#D5E6F5" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-12-39Q4-42 18-52" stroke="#D5E6F5" stroke-width="2" fill="none" stroke-linecap="round"/><g transform="translate(38 -64) rotate(-24)"><path d="M-30 0q0-6 8-6h32q14 0 20 6-6 6-20 6h-32q-8 0-8-6z" fill="#fff" stroke="#6B7FA8" stroke-width="1.6"/><path d="M-28-4q-6-6-7-14 6-1 9 2l9 12zM-4 3q-3 11-12 18 6 2 11-1L11 3z" fill="#C2604F"/><path d="M0-5q-4-5-8-10 5-2 9 1l8 9z" fill="#DD9A8E"/><g fill="#8FC3F0"><circle cx="-10" cy="-1" r="1.7"/><circle cx="-3" cy="-1" r="1.7"/><circle cx="4" cy="-1" r="1.7"/><path d="M15-4q6 0 9 3l-10 1z"/></g></g>';
   }
-  if(n===2){ /* Quầy nhận thẻ cư trú ở sân bay */
-    g+='<rect x="-46" y="-34" width="92" height="62" rx="4" fill="#EAF0FA" stroke="#9FB2E6" stroke-width="2"/><rect x="-46" y="-46" width="92" height="15" rx="3" fill="#23306B"/><text y="-35" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif">入国審査</text>'+
-      '<circle cx="-24" cy="-10" r="7" fill="#F7D5B5"/><path d="M-31-11q7-11 14 0z" fill="#23306B"/><path d="M-36 12q2-14 12-14t12 14z" fill="#2F4BD8"/><rect x="-52" y="10" width="104" height="18" rx="2" fill="#B98A5A"/><rect x="-52" y="10" width="104" height="5" fill="#D6A878"/>'+
-      '<g transform="translate(16 -12) rotate(6)"><rect x="-21" y="-14" width="42" height="28" rx="3" fill="#fff" stroke="'+c+'" stroke-width="2.4"/><rect x="-16" y="-9" width="12" height="16" rx="1.5" fill="#C9D3FB"/><path d="M1-7h15M1-1h12M1 5h14" stroke="'+c+'" stroke-width="2"/></g>';
+  if(n===2){ /* Sân bay và thẻ cư trú */
+    g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
+      '<path d="M-44-14q-4-8-1-15 6-6 16-3 4 8-1 17z" fill="#EAF2FB" stroke="#7F97C6" stroke-width="1.6"/><path d="M-44-22q7 4 15 1l-1 6q-7 3-13 0z" fill="#8FC3F0"/><path d="M-41-14q5 16 1 34h12q-4-16 0-34-7 3-13 0z" fill="#F6F1E4" stroke="#B9A98A" stroke-width="1.4"/>'+
+      '<path d="M-30 24Q-31 4-24-8 10-26 46-6 52 8 50 24 10 30-30 24Z" fill="#D9EBFA" stroke="#7F97C6" stroke-width="1.6"/><path d="M-13-10q-4 16-2 36M6-14q-2 18 0 41M26-13q4 18 3 39" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M-36-4Q6-36 56-3 50 0 46-3 8-22-27-2-33 0-36-4Z" fill="#3F6FB5"/>'+
+      '<g transform="translate(18 10) rotate(-9)"><path d="M-25-16q25-3 50 0 5 1 5 6 1 10 0 20 0 5-5 6-25 3-50 0-5-1-5-6-1-10 0-20 0-5 5-6z" fill="#fff" stroke="#3F8F73" stroke-width="2.4"/><path d="M-25-16q25-3 50 0 5 1 5 6-30-3-60 0 0-5 5-6z" fill="#8CCBB2"/><circle cx="-15" cy="-1" r="5.4" fill="#F3CFAE"/><path d="M-21-2q0-7 6-7t6 7q-6-4-12 0z" fill="#3B4C7E"/><path d="M-25 13q1-8 10-8t10 8q-10 1.5-20 0z" fill="#4F7FD0"/><path d="M2 0q10-1 20 0M2 6q8-1 15 0M2 12q10-1 19 0" stroke="#8FB7A6" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>';
   }
   if(n===3){ /* Nhà mái tranh Shirakawa-go */
-    g+='<path d="M-46 22L0-54L46 22Z" fill="#9A7B4F"/><g stroke="#7A5E38" stroke-width="1.2" opacity=".8"><path d="M-36 14L0-44M-24 18L0-30M36 14L0-44M24 18L0-30M-40 8h80M-30-6h60M-18-22h36"/></g>'+
+    g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+'<path d="M-46 22L0-54L46 22Z" fill="#9A7B4F"/><g stroke="#7A5E38" stroke-width="1.2" opacity=".8"><path d="M-36 14L0-44M-24 18L0-30M36 14L0-44M24 18L0-30M-40 8h80M-30-6h60M-18-22h36"/></g>'+
       '<path d="M-46 22L0-54L46 22" fill="none" stroke="#5E4628" stroke-width="2.4"/>'+
       '<rect x="-32" y="6" width="64" height="24" fill="#F4EFE4"/><g stroke="#4A3A2A" stroke-width="2"><path d="M-32 6h64M-32 18h64M-16 6v24M0 6v24M16 6v24"/></g>'+
       '<rect x="-12" y="-14" width="10" height="9" fill="#FFE08A"/><rect x="2" y="-14" width="10" height="9" fill="#FFE08A"/><path d="M-44 20l-6 6M44 20l6 6" stroke="#fff" stroke-width="2" opacity=".8"/>';
   }
-  if(n===4){ /* Nhà máy */
-    g+='<rect x="22" y="-52" width="11" height="42" fill="#9AA6B8"/><rect x="22" y="-46" width="11" height="6" fill="#E8604F"/><g class="smoke"><circle cx="27" cy="-60" r="6" fill="#E3E6EE"/><circle cx="34" cy="-69" r="5" fill="#E3E6EE"/></g>'+
-      '<path d="M-50 28V-10l24-16v16l24-16v16l24-16v16h20v38z" fill="#DCE3EE" stroke="#6B7FA8" stroke-width="2" stroke-linejoin="round"/><g fill="#8FC3F0"><rect x="-42" y="-2" width="14" height="9"/><rect x="-22" y="-2" width="14" height="9"/><rect x="22" y="-2" width="14" height="9"/></g>'+
-      '<rect x="-4" y="4" width="20" height="24" fill="#4A5275"/><path d="M-4 10h20M-4 16h20M-4 22h20" stroke="#8C93B0"/>'+
-      '<g transform="translate(-32 20)"><path d="M-13 4q0-15 13-15t13 15z" fill="#F4B63B" stroke="#C98A12" stroke-width="1.6"/><path d="M-17 4h34v4h-34z" fill="#F4B63B" stroke="#C98A12" stroke-width="1.4"/><path d="M0-11v9" stroke="#C98A12" stroke-width="2"/></g>';
+  if(n===4){ /* Nhà máy và mũ bảo hộ */
+    g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
+      '<g class="smoke"><circle cx="31" cy="-50" r="6" fill="#EDF1F6"/><circle cx="38" cy="-59" r="5" fill="#EDF1F6"/></g><path d="M25 0Q28-22 26-42q5-2 10 0-1 20 3 42z" fill="#D9A08F" stroke="#B27B6B" stroke-width="1.4"/><path d="M26.5-34q5 2 9.5 0v6q-5 2-9.3 0z" fill="#F6E3DB"/><path d="M-46 26Q-49 6-46-8-35-24-24-28-21-18-21-10-10-24 1-28 4-18 4-10 15-24 26-28 30-18 30-8 46-8 49-2 51 12 49 26 0 32-46 26Z" fill="#E3EAF4" stroke="#7F97C6" stroke-width="1.7" stroke-linejoin="round"/><path d="M-46-8Q-35-24-24-28-22-20-21-10-34-10-46-8ZM-21-10Q-10-24 1-28 3-20 4-10-9-12-21-10ZM4-10Q15-24 26-28 29-20 30-8 17-12 4-10Z" fill="#7E9FD0"/><g fill="#BFDDF5" stroke="#7F97C6" stroke-width="1.2"><path d="M-14 -1q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M2 -1q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M34 3q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/></g><path d="M10 27q-1-11 0-16 10-4 20 0 1 6 0 16-10 1.5-20 0z" fill="#8EA3C6"/><path d="M11 15q9-2 18 0M11 21q9-2 18 0" stroke="#C5D1E6" stroke-width="1.5" fill="none"/>'+
+      '<path d="M-46 22Q-46 0-29-1-12 0-12 22-29 25-46 22Z" fill="#F6CE6B" stroke="#D0A03A" stroke-width="1.8"/><path d="M-52 24q2-5 8-4 15 2 30 0 6-1 8 4-4 5-23 5t-23-5z" fill="#F0BF4F" stroke="#D0A03A" stroke-width="1.6"/><path d="M-32 0q3-3 6 0l1 14q-4 1-8 0z" fill="#FBE3A2"/><path d="M40 30q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/>';
   }
-  if(n===5){ /* Phố có tháp Tokyo */
-    g+='<g transform="translate(18 0)"><path d="M-14 28L-2-74h4L14 28z" fill="#E8533A"/><g fill="#fff"><path d="M-10 6h20l-1-6h-18zM-6-26h12l-1-6h-10zM-3-52h6l-.5-6h-5z"/></g><path d="M-14 28L0-16 14 28M-9 8L0-40 9 8" stroke="#B23A28" stroke-width="1" fill="none"/><rect x="-8" y="-20" width="16" height="5" fill="#C9D3E6"/></g>'+
-      '<rect x="-52" y="-6" width="26" height="34" fill="#F4E3E9" stroke="#B9A0A8"/><rect x="-24" y="-18" width="22" height="46" fill="#FFF7E3" stroke="#B9A0A8"/>'+
-      '<g fill="#8FB6E8"><rect x="-48" y="0" width="6" height="6"/><rect x="-36" y="0" width="6" height="6"/><rect x="-48" y="12" width="6" height="6"/><rect x="-20" y="-12" width="6" height="6"/><rect x="-10" y="-12" width="6" height="6"/><rect x="-20" y="2" width="6" height="6"/></g>'+
-      '<path d="M40 28V2" stroke="#4A5275" stroke-width="2"/><rect x="36" y="-12" width="8" height="16" rx="2" fill="#2C2730"/><circle cx="40" cy="-8" r="2" fill="#E8604F"/><circle cx="40" cy="0" r="2" fill="#14A874"/>'+
-      '<g stroke="#2F4BD8" stroke-width="1.6" fill="none"><circle cx="-44" cy="34" r="4"/><circle cx="-32" cy="34" r="4"/><path d="M-44 34l5-6h5l3 6"/></g>';
+  if(n===5){ /* Phố và tháp truyền hình */
+    g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
+      '<path d="M-50 26Q-52 8-49-10-38-15-27-10-25 8-27 26-38 29-50 26Z" fill="#F3DDE2" stroke="#C9A6B0" stroke-width="1.5"/><path d="M-28 27Q-30-2-27-24-15-30-3-24 0-2-2 27-15 30-28 27Z" fill="#FBF1DC" stroke="#C9B48F" stroke-width="1.5"/><path d="M-51-9Q-38-19-25-9-27-6-30-8-38-12-46-8-49-6-51-9Z" fill="#C98794"/><path d="M-30-23Q-15-35 0-23-2-19-6-22-15-26-24-22-28-19-30-23Z" fill="#7E9FD0"/><g fill="#BFDDF5"><path d="M-46 -2q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/><path d="M-46 12q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/><path d="M-24 -16q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/><path d="M-24 -2q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/><path d="M-13 -16q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/><path d="M-13 -2q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/></g><path d="M-20 28q-1-10 1-13 4-3 8 0 2 4 1 13z" fill="#B98A5E"/>'+
+      '<path d="M2 27Q14-6 18-48 19-60 20-72 21-60 22-48 26-6 40 27 34 29 31 26 26 12 21 12T11 26Q8 29 2 27Z" fill="#DD6F55" stroke="#B9553E" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 6q11 5 22 0l2 6q-13 6-26 0zM15.5-24q5 3 9.5 0l1.2 7q-6 3-12 0z" fill="#FBF1EC"/><path d="M8-4q13 6 26 0-1-5-3-7-10 4-20 0-2 2-3 7z" fill="#F6E3DB" stroke="#B9553E" stroke-width="1"/><path d="M38 30q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/><g transform="translate(-4 25)" fill="none" stroke="#3F6FB5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="3" r="4.5"/><circle cx="6" cy="3" r="4.5"/><path d="M-8 3l4-7h7l3 7M-4-4l3 7 4-7M3-4l-1-3h3"/></g>';
   }
-  if(n===6){ /* Kōban và tấm khiên */
-    g+='<rect x="-46" y="-20" width="66" height="48" fill="#F1F4FA" stroke="#8C93B0" stroke-width="1.6"/><path d="M-52-20h78l-6-12h-66z" fill="#23306B"/><circle cx="-13" cy="-26" r="4" fill="#F4B63B"/><rect x="-36" y="-14" width="46" height="11" rx="2" fill="#2F4BD8"/><text x="-13" y="-5.5" text-anchor="middle" font-size="8.5" font-weight="8" fill="#fff" font-family="sans-serif">KOBAN</text>'+
-      '<rect x="-38" y="3" width="16" height="13" fill="#8FC3F0"/><rect x="-14" y="2" width="17" height="26" fill="#8FC3F0" stroke="#6B7FA8"/><circle cx="12" cy="4" r="3.5" fill="#E8604F" class="glow"/>'+
-      '<path d="M38-22l19 7v15q0 18-19 27Q19 18 19 0v-15z" fill="'+c+'" stroke="#fff" stroke-width="3"/><path d="M29 0l7 7 12-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  if(n===6){ /* Đồn Kōban nhỏ và tấm khiên */
+    g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
+      '<path d="M-42 24Q-44 4-41-10-14-16 14-10 17 6 15 24-14 29-42 24Z" fill="#FBF5E6" stroke="#B9A98A" stroke-width="1.6"/>'+
+      '<path d="M-54-8Q-40-16-34-32-14-42 8-32 14-16 27-8 24-3 18-4-14-13-46-4-52-3-54-8Z" fill="#3F6FB5"/><path d="M-34-32Q-14-42 8-32 10-27 12-23-14-32-38-23-35-27-34-32Z" fill="#5E8ACB"/>'+
+      '<circle cx="-13" cy="-22" r="6.5" fill="#FFE3A0" stroke="#fff" stroke-width="1.5"/><path d="M-13-26l1.3 2.7 3 .4-2.2 2 .5 3-2.6-1.5-2.6 1.5.5-3-2.2-2 3-.4z" fill="#D99A2B"/>'+
+      '<path d="M-22 26q-1-16 1-20 8-7 16 0 2 6 1 20-9 2-18 0z" fill="#8FC3F0" stroke="#7F97C6" stroke-width="1.5"/><path d="M-13 3v23" stroke="#fff" stroke-width="1.6"/><path d="M-37 14q-1-7 1-11 5-3 9 0 1 5 0 11-5 1.5-10 0z" fill="#BFDDF5" stroke="#7F97C6" stroke-width="1.3"/><path d="M4-2q4-4 8 0 1 5-1 8-3 2-6 0-2-4-1-8z" fill="#D9705F" class="glow"/>'+
+      '<path d="M37-16q9 7 20 7 2 27-20 38-22-11-20-38 11 0 20-7z" fill="#E39A6B" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M37-10q-7 5-14 6 0 18 14 27z" fill="#EDB48C"/><path d="M28 6q5 3 7 7 5-10 12-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<path d="M-58 28q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/>';
   }
-  if(n===7){ /* Ngân hàng và heo tiết kiệm */
-    g+='<path d="M-50-18L-14-44L22-18z" fill="#2F6FA8"/><circle cx="-14" cy="-28" r="6" fill="#F4B63B"/><rect x="-46" y="-18" width="64" height="6" fill="#23506F"/><g fill="#EAF0FA" stroke="#9FB2E6"><rect x="-42" y="-12" width="9" height="32"/><rect x="-27" y="-12" width="9" height="32"/><rect x="-11" y="-12" width="9" height="32"/><rect x="4" y="-12" width="9" height="32"/></g><rect x="-50" y="20" width="72" height="8" fill="#23506F"/>'+
-      '<g transform="translate(36 10)"><path d="M-12 12v7h6v-6M8 12v7h6v-9" fill="#E58AA8"/><ellipse rx="21" ry="15" fill="#F6AFC2" stroke="#D9799A" stroke-width="1.8"/><path d="M8-14l3-8 6 9z" fill="#E58AA8"/><ellipse cx="19" cy="1" rx="5" ry="6" fill="#E58AA8"/><circle cx="10" cy="-4" r="1.8" fill="#4A2A3A"/><path d="M-7-13h12" stroke="#8E3A5A" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="35" cy="-22" r="8" fill="#F4B63B" stroke="#C98A12" stroke-width="2"/><text x="35" y="-18.5" text-anchor="middle" font-size="9.5" font-weight="8" fill="#7A53" font-family="sans-serif">¥</text>';
+  if(n===7){ /* Heo tiết kiệm */
+    g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
+      '<path d="M-26 14q-2 8 0 14 5 3 10 0 1-6 1-11zM14 14q0 7 1 13 5 3 10 0 2-7 1-14z" fill="#D98BA2"/>'+
+      '<path d="M-40-8q-9 0-8-8 5-5 8 0" stroke="#D98BA2" stroke-width="3.4" fill="none" stroke-linecap="round"/>'+
+      '<path d="M-41-4Q-38-30-6-32 12-33 23-24q7-6 14-6 0 8-4 14 4 5 6 10 8 1 7 8 0 7-8 8-8 16-36 17-41 0-43-31z" fill="#F4BCC9" stroke="#D98BA2" stroke-width="1.8" stroke-linejoin="round"/><path d="M-35-12Q-26-26-6-27" stroke="#FBDDE4" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+      '<path d="M23-24q3 6 10 8 4-6 4-14-7 0-14 6z" fill="#E79DB1"/><path d="M39-5q9 1 8 8 0 7-9 8-4-8 1-16z" fill="#E79DB1"/><circle cx="43" cy="1" r="1.3" fill="#9C4F68"/><circle cx="42" cy="6" r="1.3" fill="#9C4F68"/><circle cx="25" cy="-7" r="2.4" fill="#4A2A3A"/><circle cx="18" cy="2" r="4" fill="#EE9FB4" opacity=".8"/><path d="M27 10q4 3 8 1" stroke="#9C4F68" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+      '<path d="M-14-32q8-2 16 0" stroke="#9C4F68" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-48" r="11" fill="#F6CE6B" stroke="#D0A03A" stroke-width="2"/><path d="M-10-53q2 4 4 6 2-2 4-6M-6-47v7M-10-46q4 1 8 0M-10-42.5q4 1 8 0" stroke="#8A6417" stroke-width="1.9" fill="none" stroke-linecap="round"/>'+
+      '<g fill="#F6CE6B" stroke="#D0A03A" stroke-width="1.5"><ellipse cx="-49" cy="27" rx="12" ry="4.5"/><ellipse cx="-48" cy="21" rx="12" ry="4.5"/><ellipse cx="-50" cy="15" rx="12" ry="4.5"/></g>';
   }
   if(n===8){ /* Núi Phú Sĩ · mặt trời mọc */
     g+='<circle cx="26" cy="-46" r="22" fill="#E8533A"/><path d="M-66 28L-16-40Q0-52 16-40L66 28Z" fill="url(#fuji)"/><path d="M-16-40Q0-52 16-40L8-30L2-36L-4-28L-10-34Z" fill="#fff"/>'+
@@ -358,63 +343,44 @@ function lmk(n,c){
   }
   return g+'</g>';
 }
-function fogSVG(n){ var x=MPOS[n][0], y=MPOS[n][1]-52;
-  return '<g class="fog" transform="translate('+x+' '+y+') scale(.8)"><ellipse cx="0" cy="30" rx="96" ry="44" fill="#FBF8EF" opacity=".97"/><circle cx="-48" cy="2" r="36" fill="#FBF8EF"/><circle cx="0" cy="-20" r="44" fill="#FFFDF7"/><circle cx="50" cy="0" r="34" fill="#FBF8EF"/><circle cx="-14" cy="20" r="34" fill="#FFFDF7"/>'+
-    '<g fill="none" stroke="#C9C2AE" stroke-width="2" stroke-linecap="round"><path d="M-58 8q12-16 26-2q-9 9-16 2q-2-5 2-6"/><path d="M10-18q14-16 28 0q-9 9-17 2q-2-5 2-6"/><path d="M-20 40q34 10 60-2"/></g></g>'; }
-function segPath(a,b){ var A=MPOS[a],B=MPOS[b], my=(A[1]+B[1])/2; return 'M'+A[0]+' '+(A[1]+10)+' C'+A[0]+' '+my+' '+B[0]+' '+my+' '+B[0]+' '+(B[1]-76); }
+function segPath(a,b){ var A=MPOS[a],B=MPOS[b], y0=A[1]+34, y1=B[1]-4, m=(y0+y1)/2; return 'M'+A[0]+' '+y0+' C'+A[0]+' '+(m+16)+' '+B[0]+' '+(m-22)+' '+B[0]+' '+y1; }
 function mapBg(){
-  var h='<rect width="360" height="1240" fill="#E8D9B5"/><rect width="360" height="1240" filter="url(#paper)"/>'+
-    /* Việt Nam: đồng lúa, thủy mặc */
-    '<path d="M0 0H360V320Q270 300 180 316T0 312Z" fill="#DCE6C2" opacity=".85"/>'+
-    inkRange(-30,250,260,120,4,'inkf',2)+inkRange(150,262,240,110,3,'inkf',5)+inkRange(-20,300,200,96,3,'inkg',3)+inkRange(190,306,190,86,3,'inkgn',7)+
-    '<rect x="0" y="260" width="360" height="40" fill="url(#mist)"/>'+birds(40,70)+birds(250,120,'b2')+
-    '<g stroke="#B9CE93" stroke-width="2" opacity=".9">'+[0,1,2,3,4].map(function(i){ return '<path d="M150 '+(272+i*8)+'h90"/>'; }).join('')+'</g>'+
-    /* Biển */
-    '<path d="M0 312Q90 296 180 314T360 306V486Q270 470 180 484T0 480Z" fill="url(#sea)"/>'+waves()+''+
-    '<g class="boat"><g transform="translate(172 398) rotate(24)"><path d="M-32 0q0-6 8-6h40q12 0 17 6-5 6-17 6h-40q-8 0-8-6z" fill="#fff" stroke="#6B7FA8" stroke-width="1.6"/><path d="M-29-4l-9-14h8l11 13zM-4 3l-13 19h10L11 3z" fill="#2F4BD8"/><path d="M0-5l-7-11h7L9-5z" fill="#8FA4EA"/><g fill="#8FC3F0"><circle cx="-10" cy="-1" r="1.6"/><circle cx="-3" cy="-1" r="1.6"/><circle cx="4" cy="-1" r="1.6"/><circle cx="11" cy="-1" r="1.6"/></g></g></g>'+
-    '<g fill="#fff" opacity=".8"><path d="M52 384q-12 0-12-9t11-9q3-11 14-9 8-6 15 2 12-1 13 9 7 1 6 9t-11 7z"/><path d="M240 446q-10 0-10-7t9-7q3-9 12-7 7-5 13 2 10-1 11 7 6 1 5 7t-9 5z"/></g>'+
-    /* La bàn */
-    '<g transform="translate(312 358)" opacity=".85"><circle r="22" fill="#F7EED6" stroke="#8E6A3A" stroke-width="1.5"/><path d="M0-20L5 0 0 20-5 0z" fill="#8E3A2B"/><path d="M-20 0L0 5 20 0 0-5z" fill="#4A5275"/><text y="-24" text-anchor="middle" font-size="9" font-weight="700" fill="#8E3A2B" class="mtxt">B</text></g>'+
-    /* Nhật Bản: núi thủy mặc, rừng thông, hoa anh đào */
-    '<path d="M0 480Q120 464 240 484T360 476V1240H0Z" fill="#EEE6CC"/>'+
-    inkRange(-40,640,170,140,3,'inkf',4)+inkRange(-30,690,140,100,2,'inkn',6)+inkRange(230,750,170,150,3,'inkf',8)+inkRange(250,800,140,100,2,'inkn',3)+
-    inkRange(-40,950,170,140,3,'inkf',9)+inkRange(-30,1000,140,96,2,'inkn',2)+inkRange(220,1060,180,140,3,'inkf',5)+inkRange(250,1110,140,90,2,'inkn',7)+
-    '<rect x="0" y="760" width="360" height="46" fill="url(#mist)"/><rect x="0" y="1010" width="360" height="46" fill="url(#mist)"/>'+birds(270,540,'b3')+birds(60,860,'b2')+
-    pine(30,600)+pine(326,700)+pine(22,820)+pine(336,920)+pine(30,1040)+
-    sakura(316,560,.9)+sakura(38,690,.8)+sakura(320,790,.85)+sakura(42,890,.8)+sakura(318,990,.85)+sakura(62,1090,.9)+pine(318,1100)+
-    '<path d="M300 1200Q270 1150 300 1110Q320 1080 300 1050" stroke="#9CC5D2" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>'+
-    /* Khung bản đồ */
-    '<rect width="360" height="1240" fill="url(#vig)"/>'+
-    '<g transform="translate(318 1150) rotate(-6)"><rect x="-22" y="-22" width="44" height="44" rx="4" fill="none" stroke="#B8322A" stroke-width="2.4"/><rect x="-18" y="-18" width="36" height="36" rx="2" fill="#B8322A" opacity=".9"/><g fill="#FFF3E6" font-size="14" font-weight="800" text-anchor="middle" font-family="M PLUS Rounded 1c,Hiragino Sans,sans-serif"><text x="8" y="-2">日</text><text x="8" y="14">本</text><text x="-8" y="-2">旅</text><text x="-8" y="14">行</text></g></g>'+
-    '<rect x="6" y="6" width="348" height="1228" rx="14" fill="none" stroke="#6B4A22" stroke-width="3"/><rect x="12" y="12" width="336" height="1216" rx="10" fill="none" stroke="#8E6A3A" stroke-width=".8" stroke-dasharray="3 4"/>'+
-    '<g transform="translate(180 30)"><path d="M-58-12h116l-8 12 8 12h-116l8-12z" fill="#8E3A2B"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF3D6" class="mtxt">VIỆT NAM</text></g>'+
-    '<g transform="translate(180 1218)"><path d="M-66-12h132l-8 12 8 12h-132l8-12z" fill="#8E3A2B"/><text y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF3D6" class="mtxt">NHẬT BẢN</text></g>'+
-    '<text x="96" y="344" text-anchor="middle" font-size="11" font-weight="800" fill="#2E5A70" class="mtxt" opacity=".85">BAY SANG NHẬT</text>';
-  return h;
+  var name=function(x,y,t){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13" font-weight="800" fill="'+MNAVY+'" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" class="mtxt">'+t+'</text>'; };
+  return '<rect width="360" height="'+MAPH+'" fill="url(#msea)"/>'+
+    /* Việt Nam */
+    land('M-20-20H380V252Q352 262 330 274T270 288Q236 288 206 300T140 292Q104 276 70 282T-20 268Z')+
+    '<path d="M-20 90Q40 54 90 88T200 80 380 66V104Q290 96 210 112T-20 120Z" fill="#D3E1A8" opacity=".75"/><path d="M-20 212Q50 190 110 216T200 250Q120 262 60 250T-20 246Z" fill="#D3E1A8" opacity=".5"/>'+
+    /* Nhật Bản */
+    land('M-20 392Q36 368 84 380T176 398Q214 392 246 404T316 398Q348 390 380 398V1160H-20Z')+
+    '<path d="M-20 596Q70 560 150 592T290 588 380 572V618Q300 606 220 626T60 620 -20 632Z" fill="#D3E1A8" opacity=".6"/><path d="M-20 778Q60 752 140 780T300 772 380 764V804Q290 800 210 816T-20 812Z" fill="#D3E1A8" opacity=".6"/><path d="M-20 978Q80 946 170 976T380 958V1160H-20Z" fill="#D3E1A8" opacity=".6"/>'+
+    '<path d="M380 640Q338 648 334 676T352 724 380 748" fill="none" stroke="#BFDDF5" stroke-width="11" stroke-linecap="round"/>'+
+    tree(332,142)+tree(22,184,.9)+tree(38,192,.65)+tree(168,250,.8)+tree(182,257,.65)+
+    tree(24,452,.9)+tree(338,470,.9)+tree(324,478,.7)+tree(26,560,.9,1)+tree(188,548,.7)+tree(336,606,.9,1)+tree(24,738,.9)+tree(180,742,.8,1)+tree(334,836,.9)+tree(26,920,.85,1)+tree(180,928,.75)+tree(334,1000,.9,1)+tree(38,1022,1,1)+tree(66,1048,.8,1)+tree(306,1058,1,1)+tree(332,1078,.75,1)+tree(24,1096,.8)+
+    wave1(36,322)+wave1(150,330)+wave1(318,316)+wave1(92,360)+wave1(286,364)+fish(66,340)+
+    name(180,32,'VIỆT NAM')+name(222,430,'NHẬT BẢN');
 }
 function mapHTML(){
   var cur = !startDone() ? 0 : (nextTarget()?nextTarget().n:8);
   var reached=function(n){ return n===0 || aiOpen(n); };
+  var sealed=function(n){ return n===0?startDone():!!S.seals[n]; };
   var svg='<svg viewBox="0 0 '+MAPW+' '+MAPH+'" class="dmap__svg" aria-hidden="true">'+mapDefs()+mapBg();
-  for(var n=0;n<8;n++){ var d=segPath(n,n+1), on=reached(n+1);
-    svg+='<path d="'+d+'" stroke="#B9A27A" stroke-width="2.5" stroke-dasharray="2 8" fill="none" stroke-linecap="round" opacity=".7"/>'+(on?'<path d="'+d+'" stroke="#5A3E14" stroke-opacity=".25" stroke-width="6" fill="none" stroke-linecap="round" transform="translate(1 2)"/><path d="'+d+'" stroke="#F4B63B" stroke-width="4" fill="none" stroke-linecap="round" class="pathon"/>':''); }
-  for(var k=0;k<=8;k++){ var a=aiOf(k); svg+=lmk(k, a.col||'#2F4BD8'); }
-  for(var k2=1;k2<=8;k2++){ if(!reached(k2)) svg+=fogSVG(k2); }
-  svg+='</svg>';
+  for(var n=0;n<8;n++){ var d=segPath(n,n+1);
+    svg+= sealed(n) ? '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+MNAVY+'" stroke-width="6.5" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="1.7" stroke-dasharray="6 5"/>' :
+      '<path d="'+d+'" fill="none" stroke="#7485AE" stroke-width="3.6" stroke-dasharray=".5 8.5" stroke-linecap="round"/>'; }
+  for(var k=0;k<=8;k++){ svg+='<g'+(reached(k)?'':' class="ldim"')+'>'+lmk(k, aiOf(k).col||'#2F4BD8')+'</g>'; }
+  svg+=crane(250,346,.95,'c1')+crane(210,694,.8,'c2')+'</svg>';
   var h='<div class="dmap" id="dmap">'+svg;
   for(var i=0;i<=8;i++){
-    var a=aiOf(i), p=MPOS[i], open=reached(i)&&(i===0||BUILT[i]), sealed=i===0?startDone():!!S.seals[i];
+    var a=aiOf(i), p=MPOS[i], open=reached(i)&&(i===0||BUILT[i]), ok=sealed(i);
     var code = i===0?'CHUẨN BỊ':(i===8?'ĐÍCH':'TRẠM '+pad(i));
     var act=(open?'ai':'locked');
-    h+='<button class="mhit" style="left:'+((p[0]-50)/MAPW*100)+'%;top:'+((p[1]-96)/MAPH*100)+'%;width:'+(100/MAPW*100)+'%;height:'+(82/MAPH*100)+'%" data-act="'+act+'" data-n="'+i+'" aria-label="'+esc(a.vn)+'"></button>';
-    var cls='mnode'+(open?'':' lock')+(i===cur&&!sealed?' cur':'')+(sealed?' done':'');
-    h+='<button class="'+cls+'" style="left:'+(p[0]/MAPW*100)+'%;top:'+(p[1]/MAPH*100)+'%;--nc:'+(a.col||'#2F4BD8')+';--nc2:'+shade(a.col||'#2F4BD8')+'" data-act="'+act+'" data-n="'+i+'">'+
+    h+='<button class="mhit" style="left:'+((p[0]-50)/MAPW*100)+'%;top:'+((p[1]-90)/MAPH*100)+'%;width:'+(100/MAPW*100)+'%;height:'+(88/MAPH*100)+'%" data-act="'+act+'" data-n="'+i+'" tabindex="-1" aria-hidden="true"></button>';
+    h+='<button class="mnode'+(open?'':' lock')+(i===cur&&!ok?' cur':'')+(ok?' done':'')+'" style="left:'+(p[0]/MAPW*100)+'%;top:'+(p[1]/MAPH*100)+'%" data-act="'+act+'" data-n="'+i+'">'+
       '<small>'+code+'</small><b>'+esc(i===0?'Lên đường':a.vn)+'</b>'+
-      (sealed&&i>0?'<span class="mseal">'+sealSVG(a.badge?a.badge.k:a.k,30)+'</span>':'')+
-      (!open?'<span class="mlock">'+icon('lock',12)+'</span>':'')+'</button>';
-    if(open && !sealed && a.boss && i===cur){ h+='<span class="mboss" style="left:'+((p[0]+(p[0]<180?52:-52))/MAPW*100)+'%;top:'+((p[1]-62)/MAPH*100)+'%">'+av(a.boss)+'</span>'; }
+      (ok?'<i class="mok">'+icon('check',11,4)+'</i>':(open?'':'<i class="mok mlk">'+icon('lock',10,2.6)+'</i>'))+'</button>';
+    if(open && !ok && a.boss && i===cur){ h+='<span class="mboss" style="left:'+((p[0]+(p[0]<180?-68:70))/MAPW*100)+'%;top:'+((p[1]-34)/MAPH*100)+'%">'+av(a.boss)+'</span>'; }
   }
   var cp=MPOS[cur];
-  h+='<span class="mhau" style="left:'+((cp[0]+(cp[0]<180?-72:72))/MAPW*100)+'%;top:'+((cp[1]-50)/MAPH*100)+'%">'+av('hau','cheer')+'<i>'+cloudSVG('#fff')+'</i></span>';
+  h+='<span class="mhau" style="left:'+((cp[0]+(cp[0]<=180?74:-74))/MAPW*100)+'%;top:'+((cp[1]-42)/MAPH*100)+'%">'+av('hau','cheer')+'</span>';
   return h+'</div>';
 }

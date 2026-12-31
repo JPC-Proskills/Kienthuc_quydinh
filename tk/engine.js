@@ -273,7 +273,7 @@ function vHome(){
   var h='<div class="wrap">'+vanDiep()+'<p class="supnote">Học liệu hỗ trợ cho môn học trên lớp</p>'+
     '<div class="pwa-install-inline"><button type="button" class="pwa-install-chip" data-pwa="install">'+icon('download',16)+'<span data-pwa-label>Cài ứng dụng</span></button><span>Mở nhanh từ màn hình chính</span></div>'+
     sayHTML('hau', startDone()?'cheer':'hi', homeLine())+
-    '<div class="sec"><h2>Bản đồ hành trình</h2><p>Từ Việt Nam sang Nhật Bản, qua 7 trạm chuẩn bị. Bạn đi đến đâu, bản đồ hiện rõ đến đó. Chạm vào một trạm để bắt đầu.</p></div>'+
+    '<div class="sec"><h2>Bản đồ hành trình</h2><p>Từ Việt Nam sang Nhật Bản, qua 7 trạm chuẩn bị. Chạm vào một trạm để bắt đầu.</p></div>'+
     mapHTML()+
     '<details class="maplist"><summary>'+icon('map',16)+' Xem dạng danh sách</summary><div class="map">'+nodeHTML(START)+AIS.map(function(a){ return nodeHTML(a); }).join('')+nodeHTML(FINAL)+'</div></details>'+
     foot()+'</div>';
