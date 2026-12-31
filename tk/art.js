@@ -275,7 +275,27 @@ function mapDefs(){
 }
 function land(d){ return '<path d="'+d+'" fill="none" stroke="#E4F2FC" stroke-width="13" stroke-linejoin="round" opacity=".75"/><path d="'+d+'" fill="url(#mland)" stroke="#F8FAEA" stroke-width="3" stroke-linejoin="round"/>'; }
 function wave1(x,y){ return '<path class="wv" d="M'+x+' '+y+'q4-4 8 0t8 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>'; }
-function tree(x,y,k,pink){ return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><path d="M0 6v8" stroke="#A98E6A" stroke-width="2.4" stroke-linecap="round"/><circle r="8" fill="'+(pink?'#F3D3DA':'#BFD59A')+'"/></g>'; }
+/* cây trên bản đồ, gốc cây ở (0,0): sak anh đào · mat thông Nhật · tro cây tán tròn · tre bụi tre · cay cây xanh Việt Nam */
+function treeDefs(){
+  var fl=function(x,y,k){ var h=''; for(var i=0;i<5;i++) h+='<ellipse cy="-1.5" rx="1" ry="1.5" transform="rotate('+i*72+')"/>'; return '<g transform="translate('+x+' '+y+') scale('+(k||1)+')"><g fill="#FFF7F9">'+h+'</g><circle r=".7" fill="#D98BA2"/></g>'; };
+  var leaf=function(x,y,r,c){ return '<path d="M0 0Q4-3 10-1 5 2 0 0Z" fill="'+(c||'#8DB66A')+'" transform="translate('+x+' '+y+') rotate('+r+')"/>'; };
+  var cane=function(x,b,h,c){ var X=x+b, d='M'+x+' 0Q'+(x+b*.15)+' '+(-h*.6)+' '+X+' '+(-h), k=''; [.22,.42,.62].forEach(function(t){ var u=1-t, px=u*u*x+2*u*t*(x+b*.15)+t*t*X, py=2*u*t*(-h*.6)+t*t*(-h); k+='<path d="M'+(px-1.5).toFixed(1)+' '+py.toFixed(1)+'h3" stroke="#6E9A4E" stroke-width=".9"/>'; });
+    return '<path d="'+d+'" stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+k; };
+  return '<defs>'+
+   '<g id="tSak"><ellipse cy="0" rx="13" ry="2.6" fill="#C5D596"/><path d="M-1.8 0Q-1-7-2.5-12-6-15-9-18M1.8 0Q1.6-7 2.5-12 6-16 9-19M0-9Q0-16 1-23" stroke="#A5806A" stroke-width="2.3" fill="none" stroke-linecap="round"/>'+
+     '<g fill="#F0C3CF"><circle cx="-10" cy="-18" r="7"/><circle cx="10" cy="-19" r="7.5"/><circle cx="0" cy="-17" r="6"/></g><g fill="#F6D5DD"><circle cx="-6" cy="-24" r="7.5"/><circle cx="7" cy="-26" r="7.5"/><circle cx="0" cy="-30" r="6.5"/></g><g fill="#FBE6EB"><circle cx="-3" cy="-30" r="4"/><circle cx="-9" cy="-22" r="3.2"/><circle cx="8" cy="-28" r="3.2"/></g>'+
+     fl(-10,-16)+fl(-2,-22,1.1)+fl(9,-19)+fl(4,-29,.9)+fl(-6,-27,.8)+'<g fill="#F0C3CF"><ellipse cx="-13" cy="-5" rx="1.5" ry=".9" transform="rotate(-25 -13 -5)"/><ellipse cx="12" cy="-3" rx="1.5" ry=".9" transform="rotate(20 12 -3)"/><ellipse cx="6" cy="-7" rx="1.3" ry=".8"/></g></g>'+
+   '<g id="tMat"><ellipse cy="0" rx="12" ry="2.5" fill="#C5D596"/><path d="M0 0Q-4-7 0-13 4-18 1-26M-1-10Q-6-12-9-14M1-16Q6-18 9-20" stroke="#9A7B62" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+     '<g fill="#86AD7C"><path d="M-19-13Q-18-19-12-18-8-22-4-17 1-16-1-12-10-10-19-13Z"/><path d="M1-19Q2-25 8-24 13-27 16-22 20-20 18-17 9-15 1-19Z"/><path d="M-10-26Q-9-32-3-32 1-37 6-32 12-31 10-26 0-23-10-26Z"/></g>'+
+     '<g fill="none" stroke="#A9C99B" stroke-width="1.3" stroke-linecap="round"><path d="M-14-16q4-2 8-1M5-22q4-2 8-1M-5-30q5-2 9-1"/></g></g>'+
+   '<g id="tTro"><ellipse cy="0" rx="11" ry="2.4" fill="#C5D596"/><path d="M0 0Q.5-6 0-12M0-7Q4-9 5-13M0-5Q-4-8-5-11" stroke="#A98E6A" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-12-14Q-14-22-7-24-5-31 2-30 9-30 9-24 15-21 12-14 7-9 0-11-8-9-12-14Z" fill="#B4CE8E"/><path d="M-9-17Q-9-22-4-23-2-28 3-27" stroke="#CFE2AE" stroke-width="2.6" fill="none" stroke-linecap="round"/><g stroke="#93B26D" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M-2-16q2 2 4 0M4-21q2 2 4 0M-7-14q2 1.5 3.5 0"/></g></g>'+
+   '<g id="tTre"><ellipse cy="0" rx="17" ry="3" fill="#C5D596"/>'+cane(-6,-11,38,'#A3C47C')+cane(6,11,37,'#A3C47C')+cane(-3,-4,46,'#8DB66A')+cane(3,5,43,'#8DB66A')+
+     leaf(-16,-36,200)+leaf(-16,-37,160,'#A9CC86')+leaf(-14,-30,190)+leaf(-13,-25,150,'#A9CC86')+leaf(-7,-44,205)+leaf(-7,-45,-20)+leaf(-6,-38,170,'#A9CC86')+leaf(-6,-34,15)+leaf(8,-42,-25)+leaf(8,-42,195,'#A9CC86')+leaf(7,-35,10,'#A9CC86')+leaf(6,-29,185)+leaf(16,-36,-15)+leaf(16,-36,25,'#A9CC86')+leaf(14,-29,0)+leaf(12,-23,30,'#A9CC86')+leaf(-10,-18,165)+leaf(-1,-28,-5)+
+     '<path d="M-14 1q1-5 4-6 1 3 0 6zM9 1q1-6 4-7 2 4 1 7z" fill="#A9C67F"/></g>'+
+   '<g id="tCay"><ellipse cy="0" rx="14" ry="2.8" fill="#C5D596"/><path d="M-3 0Q-1-5-2-12M3 0Q1-6 2-12M-2-9Q-7-12-9-15M2-10Q7-13 9-16" stroke="#9A7B5C" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-17-17Q-19-25-11-26-9-34 0-33 9-35 12-27 20-25 17-17 12-12 6-15 0-11-6-15-13-12-17-17Z" fill="#94BC74"/><path d="M-12-21Q-11-26-6-26-3-31 3-30M6-22q4-3 7 0" stroke="#B9D69A" stroke-width="2.8" fill="none" stroke-linecap="round"/><g stroke="#76A058" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M-8-18q2.5 2 5 0M1-22q2.5 2 5 0M4-17q2 1.5 4 0"/></g></g>'+
+   '</defs>';
+}
+function tr(k,x,y,z){ return '<use href="#t'+k+'" transform="translate('+x+' '+y+') scale('+(z||1)+')"/>'; }
 function fish(x,y){ return '<g transform="translate('+x+' '+y+')"><path d="M-18 0Q-4-10 14 0l9-6-2 7 3 6-10-4Q-4 9-18 0z" fill="#4F7FB8"/><circle cx="-11" cy="-1" r="1.2" fill="#fff"/><path d="M-4 3l3 4 4-4z" fill="#3A6699"/></g>'; }
 /* hạc đầu đỏ, bay chậm từ phải sang trái */
 function crane(x,y,k,cls){ return '<g class="crane '+(cls||'')+'"><g transform="translate('+x+' '+y+') scale('+(-k)+' '+k+')"><g class="cwing"><path d="M-3-1Q-5-13-15-19q7-1 13 4 5 5 8 13z" fill="#fff" stroke="#1A2A5E" stroke-width=".8" stroke-linejoin="round"/><path d="M-15-19q7-1 13 4l-4 1.5q-5-2.5-9-5.5z" fill="#1A2A5E"/></g><path d="M-9 1q-9 2-15 5.5M-9 2q-8 3-13 6.5" stroke="#1A2A5E" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M-11 1.5Q-5-4 4-3q7 0 13-4 2 1 .5 2.5Q10 1 3 2.5-5 4-11 1.5z" fill="#fff" stroke="#1A2A5E" stroke-width=".8" stroke-linejoin="round"/><path d="M8-3q5-1 9.5-4 1.5 1 .3 2.2Q14-1.5 9.5-.6z" fill="#1A2A5E"/><circle cx="18" cy="-6.3" r="2.5" fill="#fff" stroke="#1A2A5E" stroke-width=".7"/><path d="M15.9-7.6q2-2.6 4.3-.3z" fill="#D8321F"/><path d="M20.3-6.6l6-.6-5.8 2z" fill="#D99A0B"/><circle cx="18.7" cy="-6.2" r=".6" fill="#0F1B3D"/><g class="cwing"><path d="M-6 0Q-2-13-6-22q8 4 10 11 2 6 1 11z" fill="#fff" stroke="#1A2A5E" stroke-width=".8" stroke-linejoin="round"/><path d="M-6-22q8 4 10 11l-4-.5q-3-5-6-10.5z" fill="#1A2A5E"/></g></g></g>'; }
@@ -346,7 +366,7 @@ function lmk(n,c){
 function segPath(a,b){ var A=MPOS[a],B=MPOS[b], y0=A[1]+34, y1=B[1]-4, m=(y0+y1)/2; return 'M'+A[0]+' '+y0+' C'+A[0]+' '+(m+16)+' '+B[0]+' '+(m-22)+' '+B[0]+' '+y1; }
 function mapBg(){
   var name=function(x,y,t){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13" font-weight="800" fill="'+MNAVY+'" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" class="mtxt">'+t+'</text>'; };
-  return '<rect width="360" height="'+MAPH+'" fill="url(#msea)"/>'+
+  return treeDefs()+'<rect width="360" height="'+MAPH+'" fill="url(#msea)"/>'+
     /* Việt Nam */
     land('M-20-20H380V252Q352 262 330 274T270 288Q236 288 206 300T140 292Q104 276 70 282T-20 268Z')+
     '<path d="M-20 90Q40 54 90 88T200 80 380 66V104Q290 96 210 112T-20 120Z" fill="#D3E1A8" opacity=".75"/><path d="M-20 212Q50 190 110 216T200 250Q120 262 60 250T-20 246Z" fill="#D3E1A8" opacity=".5"/>'+
@@ -354,8 +374,10 @@ function mapBg(){
     land('M-20 392Q36 368 84 380T176 398Q214 392 246 404T316 398Q348 390 380 398V1160H-20Z')+
     '<path d="M-20 596Q70 560 150 592T290 588 380 572V618Q300 606 220 626T60 620 -20 632Z" fill="#D3E1A8" opacity=".6"/><path d="M-20 778Q60 752 140 780T300 772 380 764V804Q290 800 210 816T-20 812Z" fill="#D3E1A8" opacity=".6"/><path d="M-20 978Q80 946 170 976T380 958V1160H-20Z" fill="#D3E1A8" opacity=".6"/>'+
     '<path d="M380 640Q338 648 334 676T352 724 380 748" fill="none" stroke="#BFDDF5" stroke-width="11" stroke-linecap="round"/>'+
-    tree(332,142)+tree(22,184,.9)+tree(38,192,.65)+tree(168,250,.8)+tree(182,257,.65)+
-    tree(24,452,.9)+tree(338,470,.9)+tree(324,478,.7)+tree(26,560,.9,1)+tree(188,548,.7)+tree(336,606,.9,1)+tree(24,738,.9)+tree(180,742,.8,1)+tree(334,836,.9)+tree(26,920,.85,1)+tree(180,928,.75)+tree(334,1000,.9,1)+tree(38,1022,1,1)+tree(66,1048,.8,1)+tree(306,1058,1,1)+tree(332,1078,.75,1)+tree(24,1096,.8)+
+    /* Việt Nam: lũy tre, cây xanh */
+    tr('Tre',30,246,1.05)+tr('Tre',58,256,.88)+tr('Tre',84,250,.72)+tr('Cay',334,160,.95)+tr('Tre',178,274,.7)+tr('Cay',22,132,.62)+tr('Cay',176,118,.6)+
+    /* Nhật Bản: anh đào, thông, cây tán tròn */
+    tr('Mat',28,466,.95)+tr('Sak',332,484,1.05)+tr('Tro',26,566,.85)+tr('Tro',336,612,.85)+tr('Sak',30,664,.9)+tr('Mat',186,664,.75)+tr('Mat',26,760,.9)+tr('Sak',180,750,.85)+tr('Tro',334,846,.9)+tr('Sak',28,934,1)+tr('Tro',182,936,.8)+tr('Mat',334,936,.9)+tr('Sak',40,1050,1.2)+tr('Sak',76,1080,.85)+tr('Sak',318,1056,1.15)+tr('Mat',338,1100,.85)+tr('Tro',22,1110,.8)+
     wave1(36,322)+wave1(150,330)+wave1(318,316)+wave1(92,360)+wave1(286,364)+fish(66,340)+
     name(180,32,'VIỆT NAM')+name(222,430,'NHẬT BẢN');
 }
