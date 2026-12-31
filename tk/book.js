@@ -13,12 +13,18 @@ function bookNotes(){
 /* gợi ý ở góc phải dưới: mép bìa hơi cong lên, thấy trang giấy bên dưới */
 var BKHINT='<span class="bko__cue" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M64 6C52 30 32 52 4 64H64Z" fill="#FCF5DF"/>'+
   '<g class="bko__curl"><path d="M64 6C52 30 32 52 4 64 20 54 26 43 24 27 41 29 55 22 64 6Z" fill="#23452C" opacity=".2" transform="translate(-2.500 -2)"/><path d="M64 6C52 30 32 52 4 64 20 54 26 43 24 27 41 29 55 22 64 6Z" fill="#F3E8C9"/><path d="M64 6C52 30 32 52 4 64 22 53 34 41 40 33 50 25 58 16 64 6Z" fill="#D9C99F"/></g></svg></span>';
-/* Bìa đang dùng: mỗi lần mở app (hoặc quay lại sau hơn 10 phút) thì sang cảnh kế tiếp, xem hết rồi quay lại từ đầu */
-var BKC=(function(){ var k='hp05.bia', n; try{ n=parseInt(localStorage.getItem(k),10); n=isNaN(n)?0:(n+1)%BKSC.length; localStorage.setItem(k,n); }catch(e){ n=new Date().getMinutes()%BKSC.length; } return n; })(), BKAWAY=0;
+/* Bìa đang dùng: mỗi lần mở app (hoặc quay lại sau hơn 10 phút) thì đổi bìa, luân phiên một cảnh kiến trúc rồi một cảnh thiên nhiên.
+   Trong BKSC, vị trí chẵn là kiến trúc, vị trí lẻ là thiên nhiên; hai nhóm quay vòng riêng nên không bao giờ có hai cảnh cùng nhóm liền nhau */
+function bkNext(){
+  var A=Math.ceil(BKSC.length/2), N=BKSC.length-A, k='hp05.bia', n;
+  try{ n=parseInt(localStorage.getItem(k),10); n=isNaN(n)?0:(n+1)%(2*A*N); localStorage.setItem(k,n); }catch(e){ n=new Date().getMinutes(); }
+  var h=Math.floor(n/2); return n%2?2*(h%N)+1:2*(h%A);
+}
+var BKC=bkNext(), BKAWAY=0;
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){ BKAWAY=Date.now(); return; }
   if(!BKAWAY || Date.now()-BKAWAY<600000) return; BKAWAY=0;
-  BKC=(BKC+1)%BKSC.length; try{ localStorage.setItem('hp05.bia',BKC); }catch(e){}
+  BKC=bkNext();
   var b=$('#book'); if(b && !BK.open && !BKFL) b.innerHTML=bookCover();
 });
 function bookCover(o){
