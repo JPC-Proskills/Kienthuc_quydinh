@@ -72,9 +72,10 @@
 .bko__face{background:#DDEFFA;box-shadow:0 0 0 1px rgba(31,79,134,.28),0 3px 7px rgba(24,45,99,.2)}
 .bko__back{display:none}
 .bko__art{position:absolute;inset:0;width:100%;height:100%}
-.bko__h{position:absolute;left:12px;right:12px;top:44px;display:block}
+.bko__h{position:absolute;left:50%;top:44px;display:block;box-sizing:border-box;width:82%;padding:15px 10px 13px;background:#FFFDF5;border-radius:3px 4px 3px 5px;box-shadow:0 1px 1px rgba(24,45,99,.12),0 5px 9px -3px rgba(24,45,99,.3);transform:translateX(-50%) rotate(-1.3deg)}
+.bko__h i{position:absolute;left:50%;top:-9px;width:84px;height:19px;margin-left:-42px;background:repeating-linear-gradient(115deg,rgba(244,178,107,.82) 0 7px,rgba(248,198,140,.82) 7px 14px);transform:rotate(2.4deg);clip-path:polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)}
 .bko__ring{position:absolute;z-index:4;left:10px;right:10px;top:-17px;height:42px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 42'%3E%3Crect x='9.500' y='25' width='13' height='5.600' rx='2.800' fill='%23274C6D' opacity='.26'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M13 28C11.600 21 12 13.500 14.600 12.400M19 28C17.600 21 18 13.500 20.600 12.400' stroke='%238AA0B4' stroke-width='2.600'/%3E%3Cpath d='M13 28C11.600 21 12 13.500 14.600 12.400M19 28C17.600 21 18 13.500 20.600 12.400' stroke='%23F4F8FB' stroke-width='1.300'/%3E%3C/g%3E%3C/svg%3E") 0 0/calc(100%/10) 42px repeat-x}
-.bko__t{display:block;font:800 35px/1.12 var(--h);letter-spacing:-.015em;color:#174A80}
+.bko__t{display:block;font:800 33px/1.12 var(--h);letter-spacing:-.015em;color:#174A80}
 .bko__s{display:block;margin-top:3px;font-size:15.5px;font-weight:600;color:#23527F}
 .bko__lab{position:absolute;left:50%;bottom:18px;display:block;width:72%;background:#FFFDF5;color:var(--ink);border-radius:9px;padding:7px 12px 9px;box-shadow:0 2px 6px rgba(24,45,99,.24);transform:translateX(-50%) rotate(-1.2deg)}
 .bko__cue{position:absolute;right:0;bottom:0;width:36px;height:36px}.bko__cue svg{display:block;width:36px;height:36px;overflow:visible}.bko__curl{transform-box:fill-box;transform-origin:100% 100%}

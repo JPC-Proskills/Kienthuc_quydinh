@@ -10,6 +10,20 @@ function bookNotes(){
   }); });
   return L.sort(function(a,b){ return b.n-a.n; });
 }
+/* bụi tre: thân có đốt, lá thon mọc thành chùm, hai lớp xanh đậm và xanh sáng */
+var BKTRE=(function(){
+  function la(x,y,l,a,c){ return '<path d="M0 0Q'+(l*.35)+' '+(-l*.17)+' '+l+' 0 '+(l*.35)+' '+(l*.15)+' 0 0Z" fill="'+c+'" transform="translate('+x+' '+y+') rotate('+a+')"/>'; }
+  function chum(x,y,k,C){ var A=k>0?[-24,8,38,68]:[204,172,142,112]; return A.map(function(a,i){ return la(x,y,[17,20,17,12][i],a,C[i%2]); }).join(''); }
+  /* gốc x, ngọn x, ngọn y, độ dày */
+  function than(b,t,y,w,m,C){ var B=270, cx=b+(t-b)*.15, cy=(B+y)/2-6, h='<path d="M'+b+' '+B+'Q'+cx+' '+cy+' '+t+' '+y+'" stroke="'+m+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>', L='';
+    [.22,.42,.6,.76,.9,1].forEach(function(u,i){ var q=1-u, x=+(q*q*b+2*q*u*cx+u*u*t).toFixed(1), z=+(q*q*B+2*q*u*cy+u*u*y).toFixed(1);
+      if(u<.9) h+='<path d="M'+(x-w*.75)+' '+z+'h'+(w*1.5)+'" stroke="#CFE3A4" stroke-width="1.1" stroke-linecap="round"/>';
+      if(i>1) L+=chum(x,z,(i+b)%2?1:-1,C); if(i===5) L+=chum(x,z,(i+b)%2?-1:1,C); });
+    return h+L; }
+  var D=['#4C8C48','#5E9E4E'], S1=['#6FAF58','#86C067'];
+  return '<g class="bko__b">'+than(5,-1,204,3,'#5B9450',D)+than(40,57,214,3,'#5B9450',D)+than(27,33,184,3.2,'#5B9450',D)+
+    than(14,9,190,3.6,'#4A8443',S1)+than(33,45,200,3.4,'#4A8443',S1)+than(22,22,212,3.4,'#4A8443',S1)+'</g>';
+})();
 /* gợi ý ở góc phải dưới: mép bìa hơi cong lên, thấy trang giấy bên dưới */
 var BKHINT='<span class="bko__cue" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M64 6C52 30 32 52 4 64H64Z" fill="#FCF5DF"/>'+
   '<g class="bko__curl"><path d="M64 6C52 30 32 52 4 64 20 54 26 43 24 27 41 29 55 22 64 6Z" fill="#23452C" opacity=".2" transform="translate(-2.500 -2)"/><path d="M64 6C52 30 32 52 4 64 20 54 26 43 24 27 41 29 55 22 64 6Z" fill="#F3E8C9"/><path d="M64 6C52 30 32 52 4 64 22 53 34 41 40 33 50 25 58 16 64 6Z" fill="#D9C99F"/></g></svg></span>';
@@ -19,12 +33,11 @@ function bookCover(o){
     '<svg class="bko__art" viewBox="0 -40 330 410" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>'+
       '<linearGradient id="bkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D5F2"/><stop offset=".62" stop-color="#E6F4FB"/></linearGradient></defs>'+
       '<rect y="-40" width="330" height="410" fill="url(#bkS)"/><circle cx="52" cy="158" r="15" fill="#F4A261"/>'+
-      '<g fill="#fff" opacity=".9"><path class="bko__c1" d="M2 104q2-12 14-11 6-13 19-7 12-3 14 8 10 1 9 10z"/><path class="bko__c2" d="M262 132q1-9 11-8 5-9 14-5 9-2 11 6 8 1 7 7z"/></g>'+
-      '<path d="M112 262C152 244 176 196 192 172Q207 164 224 172C242 198 268 244 316 262Z" fill="#5F93C4"/><path d="M175 197Q184 184 192 172 207 164 224 172 232 185 240 197 232 206 226 196 218 212 209 198 200 212 192 197 184 207 175 197Z" fill="#fff"/>'+
+      '<g fill="#fff" opacity=".9"><g transform="translate(-4 24)"><path class="bko__c1" d="M2 104q2-12 14-11 6-13 19-7 12-3 14 8 10 1 9 10z"/></g><path class="bko__c2" d="M262 132q1-9 11-8 5-9 14-5 9-2 11 6 8 1 7 7z"/></g>'+
+      '<path d="M112 262C152 244 176 196 192 172Q207 164 224 172C242 198 268 244 316 262Z" fill="#5F93C4"/><path d="M172.500 201Q183 186 192 172 207 164 224 172 233 186 243.500 201L236.500 197.500 233 208 225.500 197 219 217 211.500 200.500 205 210 198.500 199 190.500 214 186 200 178.500 207.500Z" fill="#fff"/><path d="M224 172Q233 186 243.500 201L236.500 197.500 233 208 225.500 197Q227 184 219 169.800L224 172Z" fill="#DCEAF5"/>'+
       '<path d="M0 250Q84 238 168 250T330 246V310H0Z" fill="#8CC6E8"/><g class="bko__w" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"><path d="M128 268q5-5 10 0t10 0"/><path d="M182 280q5-5 10 0t10 0"/></g>'+
       '<path d="M-6 262Q28 230 74 254 104 268 118 300L118 330H-6Z" fill="#8FBF6A"/><path d="M336 254Q292 236 256 262 232 278 214 306V330H336Z" fill="#B4D27E"/>'+
-      '<g class="bko__b"><g stroke="#4F8B45" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M22 266Q20 226 34 196"/><path d="M34 266Q36 234 52 212"/><path d="M12 268Q8 238 14 212"/></g>'+
-      '<g fill="#5E9E4E"><path d="M34 196q12-5 21 3-12 6-21-3zM30 209q-13-2-18 8 13 2 18-8zM25 226q12-6 20 3-13 5-20-3zM52 212q11-6 20 2-12 6-20-2zM42 228q-12-2-15 7 11 2 15-7zM14 212q10-8 18-2-9 8-18 2zM11 230q-11 0-14 9 11 1 14-9z"/></g></g>'+
+      ''+BKTRE+''+
       '<g transform="translate(284 236) scale(1.25)">'+sakura(0,0,1)+'</g>'+
       '<path d="M-6 306Q74 280 164 300T336 292V376H-6Z" fill="#CFE0A0"/>'+
       '<g fill="#F2A0BC"><path class="bko__pt" d="M276 214q4-4 7 0-2 5-7 0z"/><path class="bko__pt" style="animation-delay:-2.6s" d="M298 220q4-4 7 0-2 5-7 0z"/><path class="bko__pt" style="animation-delay:-4.9s" d="M262 224q4-4 7 0-2 5-7 0z"/></g>'+
@@ -32,7 +45,7 @@ function bookCover(o){
       '<g transform="translate(150 158) rotate(-14) scale(1.25)"><g class="bko__fly"><g fill="#E8834A" stroke="#1F4F86" stroke-width="1.2" stroke-linejoin="round"><path d="M8-2.600L-2.500-12Q-4-13-5.600-12.600L-.5-2.600Z"/><path d="M-10-2.600L-16.500-10.500Q-17.500-11.500-19.600-11L-17.500-1.500Z"/></g>'+
         '<path d="M-19-1.200Q-18-3.600-13-3.600H9Q17-3.600 21 .4 17 3.700 9 3.700H-9Q-17 3.200-19-1.200Z" fill="#fff" stroke="#1F4F86" stroke-width="1.4" stroke-linejoin="round"/><path d="M13.500-1.900Q16-1.600 17.500-.2H13.500Z" fill="#1F4F86"/><path d="M-8-.9H9.500" stroke="#6FA3D0" stroke-width="1.500" stroke-dasharray=".1 3.400" stroke-linecap="round"/>'+
         '<g fill="#E8834A" stroke="#1F4F86" stroke-width="1.2" stroke-linejoin="round"><path d="M7 1.400L-7.500 14.500Q-9 15.700-11.600 15L-3.500 1.400Z"/><path d="M-12 .2L-18 5.600Q-19.200 6.500-21 6L-17.200 .2Z"/></g></g></g></svg>'+
-    '<span class="bko__h"><span class="bko__t">Sổ hành trình</span><span class="bko__s">Hành trang sang Nhật</span></span>'+
+    '<span class="bko__h"><i></i><span class="bko__t">Sổ hành trình</span><span class="bko__s">Hành trang sang Nhật</span></span>'+
     '<span class="bko__lab"><small>Học viên</small><b>'+esc(S.name)+'</b>'+((S.cls||S.path)?'<i>'+esc([S.cls&&'Lớp '+S.cls, S.path].filter(Boolean).join(' · '))+'</i>':'')+'</span>'+(o.tag?'':BKHINT)+'</span></'+(o.tag||'button')+'><span class="bko__ring" aria-hidden="true"></span>';
 }
 /* Trang sổ dài đúng bằng bìa, nên lời nhắc được chia thành nhiều trang theo độ dài */
