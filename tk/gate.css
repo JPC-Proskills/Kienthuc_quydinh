@@ -1,5 +1,5 @@
 /* Trang bắt đầu: cài ứng dụng, điền thông tin, xác thực thiết bị (tk/gate.js) */
-.tk-gate{background:linear-gradient(180deg,#CDE5F9 0,#EAF4FC 300px,#F4F6FE 560px) no-repeat #F4F6FE}
+.tk-gate{background:linear-gradient(180deg,#CDE5F9 0,#EAF4FC 300px,#F6F8F3 560px) no-repeat #F6F8F3}
 .gate{max-width:460px;margin:0 auto;padding:4px 16px 28px}
 .gate__top{text-align:center}.gate__k{margin:0;font-size:14px;font-weight:600;color:var(--c-d)}
 .gate h1{margin:2px 0 4px;font-size:34px;line-height:1.12}.gate__d{margin:0;color:var(--ink-2);font-size:14.5px}
@@ -9,9 +9,9 @@
 .gate__say{position:relative;margin:-8px 0 0 100px;background:#fff;border-radius:18px;padding:11px 14px;font-size:15px;line-height:1.45;box-shadow:0 10px 22px -16px rgba(24,60,99,.7)}
 .gsts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .gst{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:12px 16px}
-.gst__h{display:flex;align-items:center;gap:10px}.gst__h i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:700 15px/1 var(--h);background:#E3E8F5;color:#4A5275}
-.gst__h h2{flex:1;font-size:18px}.gst--wait h2{color:#5D678A}
-.gst--now{border-color:#B9C9F2;box-shadow:0 14px 28px -22px rgba(24,60,99,.8);padding-bottom:16px}.gst--now .gst__h i{background:var(--c);color:#fff}
+.gst__h{display:flex;align-items:center;gap:10px}.gst__h i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:700 15px/1 var(--h);background:#E4EDF5;color:#45566C}
+.gst__h h2{flex:1;font-size:18px}.gst--wait h2{color:#61778A}
+.gst--now{border-color:#BEDAF2;box-shadow:0 14px 28px -22px rgba(24,60,99,.8);padding-bottom:16px}.gst--now .gst__h i{background:var(--c);color:#fff}
 .gst--done .gst__h i{background:#1E9E5A;color:#fff}.gst--done .gst__b{margin:2px 0 0 40px}
 .gst__b{margin-top:10px}.gst__b p{margin:0 0 10px;font-size:15px;line-height:1.5;color:var(--ink-2)}.gst--done .gst__b p{margin:0;font-size:14.5px}
 .gst form{display:grid;gap:12px}.gst label{display:grid;gap:5px;min-width:0}.gst .inp{min-width:0;min-height:48px;font-weight:400}
@@ -19,7 +19,7 @@
 .gst__e{padding:4px 2px;min-height:32px}.gst--done .gst__a{padding:2px 0;min-height:0}
 .gate__r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gst .gate__e{margin:0;font-size:14.5px;font-weight:600;color:#A8321F}.gate__e:empty{display:none}
-.gcode{text-align:center;background:#F0F5FF;border:2px dashed #9FB6E8;border-radius:16px;padding:10px 12px 12px;margin:0 0 10px}.gcode small{display:block;font-size:13.5px;color:var(--ink-2)}
+.gcode{text-align:center;background:#F1F9FF;border:2px dashed #A5C9E8;border-radius:16px;padding:10px 12px 12px;margin:0 0 10px}.gcode small{display:block;font-size:13.5px;color:var(--ink-2)}
 .gcode b{display:block;font:800 34px/1.2 var(--h);letter-spacing:.06em;color:var(--c-d);user-select:all;-webkit-user-select:all}
 .gst__b .gwait{display:none}.gst__b .gwait.on{display:block;margin:12px 0 2px}.gwait i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:3px}
 .gst .gate__r+.gwait+form{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}

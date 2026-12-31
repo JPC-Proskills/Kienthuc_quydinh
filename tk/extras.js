@@ -119,7 +119,7 @@ function pace(){ return S.d.pace||1; }
 function todayDone(){ var t=today(); return Object.keys(S.done).filter(function(id){ return ACTS[id] && !ACTS[id].warm && dkey(new Date(S.done[id]))===t; }).length; }
 function paceRing(){
   var tgt=pace()*3, d=todayDone(), p=Math.min(1,d/tgt), C=2*Math.PI*20;
-  return '<svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="rgba(47,75,216,.12)" stroke-width="3"/><circle cx="22" cy="22" r="20" fill="none" stroke="'+(p>=1?'#14A874':'#F4B63B')+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 22 22)"/></svg>';
+  return '<svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="rgba(31,103,174,.12)" stroke-width="3"/><circle cx="22" cy="22" r="20" fill="none" stroke="'+(p>=1?'#14A874':'#F4B63B')+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 22 22)"/></svg>';
 }
 function paceLine(){
   var tgt=pace()*3, d=todayDone(), left=TOTAL_ACTS-doneCount();
@@ -420,12 +420,12 @@ function ticketSave(){
   var q=myKinh();
   drawPNG(900, q?720:600, function(g,W,H){
     var gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#FFF9EA'); gr.addColorStop(1,'#FFEFC4'); g.fillStyle=gr; g.fillRect(0,0,W,H);
-    g.fillStyle='#2F4BD8'; g.fillRect(0,0,W,150);
+    g.fillStyle='#1F67AE'; g.fillRect(0,0,W,150);
     g.fillStyle='#F4B63B'; g.font='700 24px "Be Vietnam Pro",sans-serif'; g.fillText('VÉ HOÀN THÀNH · '+COURSE,48,58);
     g.fillStyle='#fff'; g.font='800 46px "Be Vietnam Pro",sans-serif'; g.fillText('Hành trang sang Nhật',48,118);
     g.fillStyle='#8A6A1F'; g.font='500 22px "Be Vietnam Pro",sans-serif'; g.fillText('Học viên',48,206); g.fillText('Lớp · Diện',500,206);
     g.fillText('Lên đường',48,296); g.fillText('Về đích',500,296);
-    g.fillStyle='#18203F'; g.font='700 32px "Be Vietnam Pro",sans-serif'; g.fillText(String(S.name),48,246); g.fillText(S.cls+' · '+S.path,500,246);
+    g.fillStyle='#1A2B42'; g.font='700 32px "Be Vietnam Pro",sans-serif'; g.fillText(String(S.name),48,246); g.fillText(S.cls+' · '+S.path,500,246);
     g.fillText(fmtDate(S.created),48,336); g.fillText(fmtDate(S.seals[8]||Date.now()),500,336);
     AIS.forEach(function(a,i){ var cx=90+i*120, cy=440; g.save(); g.translate(cx,cy); g.rotate(-0.14);
       g.strokeStyle='#C8372D'; g.lineWidth=5; g.beginPath(); g.arc(0,0,46,0,Math.PI*2); g.stroke(); g.lineWidth=2; g.beginPath(); g.arc(0,0,37,0,Math.PI*2); g.stroke();

@@ -69,7 +69,7 @@ STEP.safe = {
 };
 
 /* --- năm tầng quy định --- */
-var LAYER_COL=['#172263','#1F2F8F','#2840BA','#3753D6','#5470E3'];
+var LAYER_COL=['#193955','#22527B','#2C6AA0','#3A7DB8','#3F7DBA'];
 STEP.layers = {
   view:function(){
     var L=[['Luật Nhật Bản','lao động, dân sự, hình sự: áp dụng cho mọi người'],['Luật cư trú cho người nước ngoài','khác nhau theo từng diện: TTS, Ikusei Shuro, Kỹ năng đặc định'],['Luật Việt Nam','cho người lao động đi làm việc ở nước ngoài'],['Quy định của Hiệp hội','đơn vị quản lý bạn tại Nhật'],['Quy định của Công ty và KTX','nơi bạn làm việc và nơi bạn ở']];
@@ -375,7 +375,7 @@ STEP.rcard = {
     var h='<p class="hint">'+esc(s.intro)+'</p>'+
       '<div class="rc rc--real" id="rcard"><div class="rc__h"><b>在留カード <small>RESIDENCE CARD</small></b><span>No. AB12345678CD</span></div>'+
       '<div class="rc__g"><div class="rc__f">'+btn(F('ten'))+btn(F('tc'))+btn(F('han'))+btn(F('lam'))+btn(F('hl'))+'</div>'+
-      '<button class="rc__ph'+(x.seen.indexOf('ten')>=0?' on':'')+'" data-act="rcf" data-k="ten" aria-label="Ảnh"><svg viewBox="0 0 60 72"><rect width="60" height="72" rx="4" fill="#DCE3FF"/><circle cx="30" cy="28" r="13" fill="#8C93B0"/><path d="M8 72q4-24 22-24t22 24z" fill="#8C93B0"/></svg></button></div>'+
+      '<button class="rc__ph'+(x.seen.indexOf('ten')>=0?' on':'')+'" data-act="rcf" data-k="ten" aria-label="Ảnh"><svg viewBox="0 0 60 72"><rect width="60" height="72" rx="4" fill="#CDE0F0"/><circle cx="30" cy="28" r="13" fill="#8FA1B0"/><path d="M8 72q4-24 22-24t22 24z" fill="#8FA1B0"/></svg></button></div>'+
       '</div><div class="rc rc--real rc--back"><div class="rc__h"><b>Mặt sau</b><span>住居地記載欄 · 資格外活動許可欄</span></div>'+btn(F('dc'))+'<div class="rc__perm"><small>Ô xin phép hoạt động ngoài tư cách</small><span>(TTS thường để trống)</span></div></div>'+
       '<p class="rc__note">Hình minh họa để học, không phải mẫu thẻ thật.</p>';
     if(x.seen.length){
@@ -647,15 +647,15 @@ function sosSave(){
   var x=CUR?xs(CUR.id,CUR.i):{};
   var rows=SOS_FIX.map(function(r){ return [r[0],r[1],0]; }).concat(SOS_FIELDS.map(function(f){ return [(S.d.sos||{})[f[0]]||'…',f[1],1]; }));
   drawPNG(720, 160+rows.length*92+120, function(g,W,H){
-    g.fillStyle='#2F4BD8'; g.fillRect(0,0,W,130);
+    g.fillStyle='#1F67AE'; g.fillRect(0,0,W,130);
     g.fillStyle='#F4B63B'; g.font='700 40px "Be Vietnam Pro",sans-serif'; g.fillText('Thẻ liên hệ khẩn cấp',40,62);
     g.fillStyle='#fff'; g.font='500 26px "Be Vietnam Pro",sans-serif'; g.fillText(String(S.name||''),40,104);
-    rows.forEach(function(r,i){ var y=160+i*92; g.fillStyle=r[2]?'#FFF5DC':'#ECF0FF'; roundRect(g,30,y,W-60,78,16); g.fill();
-      if(r[2]){ g.fillStyle='#4A5275'; g.font='500 21px "Be Vietnam Pro",sans-serif'; g.fillText(r[1],54,y+28);
-        g.fillStyle='#18203F'; g.font='800 28px "Be Vietnam Pro",sans-serif'; g.fillText(String(r[0]),54,y+64); }
-      else { g.fillStyle='#18203F'; g.font='800 34px "Be Vietnam Pro",sans-serif'; g.fillText(String(r[0]),54,y+50);
-        g.fillStyle='#4A5275'; g.font='500 22px "Be Vietnam Pro",sans-serif'; wrapText(g,r[1],300,y+34,W-340,28); } });
-    g.fillStyle='#4A5275'; g.font='500 21px "Be Vietnam Pro",sans-serif';
+    rows.forEach(function(r,i){ var y=160+i*92; g.fillStyle=r[2]?'#FFF5DC':'#E7F1F9'; roundRect(g,30,y,W-60,78,16); g.fill();
+      if(r[2]){ g.fillStyle='#45566C'; g.font='500 21px "Be Vietnam Pro",sans-serif'; g.fillText(r[1],54,y+28);
+        g.fillStyle='#1A2B42'; g.font='800 28px "Be Vietnam Pro",sans-serif'; g.fillText(String(r[0]),54,y+64); }
+      else { g.fillStyle='#1A2B42'; g.font='800 34px "Be Vietnam Pro",sans-serif'; g.fillText(String(r[0]),54,y+50);
+        g.fillStyle='#45566C'; g.font='500 22px "Be Vietnam Pro",sans-serif'; wrapText(g,r[1],300,y+34,W-340,28); } });
+    g.fillStyle='#45566C'; g.font='500 21px "Be Vietnam Pro",sans-serif';
     wrapText(g,'Bị bạo lực, đe dọa, bị giữ giấy tờ: gọi thẳng 110 hoặc OTIT. · '+COURSE,40,H-80,W-80,28);
   }, 'The-lien-he-khan-cap_'+norm(S.name)+'.png');
   if(CUR && ACTS[CUR.id].steps[CUR.i].k==='sos'){ x.saved=1; save(); var g2=addXP('sos',10,true); if(g2) pointToast(g2,0,'Đã lưu thẻ liên hệ!'); drawBar(); }
