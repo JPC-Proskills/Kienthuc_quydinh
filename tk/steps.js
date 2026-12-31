@@ -206,9 +206,9 @@ function chatItems(s,x){
   var them=function(a){ (a||[]).forEach(function(m){ L.push({k:'them',h:T(m),w:m.length}); }); }, me=function(m){ L.push({k:'me',h:T(m)}); };
   var bad=function(r,lv){ them(r.them); if(r.when) L.push({k:'when',h:esc(r.when)});
     L.push({k:'bad',h:'<b>'+esc(r.t)+'</b><p>'+T(r.p)+'</p>'+(lv==null?'':'<span class="chat__lv"><i>Nấc '+(lv+1)+'/'+LADDER.length+'</i>'+esc(LADDER[lv])+'</span>')}); };
-  them(s.msgs);
+  them(s.msgs); if(s.whisper) L.push({k:'foe',h:'<i>'+av('yeu','whisper')+'</i><span>"'+T(s.whisper)+'"</span>'});   /* suy nghĩ "Một lần thôi" chen vào */
   if(x.solved || x.r1){ me(c.rep[ok]); them(c.push);
-    if(x.solved){ me(c.good); L.push({k:'good',h:'<b>'+icon('check',18,3)+' Bạn đã giữ vững lời từ chối</b><p>'+T(c.end)+'</p>'}); }
+    if(x.solved){ me(c.good); L.push({k:'good',h:'<b>'+icon('check',18,3)+' '+esc(c.okt||'Bạn đã giữ vững lời từ chối')+'</b><p>'+T(c.end)+'</p>'}); }
     else if(x.b2){ me(c.bad); bad(c.bres,null); }
   } else if(x.pick!=null){ me(c.rep[x.pick]); bad(c.res[x.pick], s.opts[x.pick].out.r); }
   return L;
@@ -221,11 +221,11 @@ function chatHTML(s,x){
 }
 function chatLine(m){ return '<div class="chat__'+m.k+(m.k==='them'?' bub':'')+'">'+m.h+'</div>'; }
 function chatEnd(s,x){
-  var c=s.chat, h='';
+  var c=s.chat, h='', luat=function(n){ return '<details class="chat__d"><summary>'+n+'</summary><ul>'+s.law.p.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>'+srcLine(s.law.src)+'</details>'; };
   if(x.solved) return '<div class="chat__law"><small>Nhớ một điều</small><b>'+esc(s.law.t)+'</b></div>'+
-    '<details class="chat__d"><summary>Xem luật</summary><ul>'+s.law.p.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>'+srcLine(s.law.src)+'</details>'+
+    luat('Xem luật')+
     '<details class="chat__d"><summary>Nếu lỡ rồi thì sao?</summary><p>'+esc(s.fix)+'</p></details>';
-  if(x.pick!=null || x.b2) return '<button class="btn btn--gold btn--full invite" data-act="retry">'+icon('redo',18)+' Quay lại lúc nhắn tin</button>';
+  if(x.pick!=null || x.b2) return '<button class="btn btn--gold btn--full invite" data-act="retry">'+icon('redo',18)+' Quay lại lúc nhắn tin</button>'+luat('Vì sao sai? Xem luật');
   h='<p class="chat__q">Bạn trả lời thế nào?</p><div class="chat__o">';
   if(x.r1){ var o=[['1',c.good],['0',c.bad]]; if(c.swap) o.reverse();
     h+=o.map(function(q){ return '<button data-act="ch2" data-i="'+q[0]+'"'+(q[0]==='0'&&x.b2n?' disabled':'')+'>'+T(q[1])+'</button>'; }).join('');
@@ -241,7 +241,7 @@ function chatPlay(s,x){
   var dots=function(){ var d=B.querySelector('.chat__dots'); if(d) d.remove(); };
   var add=function(){ dots(); var m=L[x.n]; B.insertAdjacentHTML('beforeend',chatLine(m)); B.lastElementChild.classList.add('in'); x.n++; down(); go(); };
   var go=function(){
-    if(x.n>=L.length){ save(); $('#opts').innerHTML=chatEnd(s,x); var r=$('#opts').getBoundingClientRect(); if(r.bottom>innerHeight-90) window.scrollBy({top:Math.min(r.bottom-innerHeight+90, B.getBoundingClientRect().top-70),behavior:noMotion()?'auto':'smooth'}); return; }
+    if(x.n>=L.length){ save(); $('#opts').innerHTML=chatEnd(s,x); var r=$('#opts').getBoundingClientRect(); if(r.bottom>innerHeight-90) window.scrollBy({top:Math.min(r.bottom-innerHeight+90, B.getBoundingClientRect().top-84),behavior:noMotion()?'auto':'smooth'}); return; }
     var m=L[x.n], t=m.k==='them'?Math.min(1500,500+m.w*14):(m.k==='me'?250:900);
     if(m.k==='them') CHT=setTimeout(function(){ if(!live()) return; B.insertAdjacentHTML('beforeend','<div class="bub chat__dots" aria-hidden="true"><i></i><i></i><i></i></div>'); down(); CHT=setTimeout(function(){ if(live()) add(); },t); },300);
     else CHT=setTimeout(function(){ if(live()) add(); },t);
