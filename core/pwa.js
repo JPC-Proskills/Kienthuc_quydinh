@@ -83,7 +83,7 @@
     if (idle()) { startUpdate(); return; }
     if (later || D.getElementById('ps-update')) return;
     var el = D.createElement('div'); el.id = 'ps-update'; el.className = 'ps-upd'; el.setAttribute('role', 'status');
-    el.innerHTML = '<div class="ps-upd__h"><img src="' + PS.url('icons/app-192.png') + '" width="36" height="36" alt=""><b>' + APP + ' có bản mới</b></div>' +
+    el.innerHTML = '<div class="ps-upd__h"><img src="' + PS.url('icons/app-192.png?v=2') + '" width="36" height="36" alt=""><b>' + APP + ' có bản mới</b></div>' +
       '<div class="ps-upd__b"><button type="button" class="ps-btn ps-btn--go" data-pwa="update">Cập nhật ngay</button><button type="button" class="ps-btn ps-btn--soft" data-pwa="later">Để sau</button></div>' +
       '<p class="ps-upd__n">Bài làm được lưu trước khi cập nhật.</p>';
     D.body.appendChild(el);

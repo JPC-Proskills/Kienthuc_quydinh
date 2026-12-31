@@ -18,7 +18,7 @@ var TKDevice=(function(){
   function approve(how){ var r=rec()||{}; r.ok=Date.now(); r.how=how||''; PS.set(KEY,r); }
   function message(){
     var r=rec()||{}, p=PS.profile();
-    return ['Em chào '+(r.teacher||'thầy cô')+' ạ. Em xin xác thực thiết bị để học khóa '+PS.cfg.APP+' (HP05).','Họ và tên: '+p.name,'Lớp: '+p.cls,'Diện: '+p.path,'Email Teams: '+p.teamsEmail,'Mã thiết bị: '+r.code].join('\n');
+    return ['Em chào '+(r.teacher||'thầy cô')+' ạ. Em xin xác thực thiết bị để học khóa '+PS.mod(TK_ID).title+' (HP05).','Họ và tên: '+p.name,'Lớp: '+p.cls,'Diện: '+p.path,'Email Teams: '+p.teamsEmail,'Mã thiết bị: '+r.code].join('\n');
   }
   return {
     record:rec, request:request, approve:approve, message:message,
