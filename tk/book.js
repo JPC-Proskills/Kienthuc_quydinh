@@ -1,4 +1,4 @@
-/* TK · Hành trang sang Nhật · tk/book.js · SỔ HÀNH TRÌNH: bìa sổ, bấm vào thì lật ra trang ghi chú của học viên và trang con dấu.
+/* TK · Hành trang sang Nhật · tk/book.js · SỔ HÀNH TRÌNH: bìa sổ, sổ lò xo gáy trên, bấm vào thì bìa lật lên, hiện trang ghi chú của học viên và trang con dấu.
    Trang ghi chú lấy từ: S.goal (chặng Lên đường), S.d.slogan, S.d.memo (tự viết trong sổ), các bước 'write' trong khóa. */
 var BK={open:0, p:0, all:0};
 /* mọi điều học viên đã tự viết trong khóa, mới nhất ở trên */
@@ -12,14 +12,22 @@ function bookNotes(){
 }
 function bookCover(o){
   o=o||{};
-  return '<'+(o.tag||'button')+' class="bko__cover"'+(o.tag?'':' type="button" data-act="bkOpen" aria-label="Mở sổ hành trình"')+'><span class="bko__face">'+
-    '<svg class="bko__art" viewBox="0 0 240 132" aria-hidden="true"><g fill="none" stroke="#F3D58A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+
-      '<path d="M14 108Q22 78 32 60 42 78 48 92 56 74 64 68 76 84 82 108"/><path d="M32 60q3 16-2 30M64 68q3 12-1 24" opacity=".55"/>'+
-      '<path d="M132 108Q160 92 172 66 178 54 187 54 196 54 202 66 214 92 236 106"/><path d="M174 64q5 9 9 2 4 11 9 1 5 7 8-2" opacity=".8"/><circle cx="212" cy="46" r="11"/>'+
-      '<path d="M50 54Q104 2 164 36" stroke-dasharray="1 8" stroke-width="2.6"/><path d="M8 118q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" opacity=".55"/></g>'+
-      '<g transform="translate(108 21) rotate(6)" class="bko__fly"><path d="M-17 0q0-3.5 5-3.5H8q8 0 12 3.5-4 3.5-12 3.5h-20q-5 0-5-3.5z" fill="#F3D58A"/><path d="M-16-1q-4-5-4-9 4 0 6 2l6 8zM-1 1q-2 7-8 12 5 1 8-1L7 2z" fill="#F3D58A"/></g></svg>'+
-    '<span class="bko__t">Sổ hành trình</span><span class="bko__s">Hành trang sang Nhật</span>'+
-    '<span class="bko__lab"><small>Học viên</small><b>'+esc(S.name)+'</b>'+((S.cls||S.path)?'<i>'+esc([S.cls&&'Lớp '+S.cls, S.path].filter(Boolean).join(' · '))+'</i>':'')+'</span></span><span class="bko__band"></span></'+(o.tag||'button')+'>';
+  return '<'+(o.tag||'button')+' class="bko__cover"'+(o.tag?'':' type="button" data-act="bkOpen" aria-label="Mở sổ hành trình"')+'><span class="bko__back"></span><span class="bko__face">'+
+    '<svg class="bko__art" viewBox="0 0 330 370" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>'+
+      '<linearGradient id="bkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D5F2"/><stop offset=".62" stop-color="#E6F4FB"/></linearGradient></defs>'+
+      '<rect width="330" height="370" fill="url(#bkS)"/><circle cx="52" cy="158" r="15" fill="#F4A261"/>'+
+      '<g fill="#fff" opacity=".9"><path d="M14 40q2-12 14-11 6-13 19-7 12-3 14 8 10 1 9 10z"/><path d="M262 132q1-9 11-8 5-9 14-5 9-2 11 6 8 1 7 7z"/></g>'+
+      '<path d="M112 262C152 244 176 196 192 172Q207 164 224 172C242 198 268 244 316 262Z" fill="#5F93C4"/><path d="M175 197Q184 184 192 172 207 164 224 172 232 185 240 197 232 206 226 196 218 212 209 198 200 212 192 197 184 207 175 197Z" fill="#fff"/>'+
+      '<path d="M0 250Q84 238 168 250T330 246V310H0Z" fill="#8CC6E8"/><g stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"><path d="M128 268q5-5 10 0t10 0"/><path d="M182 280q5-5 10 0t10 0"/></g>'+
+      '<path d="M-6 262Q28 230 74 254 104 268 118 300L118 330H-6Z" fill="#8FBF6A"/><path d="M336 254Q292 236 256 262 232 278 214 306V330H336Z" fill="#B4D27E"/>'+
+      '<g stroke="#4F8B45" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M22 266Q20 226 34 196"/><path d="M34 266Q36 234 52 212"/><path d="M12 268Q8 238 14 212"/></g>'+
+      '<g fill="#5E9E4E"><path d="M34 196q12-5 21 3-12 6-21-3zM30 209q-13-2-18 8 13 2 18-8zM25 226q12-6 20 3-13 5-20-3zM52 212q11-6 20 2-12 6-20-2zM42 228q-12-2-15 7 11 2 15-7zM14 212q10-8 18-2-9 8-18 2zM11 230q-11 0-14 9 11 1 14-9z"/></g>'+
+      '<g transform="translate(284 236) scale(1.25)">'+sakura(0,0,1)+'</g>'+
+      '<path d="M-6 306Q74 280 164 300T336 292V376H-6Z" fill="#CFE0A0"/>'+
+      '<path d="M66 226Q118 132 246 152" stroke="#1F67AE" stroke-width="3.2" stroke-dasharray="1 10" stroke-linecap="round" fill="none"/>'+
+      '<g transform="translate(150 158) rotate(-14) scale(1.25)"><g class="bko__fly"><path d="M-17 0q0-3.5 5-3.5H8q8 0 12 3.5-4 3.5-12 3.5h-20q-5 0-5-3.5z" fill="#fff" stroke="#1F4F86" stroke-width="1.5"/><path d="M-16-1q-4-5-4-9 4 0 6 2l6 8zM-1 1q-2 7-8 12 5 1 8-1L7 2z" fill="#E8834A" stroke="#1F4F86" stroke-width="1.2" stroke-linejoin="round"/></g></g></svg>'+
+    '<span class="bko__h"><span class="bko__t">Sổ hành trình</span><span class="bko__s">Hành trang sang Nhật</span></span>'+
+    '<span class="bko__lab"><small>Học viên</small><b>'+esc(S.name)+'</b>'+((S.cls||S.path)?'<i>'+esc([S.cls&&'Lớp '+S.cls, S.path].filter(Boolean).join(' · '))+'</i>':'')+'</span></span></'+(o.tag||'button')+'><span class="bko__ring" aria-hidden="true"></span>';
 }
 function bookPage(){
   var h='<div class="bko__page bko__page--'+BK.p+'">';
@@ -56,7 +64,12 @@ function bookOpen(){ var b=$('#book'); if(!b || BK.open) return; clearTimeout(BK
 function bookClose(){ var b=$('#book'); if(!b || !BK.open) return; BK.open=0; save(); b.classList.remove('open','still'); sfx('whoosh');
   var y=b.getBoundingClientRect().top; if(y<0) window.scrollBy({top:y-20,behavior:noMotion()?'auto':'smooth'});
   BKT=setTimeout(function(){ $$('.bko__page',b).forEach(function(e){ e.remove(); }); }, noMotion()?0:650); }
-function bookDraw(turn){ var b=$('#book'), o=b&&b.querySelector('.bko__page'); if(!o) return; o.insertAdjacentHTML('beforebegin',bookPage()); o.remove(); if(turn){ var p=b.querySelector('.bko__page'); p.classList.add('turn'); sfx('whoosh'); } wireBook(); }
+/* turn: tờ cũ lật lên qua gáy lò xo (sang trang sau), hoặc tờ trước lật xuống lại (quay về) */
+function bookDraw(turn){ var b=$('#book'); if(!b) return; $$('.bko__page.old',b).forEach(function(e){ e.remove(); });
+  var o=b.querySelector('.bko__page'); if(!o) return; o.insertAdjacentHTML('beforebegin',bookPage());
+  if(turn && !noMotion()){ var p=o.previousElementSibling; o.classList.remove('dn'); o.classList.add('old'); o.setAttribute('inert',''); if(BK.p) o.classList.add('up'); else p.classList.add('dn'); setTimeout(function(){ o.remove(); p.classList.remove('dn'); },560); }
+  else o.remove();
+  if(turn) sfx('whoosh'); wireBook(); }
 function wireBook(){
   var b=$('#book'); if(!b) return;
   $$('textarea[data-bk]',b).forEach(function(t){
