@@ -295,7 +295,8 @@ function treeDefs(){
    '</defs>';
 }
 function tr(k,x,y,z){ return '<use href="#t'+k+'" transform="translate('+x+' '+y+') scale('+(z||1)+')"/>'; }
-function fish(x,y){ return '<g transform="translate('+x+' '+y+')"><path d="M-18 0Q-4-10 14 0l9-6-2 7 3 6-10-4Q-4 9-18 0z" fill="#4F7FB8"/><circle cx="-11" cy="-1" r="1.2" fill="#fff"/><path d="M-4 3l3 4 4-4z" fill="#3A6699"/></g>'; }
+/* cá bơi qua lại (.fsh trong tk/plus.css): k cỡ, cls nhịp bơi; hình gốc quay đầu sang trái */
+function fish(x,y,k,cls){ return '<g transform="translate('+x+' '+y+')"><g class="fsh '+cls+'"><g transform="scale('+k+')"><g class="fsh__t"><path d="M11 0Q17-3 23-7 21 0 23 7 17 3 11 0Z" fill="#3A6699"/></g><path d="M-18 0Q-5-11 13-1.500 14 0 13 1.500-5 11-18 0Z" fill="#4F7FB8"/><path d="M-5-6q5-5 9-2l-2 4zM-3 4q1 5 6 4l0-5z" fill="#3A6699"/><path d="M-8-4q3 4 0 8" stroke="#A9CBE8" stroke-width="1.200" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-1.200" r="1.500" fill="#fff"/><circle cx="-12.300" cy="-1.200" r=".7" fill="#1F3357"/></g></g></g>'; }
 /* thuyền buồm, chạy chậm trên biển (.sail trong tk/plus.css) */
 function sail(){ return '<g class="sail"><g><path d="M-1-6V-40" stroke="#7A4A24" stroke-width="1.8" stroke-linecap="round"/><path d="M1-39Q19-26 20-9 10-6 1-8 5-22 1-39Z" fill="#FFFDF6" stroke="#8C7350" stroke-width="1.1" stroke-linejoin="round"/><path d="M-3-35Q-5-20-3-8-10-7-16-9-13-23-3-35Z" fill="#E0694E" stroke="#A03E29" stroke-width="1.1" stroke-linejoin="round"/><path d="M4-20q8 0 14 2" stroke="#D9C9A2" stroke-width="1.2" fill="none"/><path d="M-20-5Q0-2 23-5 20 4 12 6-2 7-13 5-18 2-20-5Z" fill="#9A6233" stroke="#63401F" stroke-width="1.1" stroke-linejoin="round"/><path d="M-17-1Q2 2 20-1" stroke="#D9A368" stroke-width="1.3" fill="none"/></g><path d="M-27 8q6-3 12 0t12 0 12 0 12 0" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>'; }
 /* hạc đầu đỏ, bay chậm từ phải sang trái */
@@ -304,7 +305,10 @@ function sakura(x,y,s){ s=s||1; return '<g transform="translate('+x+' '+y+') sca
   '<circle cx="-8" cy="-6" r="9" fill="#F6BFD0"/><circle cx="4" cy="-10" r="10" fill="#F9CCDA"/><circle cx="15" cy="-3" r="8" fill="#F6BFD0"/><circle cx="-1" cy="2" r="7" fill="#FBD8E3"/>'+
   '<g fill="#E58AA8"><circle cx="-6" cy="-8" r="1.4"/><circle cx="6" cy="-12" r="1.4"/><circle cx="14" cy="-4" r="1.4"/><circle cx="0" cy="0" r="1.2"/></g></g>'; }
 /* hình một trạm, gốc tọa độ ở giữa hình; các nhóm m-… chỉ cử động ở màn vào trạm và trang trạm (tk/scene.js) */
-function lmk(n){ return '<g filter="url(#stk)" transform="translate('+MPOS[n][0]+' '+(MPOS[n][1]-28)+') scale(.8)">'+lmArt(n)+'</g>'; }
+function lmk(n){ return (n===8?goalGlow():'')+'<g class="lm lm'+n+'" filter="url(#stk)" transform="translate('+MPOS[n][0]+' '+(MPOS[n][1]-28)+') scale(.8)">'+lmArt(n)+'</g>'+(n===8?goalPetals():''); }
+/* điểm nhấn ở đích: vầng sáng phía sau, cánh hoa rơi (.gl, .gp trong tk/plus.css) */
+function goalGlow(){ var p=MPOS[8]; return '<g transform="translate('+p[0]+' '+(p[1]-46)+')"><circle class="gl" r="50" fill="#FFE08A"/><circle class="gl gl--b" r="50" fill="#FFF3C4"/></g>'; }
+function goalPetals(){ var p=MPOS[8]; return '<g transform="translate('+p[0]+' '+(p[1]-92)+')">'+[[-46,0],[-14,2.2],[20,1.1],[48,3.3]].map(function(q){ return '<g transform="translate('+q[0]+' 0)"><path class="gp" style="animation-delay:-'+q[1]+'s" d="M0 0q4-3 5 1-1 4-5 3-2-2 0-4z" fill="#F09DB6"/></g>'; }).join('')+'</g>'; }
 function lmArt(n){
   var g='';
   if(n===0){ /* Tràng An, Ninh Bình */
@@ -406,7 +410,7 @@ function mapBg(){
     tr('Tre',46,240,1.15)+tr('Tre',80,254,.75)+tr('Cay',296,106,1.05)+
     /* Nhật Bản: anh đào, thông, cây tán tròn; rải lệch nhau, to nhỏ khác nhau */
     tr('Sak',316,474,1.2)+tr('Tro',42,556,.8)+tr('Sak',200,654,.78)+tr('Mat',56,750,1.1)+tr('Tro',322,812,1.1)+tr('Sak',194,852,.88)+tr('Sak',66,956,1.3)+tr('Mat',304,1022,.9)+tr('Tro',84,1084,.75)+
-    wave1(36,322)+wave1(150,330)+wave1(318,316)+wave1(92,360)+wave1(286,364)+fish(74,366)+sail()+
+    wave1(36,322)+wave1(150,330)+wave1(318,316)+wave1(92,360)+wave1(226,386)+fish(38,324,.8,'')+fish(58,364,.66,'fsh--b')+sail()+
     name(180,32,'VIỆT NAM')+name(222,430,'NHẬT BẢN');
 }
 function mapHTML(){
