@@ -11,8 +11,8 @@ function bookNotes(){
   return L.sort(function(a,b){ return b.n-a.n; });
 }
 /* gợi ý ở góc phải dưới: mép bìa hơi cong lên, thấy trang giấy bên dưới */
-var BKHINT='<span class="bko__cue" aria-hidden="true"><b>Lật lên</b><svg viewBox="0 0 64 64"><path d="M64 6C52 30 32 52 4 64H64Z" fill="#FFFDF5"/>'+
-  '<g class="bko__curl"><path d="M64 6C52 30 32 52 4 64 20 54 26 43 24 27 41 29 55 22 64 6Z" fill="#23452C" opacity=".2" transform="translate(-2.500 -2)"/><path d="M64 6C52 30 32 52 4 64 20 54 26 43 24 27 41 29 55 22 64 6Z" fill="#F6EEDA"/><path d="M64 6C52 30 32 52 4 64 22 53 34 41 40 33 50 25 58 16 64 6Z" fill="#DCCFAE"/></g></svg></span>';
+var BKHINT='<span class="bko__cue" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M64 6C52 30 32 52 4 64H64Z" fill="#FCF5DF"/>'+
+  '<g class="bko__curl"><path d="M64 6C52 30 32 52 4 64 20 54 26 43 24 27 41 29 55 22 64 6Z" fill="#23452C" opacity=".2" transform="translate(-2.500 -2)"/><path d="M64 6C52 30 32 52 4 64 20 54 26 43 24 27 41 29 55 22 64 6Z" fill="#F3E8C9"/><path d="M64 6C52 30 32 52 4 64 22 53 34 41 40 33 50 25 58 16 64 6Z" fill="#D9C99F"/></g></svg></span>';
 function bookCover(o){
   o=o||{};
   return '<'+(o.tag||'button')+' class="bko__cover"'+(o.tag?'':' type="button" data-act="bkOpen" aria-label="Mở sổ hành trình"')+'><span class="bko__back"></span><span class="bko__face">'+
