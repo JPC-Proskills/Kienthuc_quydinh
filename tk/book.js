@@ -13,21 +13,28 @@ function bookNotes(){
 /* gợi ý ở góc phải dưới: mép bìa hơi cong lên, thấy trang giấy bên dưới */
 var BKHINT='<span class="bko__cue" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M64 6C52 30 32 52 4 64H64Z" fill="#FCF5DF"/>'+
   '<g class="bko__curl"><path d="M64 6C52 30 32 52 4 64 20 54 26 43 24 27 41 29 55 22 64 6Z" fill="#23452C" opacity=".2" transform="translate(-2.500 -2)"/><path d="M64 6C52 30 32 52 4 64 20 54 26 43 24 27 41 29 55 22 64 6Z" fill="#F3E8C9"/><path d="M64 6C52 30 32 52 4 64 22 53 34 41 40 33 50 25 58 16 64 6Z" fill="#D9C99F"/></g></svg></span>';
+/* Bìa đang dùng: mỗi lần mở app (hoặc quay lại sau hơn 10 phút) thì sang cảnh kế tiếp, xem hết rồi quay lại từ đầu */
+var BKC=(function(){ var k='hp05.bia', n; try{ n=parseInt(localStorage.getItem(k),10); n=isNaN(n)?0:(n+1)%BKSC.length; localStorage.setItem(k,n); }catch(e){ n=new Date().getMinutes()%BKSC.length; } return n; })(), BKAWAY=0;
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){ BKAWAY=Date.now(); return; }
+  if(!BKAWAY || Date.now()-BKAWAY<600000) return; BKAWAY=0;
+  BKC=(BKC+1)%BKSC.length; try{ localStorage.setItem('hp05.bia',BKC); }catch(e){}
+  var b=$('#book'); if(b && !BK.open && !BKFL) b.innerHTML=bookCover();
+});
 function bookCover(o){
-  o=o||{};
+  o=o||{}; var C=BKSC[BKC];
   return '<'+(o.tag||'button')+' class="bko__cover"'+(o.tag?'':' type="button" data-act="bkOpen" aria-label="Mở sổ hành trình"')+'><span class="bko__back"></span><span class="bko__face">'+
     '<svg class="bko__art" viewBox="0 -40 330 410" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>'+
       '<linearGradient id="bkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D5F2"/><stop offset=".62" stop-color="#E6F4FB"/></linearGradient></defs>'+
       '<rect y="-40" width="330" height="410" fill="url(#bkS)"/><circle cx="52" cy="158" r="15" fill="#F4A261"/>'+
       '<g fill="#fff" opacity=".9"><path class="bko__c1" d="M2 104q2-12 14-11 6-13 19-7 12-3 14 8 10 1 9 10z"/><path class="bko__c2" d="M262 132q1-9 11-8 5-9 14-5 9-2 11 6 8 1 7 7z"/></g>'+
-      '<path d="M112 262C152 244 176 196 192 172Q207 164 224 172C242 198 268 244 316 262Z" fill="#5F93C4"/><path d="M175 197Q184 184 192 172 207 164 224 172 232 185 240 197 232 206 226 196 218 212 209 198 200 212 192 197 184 207 175 197Z" fill="#fff"/>'+
-      '<path d="M0 250Q84 238 168 250T330 246V310H0Z" fill="#8CC6E8"/><g class="bko__w" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"><path d="M128 268q5-5 10 0t10 0"/><path d="M182 280q5-5 10 0t10 0"/></g>'+
-      '<path d="M-6 262Q28 230 74 254 104 268 118 300L118 330H-6Z" fill="#8FBF6A"/><path d="M336 254Q292 236 256 262 232 278 214 306V330H336Z" fill="#B4D27E"/>'+
+      C.a+
+      '<path d="M-6 262Q28 230 74 254 104 268 118 300L118 330H-6Z" fill="#8FBF6A"/>'+(C.r===0?'':'<path d="M336 254Q292 236 256 262 232 278 214 306V330H336Z" fill="'+(C.r||'#B4D27E')+'"/>')+
       '<g class="bko__b"><g stroke="#4F8B45" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M22 266Q20 226 34 196"/><path d="M34 266Q36 234 52 212"/><path d="M12 268Q8 238 14 212"/></g>'+
-      '<g fill="#5E9E4E"><path d="M34 196q12-5 21 3-12 6-21-3zM30 209q-13-2-18 8 13 2 18-8zM25 226q12-6 20 3-13 5-20-3zM52 212q11-6 20 2-12 6-20-2zM42 228q-12-2-15 7 11 2 15-7zM14 212q10-8 18-2-9 8-18 2zM11 230q-11 0-14 9 11 1 14-9z"/></g></g>'+
-      '<g transform="translate(284 236) scale(1.25)">'+sakura(0,0,1)+'</g>'+
-      '<path d="M-6 306Q74 280 164 300T336 292V376H-6Z" fill="#CFE0A0"/>'+
-      '<g fill="#F2A0BC"><path class="bko__pt" d="M276 214q4-4 7 0-2 5-7 0z"/><path class="bko__pt" style="animation-delay:-2.6s" d="M298 220q4-4 7 0-2 5-7 0z"/><path class="bko__pt" style="animation-delay:-4.9s" d="M262 224q4-4 7 0-2 5-7 0z"/></g>'+
+      '<g fill="#5E9E4E"><path d="M34 196q12-5 21 3-12 6-21-3zM30 209q-13-2-18 8 13 2 18-8zM25 226q12-6 20 3-13 5-20-3zM52 212q11-6 20 2-12 6-20-2zM42 228q-12-2-15 7 11 2 15-7zM14 212q10-8 18-2-9 8-18 2zM11 230q-11 0-14 9 11 1 14-9z"/></g><path d="M34 196q-11-6-19 1 11 6 19-1zM52 212q-4 10 3 17 5-10-3-17zM14 212q-2 9 5 15 4-9-5-15zM46 219q11-3 17 5-11 4-17-5zM28 216q11-3 17 5-11 3-17-5zM12 238q11-4 17 4-11 4-17-4zM34 196q-2 11 5 17 4-11-5-17zM24 238q-12-1-17 7 13 3 17-7zM39 236q12-2 17 6-12 3-17-6z" fill="#7DB463"/></g>'+
+      (C.t||'<g transform="translate(284 236) scale(1.25)">'+sakura(0,0,1)+'</g>')+
+      '<path d="M-6 306Q74 280 164 300T336 292V376H-6Z" fill="'+(C.f||'#CFE0A0')+'"/>'+
+      (C.p===0?'':'<g fill="'+(C.p||'#F2A0BC')+'"><path class="bko__pt" d="M276 214q4-4 7 0-2 5-7 0z"/><path class="bko__pt" style="animation-delay:-2.6s" d="M298 220q4-4 7 0-2 5-7 0z"/><path class="bko__pt" style="animation-delay:-4.9s" d="M262 224q4-4 7 0-2 5-7 0z"/></g>')+
       '<path d="M66 226Q118 132 246 152" stroke="#1F67AE" stroke-width="3.2" stroke-dasharray="1 10" stroke-linecap="round" fill="none"/>'+
       '<g transform="translate(150 158) rotate(-14) scale(1.25)"><g class="bko__fly"><g fill="#E8834A" stroke="#1F4F86" stroke-width="1.2" stroke-linejoin="round"><path d="M8-2.600L-2.500-12Q-4-13-5.600-12.600L-.5-2.600Z"/><path d="M-10-2.600L-16.500-10.500Q-17.500-11.500-19.600-11L-17.500-1.500Z"/></g>'+
         '<path d="M-19-1.200Q-18-3.600-13-3.600H9Q17-3.600 21 .4 17 3.700 9 3.700H-9Q-17 3.200-19-1.200Z" fill="#fff" stroke="#1F4F86" stroke-width="1.4" stroke-linejoin="round"/><path d="M13.500-1.900Q16-1.600 17.500-.2H13.500Z" fill="#1F4F86"/><path d="M-8-.9H9.500" stroke="#6FA3D0" stroke-width="1.500" stroke-dasharray=".1 3.400" stroke-linecap="round"/>'+
@@ -83,7 +90,7 @@ function flipSheet(b,src,dir,done){
   if(noMotion()){ if(done) done(); return; }
   var W=b.clientWidth, H=src.offsetHeight||W*41/33, h=H/BKN, cover=src.classList.contains('bko__face'), el=document.createElement('div'), L=[], i;
   /* giữ nguyên vị trí của mây, máy bay, cánh hoa lúc bắt đầu lật */
-  var mv='.bko__c1,.bko__c2,.bko__w,.bko__b,.bko__pt,.bko__fly,.bko__curl', pose=$$(mv,src).map(function(e){ var c=getComputedStyle(e); return [c.translate,c.rotate,c.opacity,c.scale]; });
+  var mv='.bko__c1,.bko__c2,.bko__w,.bko__b,.bko__pt,.bko__fly,.bko__curl,.bko__bt,.bko__tr,.bko__wh', pose=$$(mv,src).map(function(e){ var c=getComputedStyle(e); return [c.translate,c.rotate,c.opacity,c.scale]; });
   var vals=$$('textarea,input',src).map(function(e){ return e.value; }), inn=src.querySelector('.bko__in'), sc=inn?inn.scrollTop:0;
   el.className='bfl'+(cover?' bfl--c':''); el.setAttribute('aria-hidden','true'); el.setAttribute('inert','');
   for(i=0;i<BKN;i++){
