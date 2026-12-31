@@ -269,7 +269,6 @@ var MPOS={0:[94,134],1:[256,228],2:[104,470],3:[256,562],4:[104,654],5:[256,746]
 function mapDefs(){
   return '<defs>'+
    '<filter id="stk" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.7" result="d"/><feFlood flood-color="#fff" flood-opacity=".95"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
-   '<linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D5CA6"/><stop offset="1" stop-color="#7F9AD2"/></linearGradient>'+
    '<radialGradient id="msea" cx=".5" cy=".5" r=".8"><stop offset="0" stop-color="#D2E8FA"/><stop offset="1" stop-color="#A3CDF0"/></radialGradient>'+
    '<linearGradient id="mland" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9F0CC"/><stop offset="1" stop-color="#DCE8B6"/></linearGradient>'+
    '</defs>';
@@ -368,11 +367,26 @@ function lmArt(n){
       '<g class="m-coin"><circle cx="0" cy="-49" r="12" fill="#F2B532" stroke="#A06E10" stroke-width="2"/><circle cx="0" cy="-49" r="8.8" fill="none" stroke="#FFDC7A" stroke-width="1.4"/><path d="M-4.3-54q2 4 4.3 6 2.3-2 4.3-6M0-48v6.5M-4-47q4 1 8 0M-4-43.7q4 1 8 0" stroke="#8A6417" stroke-width="1.9" fill="none" stroke-linecap="round"/></g>'+
       '<g fill="#F2B532" stroke="#A06E10" stroke-width="1.5"><ellipse cx="-51" cy="31" rx="12" ry="4.5"/><ellipse cx="-50" cy="25" rx="12" ry="4.5"/><ellipse cx="-52" cy="19" rx="12" ry="4.5"/></g><path d="M42 33q-2-8 6-8 3-6 9-3 6 0 5 7 1 5-5 5-8 1-15-1z" fill="#6B9A4C"/>';
   }
-  if(n===8){ /* Núi Phú Sĩ, sườn cong mềm · mặt trời mọc */
-    g+='<g class="m-sun"><circle cx="30" cy="-44" r="20" fill="#EE7B5F"/><circle cx="30" cy="-44" r="20" fill="none" stroke="#F8B9A6" stroke-width="2" opacity=".7"/></g>'+
-      '<path d="M-74 27Q-46 14-27-18-15-42 0-43 15-42 27-18 46 14 74 27 76 32 70 32 0 38-70 32-76 32-74 27Z" fill="url(#fuji)"/>'+
-      '<path d="M-24-23Q-13-42 0-43 13-42 24-23 19-16 14-22 9-12 3-19-2-10-8-19-14-13-17-20-20-17-24-23Z" fill="#fff"/><path d="M-14 -4Q-22 10-36 20M14-4Q22 10 34 19M0-4Q1 8-2 18" stroke="#fff" stroke-width="1.6" fill="none" opacity=".28" stroke-linecap="round"/>'+
-      '<path d="M-64 27q9-9 19-4 7-9 18-3 10-7 18 2 9-6 17 0 8-8 18-1 9-7 18 2 11-3 18 6 0 5-6 6-58 5-116 0-8-3-4-8z" fill="#F4F8FD" opacity=".92"/>'+sakura(-58,8,.8)+sakura(57,12,.7);
+  if(n===8){ /* Đích: hai học viên đủ hành trang, đứng trước cổng khởi hành, mặt trời mọc */
+    var face=function(){ return '<circle cx="-3.4" cy="-1" r="1.15" fill="#2B2430"/><circle cx="3.4" cy="-1" r="1.15" fill="#2B2430"/><path d="M-3 2.6Q0 5.8 3 2.6" stroke="#8A3F2C" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="-6" cy="2" r="1.7" fill="#EE9A84" opacity=".7"/><circle cx="6" cy="2" r="1.7" fill="#EE9A84" opacity=".7"/>'; };
+    g+='<g class="m-sun"><circle cx="0" cy="-34" r="33" fill="#F08A5D"/><circle cx="0" cy="-34" r="33" fill="none" stroke="#FBC59F" stroke-width="2.4"/></g>'+
+      '<path d="M-68 24Q-56 9-26 11T28 9Q58 9 68 24 50 38 0 38T-68 24Z" fill="#A6C26B"/>'+
+      /* cổng khởi hành */
+      '<path d="M-47 28Q-49-4-47-30-42-32-37-30-36-4-37 28-42 30-47 28ZM37 28Q35-4 37-30 42-32 47-30 48-4 47 28 42 30 37 28Z" fill="#F2DFB6" stroke="#8C7350" stroke-width="1.5"/>'+
+      '<path d="M-58-29Q-30-46 0-47 30-46 58-29 60-23 54-23 30-35 0-35-30-35-54-23-60-23-58-29Z" fill="#2B5596" stroke="#1F3F73" stroke-width="1.2"/>'+
+      '<path d="M-20-41Q0-44 20-41 22-34 20-26 0-29-20-26-22-34-20-41Z" fill="#FFFBF0" stroke="#8C7350" stroke-width="1.3"/><text x="0" y="-31" text-anchor="middle" font-size="11" font-weight="800" fill="#1F4FA8" font-family="M PLUS Rounded 1c,Hiragino Sans,Yu Gothic,sans-serif">出発</text>'+
+      '<path d="M-26 37Q-15 22-11 12 0 10 11 12 15 22 26 37 0 41-26 37Z" fill="#E6CF9E"/>'+
+      /* bạn nam: ba lô, tay cầm giấy tờ */
+      '<g transform="translate(-17 0)"><path d="M-14 11q-3 9 0 17 4 2 7 0V10q-4-2-7 1z" fill="#D8703C" stroke="#8C4520" stroke-width="1.1"/><path d="M-7 25h6l-.4 11h-5.400zM1 25h6l.2 11H1.400z" fill="#33415F"/><path d="M-9 28Q-11 12-6 6 0 3 6 6 11 12 9 28 0 31-9 28Z" fill="#3F70B8" stroke="#274B82" stroke-width="1.1"/><path d="M-4 5l4 5 4-5" fill="#fff"/><path d="M-6.500 7q-1 8 0 13M6.500 7q1 8 0 13" stroke="#D8703C" stroke-width="2.2" fill="none"/>'+
+        '<g class="m-arm"><path d="M-8 10Q-16 6-17-5" stroke="#3F70B8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-17" cy="-7" r="3" fill="#F0BF95"/></g>'+
+        '<g transform="translate(0 -6)"><circle r="10" fill="#F0BF95"/><path d="M-10.500 0Q-12-12 0-12.500 12-12 10.500 0 9-5 4-6-3-5-7-6-9-4-10.500 0Z" fill="#2B2430"/>'+face()+'</g></g>'+
+      /* bạn nữ: tay kéo vali */
+      '<g transform="translate(14 1)"><path d="M-9-10Q-13 2-9 8M9-10q7 8 3 17" stroke="#3A2A2E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-7 25h6l-.4 11h-5.400zM1 25h6l.2 11H1.400z" fill="#33415F"/><path d="M-9 28Q-11 12-6 6 0 3 6 6 11 12 9 28 0 31-9 28Z" fill="#D94F6C" stroke="#97304A" stroke-width="1.1"/><path d="M-4 5l4 5 4-5" fill="#fff"/><path d="M8 11Q15 14 17 19" stroke="#D94F6C" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="18" cy="20" r="2.8" fill="#F0BF95"/><path d="M-8 12Q-13 17-6 20" stroke="#D94F6C" stroke-width="4.600" fill="none" stroke-linecap="round"/>'+
+        '<g class="m-pass"><path d="M-9 14q5-1.500 10 0 .8 6 0 12-5 1.300-10 0-.8-6 0-12z" fill="#1F6B4E" stroke="#12442F" stroke-width="1"/><circle cx="-4" cy="19" r="2.300" fill="none" stroke="#FFD257" stroke-width="1.100"/><path d="M-6.500 23.500h5" stroke="#FFD257" stroke-width="1.100" stroke-linecap="round"/></g>'+
+        '<g transform="translate(0 -6)"><circle r="10" fill="#F4C9A4"/><path d="M-10.500 2Q-13-12 0-12.500 13-12 10.500 2 9-4 5-7 0-3-7-4-9-2-10.500 2Z" fill="#3A2A2E"/>'+face()+'</g></g>'+
+      '<g class="m-case"><path d="M31 21v-4q0-2 2-2h6q2 0 2 2v4" fill="none" stroke="#7A5310" stroke-width="1.700"/><path d="M27 21q9-2 18 0 1.600 8 0 16-9 1.500-18 0-1.600-8 0-16z" fill="#F2B532" stroke="#A06E10" stroke-width="1.400"/><path d="M32 21v16M40 21v16" stroke="#A06E10" stroke-width="1.200"/></g>'+
+      '<g transform="translate(-57 12) scale(.72)">'+sakura(0,0,1)+'</g><g transform="translate(57 13) scale(.62)">'+sakura(0,0,1)+'</g>'+
+      '<g class="m-ok"><circle cx="45" cy="-45" r="11.500" fill="#1E9E5A" stroke="#fff" stroke-width="2.600"/><path d="M39.500-45l4 4.200 7.500-8" stroke="#fff" stroke-width="3.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
   }
   return g;
 }

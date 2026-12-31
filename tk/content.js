@@ -9,7 +9,7 @@
 var VERSION = 'TK18.0';
 var COURSE = 'HP05 · Kiến thức quy định';
 /* Câu hỏi qua cổng và mật khẩu: nằm ở config.js của Proskills (module 'tk'). */
-var BUILT = {start:1, 1:1, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1};   /* TK04: đủ 7 trạm và Ngày về */
+var BUILT = {start:1, 1:1, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1};   /* TK04: đủ 7 trạm và Sẵn sàng */
 
 var START = {n:0, gain:'Chào [Tên], mình là Shin! Xong phần này, bạn sẽ có một mục tiêu của riêng mình và biết năm tầng quy định nào đang bảo vệ bạn ở Nhật.', k:'出発', kana:'しゅっぱつ', ro:'Shuppatsu · Lên đường', vn:'Lên đường', d:'Gặp Shin, chú Tanaka và năm tầng quy định', ic:'start', col:'#2F4BD8',
   intro:'Trước khi vào trạm đầu tiên, [Tên] làm quen với Shin và chú Tanaka nhé. Bạn viết mục tiêu của mình trong 1-2 câu, rồi cùng xem những quy định nào sẽ bảo vệ [Tên] khi sang Nhật nhé.',
@@ -93,10 +93,10 @@ var AIS = [
       'Giải trí có giới hạn: tự đặt luật chơi game, ngủ đủ, giữ mục tiêu ban đầu.'],
       jp:'身から出た錆', ro:'Mi kara deta sabi', vi:'Gỉ sét sinh ra từ chính thân mình: họa do mình tự chuốc.'}}
 ];
-var FINAL = {n:8, gain:'Đến đích rồi, [Tên] giỏi quá! Ở chặng cuối, bạn sẽ có danh sách việc cần làm trước khi về nước, thẻ liên hệ khẩn cấp và lời hứa của riêng mình.', k:'帰国', kana:'きこく', ro:'Kikoku · Về nước', vn:'Ngày về', d:'Về đích trọn vẹn: đi đến nơi, về đến chốn', ic:'peak', col:'#C98A12',
-  intro:'[Tên] đã qua đủ 7 trạm. Trạm cuối chỉ còn những việc cần làm cho trọn vẹn: thu xếp chu toàn trước khi về nước, mang theo thẻ liên hệ khẩn cấp, và viết lời hứa của riêng mình.',
+var FINAL = {n:8, gain:'Đến đích rồi, [Tên] giỏi quá! Xong chặng cuối, bạn có thẻ liên hệ khẩn cấp, có lời hứa của riêng mình và sẵn sàng sang Nhật làm việc.', k:'準備完了', kana:'じゅんびかんりょう', ro:'Junbi kanryō · Đã chuẩn bị xong', vn:'Sẵn sàng', d:'Đủ hành trang để sang Nhật làm việc', ic:'peak', col:'#C98A12',
+  intro:'[Tên] đã qua đủ 7 trạm, sắp sẵn sàng sang Nhật rồi. Chặng cuối còn ba việc: biết trước cần thu xếp gì khi hết hợp đồng, làm thẻ liên hệ khẩn cấp để mang theo, và viết lời hứa của riêng mình.',
   acts:['f1','f2','f3'],
-  badge:{k:'志', n:'Về Đích Trọn Vẹn', d:'Bạn đã đi hết hành trình: đi đến nơi, về đến chốn.'},
+  badge:{k:'志', n:'Sẵn Sàng Sang Nhật', d:'Bạn đã chuẩn bị đủ hành trang để sang Nhật làm việc.'},
   kinh:{t:'Đủ bộ thẻ ghi nhớ · Lời hứa của bạn', p:[
     'Bảy thẻ đầu là quy định cần nhớ. Trang cuối là lời hứa bạn tự viết.',
     'Thu xếp chu toàn trước khi về nước: đóng tài khoản, hủy điện thoại, trả hết nợ, làm thủ tục Nenkin.',

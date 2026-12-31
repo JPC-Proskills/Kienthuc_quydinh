@@ -193,7 +193,7 @@ function brag(){
     var gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#3653E6'); gr.addColorStop(1,'#1F309A'); g.fillStyle=gr; g.fillRect(0,0,W,H);
     g.strokeStyle='rgba(244,182,59,.7)'; g.lineWidth=4; roundRect(g,40,40,W-80,H-80,40); g.stroke();
     g.drawImage(img,W/2-150,110,300,300);
-    g.textAlign='center'; g.fillStyle='#F4B63B'; g.font='700 40px "Be Vietnam Pro",sans-serif'; g.fillText('Mình đã về đích!',W/2,470);
+    g.textAlign='center'; g.fillStyle='#F4B63B'; g.font='700 40px "Be Vietnam Pro",sans-serif'; g.fillText('Mình đã sẵn sàng sang Nhật!',W/2,470);
     g.fillStyle='#fff'; g.font='800 84px "Be Vietnam Pro",sans-serif'; g.fillText('Hành trang',W/2,580); g.fillText('sang Nhật',W/2,680);
     g.font='500 36px "Be Vietnam Pro",sans-serif'; g.fillStyle='rgba(255,255,255,.85)'; g.fillText(String(S.name),W/2,760);
     g.fillStyle='#FFF7E3'; roundRect(g,90,820,W-180,220,30); g.fill();
