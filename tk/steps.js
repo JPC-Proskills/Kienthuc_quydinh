@@ -6,7 +6,7 @@
    ========================================================= */
 function lawHTML(L,mood){
   var by=L.by||'tan';
-  return '<div class="law"'+(by==='hau'?' style="border-left-color:var(--c)"':'')+'><div class="law__h"><div class="av">'+av(by, mood||(by==='tan'?'serious':'think'))+'</div><div><small'+(by==='hau'?' style="color:var(--c)"':'')+'>'+(by==='tan'?'Chú Tanaka giải thích':'Shin ghi chú')+'</small><b>'+esc(L.t)+'</b></div></div>'+
+  return '<div class="law"><div class="law__h"><div class="av">'+av(by, mood||(by==='tan'?'serious':'think'))+'</div><div><small'+(by==='hau'?' style="color:var(--c)"':'')+'>'+(by==='tan'?'Chú Tanaka giải thích':'Shin ghi chú')+'</small><b>'+esc(L.t)+'</b></div></div>'+
     (L.img==='veh'?vehRow():(L.img==='rec'?okReceipt():''))+'<ul>'+L.p.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+srcLine(L.src)+'</div>';
 }
 function ladderHTML(hit){
