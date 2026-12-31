@@ -375,9 +375,9 @@ function mapBg(){
     '<path d="M-20 596Q70 560 150 592T290 588 380 572V618Q300 606 220 626T60 620 -20 632Z" fill="#D3E1A8" opacity=".6"/><path d="M-20 778Q60 752 140 780T300 772 380 764V804Q290 800 210 816T-20 812Z" fill="#D3E1A8" opacity=".6"/><path d="M-20 978Q80 946 170 976T380 958V1160H-20Z" fill="#D3E1A8" opacity=".6"/>'+
     '<path d="M380 640Q338 648 334 676T352 724 380 748" fill="none" stroke="#BFDDF5" stroke-width="11" stroke-linecap="round"/>'+
     /* Việt Nam: lũy tre, cây xanh */
-    tr('Tre',30,246,1.05)+tr('Tre',60,256,.85)+tr('Cay',334,160,.95)+
-    /* Nhật Bản: anh đào, thông, cây tán tròn */
-    tr('Mat',28,466,.95)+tr('Sak',332,484,1.05)+tr('Tro',26,566,.85)+tr('Sak',30,664,.9)+tr('Mat',26,768,.9)+tr('Tro',334,846,.9)+tr('Sak',28,934,1)+tr('Sak',318,1056,1.15)+tr('Mat',40,1076,.95)+
+    tr('Tre',46,240,1.15)+tr('Tre',80,254,.75)+tr('Cay',296,106,1.05)+
+    /* Nhật Bản: anh đào, thông, cây tán tròn; rải lệch nhau, to nhỏ khác nhau */
+    tr('Sak',316,474,1.2)+tr('Tro',42,556,.8)+tr('Sak',200,654,.78)+tr('Mat',56,750,1.1)+tr('Tro',322,812,1.1)+tr('Sak',194,852,.88)+tr('Sak',66,956,1.3)+tr('Mat',304,1022,.9)+tr('Tro',84,1084,.75)+
     wave1(36,322)+wave1(150,330)+wave1(318,316)+wave1(92,360)+wave1(286,364)+fish(66,340)+
     name(180,32,'VIỆT NAM')+name(222,430,'NHẬT BẢN');
 }
