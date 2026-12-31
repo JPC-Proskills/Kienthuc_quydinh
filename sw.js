@@ -1,6 +1,6 @@
 /* Hành trang sang Nhật (HP05) · service worker: mở nhanh và học được khi mất mạng.
    Mỗi lần sửa khóa: đổi VERSION cho trùng APP_VER trong config.js và các ?v= trong index.html. */
-const VERSION = '1.3.0';
+const VERSION = '1.3.1';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'nbdk-' + encodeURIComponent(BASE.pathname) + '-';
 const SHELL = PREFIX + 'shell-' + VERSION;

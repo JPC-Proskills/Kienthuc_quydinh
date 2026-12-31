@@ -27,7 +27,7 @@ function sceneSVG(n){
   var x=scExtra(n);
   return '<svg class="scn scn-'+n+'" viewBox="-100 -92 200 140" aria-hidden="true">'+mapDefs()+
     scCloud(-62,-70,.9,'x-cl')+scCloud(58,-78,.7,'x-cl x-d1')+
-    '<path d="M-300 8Q-190-4-110 14Q-60-6-10 10T110 2Q190-6 300 10V60H-300Z" fill="#DCE8B6"/><path d="M-300 24Q-190 32-110 26Q-40 12 20 22T110 18Q200 12 300 24V60H-300Z" fill="#CFDFA2"/>'+
+    '<path d="M-1400 8Q-1150-8-850 8T-300 8Q-190-4-110 14Q-60-6-10 10T110 2Q190-6 300 10V60H-1400Z" fill="#DCE8B6"/><path d="M-1400 24Q-1100 36-800 24T-300 24Q-190 32-110 26Q-40 12 20 22T110 18Q200 12 300 24V60H-1400Z" fill="#CFDFA2"/>'+
     x[0]+'<g transform="translate(0 4)">'+lmArt(n)+'</g>'+x[1]+'</svg>';
 }
 
@@ -58,7 +58,7 @@ function endTransition(){
 /* --- Đầu trang trạm --- */
 function stationHero(n, dn, total, mins){
   var a=aiOf(n);
-  return '<section class="sth" style="--ac:'+a.col+'"><div class="sth__pic">'+sceneSVG(n)+'</div><div class="sth__b">'+
-    '<div class="sth__code">'+stCode(n)+'</div><h1>'+esc(a.vn)+'</h1><div class="sth__ro"><span class="jp">'+a.k+' · '+a.kana+'</span> '+spk(a.k)+'</div>'+
+  return '<section class="sth sth-'+n+'" style="--ac:'+a.col+'"><div class="sth__pic">'+sceneSVG(n)+'</div><div class="sth__b">'+
+    '<div class="sth__code">'+stCode(n)+'</div><h1>'+esc(a.vn)+'</h1><div class="sth__ro"><span class="jp">'+a.k+'<span class="sth__k"> · '+a.kana+'</span></span> '+spk(a.k)+'</div>'+
     '<div class="meter"><i style="width:'+Math.round(dn/total*100)+'%"></i></div><div class="sth__m"><span>'+dn+'/'+total+' chặng xong</span><span>'+mins+' phút</span></div></div></section>';
 }
