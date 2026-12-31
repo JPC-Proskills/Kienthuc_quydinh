@@ -36,7 +36,7 @@ document.addEventListener('click', function(e){
   switch(a){
     case 'relock': PS.relock(); break;
     case 'home': if(nbOpen) closeNb(true); V.scroll=0; go('home'); break;
-    case 'bkOpen': case 'bkClose': case 'bkTurn': case 'bkAll': case 'bkDel': bookAct(a,i); break;
+    case 'bkOpen': case 'bkClose': case 'bkTurn': case 'bkDel': bookAct(a,i); break;
     case 'ai': go('ai',{n:n}); break;
     case 'open': go('act',{id:t.getAttribute('data-id')}); break;
     case 'locked': toast(!BUILT[n] ? 'Trạm này đang được xây dựng, sẽ mở ở bản sau.' : (!startDone() ? 'Hoàn thành điểm Lên đường để mở trạm này.' : 'Qua trạm '+aiOf(n-1).vn+' và nhận con dấu để mở trạm này.')); break;

@@ -1,6 +1,6 @@
 /* TK · Hành trang sang Nhật · tk/book.js · SỔ HÀNH TRÌNH: bìa sổ, sổ lò xo gáy trên, bấm vào thì bìa lật lên, hiện trang ghi chú của học viên và trang con dấu.
    Trang ghi chú lấy từ: S.goal (chặng Lên đường), S.d.slogan, S.d.memo (tự viết trong sổ), các bước 'write' trong khóa. */
-var BK={open:0, p:0, all:0};
+var BK={open:0, p:0};   /* p: 0 = mục tiêu và slogan; giữa = các trang tự nhắc; trang cuối = con dấu */
 /* mọi điều học viên đã tự viết trong khóa, mới nhất ở trên */
 function bookNotes(){
   var L=[];
@@ -13,46 +13,57 @@ function bookNotes(){
 function bookCover(o){
   o=o||{};
   return '<'+(o.tag||'button')+' class="bko__cover"'+(o.tag?'':' type="button" data-act="bkOpen" aria-label="Mở sổ hành trình"')+'><span class="bko__back"></span><span class="bko__face">'+
-    '<svg class="bko__art" viewBox="0 0 330 370" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>'+
+    '<svg class="bko__art" viewBox="0 -40 330 410" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>'+
       '<linearGradient id="bkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D5F2"/><stop offset=".62" stop-color="#E6F4FB"/></linearGradient></defs>'+
-      '<rect width="330" height="370" fill="url(#bkS)"/><circle cx="52" cy="158" r="15" fill="#F4A261"/>'+
-      '<g fill="#fff" opacity=".9"><path d="M14 40q2-12 14-11 6-13 19-7 12-3 14 8 10 1 9 10z"/><path d="M262 132q1-9 11-8 5-9 14-5 9-2 11 6 8 1 7 7z"/></g>'+
+      '<rect y="-40" width="330" height="410" fill="url(#bkS)"/><circle cx="52" cy="158" r="15" fill="#F4A261"/>'+
+      '<g fill="#fff" opacity=".9"><path class="bko__c1" d="M2 104q2-12 14-11 6-13 19-7 12-3 14 8 10 1 9 10z"/><path class="bko__c2" d="M262 132q1-9 11-8 5-9 14-5 9-2 11 6 8 1 7 7z"/></g>'+
       '<path d="M112 262C152 244 176 196 192 172Q207 164 224 172C242 198 268 244 316 262Z" fill="#5F93C4"/><path d="M175 197Q184 184 192 172 207 164 224 172 232 185 240 197 232 206 226 196 218 212 209 198 200 212 192 197 184 207 175 197Z" fill="#fff"/>'+
-      '<path d="M0 250Q84 238 168 250T330 246V310H0Z" fill="#8CC6E8"/><g stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"><path d="M128 268q5-5 10 0t10 0"/><path d="M182 280q5-5 10 0t10 0"/></g>'+
+      '<path d="M0 250Q84 238 168 250T330 246V310H0Z" fill="#8CC6E8"/><g class="bko__w" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"><path d="M128 268q5-5 10 0t10 0"/><path d="M182 280q5-5 10 0t10 0"/></g>'+
       '<path d="M-6 262Q28 230 74 254 104 268 118 300L118 330H-6Z" fill="#8FBF6A"/><path d="M336 254Q292 236 256 262 232 278 214 306V330H336Z" fill="#B4D27E"/>'+
-      '<g stroke="#4F8B45" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M22 266Q20 226 34 196"/><path d="M34 266Q36 234 52 212"/><path d="M12 268Q8 238 14 212"/></g>'+
-      '<g fill="#5E9E4E"><path d="M34 196q12-5 21 3-12 6-21-3zM30 209q-13-2-18 8 13 2 18-8zM25 226q12-6 20 3-13 5-20-3zM52 212q11-6 20 2-12 6-20-2zM42 228q-12-2-15 7 11 2 15-7zM14 212q10-8 18-2-9 8-18 2zM11 230q-11 0-14 9 11 1 14-9z"/></g>'+
+      '<g class="bko__b"><g stroke="#4F8B45" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M22 266Q20 226 34 196"/><path d="M34 266Q36 234 52 212"/><path d="M12 268Q8 238 14 212"/></g>'+
+      '<g fill="#5E9E4E"><path d="M34 196q12-5 21 3-12 6-21-3zM30 209q-13-2-18 8 13 2 18-8zM25 226q12-6 20 3-13 5-20-3zM52 212q11-6 20 2-12 6-20-2zM42 228q-12-2-15 7 11 2 15-7zM14 212q10-8 18-2-9 8-18 2zM11 230q-11 0-14 9 11 1 14-9z"/></g></g>'+
       '<g transform="translate(284 236) scale(1.25)">'+sakura(0,0,1)+'</g>'+
       '<path d="M-6 306Q74 280 164 300T336 292V376H-6Z" fill="#CFE0A0"/>'+
+      '<g fill="#F2A0BC"><path class="bko__pt" d="M276 214q4-4 7 0-2 5-7 0z"/><path class="bko__pt" style="animation-delay:-2.6s" d="M298 220q4-4 7 0-2 5-7 0z"/><path class="bko__pt" style="animation-delay:-4.9s" d="M262 224q4-4 7 0-2 5-7 0z"/></g>'+
       '<path d="M66 226Q118 132 246 152" stroke="#1F67AE" stroke-width="3.2" stroke-dasharray="1 10" stroke-linecap="round" fill="none"/>'+
       '<g transform="translate(150 158) rotate(-14) scale(1.25)"><g class="bko__fly"><path d="M-17 0q0-3.5 5-3.5H8q8 0 12 3.5-4 3.5-12 3.5h-20q-5 0-5-3.5z" fill="#fff" stroke="#1F4F86" stroke-width="1.5"/><path d="M-16-1q-4-5-4-9 4 0 6 2l6 8zM-1 1q-2 7-8 12 5 1 8-1L7 2z" fill="#E8834A" stroke="#1F4F86" stroke-width="1.2" stroke-linejoin="round"/></g></g></svg>'+
     '<span class="bko__h"><span class="bko__t">Sổ hành trình</span><span class="bko__s">Hành trang sang Nhật</span></span>'+
     '<span class="bko__lab"><small>Học viên</small><b>'+esc(S.name)+'</b>'+((S.cls||S.path)?'<i>'+esc([S.cls&&'Lớp '+S.cls, S.path].filter(Boolean).join(' · '))+'</i>':'')+'</span></span></'+(o.tag||'button')+'><span class="bko__ring" aria-hidden="true"></span>';
 }
+/* Trang sổ dài đúng bằng bìa, nên lời nhắc được chia thành nhiều trang theo độ dài */
+function bookSheets(){
+  var N=bookNotes(), L=(S.d.memo||[]).map(function(m,i){ return {t:m, i:i}; });
+  N.filter(function(x){ return x.kinh; }).forEach(function(x){ L.unshift({t:x.t, e:'Lời hứa của mình'}); });
+  N.filter(function(x){ return !x.kinh; }).forEach(function(x){ L.push({t:x.t, e:aiOf(x.n).vn}); });
+  var P=[[]], left=225;
+  L.forEach(function(x){ var h=Math.ceil(x.t.length/(x.i==null?34:28))*27+(x.e?18:0)+12;
+    if(h>left && P[P.length-1].length){ P.push([]); left=272; }
+    P[P.length-1].push(x); left-=h; });
+  return P;
+}
 function bookPage(){
-  var h='<div class="bko__page bko__page--'+BK.p+'">';
+  var P=bookSheets(), last=P.length+1; BK.p=Math.max(0,Math.min(last,BK.p));
+  var h='<div class="bko__page"><div class="bko__in">';
   if(BK.p===0){
-    var N=bookNotes(), M=S.d.memo||[], pr=N.filter(function(x){ return x.kinh; })[0], R=N.filter(function(x){ return !x.kinh; }), show=BK.all?R:R.slice(0,3);
     h+='<h3>Điều mình muốn nhớ</h3>'+
-      '<label class="bko__f"><small>Mục tiêu của mình</small><textarea rows="2" maxlength="300" data-bk="goal" placeholder="Sau những năm ở Nhật, mình muốn…">'+esc(goalText())+'</textarea></label>'+
-      '<label class="bko__f"><small>Slogan của mình</small><textarea rows="1" maxlength="90" data-bk="slogan" placeholder="Một câu ngắn tiếp thêm động lực cho mình">'+esc(S.d.slogan||'')+'</textarea></label>'+
-      (pr?'<div class="bko__f"><small>Lời hứa của mình</small><p class="hand">'+esc(pr.t)+'</p></div>':'')+
-      '<div class="bko__f"><small>Mình tự nhắc mình</small><ul class="bko__l">'+
-        M.map(function(m,i){ return '<li><p class="hand">'+esc(m)+'</p><button type="button" data-act="bkDel" data-i="'+i+'" aria-label="Xóa câu này">'+icon('close',14)+'</button></li>'; }).join('')+
-        show.map(function(r){ return '<li><p class="hand">'+esc(r.t)+'</p><em>'+esc(aiOf(r.n).vn)+'</em></li>'; }).join('')+
-        (!M.length&&!R.length?'<li class="no">Mỗi khi bạn viết lời nhắc ở một trạm, câu đó sẽ tự hiện ở đây.</li>':'')+'</ul>'+
-        (R.length>3?'<button type="button" class="bko__a" data-act="bkAll">'+(BK.all?'Thu gọn':'Xem thêm '+(R.length-3)+' lời nhắc')+'</button>':'')+
-        (M.length<8?'<form class="bko__add" id="bkAdd"><input maxlength="140" id="bkNew" autocomplete="off" placeholder="Viết thêm một điều…" aria-label="Viết thêm một điều tự nhắc"><button type="submit" aria-label="Thêm vào sổ">'+icon('check',18,3)+'</button></form>':'')+'</div>';
+      '<label class="bko__f"><small>Mục tiêu của mình</small><textarea rows="4" maxlength="300" data-bk="goal" placeholder="Sau những năm ở Nhật, mình muốn…">'+esc(goalText())+'</textarea></label>'+
+      '<label class="bko__f"><small>Slogan của mình</small><textarea rows="2" maxlength="90" data-bk="slogan" placeholder="Một câu ngắn tiếp thêm động lực cho mình">'+esc(S.d.slogan||'')+'</textarea></label>';
+  } else if(BK.p<last){
+    var G=P[BK.p-1];
+    h+='<h3>Mình tự nhắc mình</h3>'+
+      (BK.p===1&&(S.d.memo||[]).length<8?'<form class="bko__add" id="bkAdd"><input maxlength="140" id="bkNew" autocomplete="off" placeholder="Viết thêm một điều…" aria-label="Viết thêm một điều tự nhắc"><button type="submit" aria-label="Thêm vào sổ">'+icon('check',18,3)+'</button></form>':'')+
+      '<ul class="bko__l">'+G.map(function(x){ return '<li><p class="hand">'+(x.e?'<em>'+esc(x.e)+'</em>':'')+esc(x.t)+'</p>'+(x.i!=null?'<button type="button" data-act="bkDel" data-i="'+x.i+'" aria-label="Xóa câu này">'+icon('close',14)+'</button>':'')+'</li>'; }).join('')+
+        (!G.length?'<li class="no">Mỗi khi bạn viết lời nhắc ở một trạm, câu đó sẽ tự hiện ở đây.</li>':'')+'</ul>';
   } else {
     var got=AIS.filter(function(a){ return S.seals[a.n]; }).length;
     h+='<h3>Con dấu đã nhận</h3><p class="bko__n">'+(got===7?'Đủ cả 7 con dấu rồi, giỏi quá!':(got?'Bạn có '+got+'/7 con dấu.':'Qua mỗi trạm, bạn nhận một con dấu.'))+'</p><div class="bko__g">'+AIS.map(function(a){ var on=S.seals[a.n];
-      return '<div class="'+(on?'on':'')+(S.d.sealNew===a.n?' drop':'')+'">'+(on?sealSVG(a.badge?a.badge.k:a.k,58):'<span>'+a.n+'</span>')+'<b>'+esc(a.vn)+'</b><small>'+(on?fmtDate(on):'Chưa có')+'</small></div>'; }).join('')+'</div>'+
+      return '<div class="'+(on?'on':'')+(S.d.sealNew===a.n?' drop':'')+'">'+(on?sealSVG(a.badge?a.badge.k:a.k,54):'<span>'+a.n+'</span>')+'<b>'+esc(a.vn)+'</b></div>'; }).join('')+'</div>'+
       '<p class="bko__n">Lên đường ngày '+fmtDate(S.created)+(S.seals[8]?', về đích ngày '+fmtDate(S.seals[8]):'')+'.</p>';
   }
-  return h+'<div class="bko__nav"><button type="button" data-act="bkClose">Gấp sổ lại</button><button type="button" data-act="bkTurn">'+(BK.p?'‹ Trang ghi nhớ':'Trang con dấu ›')+'</button></div></div>';
+  return h+'</div><div class="bko__nav"><button type="button" data-act="'+(BK.p?'bkTurn':'bkClose')+'" data-i="-1">'+(BK.p?'‹ Trang trước':'Gấp sổ lại')+'</button><small>'+(BK.p+1)+'/'+(last+1)+'</small><button type="button" data-act="'+(BK.p<last?'bkTurn':'bkClose')+'" data-i="1">'+(BK.p<last?'Trang sau ›':'Gấp sổ lại')+'</button></div></div>';
 }
 function bookHTML(){
-  if(S.d.sealNew){ BK.open=1; BK.p=1; }
+  if(S.d.sealNew){ BK.open=1; BK.p=99; }
   var nx=nextTarget(), got=AIS.filter(function(a){ return S.seals[a.n]; }).length;
   return '<section class="bkw" aria-label="Sổ hành trình"><div class="bko'+(BK.open?' open still':'')+'" id="book">'+(BK.open?bookPage():'')+bookCover()+'</div>'+
     '<div class="bkw__x"><p>'+(S.seals[8]?'Bạn đã về đích ngày '+fmtDate(S.seals[8]):'Con dấu <b>'+got+'/7</b><span class="bkw__d">'+AIS.map(function(a){ return '<i class="'+(S.seals[a.n]?'on':'')+'"></i>'; }).join('')+'</span>')+'</p>'+
@@ -60,29 +71,27 @@ function bookHTML(){
 }
 var BKT=null;
 function bookOpen(){ var b=$('#book'); if(!b || BK.open) return; clearTimeout(BKT);
-  BK.open=1; BK.p=0; BK.all=0; $$('.bko__page',b).forEach(function(e){ e.remove(); }); b.insertAdjacentHTML('afterbegin',bookPage()); wireBook(); b.classList.remove('still'); void b.offsetWidth; b.classList.add('open'); sfx('open'); }
+  BK.open=1; BK.p=0; $$('.bko__page',b).forEach(function(e){ e.remove(); }); b.insertAdjacentHTML('afterbegin',bookPage()); wireBook(); b.classList.remove('still'); void b.offsetWidth; b.classList.add('open'); sfx('open'); }
 function bookClose(){ var b=$('#book'); if(!b || !BK.open) return; BK.open=0; save(); b.classList.remove('open','still'); sfx('whoosh');
   var y=b.getBoundingClientRect().top; if(y<0) window.scrollBy({top:y-20,behavior:noMotion()?'auto':'smooth'});
   BKT=setTimeout(function(){ $$('.bko__page',b).forEach(function(e){ e.remove(); }); }, noMotion()?0:650); }
 /* turn: tờ cũ lật lên qua gáy lò xo (sang trang sau), hoặc tờ trước lật xuống lại (quay về) */
 function bookDraw(turn){ var b=$('#book'); if(!b) return; $$('.bko__page.old',b).forEach(function(e){ e.remove(); });
   var o=b.querySelector('.bko__page'); if(!o) return; o.insertAdjacentHTML('beforebegin',bookPage());
-  if(turn && !noMotion()){ var p=o.previousElementSibling; o.classList.remove('dn'); o.classList.add('old'); o.setAttribute('inert',''); if(BK.p) o.classList.add('up'); else p.classList.add('dn'); setTimeout(function(){ o.remove(); p.classList.remove('dn'); },560); }
+  if(turn && !noMotion()){ var p=o.previousElementSibling; o.classList.remove('dn'); o.classList.add('old'); o.setAttribute('inert',''); if(turn>0) o.classList.add('up'); else p.classList.add('dn'); setTimeout(function(){ o.remove(); p.classList.remove('dn'); },560); }
   else o.remove();
   if(turn) sfx('whoosh'); wireBook(); }
 function wireBook(){
   var b=$('#book'); if(!b) return;
   $$('textarea[data-bk]',b).forEach(function(t){
-    var fit=function(){ t.style.height='auto'; t.style.height=t.scrollHeight+'px'; }; fit();
-    t.addEventListener('input',function(){ if(t.getAttribute('data-bk')==='goal'){ S.goal=S.goal||{}; S.goal.t=t.value; } else S.d.slogan=t.value; save(); fit(); });
+    t.addEventListener('input',function(){ if(t.getAttribute('data-bk')==='goal'){ S.goal=S.goal||{}; S.goal.t=t.value; } else S.d.slogan=t.value; save(); });
   });
   var f=$('#bkAdd'); if(f) f.addEventListener('submit',function(e){ e.preventDefault(); var v=$('#bkNew').value.trim(); if(!v){ $('#bkNew').focus(); return; } S.d.memo=[v].concat(S.d.memo||[]); save(); sfx('ok'); bookDraw(); });
 }
 function bookAct(a,i){
   if(a==='bkOpen') bookOpen();
   else if(a==='bkClose') bookClose();
-  else if(a==='bkTurn'){ BK.p=BK.p?0:1; bookDraw(1); }
-  else if(a==='bkAll'){ BK.all=!BK.all; bookDraw(); }
+  else if(a==='bkTurn'){ BK.p+=i<0?-1:1; bookDraw(i<0?-1:1); }
   else if(a==='bkDel'){ var M=S.d.memo||[]; M.splice(i,1); S.d.memo=M; save(); bookDraw(); }
 }
 /* --- Lần đầu vào khóa: bìa sổ hiện ra, lật mở lời chào --- */
