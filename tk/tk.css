@@ -601,7 +601,6 @@ details.qa[open] summary svg{transform:rotate(90deg)}
 @keyframes twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.6}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
 .chr .dots circle{animation:dots 1.2s infinite}.chr .dots circle:nth-child(2){animation-delay:.2s}.chr .dots circle:nth-child(3){animation-delay:.4s}
 @keyframes dots{0%,100%{opacity:.2}50%{opacity:1}}
-.chr-yeu.m-sly .body,.chr-yeu.m-whisper .body{transform-box:fill-box;transform-origin:50% 100%;animation:wob 2.6s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
 .chr .sweat{animation:puff 1.6s ease-out infinite}
 .avbtn{border:0;background:none;padding:0;cursor:pointer;display:block}
@@ -968,7 +967,7 @@ html.ps-bb .tourbox{bottom:calc(var(--psbb,0px) + 14px + env(safe-area-inset-bot
 .mhau{width:14%}.mboss{width:10%}
 .crane .cwing{transform-box:fill-box;transform-origin:50% 100%}
 @media (prefers-reduced-motion:no-preference){
-.crane{animation:craneFly 30s linear infinite}.crane.c2{animation-duration:38s;animation-delay:-14s}
+.crane{animation:craneFly 38s linear -14s infinite}
 .crane .cwing{animation:craneWing 1.8s ease-in-out infinite alternate}}
 @keyframes craneFly{0%{transform:translate(170px,8px);opacity:0}6%{opacity:1}35%{transform:translate(60px,-8px)}65%{transform:translate(-80px,6px)}94%{opacity:1}100%{transform:translate(-250px,-6px);opacity:0}}
 @keyframes craneWing{to{transform:scaleY(.62)}}

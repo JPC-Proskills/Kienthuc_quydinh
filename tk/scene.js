@@ -12,7 +12,7 @@ function scExtra(n){
   switch(n){
     case 0: return [scBird(52,-66,1,'x-bird')+scBird(74,-56,.75,'x-bird x-d1'), ''];
     case 1: return ['', '<g class="x-case"><path d="M-78 18q8-2 18 0 2 8 0 17-9 2-18 0-2-9 0-17z" fill="#D8703C" stroke="#8C4520" stroke-width="1.5"/><path d="M-73 17q0-5 4-5t4 5M-73.5 18v17M-64.5 18v17" fill="none" stroke="#8C4520" stroke-width="1.5" stroke-linecap="round"/></g>'];
-    case 2: return ['<g class="x-jet"><path d="M-20 0q0-4 6-4h20q9 0 13 4-4 4-13 4h-20q-6 0-6-4z" fill="#fff" stroke="#46629C" stroke-width="1.3"/><path d="M-19-2q-4-5-4-9 4 0 6 2l6 7zM-2 2q-2 7-8 11 5 1 8-1l7-10z" fill="#3F70B8"/></g>', scStar(56,-22,.9,'x-tw')+scStar(-60,-34,.7,'x-tw x-d1')];
+    case 2: return ['', scStar(56,-22,.9,'x-tw')+scStar(-60,-34,.7,'x-tw x-d1')];
     case 3: return ['', '<g><path d="M56 32V-4M88 32V-4" stroke="#7A5B34" stroke-width="2.6" stroke-linecap="round"/><path d="M56-2Q72 5 88-2" stroke="#5F4826" stroke-width="1.2" fill="none"/><g class="x-cloth"><path d="M59 1q5 2 10 2l-1 15q-4 1-8 0z" fill="#559AD3"/></g><g class="x-cloth x-d1"><path d="M73 3q6 0 11-3l1 16q-5 2-11 1z" fill="#DE7089"/></g></g>'+
       '<g class="x-note"><path d="M-62-14v-13l9-2v12" stroke="#5A45B0" stroke-width="2" fill="none" stroke-linejoin="round"/><ellipse cx="-64.5" cy="-14" rx="3" ry="2.3" fill="#5A45B0"/><ellipse cx="-55.5" cy="-17" rx="3" ry="2.3" fill="#5A45B0"/></g>'];
     case 4: return [scGear(-66,-34,13,'#5F80BC','x-gear')+scGear(-46,-52,8.5,'#E39F1E','x-gear x-rev'), ''];

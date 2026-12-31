@@ -17,7 +17,7 @@ function ladderHTML(hit){
   }
   return h+'</div>';
 }
-function revealHTML(s,ok){ if((s.foe||'ho')!=='ho' || !s.from) return ''; return '<div class="reveal"><div class="av">'+av('ho',ok?'angry':'sly')+'</div><span>"'+esc(s.from)+'" là một kiểu bẫy lừa đảo.</span></div>'; }
+function revealHTML(s,ok){ if((s.foe||'ho')!=='ho' || !s.from) return ''; return '<div class="reveal"><div class="av">'+av('ho',ok?'angry':'sly')+'</div><span>Lời của "'+esc(s.from)+'" giống hộp quà 0 đồng: nghe hấp dẫn, nhưng có bẫy bên dưới.</span></div>'; }
 function fixHTML(t){ return '<div class="fix"><b>Nếu lỡ rồi thì sao?</b><p>'+esc(t)+'</p></div>'; }
 function srcLine(t){ if(!t) return ''; return '<div class="src">'+icon('scroll',15)+'<span>Căn cứ: '+esc(t)+'</span></div>'; }
 

@@ -35,7 +35,6 @@
 .x-case{animation:x-hop 1.5s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes x-hop{0%,45%,100%{transform:none}10%{transform:scale(1.08,.9)}25%{transform:translateY(-10px) rotate(-7deg)}38%{transform:scale(1.06,.93)}}
 .scn .m-card{transform-origin:50% 50%;animation:x-card 3.2s ease-in-out infinite}@keyframes x-card{0%,100%{transform:none}25%{transform:translateY(-5px) rotate(5deg)}50%{transform:scale(1.07)}75%{transform:translateY(-3px) rotate(-5deg)}}
-.x-jet{animation:x-jet 7s linear infinite}@keyframes x-jet{from{transform:translate(-130px,-74px) rotate(5deg)}to{transform:translate(130px,-50px) rotate(5deg)}}
 .x-tw{transform-origin:50% 50%;animation:x-tw 1.7s ease-in-out infinite}.x-d1{animation-delay:-.7s}.x-d2{animation-delay:-1.4s}@keyframes x-tw{0%,100%{transform:scale(.35) rotate(-20deg);opacity:.4}50%{transform:scale(1.1) rotate(15deg);opacity:1}}
 .scn .m-win path{animation:x-win 2.8s ease-in-out infinite}.scn .m-win path:nth-child(2){animation-delay:-1s}.scn .m-win path:nth-child(3){animation-delay:-1.9s}@keyframes x-win{0%,100%{fill:#F9C440}50%{fill:#FFE9A8}}
 .x-cloth{transform-origin:50% 0;animation:x-cloth 1.7s ease-in-out infinite alternate}@keyframes x-cloth{from{transform:rotate(-9deg)}to{transform:rotate(9deg) skewX(5deg)}}
@@ -107,3 +106,8 @@
 .gin{position:fixed;inset:0;z-index:98;display:grid;place-items:center;background:linear-gradient(180deg,#CDE5F9,#EEF5FB 55%,#E9F0CF);animation:fadeIn .3s var(--ease)}.gin.out{animation:trnOut .5s var(--ease) forwards}
 .gin__b{width:min(80vw,330px);animation:ginB .7s cubic-bezier(.2,1.2,.4,1) both}@keyframes ginB{from{transform:translateY(60px) scale(.85) rotate(-4deg);opacity:0}}
 .gin__p{text-align:center}.gin__p .hand{margin:0 0 6px}.gin__s{display:block;width:124px;margin:8px auto 6px}
+/* thuyền buồm trên biển, đi chậm từ trái sang phải */
+.sail{transform:translate(296px,346px)}
+@media(prefers-reduced-motion:no-preference){.sail{animation:sail 70s linear -30s infinite}@keyframes sail{from{transform:translate(-40px,340px)}50%{transform:translate(180px,350px)}to{transform:translate(400px,338px)}}.sail>g{transform-box:fill-box;transform-origin:50% 100%;animation:sailR 4.5s ease-in-out infinite alternate}@keyframes sailR{from{transform:rotate(-3deg)}to{transform:rotate(3.5deg)}}}
+/* hai cái bẫy: hộp quà nhún nhẹ, quân domino đầu lắc lư */
+@media(prefers-reduced-motion:no-preference){.chr-ho .gift,.chr-yeu .d0{transform-box:fill-box;transform-origin:50% 100%;animation:trapR 1.8s ease-in-out infinite alternate}.chr-yeu .d0{transform-origin:100% 100%}@keyframes trapR{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}}
