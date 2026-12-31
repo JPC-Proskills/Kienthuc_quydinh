@@ -4,12 +4,13 @@
    PHẦN 1 · HÌNH VẼ (nhân vật hư cấu, vẽ gốc bằng SVG)
    ========================================================= */
 var ART = {};
-/* ---- Shin: hi · cheer · think · wow · worry · soi (cầm kính lúp). Hình gốc ở core/shin.js ---- */
-function hau(mood){
+/* ---- Shin: hi · cheer · think · wow · worry · soi (cầm kính lúp). Hình cử động ở core/shin-live.js, dáng cầm kính lúp lấy từ core/shin.js ---- */
+function hau(mood,q){
   mood = mood||'hi';
-  var g=PSShin.svg(mood==='soi'?'focused':mood,{stg:2,fit:'coach'}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
-  var lens = mood==='soi' ? '<g class="paw"><path d="M97 88l13 15" stroke="#8E5A2B" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="75" r="17" fill="#DFF1FF" fill-opacity=".55" stroke="#23306B" stroke-width="5"/><path d="M76 71q3-7 10-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>' : '';
-  return '<svg class="chr chr-hau m-'+mood+'" viewBox="0 0 120 124" aria-hidden="true">'+g+lens+'</svg>';
+  if(mood!=='soi') return ShinLive.svg(mood,q).replace('class="shn"','class="chr chr-hau m-'+mood+' shn"');
+  var g=PSShin.svg('focused',{stg:2,fit:'coach'}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+  var lens = '<g class="paw"><path d="M97 88l13 15" stroke="#8E5A2B" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="75" r="17" fill="#DFF1FF" fill-opacity=".55" stroke="#23306B" stroke-width="5"/><path d="M76 71q3-7 10-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+  return '<svg class="chr chr-hau m-soi" viewBox="0 0 120 124" aria-hidden="true">'+g+lens+'</svg>';
 }
 /* ---- Chú Tanaka: hi · serious · praise · worry (không râu) ---- */
 function tanaka(mood){
@@ -302,42 +303,49 @@ function crane(x,y,k,cls){ return '<g class="crane '+(cls||'')+'"><g transform="
 function sakura(x,y,s){ s=s||1; return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 22q2-14-6-24M0 10q6-8 14-10" stroke="#7A5A48" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
   '<circle cx="-8" cy="-6" r="9" fill="#F6BFD0"/><circle cx="4" cy="-10" r="10" fill="#F9CCDA"/><circle cx="15" cy="-3" r="8" fill="#F6BFD0"/><circle cx="-1" cy="2" r="7" fill="#FBD8E3"/>'+
   '<g fill="#E58AA8"><circle cx="-6" cy="-8" r="1.4"/><circle cx="6" cy="-12" r="1.4"/><circle cx="14" cy="-4" r="1.4"/><circle cx="0" cy="0" r="1.2"/></g></g>'; }
-function lmk(n,c){
-  var x=MPOS[n][0], y=MPOS[n][1], g='<g filter="url(#stk)" transform="translate('+x+' '+(y-28)+') scale(.8)">';
+/* hình một trạm, gốc tọa độ ở giữa hình; các nhóm m-… chỉ cử động ở màn vào trạm và trang trạm (tk/scene.js) */
+function lmk(n){ return '<g filter="url(#stk)" transform="translate('+MPOS[n][0]+' '+(MPOS[n][1]-28)+') scale(.8)">'+lmArt(n)+'</g>'; }
+function lmArt(n){
+  var g='';
   if(n===0){ /* Tràng An, Ninh Bình */
     g+='<path d="M-64 28Q-62-24-46-40Q-34-52-28-24Q-24-6-16 28Z" fill="#5C8A66"/><path d="M-22 28Q-18-46-2-72Q16-50 20 28Z" fill="#3F6B4C"/><path d="M14 28Q20-20 36-38Q52-26 58 28Z" fill="#6E9A72"/>'+
       '<path d="M-44-34q6 10 2 30M-4-62q8 20 4 52M34-30q6 12 2 30" stroke="#2E5238" stroke-width="2" fill="none" opacity=".55"/>'+
       '<path d="M-68 22Q0 10 68 22V34H-68Z" fill="#8EC1CF"/><path d="M-50 27q8-3 16 0M10 26q8-3 16 0" stroke="#fff" stroke-width="1.4" fill="none"/>'+
-      '<path d="M-8 22h22l-4 5h-14z" fill="#8E5A2B"/><path d="M2 22v-10" stroke="#8E5A2B" stroke-width="1.5"/><path d="M2 12l8 9h-8z" fill="#F4E3C3"/>'+
+      '<g class="m-boat"><path d="M-8 22h22l-4 5h-14z" fill="#8E5A2B"/><path d="M2 22v-10" stroke="#8E5A2B" stroke-width="1.5"/><path d="M2 12l8 9h-8z" fill="#F4E3C3"/></g>'+
       '<g transform="translate(-40 6)"><rect x="-12" y="-4" width="24" height="18" fill="#C9B79A"/><path d="M-4 14v-9q4-5 8 0v9z" fill="#4A3A2A"/><path d="M-17-4h34l-5-7h-24z" fill="#8E3A2B"/><path d="M-12-11h24l-4-6h-16z" fill="#A9453A"/></g>'+
       '';
   }
   if(n===1){ /* Trường học, máy bay cất cánh */
     g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
-      '<path d="M-44 26Q-46 4-43-10-6-16 32-10 35 8 33 26-6 31-44 26Z" fill="#FBF5E6" stroke="#B9A98A" stroke-width="1.6"/><path d="M-52-8Q-44-14-39-26-6-34 28-26 33-14 41-8 38-4 32-5-6-14-43-5-49-3-52-8Z" fill="#3F6FB5"/><path d="M-22-10Q-10-16-6-28 0-16 11-10 12 8 10 27-6 30-20 27-23 8-22-10Z" fill="#FFFBF0" stroke="#B9A98A" stroke-width="1.5"/><path d="M-27-9Q-12-18-6-32 2-18 16-9 12-7 9-9-2-15-6-20-11-14-20-8-24-6-27-9Z" fill="#5E8ACB"/><circle cx="-6" cy="-6" r="4.6" fill="#fff" stroke="#7F97C6" stroke-width="1.4"/><path d="M-6-9v3l2 1" stroke="#3B4C7E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M-13 27q-1-14 1-18 6-6 12 0 2 5 1 18-7 1.5-14 0z" fill="#B98A5E" stroke="#8F6A45" stroke-width="1.3"/><path d="M-6 6v21" stroke="#8F6A45" stroke-width="1.2"/><g fill="#BFDDF5" stroke="#7F97C6" stroke-width="1.2"><path d="M-38 -1q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M-38 13q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M18 -1q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M18 13q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/></g><path d="M-60 29q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/><path d="M34 30q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/>'+
-      '<path d="M-26-46Q0-46 16-58" stroke="#D5E6F5" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-12-39Q4-42 18-52" stroke="#D5E6F5" stroke-width="2" fill="none" stroke-linecap="round"/><g transform="translate(38 -64) rotate(-24)"><path d="M-30 0q0-6 8-6h32q14 0 20 6-6 6-20 6h-32q-8 0-8-6z" fill="#fff" stroke="#6B7FA8" stroke-width="1.6"/><path d="M-28-4q-6-6-7-14 6-1 9 2l9 12zM-4 3q-3 11-12 18 6 2 11-1L11 3z" fill="#C2604F"/><path d="M0-5q-4-5-8-10 5-2 9 1l8 9z" fill="#DD9A8E"/><g fill="#8FC3F0"><circle cx="-10" cy="-1" r="1.7"/><circle cx="-3" cy="-1" r="1.7"/><circle cx="4" cy="-1" r="1.7"/><path d="M15-4q6 0 9 3l-10 1z"/></g></g>';
+      '<path d="M-44 26Q-46 4-43-10-6-16 32-10 35 8 33 26-6 31-44 26Z" fill="#FBF5E6" stroke="#B9A98A" stroke-width="1.6"/><path d="M-52-8Q-44-14-39-26-6-34 28-26 33-14 41-8 38-4 32-5-6-14-43-5-49-3-52-8Z" fill="#3F6FB5"/><path d="M-22-10Q-10-16-6-28 0-16 11-10 12 8 10 27-6 30-20 27-23 8-22-10Z" fill="#FFFBF0" stroke="#B9A98A" stroke-width="1.5"/><path d="M-27-9Q-12-18-6-32 2-18 16-9 12-7 9-9-2-15-6-20-11-14-20-8-24-6-27-9Z" fill="#5E8ACB"/><circle cx="-6" cy="-6" r="4.6" fill="#fff" stroke="#7F97C6" stroke-width="1.4"/><g class="m-clk"><path d="M-6-9v3l2 1" stroke="#3B4C7E" stroke-width="1.2" fill="none" stroke-linecap="round"/></g><path d="M-13 27q-1-14 1-18 6-6 12 0 2 5 1 18-7 1.5-14 0z" fill="#B98A5E" stroke="#8F6A45" stroke-width="1.3"/><path d="M-6 6v21" stroke="#8F6A45" stroke-width="1.2"/><g fill="#BFDDF5" stroke="#7F97C6" stroke-width="1.2"><path d="M-38 -1q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M-38 13q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M18 -1q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M18 13q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/></g><path d="M-60 29q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/><path d="M34 30q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/>'+
+      '<g class="m-plane"><path d="M-26-46Q0-46 16-58" stroke="#D5E6F5" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-12-39Q4-42 18-52" stroke="#D5E6F5" stroke-width="2" fill="none" stroke-linecap="round"/><g transform="translate(38 -64) rotate(-24)"><path d="M-30 0q0-6 8-6h32q14 0 20 6-6 6-20 6h-32q-8 0-8-6z" fill="#fff" stroke="#6B7FA8" stroke-width="1.6"/><path d="M-28-4q-6-6-7-14 6-1 9 2l9 12zM-4 3q-3 11-12 18 6 2 11-1L11 3z" fill="#C2604F"/><path d="M0-5q-4-5-8-10 5-2 9 1l8 9z" fill="#DD9A8E"/><g fill="#8FC3F0"><circle cx="-10" cy="-1" r="1.7"/><circle cx="-3" cy="-1" r="1.7"/><circle cx="4" cy="-1" r="1.7"/><path d="M15-4q6 0 9 3l-10 1z"/></g></g></g>';
   }
   if(n===2){ /* Sân bay và thẻ cư trú */
     g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
       '<path d="M-44-14q-4-8-1-15 6-6 16-3 4 8-1 17z" fill="#EAF2FB" stroke="#7F97C6" stroke-width="1.6"/><path d="M-44-22q7 4 15 1l-1 6q-7 3-13 0z" fill="#8FC3F0"/><path d="M-41-14q5 16 1 34h12q-4-16 0-34-7 3-13 0z" fill="#F6F1E4" stroke="#B9A98A" stroke-width="1.4"/>'+
       '<path d="M-30 24Q-31 4-24-8 10-26 46-6 52 8 50 24 10 30-30 24Z" fill="#D9EBFA" stroke="#7F97C6" stroke-width="1.6"/><path d="M-13-10q-4 16-2 36M6-14q-2 18 0 41M26-13q4 18 3 39" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M-36-4Q6-36 56-3 50 0 46-3 8-22-27-2-33 0-36-4Z" fill="#3F6FB5"/>'+
-      '<g transform="translate(18 10) rotate(-9)"><path d="M-25-16q25-3 50 0 5 1 5 6 1 10 0 20 0 5-5 6-25 3-50 0-5-1-5-6-1-10 0-20 0-5 5-6z" fill="#fff" stroke="#3F8F73" stroke-width="2.4"/><path d="M-25-16q25-3 50 0 5 1 5 6-30-3-60 0 0-5 5-6z" fill="#8CCBB2"/><circle cx="-15" cy="-1" r="5.4" fill="#F3CFAE"/><path d="M-21-2q0-7 6-7t6 7q-6-4-12 0z" fill="#3B4C7E"/><path d="M-25 13q1-8 10-8t10 8q-10 1.5-20 0z" fill="#4F7FD0"/><path d="M2 0q10-1 20 0M2 6q8-1 15 0M2 12q10-1 19 0" stroke="#8FB7A6" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>';
+      '<g class="m-card"><g transform="translate(18 10) rotate(-9)"><path d="M-25-16q25-3 50 0 5 1 5 6 1 10 0 20 0 5-5 6-25 3-50 0-5-1-5-6-1-10 0-20 0-5 5-6z" fill="#fff" stroke="#3F8F73" stroke-width="2.4"/><path d="M-25-16q25-3 50 0 5 1 5 6-30-3-60 0 0-5 5-6z" fill="#8CCBB2"/><circle cx="-15" cy="-1" r="5.4" fill="#F3CFAE"/><path d="M-21-2q0-7 6-7t6 7q-6-4-12 0z" fill="#3B4C7E"/><path d="M-25 13q1-8 10-8t10 8q-10 1.5-20 0z" fill="#4F7FD0"/><path d="M2 0q10-1 20 0M2 6q8-1 15 0M2 12q10-1 19 0" stroke="#8FB7A6" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g>';
   }
-  if(n===3){ /* Nhà mái tranh Shirakawa-go */
-    g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+'<path d="M-46 22L0-54L46 22Z" fill="#9A7B4F"/><g stroke="#7A5E38" stroke-width="1.2" opacity=".8"><path d="M-36 14L0-44M-24 18L0-30M36 14L0-44M24 18L0-30M-40 8h80M-30-6h60M-18-22h36"/></g>'+
-      '<path d="M-46 22L0-54L46 22" fill="none" stroke="#5E4628" stroke-width="2.4"/>'+
-      '<rect x="-32" y="6" width="64" height="24" fill="#F4EFE4"/><g stroke="#4A3A2A" stroke-width="2"><path d="M-32 6h64M-32 18h64M-16 6v24M0 6v24M16 6v24"/></g>'+
-      '<rect x="-12" y="-14" width="10" height="9" fill="#FFE08A"/><rect x="2" y="-14" width="10" height="9" fill="#FFE08A"/><path d="M-44 20l-6 6M44 20l6 6" stroke="#fff" stroke-width="2" opacity=".8"/>';
+  if(n===3){ /* Nhà mái tranh Shirakawa-go, mái cong mềm */
+    g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
+      '<path d="M-49 17Q-27-14-8-50 0-60 8-50 27-14 49 17 53 25 45 26 38 24 33 17 0 6-33 17-38 24-45 26-53 25-49 17Z" fill="#B99A68" stroke="#8F6F45" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<path d="M-33 18Q-17-10-4-33 0-39 4-33 17-10 33 18 35 24 33 30 0 35-33 30-35 24-33 18Z" fill="#FAF3E2" stroke="#B9996A" stroke-width="1.5" stroke-linejoin="round"/>'+
+      '<path d="M-10-55Q0-62 10-55 13-51 8-48 0-52-8-48-13-51-10-55Z" fill="#96784A" stroke="#7E623A" stroke-width="1.2"/>'+
+      '<g stroke="#9A7C4E" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".75"><path d="M-14-36Q-24-16-40 8M-20-22Q-30-6-44 14M14-36Q24-16 40 8M20-22Q30-6 44 14"/></g>'+
+      '<g stroke="#C2A379" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M-31 15Q0 9 31 15M-17-9Q0-13 17-9"/></g>'+
+      '<g class="m-win" fill="#FFDF8E" stroke="#B9996A" stroke-width="1.2"><path d="M-6-25q6-5 12 0 1 5 0 10-6 1.5-12 0-1-5 0-10z"/><path d="M-14-5q5-2 10 0 1 5 0 11-5 1-10 0-1-6 0-11z"/><path d="M4-5q5-2 10 0 1 5 0 11-5 1-10 0-1-6 0-11z"/></g>'+
+      '<path d="M-9 32q-1-10 1-14 8-4 16 0 2 4 1 14-9 1-18 0z" fill="#C99B6B" stroke="#9A7347" stroke-width="1.3"/><path d="M0 16.5V32" stroke="#9A7347" stroke-width="1.2"/><g fill="#F1E2C2" stroke="#B9996A" stroke-width="1.1"><path d="M-28 19q5-1.5 11 0 .6 4 0 8-6 1-11 0-.6-4 0-8z"/><path d="M17 19q5-1.5 11 0 .6 4 0 8-6 1-11 0-.6-4 0-8z"/></g>'+
+      '<path d="M-60 31q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/><path d="M40 31q-2-8 6-8 3-6 9-3 6 0 5 7 1 5-5 5-8 1-15-1z" fill="#A9C67F"/>';
   }
   if(n===4){ /* Nhà máy và mũ bảo hộ */
     g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
       '<g class="smoke"><circle cx="31" cy="-50" r="6" fill="#EDF1F6"/><circle cx="38" cy="-59" r="5" fill="#EDF1F6"/></g><path d="M25 0Q28-22 26-42q5-2 10 0-1 20 3 42z" fill="#D9A08F" stroke="#B27B6B" stroke-width="1.4"/><path d="M26.5-34q5 2 9.5 0v6q-5 2-9.3 0z" fill="#F6E3DB"/><path d="M-46 26Q-49 6-46-8-35-24-24-28-21-18-21-10-10-24 1-28 4-18 4-10 15-24 26-28 30-18 30-8 46-8 49-2 51 12 49 26 0 32-46 26Z" fill="#E3EAF4" stroke="#7F97C6" stroke-width="1.7" stroke-linejoin="round"/><path d="M-46-8Q-35-24-24-28-22-20-21-10-34-10-46-8ZM-21-10Q-10-24 1-28 3-20 4-10-9-12-21-10ZM4-10Q15-24 26-28 29-20 30-8 17-12 4-10Z" fill="#7E9FD0"/><g fill="#BFDDF5" stroke="#7F97C6" stroke-width="1.2"><path d="M-14 -1q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M2 -1q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/><path d="M34 3q5-2 10 0 1 5 0 10-5 1-10 0-1-5 0-10z"/></g><path d="M10 27q-1-11 0-16 10-4 20 0 1 6 0 16-10 1.5-20 0z" fill="#8EA3C6"/><path d="M11 15q9-2 18 0M11 21q9-2 18 0" stroke="#C5D1E6" stroke-width="1.5" fill="none"/>'+
-      '<path d="M-46 22Q-46 0-29-1-12 0-12 22-29 25-46 22Z" fill="#F6CE6B" stroke="#D0A03A" stroke-width="1.8"/><path d="M-52 24q2-5 8-4 15 2 30 0 6-1 8 4-4 5-23 5t-23-5z" fill="#F0BF4F" stroke="#D0A03A" stroke-width="1.6"/><path d="M-32 0q3-3 6 0l1 14q-4 1-8 0z" fill="#FBE3A2"/><path d="M40 30q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/>';
+      '<g class="m-hat"><path d="M-46 22Q-46 0-29-1-12 0-12 22-29 25-46 22Z" fill="#F6CE6B" stroke="#D0A03A" stroke-width="1.8"/><path d="M-52 24q2-5 8-4 15 2 30 0 6-1 8 4-4 5-23 5t-23-5z" fill="#F0BF4F" stroke="#D0A03A" stroke-width="1.6"/><path d="M-32 0q3-3 6 0l1 14q-4 1-8 0z" fill="#FBE3A2"/></g><path d="M40 30q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/>';
   }
   if(n===5){ /* Phố và tháp truyền hình */
     g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
       '<path d="M-50 26Q-52 8-49-10-38-15-27-10-25 8-27 26-38 29-50 26Z" fill="#F3DDE2" stroke="#C9A6B0" stroke-width="1.5"/><path d="M-28 27Q-30-2-27-24-15-30-3-24 0-2-2 27-15 30-28 27Z" fill="#FBF1DC" stroke="#C9B48F" stroke-width="1.5"/><path d="M-51-9Q-38-19-25-9-27-6-30-8-38-12-46-8-49-6-51-9Z" fill="#C98794"/><path d="M-30-23Q-15-35 0-23-2-19-6-22-15-26-24-22-28-19-30-23Z" fill="#7E9FD0"/><g fill="#BFDDF5"><path d="M-46 -2q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/><path d="M-46 12q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/><path d="M-24 -16q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/><path d="M-24 -2q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/><path d="M-13 -16q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/><path d="M-13 -2q4-1.5 8 0 .8 4 0 8-4 1-8 0-.8-4 0-8z"/></g><path d="M-20 28q-1-10 1-13 4-3 8 0 2 4 1 13z" fill="#B98A5E"/>'+
-      '<path d="M2 27Q14-6 18-48 19-60 20-72 21-60 22-48 26-6 40 27 34 29 31 26 26 12 21 12T11 26Q8 29 2 27Z" fill="#DD6F55" stroke="#B9553E" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 6q11 5 22 0l2 6q-13 6-26 0zM15.5-24q5 3 9.5 0l1.2 7q-6 3-12 0z" fill="#FBF1EC"/><path d="M8-4q13 6 26 0-1-5-3-7-10 4-20 0-2 2-3 7z" fill="#F6E3DB" stroke="#B9553E" stroke-width="1"/><path d="M38 30q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/><g transform="translate(-4 25)" fill="none" stroke="#3F6FB5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="3" r="4.5"/><circle cx="6" cy="3" r="4.5"/><path d="M-8 3l4-7h7l3 7M-4-4l3 7 4-7M3-4l-1-3h3"/></g>';
+      '<path d="M2 27Q14-6 18-48 19-60 20-72 21-60 22-48 26-6 40 27 34 29 31 26 26 12 21 12T11 26Q8 29 2 27Z" fill="#DD6F55" stroke="#B9553E" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 6q11 5 22 0l2 6q-13 6-26 0zM15.5-24q5 3 9.5 0l1.2 7q-6 3-12 0z" fill="#FBF1EC"/><path d="M8-4q13 6 26 0-1-5-3-7-10 4-20 0-2 2-3 7z" fill="#F6E3DB" stroke="#B9553E" stroke-width="1"/><path d="M38 30q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/><g class="m-bike"><g transform="translate(-4 25)" fill="none" stroke="#3F6FB5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="3" r="4.5"/><circle cx="6" cy="3" r="4.5"/><path d="M-8 3l4-7h7l3 7M-4-4l3 7 4-7M3-4l-1-3h3"/></g></g>';
   }
   if(n===6){ /* Đồn Kōban nhỏ và tấm khiên */
     g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
@@ -345,23 +353,28 @@ function lmk(n,c){
       '<path d="M-54-8Q-40-16-34-32-14-42 8-32 14-16 27-8 24-3 18-4-14-13-46-4-52-3-54-8Z" fill="#3F6FB5"/><path d="M-34-32Q-14-42 8-32 10-27 12-23-14-32-38-23-35-27-34-32Z" fill="#5E8ACB"/>'+
       '<circle cx="-13" cy="-22" r="6.5" fill="#FFE3A0" stroke="#fff" stroke-width="1.5"/><path d="M-13-26l1.3 2.7 3 .4-2.2 2 .5 3-2.6-1.5-2.6 1.5.5-3-2.2-2 3-.4z" fill="#D99A2B"/>'+
       '<path d="M-22 26q-1-16 1-20 8-7 16 0 2 6 1 20-9 2-18 0z" fill="#8FC3F0" stroke="#7F97C6" stroke-width="1.5"/><path d="M-13 3v23" stroke="#fff" stroke-width="1.6"/><path d="M-37 14q-1-7 1-11 5-3 9 0 1 5 0 11-5 1.5-10 0z" fill="#BFDDF5" stroke="#7F97C6" stroke-width="1.3"/><path d="M4-2q4-4 8 0 1 5-1 8-3 2-6 0-2-4-1-8z" fill="#D9705F" class="glow"/>'+
-      '<path d="M37-16q9 7 20 7 2 27-20 38-22-11-20-38 11 0 20-7z" fill="#E39A6B" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M37-10q-7 5-14 6 0 18 14 27z" fill="#EDB48C"/><path d="M28 6q5 3 7 7 5-10 12-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<g class="m-shd"><path d="M37-16q9 7 20 7 2 27-20 38-22-11-20-38 11 0 20-7z" fill="#E39A6B" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M37-10q-7 5-14 6 0 18 14 27z" fill="#EDB48C"/><path d="M28 6q5 3 7 7 5-10 12-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'+
       '<path d="M-58 28q-2-9 7-9 3-7 10-3 7 0 6 8 1 5-5 5-10 2-18-1z" fill="#A9C67F"/>';
   }
-  if(n===7){ /* Heo tiết kiệm */
-    g+='<path d="M-58 22Q-50 8-24 10T26 8Q54 8 58 22 44 34 0 34T-58 22Z" fill="#C9DB9C"/>'+
-      '<path d="M-26 14q-2 8 0 14 5 3 10 0 1-6 1-11zM14 14q0 7 1 13 5 3 10 0 2-7 1-14z" fill="#D98BA2"/>'+
-      '<path d="M-40-8q-9 0-8-8 5-5 8 0" stroke="#D98BA2" stroke-width="3.4" fill="none" stroke-linecap="round"/>'+
-      '<path d="M-41-4Q-38-30-6-32 12-33 23-24q7-6 14-6 0 8-4 14 4 5 6 10 8 1 7 8 0 7-8 8-8 16-36 17-41 0-43-31z" fill="#F4BCC9" stroke="#D98BA2" stroke-width="1.8" stroke-linejoin="round"/><path d="M-35-12Q-26-26-6-27" stroke="#FBDDE4" stroke-width="5" fill="none" stroke-linecap="round"/>'+
-      '<path d="M23-24q3 6 10 8 4-6 4-14-7 0-14 6z" fill="#E79DB1"/><path d="M39-5q9 1 8 8 0 7-9 8-4-8 1-16z" fill="#E79DB1"/><circle cx="43" cy="1" r="1.3" fill="#9C4F68"/><circle cx="42" cy="6" r="1.3" fill="#9C4F68"/><circle cx="25" cy="-7" r="2.4" fill="#4A2A3A"/><circle cx="18" cy="2" r="4" fill="#EE9FB4" opacity=".8"/><path d="M27 10q4 3 8 1" stroke="#9C4F68" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
-      '<path d="M-14-32q8-2 16 0" stroke="#9C4F68" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-48" r="11" fill="#F6CE6B" stroke="#D0A03A" stroke-width="2"/><path d="M-10-53q2 4 4 6 2-2 4-6M-6-47v7M-10-46q4 1 8 0M-10-42.5q4 1 8 0" stroke="#8A6417" stroke-width="1.9" fill="none" stroke-linecap="round"/>'+
-      '<g fill="#F6CE6B" stroke="#D0A03A" stroke-width="1.5"><ellipse cx="-49" cy="27" rx="12" ry="4.5"/><ellipse cx="-48" cy="21" rx="12" ry="4.5"/><ellipse cx="-50" cy="15" rx="12" ry="4.5"/></g>';
+  if(n===7){ /* Ngân hàng và đồng yên tiết kiệm */
+    var col=function(x){ return '<path d="M'+(x-4)+'-3q4-2 8 0-1.5 13 0 27-4 1.5-8 0 1.5-14 0-27z" fill="#FFFDF6" stroke="#B9A98A" stroke-width="1.2"/><path d="M'+(x-5.5)+'-4q5.5-2.5 11 0v3q-5.5-1.5-11 0z" fill="#EADFC6"/>'; };
+    g+='<path d="M-60 22Q-50 8-24 10T26 8Q56 8 60 22 46 36 0 36T-60 22Z" fill="#C9DB9C"/>'+
+      '<path d="M-38 26Q-40 6-37-8 0-14 37-8 40 6 38 26 0 31-38 26Z" fill="#F3E9D2" stroke="#B9A98A" stroke-width="1.6"/>'+
+      '<path d="M-9 26q-1-15 1-20 8-7 16 0 2 5 1 20-9 1.5-18 0z" fill="#8FC3F0" stroke="#7F97C6" stroke-width="1.4"/><path d="M0 3v24" stroke="#fff" stroke-width="1.5"/>'+
+      col(-30)+col(-17)+col(17)+col(30)+
+      '<path d="M-50-9Q-44-14-30-21-12-29 0-34 12-29 30-21 44-14 50-9 52-3 46-2 0-9-46-2-52-3-50-9Z" fill="#3F6FB5"/><path d="M-32-12Q-14-22 0-28 14-22 32-12 0-18-32-12Z" fill="#5E8ACB"/>'+
+      '<path d="M-10-21q10-3 20 0 1.5 4 0 8-10-2-20 0-1.5-4 0-8z" fill="#FFFBF0"/><text x="0" y="-13.8" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1F4FA8" font-family="M PLUS Rounded 1c,Hiragino Sans,Yu Gothic,sans-serif">銀行</text>'+
+      '<path d="M-44 25Q0 31 44 25 48 28 47 31 0 38-47 31-48 28-44 25Z" fill="#E9DFC8" stroke="#C9B98F" stroke-width="1.2"/>'+
+      '<g class="m-coin"><circle cx="0" cy="-49" r="12" fill="#F6CE6B" stroke="#D0A03A" stroke-width="2"/><circle cx="0" cy="-49" r="8.8" fill="none" stroke="#FBE3A2" stroke-width="1.4"/><path d="M-4.3-54q2 4 4.3 6 2.3-2 4.3-6M0-48v6.5M-4-47q4 1 8 0M-4-43.7q4 1 8 0" stroke="#8A6417" stroke-width="1.9" fill="none" stroke-linecap="round"/></g>'+
+      '<g fill="#F6CE6B" stroke="#D0A03A" stroke-width="1.5"><ellipse cx="-51" cy="31" rx="12" ry="4.5"/><ellipse cx="-50" cy="25" rx="12" ry="4.5"/><ellipse cx="-52" cy="19" rx="12" ry="4.5"/></g><path d="M42 33q-2-8 6-8 3-6 9-3 6 0 5 7 1 5-5 5-8 1-15-1z" fill="#A9C67F"/>';
   }
-  if(n===8){ /* Núi Phú Sĩ · mặt trời mọc */
-    g+='<circle cx="26" cy="-46" r="22" fill="#E8533A"/><path d="M-66 28L-16-40Q0-52 16-40L66 28Z" fill="url(#fuji)"/><path d="M-16-40Q0-52 16-40L8-30L2-36L-4-28L-10-34Z" fill="#fff"/>'+
-      '<path d="M-40 28q20-16 40 0q20-16 40 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".6"/>'+sakura(-56,10,.8)+sakura(54,14,.7);
+  if(n===8){ /* Núi Phú Sĩ, sườn cong mềm · mặt trời mọc */
+    g+='<g class="m-sun"><circle cx="30" cy="-44" r="20" fill="#EE7B5F"/><circle cx="30" cy="-44" r="20" fill="none" stroke="#F8B9A6" stroke-width="2" opacity=".7"/></g>'+
+      '<path d="M-74 27Q-46 14-27-18-15-42 0-43 15-42 27-18 46 14 74 27 76 32 70 32 0 38-70 32-76 32-74 27Z" fill="url(#fuji)"/>'+
+      '<path d="M-24-23Q-13-42 0-43 13-42 24-23 19-16 14-22 9-12 3-19-2-10-8-19-14-13-17-20-20-17-24-23Z" fill="#fff"/><path d="M-14 -4Q-22 10-36 20M14-4Q22 10 34 19M0-4Q1 8-2 18" stroke="#fff" stroke-width="1.6" fill="none" opacity=".28" stroke-linecap="round"/>'+
+      '<path d="M-64 27q9-9 19-4 7-9 18-3 10-7 18 2 9-6 17 0 8-8 18-1 9-7 18 2 11-3 18 6 0 5-6 6-58 5-116 0-8-3-4-8z" fill="#F4F8FD" opacity=".92"/>'+sakura(-58,8,.8)+sakura(57,12,.7);
   }
-  return g+'</g>';
+  return g;
 }
 function segPath(a,b){ var A=MPOS[a],B=MPOS[b], y0=A[1]+34, y1=B[1]-4, m=(y0+y1)/2; return 'M'+A[0]+' '+y0+' C'+A[0]+' '+(m+16)+' '+B[0]+' '+(m-22)+' '+B[0]+' '+y1; }
 function mapBg(){
@@ -389,7 +402,7 @@ function mapHTML(){
   for(var n=0;n<8;n++){ var d=segPath(n,n+1);
     svg+= sealed(n) ? '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+MNAVY+'" stroke-width="6.5" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="1.7" stroke-dasharray="6 5"/>' :
       '<path d="'+d+'" fill="none" stroke="#7485AE" stroke-width="3.6" stroke-dasharray=".5 8.5" stroke-linecap="round"/>'; }
-  for(var k=0;k<=8;k++){ svg+='<g'+(reached(k)?'':' class="ldim"')+'>'+lmk(k, aiOf(k).col||'#2F4BD8')+'</g>'; }
+  for(var k=0;k<=8;k++){ svg+='<g'+(reached(k)?'':' class="ldim"')+'>'+lmk(k)+'</g>'; }
   svg+=crane(250,346,.95,'c1')+crane(210,694,.8,'c2')+'</svg>';
   var h='<div class="dmap" id="dmap">'+svg;
   for(var i=0;i<=8;i++){

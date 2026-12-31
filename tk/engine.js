@@ -12,7 +12,7 @@ var DEMO_Q = PS.demoParam();
 var WANT_DEMO = DEMO_Q.on && PS.checkDemo(DEMO_Q.val);
 var ASK_DEMO = DEMO_Q.on && !WANT_DEMO;
 var DEMO_ON = WANT_DEMO || (!ASK_DEMO && !!PS.get(DEMO_KEY, null));
-var TK_OK = DEMO_ON || ASK_DEMO || PS.guard(TK_ID);   /* thiếu hồ sơ hoặc chưa qua cổng: về trang chủ */
+var TK_OK = DEMO_ON || ASK_DEMO || (PS.guard(TK_ID) && TKDevice.approved());   /* chưa xác thực thiết bị hoặc chưa có mã mở khóa: tk/gate.js vẽ trang bắt đầu */
 var APP = document.getElementById('app');
 var PROF_KEYS = ['name','by','sid','cls','path'];
 function profOf(o){ return o.demo ? (o.prof||{}) : PS.profile(); }
@@ -213,28 +213,7 @@ function after(enter){
 
 /* ---------- 1–2. Khởi đầu và câu hỏi qua cổng: trang chủ Proskills làm (PS.guard). ---------- */
 
-/* ---------- 3. Trang chủ: sổ hành trình + bản đồ ---------- */
-function vanDiep(){
-  var n=doneCount(), pct=Math.min(1,n/TOTAL_ACTS), nseal=AIS.filter(function(a){ return S.seals[a.n]; }).length;
-  var nx=nextTarget();
-  var seals=AIS.map(function(a){
-    var on=!!S.seals[a.n];
-    return '<div class="seal'+(on?' on':'')+(S.d.sealNew===a.n?' drop':'')+'" title="'+esc(a.vn)+'">'+(on?sealSVG(a.badge?a.badge.k:a.k,44):'<span>'+a.n+'</span>')+'</div>';
-  }).join('');
-  var cta = S.seals[8] ? '<div class="vdx__done">'+sealSVG('到',34)+'<span>Về đích ngày '+fmtDate(S.seals[8])+'</span></div><button class="btn btn--full" data-act="ticket">Xem vé hoàn thành</button>'
-    : (nx?'<button class="btn btn--full invite" data-act="ai" data-n="'+nx.n+'">'+esc(nx.label)+'</button>':'');
-  return '<section class="vdx" aria-label="Sổ hành trình"><div class="vdx__rod"></div><div class="vdx__paper">'+
-    '<div class="vdx__side jp">旅のしおり</div><div class="vdx__main">'+
-      '<div class="vdx__top"><div><div class="vdx__title">Sổ hành trình</div><div class="vdx__sub">'+esc(COURSE)+'</div></div>'+
-      '</div>'+
-      '<div class="vdx__route"><div><small class="jp">しゅっぱつ</small><b>JPC</b></div><div class="vdx__line"><span class="mini" style="left:'+(6+pct*84)+'%">'+av('hau','cheer')+'</span></div><div style="text-align:right"><small class="jp">にほん</small><b>Nhật Bản</b></div></div>'+
-      '<div class="vdx__f"><span>Học viên</span><b>'+esc(S.name)+'</b></div>'+
-      '<div class="vdx__f2"><div class="vdx__f"><span>Lớp</span><b>'+esc(S.cls)+'</b></div><div class="vdx__f"><span>Diện</span><b>'+esc(S.path||'Chưa rõ')+'</b></div></div>'+
-      '<div class="vdx__st"><span>Lên đường '+fmtDate(S.created)+'</span><b>Con dấu '+nseal+'/7</b></div>'+
-      '<div class="seals">'+seals+'</div>'+
-      '<div class="vdx__cta">'+cta+'</div>'+
-    '</div></div><div class="vdx__rod"></div></section>';
-}
+/* ---------- 3. Trang chủ: sổ hành trình (tk/book.js) + bản đồ ---------- */
 function nodeHTML(a, kind){
   var n=a.n, code, st, chip, meta='', act='', lock=false, dots='';
   {
@@ -259,7 +238,6 @@ function nodeHTML(a, kind){
     '<span><span class="node__code" style="background:'+tint+'1F;color:'+shade(tint)+'">'+code+'</span><h3>'+esc(a.vn)+'</h3>'+
     '<span class="node__d" style="display:block">'+esc(a.d)+'</span><span class="node__m">'+meta+chip+'</span></span></button>';
 }
-function hcloud(){ return '<svg viewBox="0 0 120 50" aria-hidden="true"><path d="M14 42c-9 0-12-10-5-15 1-9 12-12 18-6 5-11 22-13 29-2 8-9 25-6 27 7 10-2 19 6 15 16z" fill="#fff"/><path d="M44 30q6-8 12 0q-5 4-9 1M78 30q6-7 12 0q-4 4-8 1" stroke="#C9D3FB" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'; }
 function shade(hex){ var c=parseInt(hex.slice(1),16), r=(c>>16)&255, g=(c>>8)&255, b=c&255; var f=.72; return '#'+[r,g,b].map(function(x){ return pad2(Math.round(x*f).toString(16)); }).join(''); }
 function pad2(s){ return s.length<2?'0'+s:s; }
 function homeLine(){
@@ -270,7 +248,7 @@ function homeLine(){
   return T('[Tên] đã về đích! Đi đến nơi, về đến chốn nhé. Vé hoàn thành ở ngay trên sổ hành trình.');
 }
 function vHome(){
-  var h='<div class="wrap">'+vanDiep()+'<p class="supnote">Học liệu hỗ trợ cho môn học trên lớp</p>'+
+  var h='<div class="wrap">'+bookHTML()+'<p class="supnote">Học liệu hỗ trợ cho môn học trên lớp</p>'+
     '<div class="pwa-install-inline"><button type="button" class="pwa-install-chip" data-pwa="install">'+icon('download',16)+'<span data-pwa-label>Cài ứng dụng</span></button><span>Mở nhanh từ màn hình chính</span></div>'+
     sayHTML('hau', startDone()?'cheer':'hi', homeLine())+
     '<div class="sec"><h2>Bản đồ hành trình</h2><p>Từ Việt Nam sang Nhật Bản, qua 7 trạm chuẩn bị. Chạm vào một trạm để bắt đầu.</p></div>'+
@@ -280,7 +258,7 @@ function vHome(){
   return h;
 }
 function afterHome(){
-  var nx=nextTarget(); var cur = !startDone() ? '0' : (nx ? String(nx.n) : '');
+  wireBook();
   if(S.d.sealNew){ setTimeout(function(){ delete S.d.sealNew; save(); }, 1500); }
 }
 
@@ -289,14 +267,7 @@ function vAi(n){
   var a=aiOf(n);
   if(!aiOpen(n) || !a.acts){ V={v:'home'}; return vHome(); }
   var acts=a.acts, dn=acts.filter(actDone).length, mins=acts.reduce(function(s,x){ return s+ACTS[x].mins; },0);
-  var code = n===0 ? 'ĐIỂM XUẤT PHÁT' : (n===8 ? 'ĐIỂM ĐÍCH' : 'TRẠM '+pad(n));
-  var h='<div class="wrap">'+
-    '<section class="aihero"><span class="hc hc1">'+hcloud()+'</span><span class="hc hc2">'+hcloud()+'</span>'+
-      '<div class="aihero__row"><div class="kseal'+(a.k.length>1?' k2':'')+'" style="--ac:'+a.col+'"><span>'+a.k+'</span></div>'+
-      '<div><div class="aihero__code">'+code+'</div><h1>'+esc(a.vn)+'</h1><div class="aihero__ro"><span class="jp">'+a.kana+'</span>'+esc(a.ro)+' '+spk(a.k)+'</div></div></div>'+
-      '<div class="meter"><i style="width:'+Math.round(dn/acts.length*100)+'%"></i></div>'+
-      '<div class="aihero__meta"><span>'+dn+'/'+acts.length+' chặng xong</span><span>'+mins+' phút</span></div>'+
-    '</section>';
+  var h='<div class="wrap">'+stationHero(n, dn, acts.length, mins);
   S.d.aiv=S.d.aiv||{}; var vis=S.d.aiv[n]||0, mini = vis>=1 && S.d.dlgOpen!==n;
   var beat=acts.every(actDone), bm=beat?(a.boss==='yeu'?'deflated':'angry'):'sly';
   if(mini){

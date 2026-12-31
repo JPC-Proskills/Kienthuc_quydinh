@@ -1,0 +1,105 @@
+/* Hành trang sang Nhật · tk/plus.css · cảnh ở mỗi trạm (tk/scene.js) và sổ hành trình (tk/book.js) */
+/* ---------- Màn vào trạm ---------- */
+.trn{position:fixed;inset:0;z-index:95;overflow:auto;display:flex;background:linear-gradient(180deg,#CDE5F9 0%,#E6F2FB 46%,#F4F4DC 78%,#E3EDC2 100%);color:var(--ink);animation:fadeIn .25s var(--ease)}
+.trn.out{animation:trnOut .38s var(--ease) forwards}
+@keyframes trnOut{to{opacity:0;transform:scale(1.03)}}
+.trn-on{overflow:hidden}
+.trn__in{width:100%;max-width:440px;margin:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(22px + env(safe-area-inset-bottom,0px));text-align:center}
+.trn__code{margin:0;font:700 15px/1.3 var(--h);color:var(--c-d)}
+.trn__name{margin:2px 0 10px;font-size:34px;line-height:1.1;color:var(--ink)}
+.trn__art{border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#B9DAF6,#E4F1FB 70%);box-shadow:0 0 0 4px #fff,0 16px 30px -20px rgba(24,60,99,.6)}
+.scn{display:block;width:100%;height:auto;overflow:visible}
+.trn__say{display:grid;grid-template-columns:118px 1fr;gap:4px;align-items:end;margin:20px 0 16px;text-align:left}
+.trn__shin{display:block;margin:0 0 -4px}.trn__shin svg,.gate__shin svg,.gin__s svg{display:block;width:100%;height:auto;animation:none}
+.trn__say p{position:relative;margin:0 0 26px;background:#fff;border-radius:20px;padding:13px 16px;font-size:16.5px;line-height:1.5;box-shadow:0 10px 22px -18px rgba(24,60,99,.7)}
+.trn__say p::before,.gate__say::before{content:"";position:absolute;left:-6px;bottom:18px;width:15px;height:15px;background:#fff;border-radius:3px;transform:rotate(45deg)}
+.trn.short{cursor:pointer}.trn.short .trn__say p{justify-self:start}
+.trn__skip{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;display:inline-flex;align-items:center;gap:4px;min-height:40px;border:0;background:#fff;color:var(--c-d);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;box-shadow:0 6px 16px -10px rgba(24,60,99,.7)}
+@media(max-height:700px){.trn__art{max-width:320px;margin:0 auto}.trn__name{font-size:28px}.trn__say{margin:14px 0 10px;grid-template-columns:96px 1fr}.trn__say p{font-size:15.5px;margin-bottom:14px}}
+/* ---------- Đầu trang trạm ---------- */
+.sth{background:#fff;border:1px solid var(--rule);border-radius:26px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(24,32,63,.6)}
+.sth__pic{overflow:hidden;background:linear-gradient(180deg,#B9DAF6,#E4F1FB 70%)}.sth__pic .scn{height:clamp(150px,46vw,230px)}
+.sth__b{padding:14px 18px 16px}
+.sth__code{font-size:13.5px;font-weight:700;color:var(--c-d)}
+.sth h1{font-size:clamp(25px,7vw,32px);margin:1px 0 2px}
+.sth__ro{font-size:14.5px;color:var(--ink-2)}.sth__ro .spk{background:var(--c-t);color:var(--c-d)}
+.sth__m{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink-2)}
+/* ---------- Chuyển động trong hình trạm ---------- */
+.scn g,.scn path{transform-box:fill-box}
+@media(prefers-reduced-motion:no-preference){
+.x-cl{animation:x-cl 16s ease-in-out infinite alternate}.x-cl.x-d1{animation-duration:21s;animation-direction:alternate-reverse}@keyframes x-cl{from{transform:translateX(-14px)}to{transform:translateX(26px)}}
+.scn .m-boat{animation:x-boat 5s ease-in-out infinite;transform-origin:50% 100%}@keyframes x-boat{0%,100%{transform:translateX(-14px) rotate(-4deg)}50%{transform:translateX(22px) rotate(4deg)}}
+.x-bird{animation:x-bird 7s linear infinite}.x-bird path{animation:x-flap .5s ease-in-out infinite alternate;transform-origin:50% 100%}.x-bird.x-d1{animation-delay:-3s}@keyframes x-bird{0%{transform:translate(50px,8px)}50%{transform:translate(-70px,-10px)}100%{transform:translate(-190px,4px)}}
+.scn .m-plane{animation:x-plane 4.6s cubic-bezier(.45,.05,.6,1) infinite}@keyframes x-plane{0%{transform:translate(-88px,38px) scale(.7);opacity:0}12%{opacity:1}45%,60%{transform:none;opacity:1}100%{transform:translate(78px,-46px) scale(.8);opacity:0}}
+.scn .m-clk{transform-box:view-box;transform-origin:-6px -6px;animation:x-spin 5s linear infinite}@keyframes x-spin{to{transform:rotate(360deg)}}
+.x-case{animation:x-hop 1.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes x-hop{0%,45%,100%{transform:none}10%{transform:scale(1.08,.9)}25%{transform:translateY(-10px) rotate(-7deg)}38%{transform:scale(1.06,.93)}}
+.scn .m-card{transform-origin:50% 50%;animation:x-card 3.2s ease-in-out infinite}@keyframes x-card{0%,100%{transform:none}25%{transform:translateY(-5px) rotate(5deg)}50%{transform:scale(1.07)}75%{transform:translateY(-3px) rotate(-5deg)}}
+.x-jet{animation:x-jet 7s linear infinite}@keyframes x-jet{from{transform:translate(-130px,-74px) rotate(5deg)}to{transform:translate(130px,-50px) rotate(5deg)}}
+.x-tw{transform-origin:50% 50%;animation:x-tw 1.7s ease-in-out infinite}.x-d1{animation-delay:-.7s}.x-d2{animation-delay:-1.4s}@keyframes x-tw{0%,100%{transform:scale(.35) rotate(-20deg);opacity:.4}50%{transform:scale(1.1) rotate(15deg);opacity:1}}
+.scn .m-win path{animation:x-win 2.8s ease-in-out infinite}.scn .m-win path:nth-child(2){animation-delay:-1s}.scn .m-win path:nth-child(3){animation-delay:-1.9s}@keyframes x-win{0%,100%{fill:#FFDF8E}50%{fill:#FFF6D6}}
+.x-cloth{transform-origin:50% 0;animation:x-cloth 1.7s ease-in-out infinite alternate}@keyframes x-cloth{from{transform:rotate(-9deg)}to{transform:rotate(9deg) skewX(5deg)}}
+.x-note{animation:x-note 2.4s ease-in-out infinite}@keyframes x-note{0%{transform:translateY(10px);opacity:0}30%,65%{opacity:1}100%{transform:translate(-6px,-16px) rotate(-12deg);opacity:0}}
+.x-gear{transform-origin:50% 50%;animation:x-spin 6s linear infinite}.x-rev{animation-direction:reverse;animation-duration:4s}
+.scn .m-hat{transform-origin:50% 100%;animation:x-hop 1.9s ease-in-out infinite}
+.scn .smoke circle{animation:x-smk 2.6s ease-out infinite}.scn .smoke circle:nth-child(2){animation-delay:-1.3s}@keyframes x-smk{0%{transform:translate(-3px,12px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(14px,-16px) scale(1.5);opacity:0}}
+.x-train{animation:x-train 6s ease-in-out infinite}@keyframes x-train{0%{transform:translateX(-170px)}38%,60%{transform:translateX(0)}100%{transform:translateX(170px)}}
+.scn .m-bike{animation:x-bike 4s ease-in-out infinite}@keyframes x-bike{0%,100%{transform:translate(-34px,-3px)}50%{transform:translate(18px,-3px)}}
+.scn .m-shd{transform-origin:50% 60%;animation:x-shd 2.2s ease-in-out infinite}@keyframes x-shd{0%,100%{transform:none}12%{transform:scale(1.14) rotate(-5deg)}24%{transform:scale(1) rotate(4deg)}36%{transform:none}}
+.scn .glow{animation:x-glow 1.1s ease-in-out infinite alternate}@keyframes x-glow{from{fill:#D9705F}to{fill:#FFC1AE}}
+.x-ph{transform-origin:50% 100%;animation:x-ph 2.2s ease-in-out infinite}@keyframes x-ph{0%,40%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-6deg)}10%,20%,30%{transform:rotate(6deg)}}
+.x-msg{transform-origin:0 50%;animation:x-msg 2.2s ease-in-out infinite}@keyframes x-msg{0%,35%{transform:none;opacity:1}55%,80%{transform:translateX(-14px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+.scn .m-coin{transform-origin:50% 50%;animation:x-coin 2.8s ease-in-out infinite}@keyframes x-coin{0%,40%,100%{transform:none}55%{transform:translateY(-7px) scaleX(.12)}70%{transform:translateY(-7px) scaleX(-1)}85%{transform:scaleX(-.12)}}
+.x-drop{animation:x-drop 2.7s cubic-bezier(.4,0,.7,1) infinite}.x-drop.x-d1{animation-delay:-.9s}.x-drop.x-d2{animation-delay:-1.8s}@keyframes x-drop{0%{transform:translateY(-44px) rotate(-90deg);opacity:0}18%{opacity:1}62%{transform:translateY(0)}72%{transform:translateY(-6px)}82%{transform:none;opacity:1}100%{opacity:0}}
+.scn .m-sun{animation:x-sun 7s ease-in-out infinite}@keyframes x-sun{0%{transform:translate(-10px,42px)}35%,78%{transform:none}100%{transform:translate(-10px,42px)}}
+.x-pet{animation:x-pet 8s linear infinite}@keyframes x-pet{0%{transform:translate(12px,-14px) rotate(0);opacity:0}10%,85%{opacity:1}50%{transform:translate(-14px,64px) rotate(220deg)}100%{transform:translate(10px,132px) rotate(430deg);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){.x-train,.x-pet{display:none}}
+/* ---------- Sổ hành trình ---------- */
+.hand,.bko textarea,.bko__add input{font-family:"Patrick Hand","Be Vietnam Pro",cursive;font-size:20px;line-height:30px;color:#26407F}
+.bkw{margin:4px 0 6px}
+.bko{position:relative;width:100%;max-width:330px;margin:0 auto;perspective:1500px}
+.bko__cover{display:block;position:relative;width:100%;aspect-ratio:33/37;padding:0;border:0;background:none;text-align:center;cursor:pointer;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.45,.05,.3,1),opacity .18s linear .42s,visibility 0s .65s;font-family:var(--f);z-index:2;-webkit-tap-highlight-color:transparent}
+.bko__cover::before{content:"";position:absolute;inset:5px -5px -6px 6px;border-radius:6px 16px 16px 6px;background:repeating-linear-gradient(0deg,#FFFDF6 0 2px,#E4DCC6 2px 3px);box-shadow:0 18px 28px -16px rgba(24,45,99,.65)}
+.bko__face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-radius:7px 17px 17px 7px;padding:20px 26px 20px 32px;color:#fff;
+  background:linear-gradient(90deg,rgba(10,25,70,.3) 0,rgba(10,25,70,.08) 14px,rgba(255,255,255,.16) 17px,rgba(255,255,255,0) 25px),radial-gradient(120% 90% at 72% 8%,#4C7DD0,#2F5DB0 55%,#27509C);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -3px 6px rgba(10,25,70,.25)}
+.bko__face::before{content:"";position:absolute;inset:11px 11px 11px 25px;border:1.5px solid rgba(243,213,138,.75);border-radius:5px 11px 11px 5px;pointer-events:none}
+.bko__art{width:88%;height:auto;margin-top:4px;flex:none}
+.bko__t{font:800 31px/1.1 var(--h);letter-spacing:-.01em;text-shadow:0 1px 0 rgba(10,25,70,.35)}
+.bko__s{margin-top:-6px;font-size:14.5px;color:#FBE7B4}
+.bko__lab{display:block;width:88%;background:#FFFBEF;color:var(--ink);border-radius:8px;padding:8px 12px 9px;box-shadow:0 2px 5px rgba(10,25,70,.3),inset 0 0 0 3px #FFFBEF,inset 0 0 0 4px #E6D3A8;transform:rotate(-1.2deg)}
+.bko__lab small{display:block;font-size:12px;color:#6C6248}.bko__lab b{display:block;font-family:"Patrick Hand",var(--f);font-weight:400;font-size:23px;line-height:1.4;color:#26407F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bko__lab i{display:block;font-style:normal;font-size:13px;color:#4A5275;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bko__band{position:absolute;top:-2px;bottom:-4px;right:26px;width:9px;border-radius:3px;background:linear-gradient(90deg,#D9654F,#F08A72 45%,#CF5B46);box-shadow:1px 0 3px rgba(10,25,70,.35);transition:transform .22s var(--ease),opacity .22s}
+.bko__cover:active{transform:scale(.985)}.bko__cover:focus-visible{outline:3px solid var(--y);outline-offset:6px;border-radius:14px}
+.bko.open .bko__cover{position:absolute;top:0;left:0;transform:rotateY(-128deg);opacity:0;visibility:hidden;pointer-events:none}
+.bko.still .bko__cover{transition:none}
+.bko.open .bko__band{transform:translateX(26px);opacity:0}
+.bko__page{position:relative;z-index:1;min-height:370px;border-radius:7px 17px 17px 7px;padding:20px 18px 12px 24px;color:var(--ink);background:linear-gradient(90deg,rgba(120,100,60,.16) 0,rgba(120,100,60,0) 20px),#FFFDF5;box-shadow:0 0 0 1px #E9E0C8,4px 4px 0 -1px #F7F1DF,4px 4px 0 0 #E1D7BC,8px 8px 0 -1px #F7F1DF,8px 8px 0 0 #DDD2B4,0 20px 30px -18px rgba(24,45,99,.55)}
+.bko:not(.open) .bko__page{position:absolute;inset:0;overflow:hidden;min-height:0}
+.bko__page h3{font-size:21px;margin:0 0 10px;color:var(--c-d)}
+.bko__f{display:block;margin:0 0 14px}.bko__f>small,.gst label{font-size:14px;font-weight:600;color:#4A5275}
+.bko textarea{display:block;width:100%;resize:none;overflow:hidden;border:0;border-radius:0;outline:0;padding:0 2px;background:repeating-linear-gradient(transparent 0 28.5px,#C6D2EC 28.5px 30px);min-height:30px}
+.bko textarea:focus{background-color:#F1F5FF}.bko textarea::placeholder,.bko__add input::placeholder{color:#6F7CA0;opacity:1}
+.hand{margin:0;overflow-wrap:anywhere}
+.bko__l{list-style:none;margin:2px 0 0;padding:0}.bko__l li{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:baseline;padding:4px 0;border-bottom:1.5px solid #C6D2EC}
+.bko__l em{font-style:normal;font-size:12.5px;color:#4A5275;background:#EDF3E0;border-radius:6px;padding:1px 8px}
+.bko__l button{align-self:center;display:grid;place-items:center;width:32px;height:32px;border:0;background:none;color:#5A6488;cursor:pointer}
+.bko__l .no{display:block;font-size:14.5px;line-height:1.5;color:#4A5275}
+.bko__a{border:0;background:none;padding:9px 0;font:600 14px/1.3 var(--f);color:var(--c-d);cursor:pointer}
+.bko__add{display:grid;grid-template-columns:1fr 40px;gap:8px;margin-top:8px}.bko__add input{min-width:0;border:0;border-bottom:1.5px solid #C6D2EC;border-radius:0;outline:0;background:none;padding:4px 2px}.bko__add input:focus{border-bottom-color:var(--c)}
+.bko__add button{width:40px;height:40px;border:0;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;cursor:pointer}
+.bko__n{margin:0 0 10px;font-size:14.5px;color:#4A5275}
+.bko__g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;text-align:center;margin-bottom:12px}
+.bko__g>div{display:grid;justify-items:center;gap:1px}.bko__g span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px dashed #B9C4DF;color:#5A6488;font:700 18px/1 var(--h)}
+.bko__g svg{transform:rotate(-8deg)}.bko__g .drop svg{animation:stamp .7s var(--ease) .5s both}
+.bko__g b{font-size:13.5px;font-weight:600;line-height:1.25;margin-top:4px}.bko__g small{font-size:12.5px;color:#4A5275}
+.bko__nav{display:flex;justify-content:space-between;border-top:1px solid #E9E0C8;margin-top:8px;padding-top:4px}.bko__nav button{border:0;background:none;min-height:44px;padding:0 4px;font:600 14.5px/1.3 var(--f);color:var(--c-d);cursor:pointer}
+.bkw__x{max-width:330px;margin:20px auto 0}.bkw__x p{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 10px;font-size:14.5px;color:var(--ink-2)}
+.bkw__d{display:inline-flex;gap:4px;margin-left:3px}.bkw__d i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #A9B4D2}.bkw__d .on{background:#C8372D;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){.bko__page.turn{animation:bkt .42s var(--ease) both;transform-origin:0 50%}@keyframes bkt{from{transform:rotateY(-55deg);opacity:.2}}
+.bko__fly{animation:bkf 5s ease-in-out infinite}@keyframes bkf{0%,100%{translate:0 0}50%{translate:14px 2px}}}
+/* Lần đầu vào khóa */
+.gin{position:fixed;inset:0;z-index:98;display:grid;place-items:center;background:linear-gradient(180deg,#CDE5F9,#EEF5FB 55%,#E9F0CF);animation:fadeIn .3s var(--ease)}.gin.out{animation:trnOut .5s var(--ease) forwards}
+.gin__b{width:min(80vw,330px);animation:ginB .7s cubic-bezier(.2,1.2,.4,1) both}@keyframes ginB{from{transform:translateY(60px) scale(.85) rotate(-4deg);opacity:0}}
+.gin__p{text-align:center}.gin__p .hand{margin:0 0 6px}.gin__s{display:block;width:124px;margin:8px auto 6px}

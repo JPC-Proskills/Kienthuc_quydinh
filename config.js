@@ -5,7 +5,7 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Hành trang sang Nhật',
-  APP_VER: '1.1.0',          /* sửa khóa thì đổi số này, VERSION trong sw.js và các ?v= trong index.html */
+  APP_VER: '1.2.0',          /* sửa khóa thì đổi số này, VERSION trong sw.js và các ?v= trong index.html */
   KEY: 'hp05.',              /* tiền tố nơi lưu bài trên máy; đổi là mất bài đã lưu */
   DEMO_PASS: '',
   TEACHERS: [],
@@ -15,6 +15,6 @@ var PS_CONFIG = {
        passAll : mở sẵn tất cả các trạm, chặng, hoạt động
        Không phân biệt chữ hoa, chữ thường, dấu và khoảng trắng. */
     { id: 'tk', code: 'HP05', title: 'Hành trang sang Nhật', state: 'ready',
-      pass: ['dao'], passAll: ['oden', 'おでん', 'オデン'], total: 26, ver: 'TK17.0' }
+      pass: ['dao'], passAll: ['oden', 'おでん', 'オデン'], total: 26, ver: 'TK18.0' }
   ]
 };
