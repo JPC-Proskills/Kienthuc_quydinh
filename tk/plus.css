@@ -65,27 +65,32 @@
 /* ---------- Sổ hành trình ---------- */
 .hand,.bko textarea,.bko__add input{font-family:"Patrick Hand","Be Vietnam Pro",cursive;font-size:20px;line-height:30px;color:#274C6D}
 .bkw{margin:4px 0 6px;padding-top:16px}
-.bko{position:relative;width:100%;max-width:330px;margin:0 auto;perspective:1500px}
-.bko__cover{display:block;position:relative;width:100%;aspect-ratio:33/41;padding:0;border:0;background:none;text-align:center;cursor:pointer;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.45,.05,.3,1);font-family:var(--f);z-index:3;-webkit-tap-highlight-color:transparent}
+.bko{position:relative;width:100%;max-width:330px;margin:0 auto;perspective:1700px;perspective-origin:50% 35%}
+.bko__cover{display:block;position:relative;width:100%;aspect-ratio:33/41;padding:0;border:0;background:none;text-align:center;cursor:pointer;font-family:var(--f);z-index:3;-webkit-tap-highlight-color:transparent}
 .bko:not(.open)::before{content:"";position:absolute;inset:6px 3px -8px;border-radius:10px 10px 18px 18px;background:repeating-linear-gradient(0deg,#FFFDF6 0 2px,#DDD5BE 2px 3px);box-shadow:0 18px 26px -16px rgba(24,45,99,.6)}
-.bko__face,.bko__back{position:absolute;inset:0;border-radius:10px 10px 18px 18px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bko__face,.bko__back{position:absolute;inset:0;border-radius:10px 10px 18px 18px;overflow:hidden}
 .bko__face{background:#DDEFFA;box-shadow:0 0 0 1px rgba(31,79,134,.28),0 3px 7px rgba(24,45,99,.2)}
-.bko__back{transform:rotateX(180deg);background:#EFE6D0}
+.bko__back{display:none}
 .bko__art{position:absolute;inset:0;width:100%;height:100%}
 .bko__h{position:absolute;left:12px;right:12px;top:44px;display:block}
-.bko__ring{position:absolute;z-index:4;left:10px;right:10px;top:-17px;height:42px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 42'%3E%3Ccircle cx='17' cy='31' r='5' fill='%23274C6D' opacity='.55'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M17 31A11.500 11.500 0 1 1 28.100 16.500' stroke='%23566B80' stroke-width='4.400'/%3E%3Cpath d='M17 31A11.500 11.500 0 1 1 28.100 16.500' stroke='%23E8EFF5' stroke-width='2.200'/%3E%3C/g%3E%3C/svg%3E") 0 0/calc(100%/9) 42px repeat-x}
+.bko__ring{position:absolute;z-index:4;left:10px;right:10px;top:-17px;height:42px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 42'%3E%3Crect x='9.500' y='25' width='13' height='5.600' rx='2.800' fill='%23274C6D' opacity='.26'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M13 28C11.600 21 12 13.500 14.600 12.400M19 28C17.600 21 18 13.500 20.600 12.400' stroke='%238AA0B4' stroke-width='2.600'/%3E%3Cpath d='M13 28C11.600 21 12 13.500 14.600 12.400M19 28C17.600 21 18 13.500 20.600 12.400' stroke='%23F4F8FB' stroke-width='1.300'/%3E%3C/g%3E%3C/svg%3E") 0 0/calc(100%/10) 42px repeat-x}
 .bko__t{display:block;font:800 35px/1.12 var(--h);letter-spacing:-.015em;color:#174A80}
 .bko__s{display:block;margin-top:3px;font-size:15.5px;font-weight:600;color:#23527F}
-.bko__lab{position:absolute;left:50%;bottom:18px;display:block;width:78%;background:#FFFDF5;color:var(--ink);border-radius:9px;padding:7px 12px 9px;box-shadow:0 2px 6px rgba(24,45,99,.24);transform:translateX(-50%) rotate(-1.2deg)}
+.bko__lab{position:absolute;left:14px;bottom:18px;display:block;width:68%;background:#FFFDF5;color:var(--ink);border-radius:9px;padding:7px 12px 9px;box-shadow:0 2px 6px rgba(24,45,99,.24);transform:rotate(-1.2deg)}
+.bko__cue{position:absolute;right:0;bottom:0;width:66px;height:92px}.bko__cue svg{position:absolute;right:0;bottom:0;width:64px;height:64px;overflow:visible}.bko__cue b{position:absolute;right:8px;top:0;font:700 14px/1.2 var(--f);color:#1D4A2C;white-space:nowrap}.bko__curl{transform-box:fill-box;transform-origin:100% 100%}
 .bko__lab small{display:block;font-size:12px;color:#6C6248}.bko__lab b{display:block;font-family:"Patrick Hand",var(--f);font-weight:400;font-size:23px;line-height:1.4;color:#274C6D;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bko__lab i{display:block;font-style:normal;font-size:13px;color:#45566C;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bko__cover:active{transform:scale(.985)}.bko__cover:focus-visible{outline:3px solid var(--y);outline-offset:6px;border-radius:14px}
-.bko.open .bko__cover{position:absolute;top:0;left:0;transform:rotateX(150deg);visibility:hidden;pointer-events:none;transition:transform .6s cubic-bezier(.45,.05,.4,1),visibility 0s .6s}
-.bko.open .bko__face,.bko.open .bko__back{opacity:0;transition:opacity .16s linear .42s}.bko.still .bko__face,.bko.still .bko__back{transition:none}
-.bko.still .bko__cover{transition:none}
+.bko.open .bko__cover{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none}
+.bfl{position:absolute;inset:0;z-index:3;pointer-events:none;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.bfl__s{position:absolute;left:0;top:0;width:100%;transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.bfl__f,.bfl__b{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}.bfl__b{transform:rotateX(180deg);background:#F8F2E1}.bfl--c .bfl__b{background:#EFE6D0}
+.bfl__s:nth-child(2) .bfl__b{border-radius:0 0 10px 10px}.bfl__s:last-child .bfl__b{border-radius:18px 18px 0 0}
+.bfl__w{position:absolute;left:0;width:100%}.bfl__w>.bko__page{position:absolute;inset:0;aspect-ratio:auto;box-shadow:none}.bfl__w>.bko__face{box-shadow:none;text-align:center;font-family:var(--f)}
+.bfl__f>i,.bfl__b>i{position:absolute;inset:0;background:#4A4636;opacity:0}.bfl__sh{position:absolute;inset:0;border-radius:10px 10px 18px 18px;background:linear-gradient(rgba(60,72,96,.2),rgba(60,72,96,.03) 85%);opacity:0}
 .bko__page{position:relative;z-index:1;display:flex;flex-direction:column;aspect-ratio:33/41;box-sizing:border-box;border-radius:10px 10px 18px 18px;padding:36px 20px 4px;color:var(--ink);background:#FFFDF5;box-shadow:0 0 0 1px #E9E0C8,0 4px 0 -1px #F7F1DF,0 4px 0 0 #E1D7BC,0 8px 0 -1px #F7F1DF,0 8px 0 0 #DDD2B4,0 22px 30px -18px rgba(24,45,99,.55);transform-origin:50% 0}
 .bko__in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin}
-.bko__page.old{position:absolute;top:0;left:0;right:0;pointer-events:none}.bko__page.old.up,.bko__page.dn{z-index:3;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bko__page.old{position:absolute;top:0;left:0;right:0;pointer-events:none}
 .bko:not(.open) .bko__page{position:absolute;inset:0}
 .bko__page h3{font-size:21px;margin:0 0 10px;color:var(--c-d)}
 .bko__f{display:block;margin:0 0 14px}.bko__f>small,.gst label{font-size:14px;font-weight:600;color:#45566C}
@@ -107,7 +112,7 @@
 .bko__nav{display:flex;justify-content:space-between;align-items:center;flex:none;border-top:1px solid #E9E0C8;margin-top:4px}.bko__nav button{border:0;background:none;min-height:44px;padding:0 4px;font:600 14.5px/1.3 var(--f);color:var(--c-d);cursor:pointer}
 .bkw__x{max-width:330px;margin:20px auto 0}.bkw__x p{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 10px;font-size:14.5px;color:var(--ink-2)}
 .bkw__d{display:inline-flex;gap:4px;margin-left:3px}.bkw__d i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ACC0D2}.bkw__d .on{background:#C8372D;box-shadow:none}
-@media(prefers-reduced-motion:no-preference){.bko__page.up{animation:bku .55s cubic-bezier(.45,.05,.4,1) both}.bko__page.dn{animation:bku .55s cubic-bezier(.3,.1,.3,1) reverse both}@keyframes bku{70%{opacity:1}to{transform:rotateX(120deg);opacity:0}}
+@media(prefers-reduced-motion:no-preference){.bko__curl{animation:bku 2.6s ease-in-out infinite}@keyframes bku{0%,55%,100%{scale:1}78%{scale:1.16}}
 .bko__fly{animation:bkf 6s ease-in-out infinite}@keyframes bkf{0%,100%{translate:-6px 1px}50%{translate:14px -2px}}
 .bko__c1{animation:bkc 11s ease-in-out infinite alternate}.bko__c2{animation:bkc 9s ease-in-out infinite alternate-reverse}@keyframes bkc{from{translate:-6px 0}to{translate:16px 0}}
 .bko__w{animation:bkc2 3.4s ease-in-out infinite alternate}@keyframes bkc2{from{translate:-4px 0}to{translate:5px 1.5px}}
