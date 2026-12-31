@@ -37,7 +37,7 @@
 .scn .m-card{transform-origin:50% 50%;animation:x-card 3.2s ease-in-out infinite}@keyframes x-card{0%,100%{transform:none}25%{transform:translateY(-5px) rotate(5deg)}50%{transform:scale(1.07)}75%{transform:translateY(-3px) rotate(-5deg)}}
 .x-jet{animation:x-jet 7s linear infinite}@keyframes x-jet{from{transform:translate(-130px,-74px) rotate(5deg)}to{transform:translate(130px,-50px) rotate(5deg)}}
 .x-tw{transform-origin:50% 50%;animation:x-tw 1.7s ease-in-out infinite}.x-d1{animation-delay:-.7s}.x-d2{animation-delay:-1.4s}@keyframes x-tw{0%,100%{transform:scale(.35) rotate(-20deg);opacity:.4}50%{transform:scale(1.1) rotate(15deg);opacity:1}}
-.scn .m-win path{animation:x-win 2.8s ease-in-out infinite}.scn .m-win path:nth-child(2){animation-delay:-1s}.scn .m-win path:nth-child(3){animation-delay:-1.9s}@keyframes x-win{0%,100%{fill:#FFDF8E}50%{fill:#FFF6D6}}
+.scn .m-win path{animation:x-win 2.8s ease-in-out infinite}.scn .m-win path:nth-child(2){animation-delay:-1s}.scn .m-win path:nth-child(3){animation-delay:-1.9s}@keyframes x-win{0%,100%{fill:#F9C440}50%{fill:#FFE9A8}}
 .x-cloth{transform-origin:50% 0;animation:x-cloth 1.7s ease-in-out infinite alternate}@keyframes x-cloth{from{transform:rotate(-9deg)}to{transform:rotate(9deg) skewX(5deg)}}
 .x-note{animation:x-note 2.4s ease-in-out infinite}@keyframes x-note{0%{transform:translateY(10px);opacity:0}30%,65%{opacity:1}100%{transform:translate(-6px,-16px) rotate(-12deg);opacity:0}}
 .x-gear{transform-origin:50% 50%;animation:x-spin 6s linear infinite}.x-rev{animation-direction:reverse;animation-duration:4s}
@@ -46,7 +46,7 @@
 .x-train{animation:x-train 6s ease-in-out infinite}@keyframes x-train{0%{transform:translateX(-170px)}38%,60%{transform:translateX(0)}100%{transform:translateX(170px)}}
 .scn .m-bike{animation:x-bike 4s ease-in-out infinite}@keyframes x-bike{0%,100%{transform:translate(-34px,-3px)}50%{transform:translate(18px,-3px)}}
 .scn .m-shd{transform-origin:50% 60%;animation:x-shd 2.2s ease-in-out infinite}@keyframes x-shd{0%,100%{transform:none}12%{transform:scale(1.14) rotate(-5deg)}24%{transform:scale(1) rotate(4deg)}36%{transform:none}}
-.scn .glow{animation:x-glow 1.1s ease-in-out infinite alternate}@keyframes x-glow{from{fill:#D9705F}to{fill:#FFC1AE}}
+.scn .glow{animation:x-glow 1.1s ease-in-out infinite alternate}@keyframes x-glow{from{fill:#C8402F}to{fill:#FF9F86}}
 .x-ph{transform-origin:50% 100%;animation:x-ph 2.2s ease-in-out infinite}@keyframes x-ph{0%,40%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-6deg)}10%,20%,30%{transform:rotate(6deg)}}
 .x-msg{transform-origin:0 50%;animation:x-msg 2.2s ease-in-out infinite}@keyframes x-msg{0%,35%{transform:none;opacity:1}55%,80%{transform:translateX(-14px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
 .scn .m-coin{transform-origin:50% 50%;animation:x-coin 2.8s ease-in-out infinite}@keyframes x-coin{0%,40%,100%{transform:none}55%{transform:translateY(-7px) scaleX(.12)}70%{transform:translateY(-7px) scaleX(-1)}85%{transform:scaleX(-.12)}}
