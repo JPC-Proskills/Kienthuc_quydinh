@@ -72,7 +72,7 @@ function solveStep(id,i,s){
   return x;
 }
 var DEMO_TXT={
-  bua:'Em từ chối ngay, không đưa gì đứng tên mình, và nhắn cho người hướng dẫn ở công ty biết.',
+  bua:'Em từ chối ngay, không đưa gì đứng tên mình, và nhắn cho người hướng dẫn ở Công ty biết.',
   tuchoi:'Tớ quý cậu lắm, nhưng thứ gì đứng tên tớ thì tớ không đưa ai được. Mình cùng hỏi chị Hiệp hội xem có cách nào khác giúp cậu nhé.',
   cong:'Em không đóng đồng nào, báo thầy cô và tự kiểm tra giấy phép doanh nghiệp trên trang DOLAB.',
   bome:'Con biết chú muốn giúp, nhưng con chỉ đóng tiền cho công ty có giấy phép, có hợp đồng và phiếu thu thôi ạ.',

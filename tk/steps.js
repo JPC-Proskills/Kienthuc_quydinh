@@ -59,7 +59,7 @@ function safeList(){
   return '<ul style="margin:6px 0 0;padding-left:20px">'+
     '<li>Dùng một máy và một trình duyệt (Chrome, Safari…) suốt khóa.</li>'+
     '<li>Không mở khóa học trong Zalo hay Messenger, không dùng tab ẩn danh.</li>'+
-    '<li>Thêm khóa học vào màn hình chính ngay hôm nay. Trên iPhone, bài làm trong biểu tượng và trong Safari lưu riêng nhau.</li>'+
+    '<li>Thêm khóa học vào màn hình chính ngay hôm nay. Nếu dùng iPhone, bạn chỉ học ở một nơi: trong ứng dụng hoặc trong Safari. Hai nơi này không dùng chung bài làm.</li>'+
     '<li>Sau mỗi trạm, vào Sổ tay › Cài đặt để tải tập tin sao lưu.</li></ul>';
 }
 STEP.safe = {
@@ -72,10 +72,10 @@ STEP.safe = {
 var LAYER_COL=['#172263','#1F2F8F','#2840BA','#3753D6','#5470E3'];
 STEP.layers = {
   view:function(){
-    var L=[['Luật Nhật Bản','lao động, dân sự, hình sự: áp dụng cho mọi người'],['Luật cư trú cho người nước ngoài','khác nhau theo từng diện: TTS, Ikusei Shuro, Kỹ năng đặc định'],['Luật Việt Nam','cho người lao động đi làm việc ở nước ngoài'],['Quy định của Hiệp hội','đơn vị quản lý bạn tại Nhật'],['Quy định của công ty và KTX','nơi bạn làm việc và nơi bạn ở']];
-    return sayHTML('tan','hi', 'Sang Nhật, cháu giữ <b>năm tầng quy định</b> cùng một lúc. Một việc làm sai có thể phạm nhiều tầng. Ví dụ bỏ trốn: phạm luật cư trú, phá hợp đồng với công ty, và vi phạm nghĩa vụ theo luật Việt Nam.', 'say--tan')+
+    var L=[['Luật Nhật Bản','lao động, dân sự, hình sự: áp dụng cho mọi người'],['Luật cư trú cho người nước ngoài','khác nhau theo từng diện: TTS, Ikusei Shuro, Kỹ năng đặc định'],['Luật Việt Nam','cho người lao động đi làm việc ở nước ngoài'],['Quy định của Hiệp hội','đơn vị quản lý bạn tại Nhật'],['Quy định của Công ty và KTX','nơi bạn làm việc và nơi bạn ở']];
+    return sayHTML('tan','hi', 'Sang Nhật, cháu giữ <b>năm tầng quy định</b> cùng một lúc. Làm sai một việc có thể vi phạm nhiều quy định cùng lúc. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.', 'say--tan')+
       '<div class="layers">'+L.map(function(l,i){ return '<div class="layer" style="background:'+LAYER_COL[i]+'"><i>'+(i+1)+'</i><span>'+esc(l[0])+'<br><span style="font-weight:400;font-size:13px;opacity:.85">'+esc(l[1])+'</span></span></div>'; }).join('')+'</div>'+
-      '<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào quy định riêng của hai diện khác nhau, khóa học sẽ ghi rõ.</p></div>'+
+      '<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ.</p></div>'+
       '';
   },
   state:function(){ return {ok:true}; }
@@ -118,7 +118,7 @@ STEP.ladder = {
     return '<h3>Thang hậu quả</h3><p class="hint" style="margin-top:4px">Ở mỗi trạm, khi bạn chọn sai, Chú Tanaka sẽ chỉ ra bạn có thể bị nhắc nhở hay xử phạt mức độ nào trên thang này.</p>'+
       ladderHTML(null)+
 
-      sayHTML('hau','cheer',T('Nhưng [Tên] đừng lo. Biết trước chiếc "thang hậu quả" này là để bạn tránh không bao giờ phải bước lên nó.'));
+      sayHTML('hau','cheer',T('Nhưng [Tên] đừng lo. Bạn biết trước chiếc thang này để không bao giờ phải bước lên đó.'));
   },
   state:function(){ return {ok:true}; }
 };
@@ -272,8 +272,8 @@ function swNext(){
 STEP.channels = {
   view:function(){
     var C=[
-      ['people','Người hướng dẫn ở công ty','Việc hằng ngày ở xưởng, ở KTX. Người gần bạn nhất.'],
-      ['building','Hiệp hội (đơn vị quản lý)','Khi cần tư vấn thêm, hoặc công ty chưa giải quyết được.'],
+      ['people','Người hướng dẫn ở Công ty','Việc hằng ngày ở xưởng, ở KTX. Người gần bạn nhất.'],
+      ['building','Hiệp hội (đơn vị quản lý)','Khi cần tư vấn thêm, hoặc Công ty chưa giải quyết được.'],
       ['people','Esuhai tại Nhật','Anh chị Esuhai nói tiếng Việt, đồng hành cùng bạn suốt chương trình.'],
       ['phone','OTIT 0120-250-168 · tiếng Việt, miễn phí','Thứ Hai đến Thứ Sáu 11:00–19:00, Thứ Bảy 9:00–17:00. Bị đánh, bị đe dọa, bị ép về nước: nghe hướng dẫn xong bấm phím 1.'],
       ['siren','Cảnh sát 110 · Cứu thương, cứu hỏa 119','Khi có nguy hiểm trước mắt.','em'],
@@ -281,7 +281,7 @@ STEP.channels = {
     ];
     return sayHTML('hau','hi',T('Gặp chuyện khó thì không cần tự xử lý một mình. [Tên] xem trước nên gọi ai trong từng trường hợp nhé.'))+
       '<div class="dial"><div class="dial__top"><span>9:41</span><b>Danh bạ khẩn cấp</b><span>'+icon('phone',14)+'</span></div><div class="dial__sos"><div><b>110</b><small>Cảnh sát</small></div><div><b>119</b><small>Cứu thương · cứu hỏa</small></div></div><div class="chan">'+C.map(function(c){ return '<div class="'+(c[3]||'')+'"><span class="ic">'+icon(c[0],20)+'</span><span><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></span></div>'; }).join('')+'</div></div>'+
-      '<div class="fix"><b>Bỏ túi nhanh</b><p>Thường thì báo từng bước, bắt đầu từ người gần mình nhất. Nhưng khi bị bạo lực, đe dọa hay bị giữ giấy tờ, bạn được gọi thẳng cảnh sát hoặc OTIT. Luật cấm công ty, Hiệp hội xử lý bất lợi với bạn vì đã tố cáo vi phạm.</p></div>'+
+      '<div class="fix"><b>Bỏ túi nhanh</b><p>Thường thì báo từng bước, bắt đầu từ người gần mình nhất. Nhưng khi bị bạo lực, đe dọa hay bị giữ giấy tờ, bạn được gọi thẳng cảnh sát hoặc OTIT. Luật cấm Công ty, Hiệp hội xử lý bất lợi với bạn vì đã tố cáo vi phạm.</p></div>'+
       '<p class="small muted">Khi chế độ Ikusei Shuro bắt đầu (4/2027), tên tổ chức và số điện thoại có thể thay đổi. Esuhai sẽ cập nhật cho bạn.</p>'+
       srcLine(L_TTKN+', Điều 49 (quyền tố cáo) · '+SRC_SOTAY+', mục 13–14');
   },
@@ -354,11 +354,11 @@ STEP.write = {
 /* --- đọc thẻ cư trú (minh họa) --- */
 var RC_FIELDS = [
   {k:'ten', lbl:'Họ tên, ảnh', why:'Thẻ mang tên và ảnh của bạn. Cho người khác mượn là phạm luật, vì thẻ có thể bị dùng làm giấy tờ giả.'},
-  {k:'tc', lbl:'Tư cách lưu trú', why:'Ghi diện của bạn. Diện quyết định bạn được làm gì ở Nhật.'},
-  {k:'han', lbl:'Thời hạn lưu trú', why:'Ngày cuối cùng bạn được ở Nhật, trừ khi đã gia hạn. Ở quá ngày này là cư trú bất hợp pháp.'},
-  {k:'lam', lbl:'Hạn chế làm việc', why:'Đây là lý do bạn không được làm thêm, không bật kiếm tiền trên mạng, không buôn bán.'},
+  {k:'tc', lbl:'Tư cách lưu trú', why:'Ô này cho biết bạn sang Nhật để làm gì, ví dụ Thực tập kỹ năng hay Kỹ năng đặc định. Bạn chỉ được làm những việc mà tư cách này cho phép.'},
+  {k:'han', lbl:'Thời hạn lưu trú', why:'Ngày cuối cùng bạn được ở Nhật, trừ khi đã gia hạn. Nếu ở quá ngày này mà chưa gia hạn, bạn đang ở Nhật trái phép (cư trú bất hợp pháp).'},
+  {k:'lam', lbl:'Hạn chế làm việc', why:'Ô này ghi bạn chỉ được làm công việc đã đăng ký. Vì vậy, bạn không được làm thêm, bán hàng hay bật kiếm tiền trên mạng.'},
   {k:'hl', lbl:'Thẻ có hiệu lực đến', why:'Thẻ có ngày hết hiệu lực riêng. Nhớ để ý khi gia hạn.'},
-  {k:'dc', lbl:'Địa chỉ (mặt sau)', why:'Trong 14 ngày sau khi có chỗ ở, phải khai báo địa chỉ ở tòa hành chính. Địa chỉ được ghi ở mặt sau thẻ. Bạn chỉ sống ở nơi công ty chỉ định.'}
+  {k:'dc', lbl:'Địa chỉ (mặt sau)', why:'Trong 14 ngày sau khi có chỗ ở, bạn phải đến tòa hành chính (市役所, nơi làm giấy tờ của thành phố) để khai báo địa chỉ. Địa chỉ được ghi ở mặt sau thẻ. Bạn chỉ sống ở nơi Công ty chỉ định.'}
 ];
 function rcVal(k){
   var p=S.path||'';
@@ -586,10 +586,10 @@ STEP.calc = {
     h+='<div class="mcq" id="calcq"><div class="mcq__q">Lãi 3 man mỗi tháng trên khoản vay 15 man là bao nhiêu phần trăm một năm?</div><div class="opts">'+
       ['Khoảng 20% một năm','Khoảng 60% một năm','Khoảng 240% một năm'].map(function(o,j){ var cl=r.ok&&j===2?' good':((r.bad||[]).indexOf(j)>=0?' bad':''); return '<button class="opt'+cl+'" data-act="cq" data-j="'+j+'" '+(r.ok||!x.slid?'disabled':'')+'><i>'+'ABC'[j]+'</i><span>'+o+'</span></button>'; }).join('')+'</div>'+
       (!x.slid?'<p class="small muted" style="margin:8px 0 0">Kéo thanh trượt trước để mở câu hỏi.</p>':'')+
-      (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> 3 man mỗi tháng là 20%/tháng, tức 240%/năm. Ở Nhật, lãi suất cho vay bị giới hạn khoảng 15 đến 20% một năm. Cho vay như vậy là cho vay nặng lãi bất hợp pháp.</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Chưa đúng.</span> Lấy 3 chia 15, rồi nhân 12 tháng.</div>':''))+'</div>';
+      (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> 3 man mỗi tháng là 20%/tháng, tức 240%/năm. Ở Nhật, lãi suất cho vay bị giới hạn khoảng 15 đến 20% một năm. Cho vay như vậy là cho vay nặng lãi bất hợp pháp.</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Chưa đúng.</span> Lấy 3 chia 15 ra 0,2, tức là 20% mỗi tháng. Sau đó nhân với 12 tháng.</div>':''))+'</div>';
     if(r.ok) h+=lawHTML({t:'Vay nóng là cái bẫy khiến nợ tăng rất nhanh.', p:[
       'Lãi suất cho vay ở Nhật bị luật giới hạn khoảng 15 đến 20% một năm. Vượt mức đó là cho vay nặng lãi bất hợp pháp.',
-      'Năm 2026, một TTS nghiện game, nghỉ làm, vay nóng 15 man rồi không trả nổi, bị thu cả thẻ ngân hàng, phải bán máy tính, cuối cùng phải về nước.',
+      'Năm 2026, một bạn TTS nghiện game đến mức nghỉ làm, rồi vay nóng 15 man mà không trả nổi. Bạn ấy bị lấy cả thẻ ngân hàng, phải bán máy tính và cuối cùng về nước.',
       'Bị đòi nợ, đe dọa: báo cảnh sát, Hiệp hội, Esuhai. Đừng vay chỗ mới để đắp chỗ cũ, đừng cầm cố giấy tờ.'],
       src:'Luật hạn chế lãi suất Nhật Bản (利息制限法), Điều 1 · Luật Xuất vốn (出資法)'});
     return h;
@@ -622,7 +622,7 @@ function chkTap(i){ var x=xs(CUR.id,CUR.i); x.c=x.c||[]; var k=x.c.indexOf(i); i
 
 /* --- Túi liên hệ khẩn cấp: thẻ cá nhân lưu thành ảnh --- */
 var SOS_FIX=[['110','Cảnh sát (khẩn cấp)'],['119','Cứu thương, cứu hỏa'],['#9110','Cảnh sát tư vấn (không khẩn cấp)'],['0120-250-168','OTIT, tiếng Việt, miễn phí · khẩn cấp bấm 1']];
-var SOS_FIELDS=[['hd','Người hướng dẫn ở công ty'],['hh','Hiệp hội'],['es','Esuhai tại Nhật']];
+var SOS_FIELDS=[['hd','Người hướng dẫn ở Công ty'],['hh','Hiệp hội'],['es','Esuhai tại Nhật']];
 STEP.sos = {
   view:function(s,x){
     S.d.sos=S.d.sos||{};

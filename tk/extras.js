@@ -127,7 +127,7 @@ function paceLine(){
   return 'Hôm nay: <b>'+Math.min(d,tgt)+'/'+tgt+'</b> chặng theo nhịp '+pace()+' trạm/ngày.'+(left>0?' Giữ nhịp này, bạn về đích khoảng ngày <b>'+fmtDate(end)+'</b>.':' Bạn đã về đích!');
 }
 function paceHTML(){
-  return '<div class="card"><h3>Nhịp học</h3><p>Chọn số trạm mỗi ngày. Dòng bên dưới cho biết hôm nay bạn đã đủ chỉ tiêu chưa.</p><div class="chips" style="margin-top:8px">'+
+  return '<div class="card"><h3>Nhịp học</h3><p>Chọn số trạm mỗi ngày. Dòng bên dưới cho biết hôm nay bạn đã học đủ chưa.</p><div class="chips" style="margin-top:8px">'+
     [1,2,3].map(function(n){ return '<button class="chp'+(pace()===n?' sel':'')+'" data-act="pace" data-n="'+n+'">'+n+' trạm/ngày'+(n===1?' (mặc định)':'')+'</button>'; }).join('')+'</div><p class="small" style="margin:10px 0 0">'+paceLine()+'</p></div>';
 }
 /* --- Khoảnh khắc xong trạm --- */
@@ -181,7 +181,7 @@ STEP.goal = {
       '<p class="small" style="margin:8px 0 0;color:var(--ink-2)">'+icon('bulb',14)+' Nhìn lại điều bạn đã viết ở ga Nhìn Xa và ga Ước Mơ trong khóa Career Design nhé.</p>'+
       '<details class="tip"'+((S.goal||{}).k?' open':'')+'><summary>Gợi ý nhỏ</summary><p class="small muted" style="margin:6px 0">Chạm một gợi ý để chép vào ô, rồi sửa lại theo cách của bạn.</p><div class="chips">'+
         GOALS.filter(function(o){ return o[0]!=='khac'; }).map(function(o){ return '<button class="chp" data-act="goalk" data-k="'+o[0]+'">'+esc(o[1])+'</button>'; }).join('')+'</div></details></div>'+
-      '<p class="small muted">Mình sẽ thỉnh thoảng "nhắc nhẹ" để bạn thấy mỗi lựa chọn trong các tình huống sẽ ảnh hưởng đến mục tiêu của bạn như thế nào.</p>';
+      '<p class="small muted">Khi bạn chọn sai ở một tình huống, mình sẽ nhắc bạn nhớ lại mục tiêu này.</p>';
   },
   state:function(){ var g=S.goal||{}; return words(g.t)>=5 ? {ok:true} : {ok:false,msg:'Viết mục tiêu của bạn (1–2 câu)',q:'#goalbox'}; },
   wire:function(){ var t=$('#goalT'); if(!t) return; t.addEventListener('input',function(){ S.goal=S.goal||{}; S.goal.t=t.value; save(); drawBar(); }); }
@@ -210,7 +210,7 @@ STEP.cost = {
       '<div class="card cost" id="cost"><h3 style="font-size:17px;margin-bottom:6px">Cái giá thật của 3 man</h3><p class="small muted" style="margin:0 0 8px">Số liệu minh họa. Bạn kéo các thanh theo hoàn cảnh của mình.</p>'+
       '<label class="cost__r"><span>Lương thực lĩnh mỗi tháng ở Nhật</span><b>'+x.l+' man</b><input type="range" min="10" max="22" value="'+x.l+'" data-c="l"></label>'+
       '<label class="cost__r"><span>Số tháng hợp đồng còn lại nếu bị cho về nước</span><b>'+x.m+' tháng</b><input type="range" min="1" max="36" value="'+x.m+'" data-c="m"></label>'+
-      '<label class="cost__r"><span>Số năm Kỹ năng đặc định có thể mất (ước 18 man/tháng)</span><b>'+x.y+' năm</b><input type="range" min="0" max="5" value="'+x.y+'" data-c="y"></label>'+
+      '<label class="cost__r"><span>Số năm làm Kỹ năng đặc định bạn có thể mất (tính lương khoảng 18 man một tháng)</span><b>'+x.y+' năm</b><input type="range" min="0" max="5" value="'+x.y+'" data-c="y"></label>'+
       '<div class="cost__bars"><div><span>Tiền bán tài khoản</span><div class="cbar">'+bar(3,mx,'sm')+'</div><b>3 man</b></div>'+
       '<div><span>Thu nhập có thể mất</span><div class="cbar">'+bar(lost,mx,'lg')+'</div><b class="neg">'+lost.toLocaleString('vi-VN')+' man</b></div></div>'+
       '<p class="cost__x">Gấp khoảng <b>'+ratio.toLocaleString('vi-VN')+' lần</b> số tiền kẻ lừa đảo trả cho bạn.</p>'+goalHit(3)+'</div>';
@@ -327,7 +327,7 @@ function statsHTML(){
 /* Thẻ Cài đặt chuẩn của Proskills + phần riêng của TK: nhịp học và lời nhắc, Túi liên hệ khẩn cấp */
 function nbSettings(){
   var r=remind();
-  var pc='<p class="small">Số trạm mỗi ngày. Dòng bên dưới cho biết hôm nay bạn đã đủ chỉ tiêu chưa.</p><div class="chips">'+[1,2,3].map(function(n){ return '<button class="chp'+(pace()===n?' sel':'')+'" data-act="pace" data-n="'+n+'">'+n+' trạm/ngày</button>'; }).join('')+'</div>'+
+  var pc='<p class="small">Số trạm mỗi ngày. Dòng bên dưới cho biết hôm nay bạn đã học đủ chưa.</p><div class="chips">'+[1,2,3].map(function(n){ return '<button class="chp'+(pace()===n?' sel':'')+'" data-act="pace" data-n="'+n+'">'+n+' trạm/ngày</button>'; }).join('')+'</div>'+
     '<p class="small" id="paceLn" style="margin:8px 0 12px">'+paceLine()+'</p>'+
     remindHTML();
   var sos='<div class="form">'+SOS_FIELDS.map(function(f){ return '<label>'+esc(f[1])+'<input class="inp" data-sos="'+f[0]+'" maxlength="40" value="'+esc((S.d.sos||{})[f[0]]||'')+'"></label>'; }).join('')+'</div>'+sosCardHTML()+
@@ -342,22 +342,22 @@ function nbSettings(){
 var LAYERS5=[
   ['Luật Nhật Bản','Luật chung của nước Nhật (lao động, dân sự, hình sự, giao thông), áp dụng cho mọi người đang ở Nhật.','Trộm cắp dù chỉ 100 yên, đánh bạc ăn tiền, vừa đạp xe vừa dùng điện thoại.','Bị cảnh sát điều tra, phạt tiền hoặc phạt tù, kèm theo thường là bị cho về nước.'],
   ['Luật cư trú cho người nước ngoài','Luật Quản lý xuất nhập cảnh: quy định bạn được ở Nhật bao lâu, được làm gì theo tư cách lưu trú (TTS, Ikusei Shuro, Kỹ năng đặc định).','Luôn mang thẻ cư trú; chỉ làm ở nơi đã đăng ký; khai báo địa chỉ trong 14 ngày.','Bị phạt, bị thu hồi tư cách lưu trú, có thể bị trục xuất và cấm nhập cảnh nhiều năm.'],
-  ['Luật Việt Nam','Luật số 69/2020/QH14 về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng.','Đi qua doanh nghiệp có giấy phép, thực hiện đúng hợp đồng đã ký, không ở lại nước ngoài trái phép.','Có thể bị xử phạt hành chính, phải bồi thường theo hợp đồng, ảnh hưởng đến cơ hội đi làm việc lần sau.'],
-  ['Quy định của Hiệp hội','Nội quy của đơn vị quản lý bạn tại Nhật (Hiệp hội, Nghiệp đoàn). Mỗi nơi có thể khác nhau.','Không nên cho vay mượn tiền, chơi hụi; mua điện thoại nên báo trước người chỉ đạo.','Bị nhắc nhở, lập biên bản; vi phạm nặng có thể bị dừng chương trình.'],
-  ['Quy định của công ty và KTX','Nội quy nơi làm việc và hợp đồng thuê nhà ở ký túc xá.','Đúng giờ; không quay phim trong xưởng khi chưa được phép; không đưa người ngoài vào ở; giữ yên lặng sau 10 giờ tối.','Bị nhắc nhở, lập biên bản, mất lòng tin; có thể ảnh hưởng đến chỗ ở của cả nhóm.']
+  ['Luật Việt Nam','Luật số 69/2020/QH14 về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng.','Đi qua doanh nghiệp có giấy phép, thực hiện đúng hợp đồng đã ký, không ở lại nước ngoài trái phép.','Có thể bị phạt tiền, phải bồi thường theo hợp đồng và khó được đi nước ngoài làm việc lần sau.'],
+  ['Quy định của Hiệp hội','Nội quy của đơn vị quản lý bạn tại Nhật (Hiệp hội, Nghiệp đoàn). Mỗi nơi có thể khác nhau.','Không nên cho vay mượn tiền, chơi hụi; mua điện thoại nên báo trước người hướng dẫn.','Bị nhắc nhở, lập biên bản; vi phạm nặng có thể bị dừng chương trình.'],
+  ['Quy định của Công ty và KTX','Nội quy nơi làm việc và hợp đồng thuê nhà ở ký túc xá.','Đúng giờ; không quay phim trong xưởng khi chưa được phép; không đưa người ngoài vào ở; giữ yên lặng sau 10 giờ tối.','Bị nhắc nhở, lập biên bản, mất lòng tin; có thể ảnh hưởng đến chỗ ở của cả nhóm.']
 ];
 STEP.layers = {
   view:function(s,x){
     x.seen=x.seen||[];
-    var h=sayHTML('tan','hi','Sang Nhật, cháu giữ <b>năm tầng quy định</b> cùng một lúc. Một việc làm sai có thể phạm nhiều tầng. Ví dụ bỏ trốn: phạm luật cư trú, phá hợp đồng với công ty, và vi phạm nghĩa vụ theo luật Việt Nam.','say--tan')+
-      '<p class="hint">Chạm vào từng tầng để xem tầng đó quy định gì.</p><div class="counter">'+icon('eye',18)+' Đã xem '+x.seen.length+'/5 tầng</div><div class="layers" id="layers">';
+    var h=sayHTML('tan','hi','Sang Nhật, cháu giữ <b>năm tầng quy định</b> cùng một lúc. Làm sai một việc có thể vi phạm nhiều quy định cùng lúc. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.','say--tan')+
+      '<p class="hint">Chạm vào từng tầng để xem tầng đó quy định gì. Trong khóa, TTS là Thực tập sinh, KTX là ký túc xá, 1 man là 10.000 yên.</p><div class="counter">'+icon('eye',18)+' Đã xem '+x.seen.length+'/5 tầng</div><div class="layers" id="layers">';
     LAYERS5.forEach(function(l,i){
       var op=x.open===i, sn=x.seen.indexOf(i)>=0;
       h+='<div class="layer2'+(op?' open':'')+'" style="--lc:'+LAYER_COL[i]+'"><button class="layer2__h" data-act="layer" data-i="'+i+'" aria-expanded="'+op+'"><i>'+(sn?icon('check',14,3):(i+1))+'</i><span>'+esc(l[0])+'</span>'+icon('next',16)+'</button>'+
         (op?'<div class="layer2__b"><p><b>Là gì:</b> '+esc(l[1])+'</p><p><b>Ví dụ:</b> '+esc(l[2])+'</p><p><b>Vi phạm thì sao:</b> '+esc(l[3])+'</p></div>':'')+'</div>';
     });
     h+='</div>';
-    if(x.seen.length>=5) h+='<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào quy định riêng của hai diện khác nhau, khóa học sẽ ghi rõ.</p></div>';
+    if(x.seen.length>=5) h+='<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ.</p></div>';
     return h;
   },
   state:function(s,x){ x.seen=x.seen||[]; var n=5-x.seen.length; return n>0?{ok:false,msg:'Còn '+n+' tầng chưa xem',q:'#layers'}:{ok:true}; }
