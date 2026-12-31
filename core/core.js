@@ -177,6 +177,7 @@
   /* mật khẩu passAll (config.js): mở sẵn mọi trạm, chặng, bước */
   PS.openAll = function () { return !!get('ps.openall', 0); };
   /* về trang nhập mật khẩu, giữ nguyên bài làm */
+  PS.relockQuiet = function () { rawDel('ps.unlock'); rawDel('ps.openall'); };
   PS.relock = function () { fire('beforeBackup'); W.PS_NOSAVE = 1; rawDel('ps.unlock'); rawDel('ps.openall'); W.location.reload(); };
   /* PS1.3.55: có bộ điều hướng (PS.nav) thì về trang chủ bằng lịch sử (không chồng thêm trang); không thì thay trang */
   PS.home = function () { if (NAVC) { NAVC.leave(); return; } W.location.replace(PS.url('index.html')); };

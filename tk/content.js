@@ -6,16 +6,16 @@
    Tikme, Casestudy TTS Esuhai (chỉ dùng để xây tình huống), Sổ tay TTS của OTIT (bản tiếng Việt),
    Sổ tay hướng dẫn cư trú và lao động 2024 (Cơ quan Quản lý XNC & cư trú Nhật Bản).
    ========================================================= */
-var VERSION = 'TK17.0';
+var VERSION = 'TK18.0';
 var COURSE = 'HP05 · Kiến thức quy định';
 /* Câu hỏi qua cổng và mật khẩu: nằm ở config.js của Proskills (module 'tk'). */
 var BUILT = {start:1, 1:1, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1};   /* TK04: đủ 7 trạm và Ngày về */
 
-var START = {n:0, haiku:['Sáng ngày lên đường','điều giữ trong lòng','là đường trở về'], k:'出発', kana:'しゅっぱつ', ro:'Shuppatsu · Lên đường', vn:'Lên đường', d:'Gặp Shin, chú Tanaka và năm tầng quy định', ic:'start', col:'#2F4BD8',
+var START = {n:0, gain:'Chào [Tên], mình là Shin! Xong phần này, bạn sẽ có một mục tiêu của riêng mình và biết năm tầng quy định nào đang bảo vệ bạn ở Nhật.', k:'出発', kana:'しゅっぱつ', ro:'Shuppatsu · Lên đường', vn:'Lên đường', d:'Gặp Shin, chú Tanaka và năm tầng quy định', ic:'start', col:'#2F4BD8',
   intro:'Trước khi vào trạm đầu tiên, [Tên] làm quen với Shin và chú Tanaka nhé. Bạn viết mục tiêu của mình trong 1-2 câu, rồi cùng xem những quy định nào sẽ bảo vệ [Tên] khi sang Nhật nhé.',
   acts:['s1','s2']};
 var AIS = [
-  {n:1, haiku:['Lời mời ngọt ngào','chưa vội gật đầu','xem kỹ giấy tờ'], k:'準備', kana:'じゅんび', ro:'Junbi · Chuẩn bị', vn:'Trước ngày bay', d:'Chọn đúng đường đi, tránh cò mồi', ic:'gate', col:'#E8834A', boss:'ho',
+  {n:1, gain:'Qua trạm này, [Tên] sẽ biết chọn đúng đường đi Nhật, nhìn ra phiếu thu sai và từ chối cò mồi thật tự tin. Đi thôi nào!', k:'準備', kana:'じゅんび', ro:'Junbi · Chuẩn bị', vn:'Trước ngày bay', d:'Chọn đúng đường đi, tránh cò mồi', ic:'gate', col:'#E8834A', boss:'ho',
     intro:'Trạm đầu tiên nằm ngay ở Việt Nam, trước khi [Tên] sang Nhật. Nếu chọn sai đường từ lúc này thì mọi chặng sau đều lung lay.',
     shield:'Luật Việt Nam buộc doanh nghiệp phái cử công khai mọi khoản phí và cấm dùng cò: bạn có quyền hỏi, có quyền xem kỹ trước khi ký.',
     bossLine:'Có người tự nhận là "người quen có đường dây", hứa đi nhanh, bao đậu, chỉ cần bạn đóng tiền riêng cho họ.',
@@ -26,7 +26,7 @@ var AIS = [
       'Đọc kỹ hợp đồng. Mọi khoản phí phải ghi rõ trong hợp đồng, đóng cho doanh nghiệp và có phiếu thu.',
       'Ai hứa "bao đậu, đi nhanh" và đòi tiền riêng: báo thầy cô hoặc anh chị Esuhai.'],
       jp:'急がば回れ', ro:'Isogaba maware', vi:'Càng vội, càng nên đi đường chắc chắn.'}},
-  {n:2, haiku:['Tấm thẻ mang tên','đem người khác mượn','hóa thành hư không'], k:'在留', kana:'ざいりゅう', ro:'Zairyū · Cư trú', vn:'Thẻ cư trú', d:'Giữ thẻ an toàn và những việc được phép làm', ic:'card', col:'#14A874', boss:'yeu',
+  {n:2, gain:'Đố [Tên] nhé: thẻ cư trú có những ô nào cần nhớ, lỡ làm mất thì làm gì trước? Hết trạm này là bạn trả lời được ngay.', k:'在留', kana:'ざいりゅう', ro:'Zairyū · Cư trú', vn:'Thẻ cư trú', d:'Giữ thẻ an toàn và những việc được phép làm', ic:'card', col:'#14A874', boss:'yeu',
     intro:'Thẻ cư trú cho biết [Tên] đang ở Nhật hợp pháp. Giữ thẻ an toàn, và đọc kỹ để hiểu trên thẻ ghi những gì.',
     shield:'Không ai được giữ thẻ cư trú, hộ chiếu của bạn, kể cả công ty: tấm thẻ ấy luôn nằm trong tay bạn.',
     bossLine:'Trong đầu mình hay có những câu như: "quên thẻ một hôm chắc không sao", "cho bạn mượn tí thôi", "bật kiếm tiền TikTok/Youtube ai biết".',
@@ -37,7 +37,7 @@ var AIS = [
       'Thẻ ghi rõ bạn được làm gì: chỉ làm ở nơi đã đăng ký (Công ty tiếp nhận) và không được kiếm thêm thu nhập nào khác.',
       'Số My Number chỉ khai cho cơ quan có thẩm quyền. Mất thẻ: báo cảnh sát và xin cấp lại trong 14 ngày.'],
       jp:'備えあれば憂いなし', ro:'Sonae areba urei nashi', vi:'Chuẩn bị sẵn thì không phải lo.'}},
-  {n:3, haiku:['Một mái nhà chung','tiếng cười vừa đủ','ai cũng ngủ ngon'], k:'寮', kana:'りょう', ro:'Ryō · Ký túc xá', vn:'Nhà chung', d:'Sống chung đúng nội quy', ic:'house', col:'#7C5CE0', boss:'yeu',
+  {n:3, gain:'Ở chung vui lắm, mà cũng dễ giận nhau lắm! Xong trạm này, bạn sẽ nắm nội quy KTX và biết cách sống êm ấm với cả phòng.', k:'寮', kana:'りょう', ro:'Ryō · Ký túc xá', vn:'Nhà chung', d:'Sống chung đúng nội quy', ic:'house', col:'#7C5CE0', boss:'yeu',
     intro:'KTX là nhà của [Tên] suốt những năm ở Nhật, và cũng là nhà của các em Kohai sau này. Sống đúng nội quy là giữ nhà cho cả người đi sau.',
     shield:'Hợp đồng thuê nhà và nội quy giúp bạn có chỗ ở ổn định, yên tĩnh, và giữ chỗ ở cho các em Kohai sau này.',
     bossLine:'Ở KTX, suy nghĩ này xuất hiện ngay trong phòng: "ngủ nhờ một đêm chắc không sao", "ai cũng vứt rác vậy mà".',
@@ -48,7 +48,7 @@ var AIS = [
       'Giữ yên lặng sau 10 giờ tối, phân loại rác đúng ngày, giữ chỗ ở sạch sẽ.',
       'Đủ 20 tuổi mới được hút thuốc, uống rượu. Có mâu thuẫn thì nói chuyện và nhờ người hướng dẫn, không gắn camera, không "động thủ".'],
       jp:'郷に入っては郷に従え', ro:'Gō ni itte wa gō ni shitagae', vi:'Nhập gia tùy tục.'}},
-  {n:4, haiku:['Búa nện vào thép','vang tiếng ngay thẳng','dối trá lùi xa'], k:'職場', kana:'しょくば', ro:'Shokuba · Nơi làm việc', vn:'Nơi làm việc', d:'Hợp đồng, lương và quyền lợi của bạn', ic:'gear', col:'#0E9F9E', boss:'yeu',
+  {n:4, gain:'Đội mũ bảo hộ vào, mình đi làm thôi! Sau trạm này, bạn đọc hiểu phiếu lương của mình và biết tìm ai khi quyền lợi bị xâm phạm.', k:'職場', kana:'しょくば', ro:'Shokuba · Nơi làm việc', vn:'Nơi làm việc', d:'Hợp đồng, lương và quyền lợi của bạn', ic:'gear', col:'#0E9F9E', boss:'yeu',
     intro:'Xưởng là nơi [Tên] làm việc mỗi ngày. Ở đây cần bạn lưu ý 2 điều: Làm việc nghiêm túc, trung thực và biết tìm đến đúng người để lên tiếng khi quyền lợi của mình bị xâm phạm.',
     shield:'Luật lao động Nhật bảo vệ giờ làm, tiền tăng ca, ngày phép của bạn. Bị đối xử sai, bạn được tố cáo mà không bị đối xử bất lợi.',
     bossLine:'Ở xưởng, suy nghĩ này có hai kiểu: "ăn gian năm phút ai biết" và "bị bắt nạt thì cứ chịu, nói ra mất việc".',
@@ -59,7 +59,7 @@ var AIS = [
       'Trung thực từng phút chấm công, từng món đồ của công ty. Lỗi của mình thì nhận và sửa.',
       'Bị bắt nạt, bị giữ giấy tờ, không được trả tăng ca: ghi lại, báo người hướng dẫn, Hiệp hội, OTIT. Không im lặng, không bỏ trốn.'],
       jp:'正直は一生の宝', ro:'Shōjiki wa isshō no takara', vi:'Trung thực là báu vật cả đời.'}},
-  {n:5, haiku:['Phố phường về đêm','bước chân lơ là','thành ngay cạm bẫy'], k:'街', kana:'まち', ro:'Machi · Phố phường', vn:'Ra phố', d:'Giao thông và luật nơi công cộng', ic:'bike', col:'#E0558E', boss:'yeu',
+  {n:5, gain:'Reng reng, Shin rủ [Tên] đi dạo phố đây! Dạo xong, bạn sẽ nhận ra biển báo, đi xe đạp đúng luật và biết cách cư xử nơi công cộng.', k:'街', kana:'まち', ro:'Machi · Phố phường', vn:'Ra phố', d:'Giao thông và luật nơi công cộng', ic:'bike', col:'#E0558E', boss:'yeu',
     intro:'Ra khỏi Công ty và KTX là phố phường Nhật Bản: sạch sẽ, yên tĩnh, nhưng quy định thì có ở từng góc phố. [Tên] đi một vòng cùng Shin nhé.',
     shield:'Luật giao thông và quy định nơi công cộng giữ an toàn cho chính bạn trên đường, ngoài biển, giữa phố.',
     bossLine:'Ra phố, mình dễ tự nhủ: "đồ bỏ đi mà", "ai cũng đi vỉa hè", "biển cấm chỉ để dọa thôi".',
@@ -70,7 +70,7 @@ var AIS = [
       'Xe đạp: đi bên trái lòng đường, bật đèn, không điện thoại, không tai nghe, không chở người. Xe tự chạy bằng ga thì cần bằng lái.',
       'Tôn trọng người khác: không làm ồn, không đeo bám, không đụng chạm, không đùa quá trớn. Biển cấm là để giữ bạn an toàn.'],
       jp:'君子危うきに近寄らず', ro:'Kunshi ayauki ni chikayorazu', vi:'Người khôn không đến gần chỗ nguy hiểm.'}},
-  {n:6, haiku:['Tin nhắn nửa đêm','một lời nhờ vả','đọc lại lần nữa'], k:'詐欺', kana:'さぎ', ro:'Sagi · Lừa đảo', vn:'Cảnh giác', d:'Nhận diện lừa đảo, không thành đồng phạm', ic:'shield', col:'#F07A3E', boss:'ho',
+  {n:6, gain:'Suỵt, mình cùng làm thám tử nhé! Hết trạm này, [Tên] sẽ nhìn ra dấu hiệu lừa đảo trong một tin nhắn và biết nên gọi cho ai.', k:'詐欺', kana:'さぎ', ro:'Sagi · Lừa đảo', vn:'Cảnh giác', d:'Nhận diện lừa đảo, không thành đồng phạm', ic:'shield', col:'#F07A3E', boss:'ho',
     intro:'Kẻ lừa đảo ít khi trông đáng sợ. Đó có thể là người quen, người tốt bụng, bạn đồng hương, thậm chí người yêu qua mạng. [Tên] cùng Shin tập nhìn ra dấu hiệu nhé!',
     shield:'Luật Nhật trừng phạt kẻ lừa đảo. Bị lừa mà báo sớm, cảnh sát và Hiệp hội đứng về phía bạn.',
     bossLine:'"Giúp anh một chút thôi", "thử một lần xem"… Họ không bảo bạn làm việc xấu. Họ chỉ xin dùng những thứ đứng tên bạn.',
@@ -81,7 +81,7 @@ var AIS = [
       'Chỉ làm việc ở nơi đã đăng ký. Việc nhẹ lương cao, dặn bạn giấu công ty là bẫy.',
       'Nghi ngờ thì hỏi người hướng dẫn, Hiệp hội, Esuhai. Bị đe dọa thì gọi 110.'],
       jp:'うまい話には裏がある', ro:'Umai hanashi ni wa ura ga aru', vi:'Chuyện ngon ăn luôn có mặt trái.'}},
-  {n:7, haiku:['Ván đầu vừa thắng','ván sau vừa thua','nợ theo về nhà'], k:'お金', kana:'おかね', ro:'Okane · Tiền bạc', vn:'Giữ tiền', d:'Cờ bạc, vay mượn và tiền bạc', ic:'coin', col:'#C8457A', boss:'ngu',
+  {n:7, gain:'Tiền mình vất vả làm ra thì phải giữ cho chắc chứ! Qua trạm này, bạn sẽ thấy vay nóng đắt đến mức nào và biết dừng lại trước cờ bạc.', k:'お金', kana:'おかね', ro:'Okane · Tiền bạc', vn:'Giữ tiền', d:'Cờ bạc, vay mượn và tiền bạc', ic:'coin', col:'#C8457A', boss:'ngu',
     intro:'Ở trạm này, hai cái bẫy đi liền nhau. Cờ bạc và vay nóng kéo người ta vào nợ, rồi kẻ lừa đảo đến mời "việc làm thêm" để trả nợ. Vào Phòng chiếu Kōban xem một câu chuyện có thật như thế nhé.',
     shield:'Luật Nhật giới hạn lãi suất và trừng phạt kẻ đòi nợ bằng đe dọa: bị đòi nợ, bạn được cảnh sát bảo vệ.',
     bossLine:'Lúc đầu bạn được thắng, sau đó nợ cứ dày lên. Khi bạn cùng đường, kẻ lừa đảo nhắn tới: "Muốn trả nợ không? Có việc này kiếm được tiền…"',
@@ -93,7 +93,7 @@ var AIS = [
       'Giải trí có giới hạn: tự đặt luật chơi game, ngủ đủ, giữ mục tiêu ban đầu.'],
       jp:'身から出た錆', ro:'Mi kara deta sabi', vi:'Gỉ sét sinh ra từ chính thân mình: họa do mình tự chuốc.'}}
 ];
-var FINAL = {n:8, haiku:['Nắng mai rọi chiếu','nơi cuối hành trình','trang giấy trắng tinh'], k:'帰国', kana:'きこく', ro:'Kikoku · Về nước', vn:'Ngày về', d:'Về đích trọn vẹn: đi đến nơi, về đến chốn', ic:'peak', col:'#C98A12',
+var FINAL = {n:8, gain:'Đến đích rồi, [Tên] giỏi quá! Ở chặng cuối, bạn sẽ có danh sách việc cần làm trước khi về nước, thẻ liên hệ khẩn cấp và lời hứa của riêng mình.', k:'帰国', kana:'きこく', ro:'Kikoku · Về nước', vn:'Ngày về', d:'Về đích trọn vẹn: đi đến nơi, về đến chốn', ic:'peak', col:'#C98A12',
   intro:'[Tên] đã qua đủ 7 trạm. Trạm cuối chỉ còn những việc cần làm cho trọn vẹn: thu xếp chu toàn trước khi về nước, mang theo thẻ liên hệ khẩn cấp, và viết lời hứa của riêng mình.',
   acts:['f1','f2','f3'],
   badge:{k:'志', n:'Về Đích Trọn Vẹn', d:'Bạn đã đi hết hành trình: đi đến nơi, về đến chốn.'},

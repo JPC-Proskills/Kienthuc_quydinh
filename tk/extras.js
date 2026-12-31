@@ -272,34 +272,8 @@ function printFallback(){
 window.addEventListener('afterprint', function(){ document.body.classList.remove('printa4'); });
 
 /* =========================================================
-   PHẦN 5g · CHUYỂN CẢNH CÓ HAIKU · LÀM LẠI ĐỂ ÔN · THỐNG KÊ HỌC TẬP
+   PHẦN 5g · LÀM LẠI ĐỂ ÔN · THỐNG KÊ HỌC TẬP
    ========================================================= */
-/* --- Màn chuyển cảnh khi vào trạm --- */
-function lmkSolo(n){
-  var p=MPOS[n], a=aiOf(n);
-  return '<svg viewBox="'+(p[0]-70)+' '+(p[1]-108)+' 140 136" aria-hidden="true">'+mapDefs()+lmk(n,a.col||'#2F4BD8')+'</svg>';
-}
-var TRN=null;
-function aiTransition(n, cb){
-  var a=aiOf(n); S.d.tr=S.d.tr||{}; var full=!S.d.tr[n] && !noMotion(); S.d.tr[n]=1; save();
-  var code = n===0?'CHUẨN BỊ':(n===8?'ĐIỂM ĐÍCH':'TRẠM '+pad(n));
-  var el=document.createElement('div'); el.className='trn'+(full?' full':' short'); el.id='trn'; el.setAttribute('role','dialog'); el.setAttribute('aria-label',a.vn);
-  el.innerHTML='<div class="trn__fog f1"></div><div class="trn__fog f2"></div>'+
-    '<div class="trn__in"><div class="trn__art" style="--ac:'+(a.col||'#F4B63B')+'">'+lmkSolo(n)+'</div>'+
-    '<p class="trn__code">'+code+'</p><h2 class="trn__name">'+esc(a.vn)+'</h2>'+
-    (full && a.haiku ? '<div class="trn__hk">'+a.haiku.map(function(l,i){ return '<p style="animation-delay:'+(1.1+i*1.25)+'s">'+esc(l)+'</p>'; }).join('')+'</div><button class="btn btn--gold trn__go" data-act="trnSkip">Vào trạm '+icon('next',16)+'</button>' : '')+
-    '</div><button class="trn__skip" data-act="trnSkip">Bỏ qua '+icon('next',14)+'</button>';
-  document.body.appendChild(el);
-  if(full){ tone(98,0,1.2,'sine',1.4); noise(0,.9,300,.35,900); setTimeout(function(){ tone(73,0,1.4,'sine',1.2); },700); }
-  TRN={cb:cb, t:full?null:setTimeout(endTransition,1100)};
-  if(!full) el.addEventListener('click', function(e){ if(!e.target.closest('.trn__skip')) endTransition(); });
-}
-function endTransition(){
-  if(!TRN) return; clearTimeout(TRN.t); var cb=TRN.cb; TRN=null;
-  var el=$('#trn'); if(el){ el.classList.add('out'); setTimeout(function(){ el.remove(); }, noMotion()?0:380); }
-  if(cb) cb();
-}
-
 /* --- Làm lại để ôn: giữ kết quả lần đầu --- */
 function firstX(id,i){ var f=S.d['first.'+id]; return (f && f[i]) || S.d['x.'+id+'.'+i]; }
 function redoAsk(id){
@@ -404,32 +378,6 @@ function layerTap(i){ var x=xs(CUR.id,CUR.i); x.seen=x.seen||[]; x.open = x.open
   nav.addEventListener('click',function(e){ if(fired){ e.stopPropagation(); e.preventDefault(); fired=false; } },true);
   nav.addEventListener('contextmenu',function(e){ e.preventDefault(); });
 })();
-
-/* --- Mở màn sổ hành trình sau khi qua cổng --- */
-function gateIntro(done){
-  if(noMotion()){ done(); return; }
-  var el=document.createElement('div'); el.className='gin'; el.id='gin';
-  el.innerHTML='<div class="gin__scroll"><div class="gin__rod"></div><div class="gin__paper"><div class="gin__in">'+
-    '<p class="gin__l l1 jp">旅のしおり</p><p class="gin__l l2">Sổ hành trình</p><p class="gin__l l3">của học viên</p><p class="gin__l l4"><b>'+esc(S.name)+'</b></p><p class="gin__l l5">từ Việt Nam sang Nhật Bản</p>'+
-    '<div class="gin__seal">'+sealSVG('旅',78)+'</div></div></div><div class="gin__rod"></div></div>'+
-    '<button class="trn__skip" data-act="ginSkip">Bỏ qua '+icon('next',14)+'</button>';
-  document.body.appendChild(el);
-  tone(196,0,1.6,'sine',1.2); [523,587,659].forEach(function(f,i){ tone(f,.9+i*.45,.7,'sine',.35); });
-  var T1=setTimeout(function(){ sfx('stamp'); },3300);
-  var T2=setTimeout(function(){ el.classList.add('out'); },4600);
-  var fin=function(){ clearTimeout(T1); clearTimeout(T2); clearTimeout(T3); if(!el.parentNode) return; el.remove(); done(); curtain(); };
-  var T3=setTimeout(fin,5200);
-  GINF=fin;
-}
-var GINF=null;
-function curtain(){
-  if(noMotion()) return;
-  var c=document.createElement('div'); c.className='curt';
-  c.innerHTML='<span class="cl">'+hcloud()+hcloud()+'</span><span class="cr">'+hcloud()+hcloud()+'</span>';
-  document.body.appendChild(c); sfx('whoosh');
-  var h=$('.mhau'); if(h) h.classList.add('flyin');
-  setTimeout(function(){ c.remove(); },1700);
-}
 
 /* =========================================================
    PHẦN 6 · THẺ GHI NHỚ

@@ -206,7 +206,7 @@ function brag(){
 
 /* ---------- Hướng dẫn lần đầu (~90 giây) ---------- */
 var TOUR=[
-  {q:'.vdx', t:'Đây là sổ hành trình. Qua mỗi trạm, sổ có thêm một con dấu đỏ.'},
+  {q:'.bko', t:'Đây là sổ hành trình của bạn. Chạm vào bìa để mở sổ, xem mục tiêu, lời tự nhắc và những con dấu đã nhận.'},
   {q:'.dmap', t:'Bản đồ hành trình từ Việt Nam sang Nhật Bản. Đường xanh đậm là đoạn bạn đã đi, trạm nền vàng là nơi bạn đang học.'},
   {q:'#psnav [data-act="ask"]', nav:1, t:'Nút "Hỏi nhanh" ở thanh dưới: hỏi Chú Tanaka những câu học viên hay hỏi, bất cứ lúc nào.'},
   {q:'#psnav .psnav__nb', nav:1, t:'Giờ bạn thử nhé: bấm Sổ tay (ảnh đại diện của bạn, góc dưới bên phải) để xem điểm và bài làm của mình.', tap:1}
