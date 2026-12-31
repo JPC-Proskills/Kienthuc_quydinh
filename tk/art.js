@@ -305,9 +305,8 @@ function sakura(x,y,s){ s=s||1; return '<g transform="translate('+x+' '+y+') sca
   '<circle cx="-8" cy="-6" r="9" fill="#F6BFD0"/><circle cx="4" cy="-10" r="10" fill="#F9CCDA"/><circle cx="15" cy="-3" r="8" fill="#F6BFD0"/><circle cx="-1" cy="2" r="7" fill="#FBD8E3"/>'+
   '<g fill="#E58AA8"><circle cx="-6" cy="-8" r="1.4"/><circle cx="6" cy="-12" r="1.4"/><circle cx="14" cy="-4" r="1.4"/><circle cx="0" cy="0" r="1.2"/></g></g>'; }
 /* hình một trạm, gốc tọa độ ở giữa hình; các nhóm m-… chỉ cử động ở màn vào trạm và trang trạm (tk/scene.js) */
-function lmk(n){ return (n===8?goalGlow():'')+'<g class="lm lm'+n+'" filter="url(#stk)" transform="translate('+MPOS[n][0]+' '+(MPOS[n][1]-28)+') scale(.8)">'+lmArt(n)+'</g>'+(n===8?goalPetals():''); }
+function lmk(n){ return '<g class="lm lm'+n+'" filter="url(#stk)" transform="translate('+MPOS[n][0]+' '+(MPOS[n][1]-28)+') scale(.8)">'+lmArt(n)+'</g>'+(n===8?goalPetals():''); }
 /* điểm nhấn ở đích: vầng sáng phía sau, cánh hoa rơi (.gl, .gp trong tk/plus.css) */
-function goalGlow(){ var p=MPOS[8]; return '<g transform="translate('+p[0]+' '+(p[1]-46)+')"><circle class="gl" r="50" fill="#FFE08A"/><circle class="gl gl--b" r="50" fill="#FFF3C4"/></g>'; }
 function goalPetals(){ var p=MPOS[8]; return '<g transform="translate('+p[0]+' '+(p[1]-92)+')">'+[[-46,0],[-14,2.2],[20,1.1],[48,3.3]].map(function(q){ return '<g transform="translate('+q[0]+' 0)"><path class="gp" style="animation-delay:-'+q[1]+'s" d="M0 0q4-3 5 1-1 4-5 3-2-2 0-4z" fill="#F09DB6"/></g>'; }).join('')+'</g>'; }
 function lmArt(n){
   var g='';
@@ -372,9 +371,9 @@ function lmArt(n){
       '<g class="m-coin"><circle cx="0" cy="-49" r="12" fill="#F2B532" stroke="#A06E10" stroke-width="2"/><circle cx="0" cy="-49" r="8.8" fill="none" stroke="#FFDC7A" stroke-width="1.4"/><path d="M-4.3-54q2 4 4.3 6 2.3-2 4.3-6M0-48v6.5M-4-47q4 1 8 0M-4-43.7q4 1 8 0" stroke="#8A6417" stroke-width="1.9" fill="none" stroke-linecap="round"/></g>'+
       '<g fill="#F2B532" stroke="#A06E10" stroke-width="1.5"><ellipse cx="-51" cy="31" rx="12" ry="4.5"/><ellipse cx="-50" cy="25" rx="12" ry="4.5"/><ellipse cx="-52" cy="19" rx="12" ry="4.5"/></g><path d="M42 33q-2-8 6-8 3-6 9-3 6 0 5 7 1 5-5 5-8 1-15-1z" fill="#6B9A4C"/>';
   }
-  if(n===8){ /* Đích: hai học viên đủ hành trang, đứng trước cổng khởi hành, mặt trời mọc */
+  if(n===8){ /* Đích: hai học viên đủ hành trang, đứng trước cổng khởi hành, mặt trời nhỏ lệch một bên */
     var face=function(){ return '<circle cx="-3.4" cy="-1" r="1.15" fill="#2B2430"/><circle cx="3.4" cy="-1" r="1.15" fill="#2B2430"/><path d="M-3 2.6Q0 5.8 3 2.6" stroke="#8A3F2C" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="-6" cy="2" r="1.7" fill="#EE9A84" opacity=".7"/><circle cx="6" cy="2" r="1.7" fill="#EE9A84" opacity=".7"/>'; };
-    g+='<g class="m-sun"><circle cx="0" cy="-34" r="33" fill="#F08A5D"/><circle cx="0" cy="-34" r="33" fill="none" stroke="#FBC59F" stroke-width="2.4"/></g>'+
+    g+='<g class="m-sun"><circle cx="-46" cy="-47" r="15" fill="#F4A261"/></g>'+
       '<path d="M-68 24Q-56 9-26 11T28 9Q58 9 68 24 50 38 0 38T-68 24Z" fill="#A6C26B"/>'+
       /* cổng khởi hành */
       '<path d="M-47 28Q-49-4-47-30-42-32-37-30-36-4-37 28-42 30-47 28ZM37 28Q35-4 37-30 42-32 47-30 48-4 47 28 42 30 37 28Z" fill="#F2DFB6" stroke="#8C7350" stroke-width="1.5"/>'+
@@ -395,7 +394,7 @@ function lmArt(n){
   }
   return g;
 }
-function segPath(a,b){ var A=MPOS[a],B=MPOS[b], y0=A[1]+34, y1=B[1]-4, m=(y0+y1)/2; return 'M'+A[0]+' '+y0+' C'+A[0]+' '+(m+16)+' '+B[0]+' '+(m-22)+' '+B[0]+' '+y1; }
+function segPath(a,b){ var A=MPOS[a],B=b===8?[228,1012]:MPOS[b], /* đoạn cuối dừng cạnh cổng Đích */ y0=A[1]+34, y1=B[1]-4, m=(y0+y1)/2; return 'M'+A[0]+' '+y0+' C'+A[0]+' '+(m+16)+' '+B[0]+' '+(m-22)+' '+B[0]+' '+y1; }
 function mapBg(){
   var name=function(x,y,t){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13" font-weight="800" fill="'+MNAVY+'" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" class="mtxt">'+t+'</text>'; };
   return treeDefs()+'<rect width="360" height="'+MAPH+'" fill="url(#msea)"/>'+
