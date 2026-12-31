@@ -73,9 +73,9 @@ var LAYER_COL=['#193955','#22527B','#2C6AA0','#3A7DB8','#3F7DBA'];
 STEP.layers = {
   view:function(){
     var L=[['Luật Nhật Bản','lao động, dân sự, hình sự: áp dụng cho mọi người'],['Luật cư trú cho người nước ngoài','khác nhau theo từng diện: TTS, Ikusei Shuro, Kỹ năng đặc định'],['Luật Việt Nam','cho người lao động đi làm việc ở nước ngoài'],['Quy định của Hiệp hội','đơn vị quản lý bạn tại Nhật'],['Quy định của Công ty và KTX','nơi bạn làm việc và nơi bạn ở']];
-    return sayHTML('tan','hi', 'Sang Nhật, cháu giữ <b>năm tầng quy định</b> cùng một lúc. Làm sai một việc có thể vi phạm nhiều quy định cùng lúc. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.', 'say--tan')+
+    return sayHTML('tan','hi', 'Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Làm sai một việc có thể vi phạm nhiều quy định cùng lúc. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.', 'say--tan')+
       '<div class="layers">'+L.map(function(l,i){ return '<div class="layer" style="background:'+LAYER_COL[i]+'"><i>'+(i+1)+'</i><span>'+esc(l[0])+'<br><span style="font-weight:400;font-size:13px;opacity:.85">'+esc(l[1])+'</span></span></div>'; }).join('')+'</div>'+
-      '<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ.</p></div>'+
+      '<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Ai đang là Thực tập sinh vào ngày đó vẫn được thực tập tiếp. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ.</p></div>'+
       '';
   },
   state:function(){ return {ok:true}; }
@@ -381,7 +381,7 @@ STEP.rcard = {
     if(x.seen.length){
       h+='<div class="found-list">'+x.seen.map(function(k,i){ var f=F(k); return '<div><i style="background:var(--ok)">'+(i+1)+'</i><span><b>'+esc(f.lbl)+'</b> · '+esc(f.why)+'</span></div>'; }).join('')+'</div>';
     }
-    if(x.seen.length===RC_FIELDS.length) h+=srcLine(L_XNC+' · '+SRC_SOTAY+', mục 10 · '+SOTAY24);
+    if(x.seen.length===RC_FIELDS.length) h+=srcLine(L_XNC+' · '+SRC_SOTAY+', mục 9 · '+SOTAY24);
     return h;
   },
   state:function(s,x){ x.seen=x.seen||[]; var l=RC_FIELDS.length-x.seen.length; return l ? {ok:false,msg:'Còn '+l+' ô chưa đọc',q:'#rcard'} : {ok:true}; }
