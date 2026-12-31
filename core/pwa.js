@@ -52,7 +52,7 @@
     if (installed()) html = '<p>' + (standalone() ? 'Bạn đang học trong ứng dụng ' + APP + '.' : 'Ứng dụng đã được cài. Mở biểu tượng ' + APP + ' trên máy để học.') + '</p>';
     else if (file) html = '<p>Để cài ứng dụng, hãy mở <b>đường link website</b> thầy cô gửi. Tệp mở trực tiếp trên máy chưa cài được.</p>';
     else html = '<p>Cài ' + APP + ' lên màn hình chính để mở nhanh, học cả khi mất mạng và giữ bài làm ổn định hơn.</p>' + steps() +
-      '<p class="ps-small">Đã học trên trình duyệt trước đó? Vào Cài đặt → Tải sao lưu, rồi Khôi phục trong ứng dụng. Trên iPhone, ứng dụng và Safari lưu bài riêng.</p>';
+      '<p class="ps-small">Nếu trước đó bạn đã học trên trình duyệt, hãy vào Cài đặt, chọn Sao lưu để tải bài về máy. Sau đó mở ứng dụng, chọn Khôi phục và chọn tệp vừa tải.</p>';
     var btns = [];
     if (deferred && !installed()) btns.push({ t: 'Cài trên máy này', cls: 'ps-btn--go', fn: function () { native(); } });
     btns.push({ t: deferred && !installed() ? 'Để sau' : 'Đã hiểu', cls: 'ps-btn--soft' });

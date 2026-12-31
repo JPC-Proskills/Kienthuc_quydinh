@@ -28,7 +28,7 @@ function bookPage(){
     h+='<h3>Điều mình muốn nhớ</h3>'+
       '<label class="bko__f"><small>Mục tiêu của mình</small><textarea rows="2" maxlength="300" data-bk="goal" placeholder="Sau những năm ở Nhật, mình muốn…">'+esc(goalText())+'</textarea></label>'+
       '<label class="bko__f"><small>Slogan của mình</small><textarea rows="1" maxlength="90" data-bk="slogan" placeholder="Một câu ngắn tiếp thêm động lực cho mình">'+esc(S.d.slogan||'')+'</textarea></label>'+
-      (pr?'<div class="bko__f"><small>Lời hứa ngày về</small><p class="hand">'+esc(pr.t)+'</p></div>':'')+
+      (pr?'<div class="bko__f"><small>Lời hứa của mình</small><p class="hand">'+esc(pr.t)+'</p></div>':'')+
       '<div class="bko__f"><small>Mình tự nhắc mình</small><ul class="bko__l">'+
         M.map(function(m,i){ return '<li><p class="hand">'+esc(m)+'</p><button type="button" data-act="bkDel" data-i="'+i+'" aria-label="Xóa câu này">'+icon('close',14)+'</button></li>'; }).join('')+
         show.map(function(r){ return '<li><p class="hand">'+esc(r.t)+'</p><em>'+esc(aiOf(r.n).vn)+'</em></li>'; }).join('')+

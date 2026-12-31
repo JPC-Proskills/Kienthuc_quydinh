@@ -310,7 +310,7 @@ function xs(id,i){ var k='x.'+id+'.'+i; if(!S.d[k]) S.d[k]={}; return S.d[k]; }
 function vAct(id){
   var a=ACTS[id]; if(!a || !actOpen(id)){ V={v:'home'}; return vHome(); }
   var ai=aiOf(a.ai), st=stOf(id), idx=ai.acts.indexOf(id);
-  var lbl = a.warm ? (a.ai?'TRẠM '+pad(a.ai)+' · ':'')+'KHỞI ĐỘNG' : (a.ai===0?'CHUẨN BỊ':(a.ai===8?'NGÀY VỀ':'TRẠM '+pad(a.ai)))+' · CHẶNG '+(idx+1);
+  var lbl = a.warm ? (a.ai?'TRẠM '+pad(a.ai)+' · ':'')+'KHỞI ĐỘNG' : (a.ai===0?'CHUẨN BỊ':(a.ai===8?'SẴN SÀNG':'TRẠM '+pad(a.ai)))+' · CHẶNG '+(idx+1);
   var prog=a.steps.map(function(s,i){ return '<i class="'+(i<st.i?'on':(i===st.i?'cur':''))+'"></i>'; }).join('');
   return '<div class="wrap">'+
     '<header class="acthead"><small>'+lbl+'</small><h1>'+esc(a.t)+'</h1>'+(a.steps.length>1?'<div class="prog" aria-label="Bước '+(st.i+1)+' trên '+a.steps.length+'">'+prog+'</div>':'')+'</header>'+
