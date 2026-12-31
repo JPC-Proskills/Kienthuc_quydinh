@@ -362,7 +362,7 @@ a31:{ai:3, t:'Ba đêm ở ký túc xá', d:'Ba tình huống dễ chủ quan �
     whisper:'Nghỉ lễ là thời gian của mình. Đi một lần thôi mà.',
     flags:['Ngủ lại ở bên ngoài thì cần báo trước','Công ty, Hiệp hội cần biết bạn ở đâu khi có chuyện','Đi xa không báo, mọi người sẽ lo lắng nếu không liên lạc được'],
     opts:[
-      {t:'Đi, nhưng gửi bạn cùng phòng địa chỉ, số điện thoại để có chuyện gì còn liên lạc được ngay.', ok:0, out:{t:'Bạn cùng phòng không phải Công ty', p:'Công ty và Hiệp hội vẫn không biết bạn ở đâu. Có anh chị đi chơi bị tai nạn, phải tự lo gần 50 triệu viện phí vì không báo ai để được hỗ trợ kịp thời.', r:1}},
+      {t:'Đi, nhưng gửi bạn cùng phòng địa chỉ, số điện thoại để có chuyện gì còn liên lạc được ngay.', ok:0, out:{t:'Bạn cùng phòng không phải Công ty', p:'Công ty và Hiệp hội vẫn không biết bạn ở đâu. Có anh chị đi chơi bị tai nạn, lúc đầu phải tự lo hết gần 50 triệu tiền viện phí, vì không kịp báo cho ai để được hỗ trợ ngay.', r:1}},
       {t:'Đi luôn, nghỉ lễ là thời gian riêng của mình.', ok:0, out:{t:'Không ai liên lạc được', p:'Điện thoại hết pin. Công ty và Hiệp hội tìm bạn suốt 3 ngày, lo không biết đi đâu. Ngày về, bạn được mời lên gặp quản lý và nhận biên bản cảnh cáo.', r:1}},
       {t:'Báo trước cho Công ty và Hiệp hội, ghi rõ địa chỉ, số điện thoại.', ok:1, out:{t:'Đi chơi mà Công ty vẫn yên tâm', p:'Công ty dặn vài lưu ý, lưu số điện thoại của bạn. Bạn đi chơi vui và về cũng đúng hẹn.'}}
     ],
