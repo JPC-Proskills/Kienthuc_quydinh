@@ -248,7 +248,7 @@ details.lawd .law{border:0;border-radius:0 0 16px 16px}
 .rung i{font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#EDF1F3;font-size:12.5px;font-weight:700}
 .rung.hit{background:var(--no-t);color:#8E2C1E;font-weight:600}.rung.hit i{background:var(--no);color:#fff}
 .rung.pass{color:#9A5A4E}.rung.pass i{background:#F7D4CD;color:#8E2C1E}
-.law{background:#fff;border:1px solid var(--rule);border-left:5px solid #1D3F66;border-radius:20px;padding:14px 16px}
+.law{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:14px 16px}
 .law__h{display:flex;gap:10px;align-items:center;margin-bottom:6px}
 .law__h .av{width:44px;height:44px;flex:none}
 .law__h small{display:block;font-size:12.5px;color:#1D3F66;font-weight:600}
@@ -419,7 +419,7 @@ details.lawd .law{border:0;border-radius:0 0 16px 16px}
 .ordi.ok{border-color:var(--ok);background:var(--ok-t)}.ordi.ok i{background:var(--ok);color:#fff}
 .ordi:disabled{cursor:default}
 /* Thẻ Tikme */
-.tik{display:block;background:#fff;border:1px solid var(--rule);border-left:5px solid #0A3D6B;border-radius:18px;padding:14px 16px}
+.tik{display:block;background:#fff;border:1px solid var(--rule);border-radius:18px;padding:14px 16px}
 .tik small{display:block;font-size:12.5px;color:#0A3D6B;font-weight:600}
 .tik b{display:block;font-size:16.5px;line-height:1.35;margin:3px 0 8px}
 .tik .btnrow{margin-top:4px;align-items:center}
@@ -699,7 +699,7 @@ details.maplist summary::-webkit-details-marker{display:none}
 #navMap .ring{position:absolute;inset:0;width:44px;height:44px;pointer-events:none}
 .paceln{text-align:center;font-size:13.5px;color:var(--ink-2);margin:12px 0 0}
 /* Thẻ ghi nhớ: thẻ gọn, chữ là chính */
-.bk{background:#fff;border:1px solid var(--rule);border-left:5px solid var(--kc);border-radius:18px;padding:12px 14px;margin:10px 0;text-align:left}
+.bk{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:12px 14px;margin:10px 0;text-align:left}
 .bk__h{display:flex;gap:10px;align-items:center;margin-bottom:6px}
 .bk__seal{flex:none}
 .bk__h small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.03em}
@@ -738,7 +738,7 @@ details.maplist summary::-webkit-details-marker{display:none}
 /* ===== Phiên 9 ===== */
 .goalhit{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:8px 10px;border-radius:12px;background:#FFF3E8;border:1px solid #F8D3B4;color:#9A3F12;font-size:14px;font-weight:600}
 .goalhit svg{flex:none;margin-top:2px;color:var(--fire)}
-.goalc{margin-top:12px;border-left:5px solid var(--fire)}.goalc small{font-size:12px;font-weight:700;color:#C85400}.goalc p{margin:2px 0 0;font-size:15px}
+.goalc{margin-top:12px}.goalc small{font-size:12px;font-weight:700;color:#C85400}.goalc p{margin:2px 0 0;font-size:15px}
 .rgoal{background:#FFF3E8;border-radius:12px;padding:8px 12px;margin:10px 0 0}.rgoal small{font-size:12px;font-weight:700;color:#C85400}.rgoal p{margin:2px 0 0;font-size:14.5px}
 .shield{display:flex;gap:10px;align-items:flex-start;margin-top:12px;background:#ECF7F1;border:1px solid #BFE6D3;border-radius:18px;padding:10px 14px;color:#0B5E41}
 .shield svg{flex:none;color:#0B7A53;margin-top:2px}.shield p{margin:0;font-size:14.5px}
@@ -951,7 +951,7 @@ html.ps-bb .tourbox{bottom:calc(var(--psbb,0px) + 14px + env(safe-area-inset-bot
 /* ---------- TK17 · Sổ hành trình, thẻ ghi nhớ dạng sổ tay ---------- */
 .supnote{margin:8px auto 14px;font-size:13.5px;line-height:1.5;color:var(--ink-2);text-align:center}
 .cer__rod,.bk::before,.bk::after{display:none}
-.bk{background:#FFFDF8;border:1px solid #DAE7F3;border-top:6px solid var(--kc,var(--c));border-radius:16px;margin:14px 0}
+.bk{background:#FFFDF8;border:1px solid #DAE7F3;border-radius:16px;margin:14px 0}
 .bk__h small{color:var(--ink-2)}.bk h3{color:var(--ink)}.bk__prov{border-top-color:#CEDFEE}
 .cer__paper{border-radius:18px}
 .ticket{background:#FFFDF8;border-color:#DAE7F3}.ticket__h{border-bottom-color:#CEDFEE}.ticket__h small{color:var(--ink-2)}
