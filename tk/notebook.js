@@ -1,4 +1,4 @@
-/* TK · Nhật Bản Du Ký · tk/notebook.js · SỔ TAY: Tổng quan | Bí kíp | Cài đặt
+/* TK · Hành trang sang Nhật · tk/notebook.js · SỔ TAY: Tổng quan | Thẻ ghi nhớ | Cài đặt
    Tách từ TK13 (một tệp) sang Proskills PS1.2.1. ES5, biến toàn cục dùng chung giữa các tệp tk/*.js; thứ tự nạp xem index.html. */
 /* =========================================================
    PHẦN 7 · SỔ TAY
@@ -23,7 +23,7 @@ function closeNb(fromPop){
 function drawNb(seenOld){
   var tab=S.d.nbTab||'tq';
   var h='<div class="nb__in"><div class="grab"></div><div class="nb__top"><h2>Sổ tay</h2><button class="nb__x" data-act="nbClose" aria-label="Đóng sổ tay">'+icon('close',20)+'</button></div>'+
-    '<div class="tabs" role="tablist">'+[['tq','Tổng quan'],['kinh','Bí kíp'],['cd','Cài đặt']].map(function(t){ return '<button role="tab" aria-selected="'+(tab===t[0])+'" class="'+(tab===t[0]?'on':'')+'" data-act="nbTab" data-t="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div>'+
+    '<div class="tabs" role="tablist">'+[['tq','Tổng quan'],['kinh','Thẻ ghi nhớ'],['cd','Cài đặt']].map(function(t){ return '<button role="tab" aria-selected="'+(tab===t[0])+'" class="'+(tab===t[0]?'on':'')+'" data-act="nbTab" data-t="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div>'+
     '<div id="nbBody">'+(tab==='tq'?nbOverview()+(DEMO_ON?'':PS.savedHTML(TK_ID)):(tab==='kinh'?nbKinh():nbSettings()))+'</div></div>';
   $('#nb').innerHTML=h;
   if(tab==='tq') animateTiles(seenOld||S.d.seen||{});
@@ -56,8 +56,8 @@ function animateTiles(old){
 function nbKinh(){
   var h='', pages=AIS.concat([FINAL]).filter(function(a){ return a.kinh && S.seals[a.n]; });
   if(S.seals[8]) h+='<div style="margin-bottom:12px">'+ticketHTML()+'<div class="btnrow"><button class="btn btn--sm" data-act="ticketSave">'+icon('download',16)+' Lưu vé thành ảnh</button></div></div>';
-  h+='<h3 style="margin:2px 0 6px">Bí kíp đã nhận</h3>';
-  h+= pages.length ? pages.map(kinhHTML).join('') : '<div class="card empty">Qua ải đầu tiên để nhận bí kíp đầu tiên.</div>';
+  h+='<h3 style="margin:2px 0 6px">Thẻ ghi nhớ đã nhận</h3>';
+  h+= pages.length ? pages.map(kinhHTML).join('') : '<div class="card empty">Qua trạm đầu tiên để nhận thẻ ghi nhớ đầu tiên.</div>';
   /* điều luật đã gặp */
   var laws=[];
   Object.keys(ACTS).forEach(function(id){ ACTS[id].steps.forEach(function(s,i){
@@ -73,7 +73,7 @@ function nbKinh(){
     if(s.k!=='write') return; var x=S.d['x.'+id+'.'+i]||{};
     s.fields.concat(s.opt?[s.opt]:[]).forEach(function(f){ if(x[f.key]) mine.push([f.label, x[f.key]]); });
   }); });
-  h+='<h3 style="margin:18px 0 6px">Câu hộ thân của bạn</h3>';
+  h+='<h3 style="margin:18px 0 6px">Lời nhắc của bạn</h3>';
   h+= mine.length ? mine.map(function(m){ return '<div class="card" style="margin-bottom:10px"><p class="small muted" style="margin:0 0 4px">'+esc(m[0])+'</p><p style="margin:0">'+esc(m[1])+'</p></div>'; }).join('') : '<div class="card empty">Những câu bạn tự viết sẽ được giữ ở đây.</div>';
   return h;
 }

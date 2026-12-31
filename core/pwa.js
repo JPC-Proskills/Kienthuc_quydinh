@@ -114,9 +114,9 @@
   })();
 
   /* PS1.3.54 · Học được khi không có internet: tải sẵn mọi khóa về máy (chạy ngầm, mỗi phiên bản một lần).
-     Tải trang khóa + tệp có ?v= trong trang + tệp nạp riêng (OFFLINE_EXTRA: hình, phông, game). Ghi ps.offline. */
+     Tải trang khóa + tệp có ?v= trong trang + tệp nạp riêng (OFFLINE_EXTRA: hình, phông). Ghi ps.offline. */
   var OFFLINE_EXTRA = {
-    tk: ['tk/game/street.webp', 'tk/game/street-game.js', 'tk/game/navigation.js', 'tk/game/street-game.css']
+    tk: []
   };
   var warming = false;
   PS.warmAll = function (force) {

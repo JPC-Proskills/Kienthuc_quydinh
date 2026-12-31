@@ -1,4 +1,4 @@
-/* TK · Nhật Bản Du Ký · tk/engine.js · BỘ MÁY: trạng thái bài làm, gắn lõi Proskills, điểm, mở khóa, điều hướng, màn hình
+/* TK · Hành trang sang Nhật · tk/engine.js · BỘ MÁY: trạng thái bài làm, gắn lõi Proskills, điểm, mở khóa, điều hướng, màn hình
    Tách từ TK13 (một tệp) sang Proskills PS1.2.1. ES5, biến toàn cục dùng chung giữa các tệp tk/*.js; thứ tự nạp xem index.html. */
 /* =========================================================
    PHẦN 3 · DỮ LIỆU HỌC VIÊN (lưu trong trình duyệt)
@@ -91,8 +91,8 @@ setInterval(function(){
 function markDay(){ var k=today(); if(!S.days[k]) { S.days[k]=0.25; save(); } }
 
 /* ---------- trạng thái mở khóa ---------- */
-/* Vào bằng mật khẩu "mở hết" (config.js · passAll): mọi ải, chặng mở sẵn, trong chặng bấm Tiếp tục được ngay,
-   rương bí kíp mở được. Bước bỏ qua không được tính điểm, chặng có bước bỏ qua không tính là đã xong. */
+/* Vào bằng mật khẩu "mở hết" (config.js · passAll): mọi trạm, chặng mở sẵn, trong chặng bấm Tiếp tục được ngay,
+   thẻ ghi nhớ mở được. Bước bỏ qua không được tính điểm, chặng có bước bỏ qua không tính là đã xong. */
 function openAll(){ return PS.openAll(); }
 function actDone(id){ return !!S.done[id]; }
 function startDone(){ return START.acts.every(actDone); }
@@ -105,7 +105,7 @@ function aiOpen(n){
   if(!startDone()) return false;
   if(n===1) return true;
   if(n===8) return AIS.every(function(a){ return sealed(a.n); });
-  return sealed(n-1);                 /* các ải khác: qua ải trước mới mở */
+  return sealed(n-1);                 /* các trạm khác: qua trạm trước mới mở */
 }
 function actOpen(id){
   var a=ACTS[id], ai=aiOf(a.ai);
@@ -167,7 +167,7 @@ function pointToast(xp, ins, msg){
 }
 
 /* ---------- thanh điều hướng nổi ---------- */
-/* PS1.3.58 (PA3): thanh đáy chung · Trang chủ | Bản đồ (vòng nhịp học hôm nay) | Hỏi nhanh | Sổ tay; trong chặng: ‹ ải | n/t | Hỏi nhanh | Sổ tay */
+/* PS1.3.58 (PA3): thanh đáy chung · Trang chủ | Bản đồ (vòng nhịp học hôm nay) | Hỏi nhanh | Sổ tay; trong chặng: ‹ trạm | n/t | Hỏi nhanh | Sổ tay */
 function updateNav(){
   var on=!!(S.gate && S.onb), a, ai, o, ask=[{act:'ask', ic:'ask', t:'Hỏi nhanh', label:'Hỏi nhanh Chú Tanaka', on:askOpen}];
   if(V.v==='act' && (a=ACTS[V.id])){ ai=aiOf(a.ai); o={act:1, back:ai.vn, items:ask, dot:S.d.nbDot}; if(a.warm) o.title='Khởi động'; else o.step=[ai.acts.indexOf(V.id)+1, ai.acts.length]; }
@@ -213,7 +213,7 @@ function after(enter){
 
 /* ---------- 1–2. Khởi đầu và câu hỏi qua cổng: trang chủ Proskills làm (PS.guard). ---------- */
 
-/* ---------- 3. Trang chủ: văn điệp + bản đồ ---------- */
+/* ---------- 3. Trang chủ: sổ hành trình + bản đồ ---------- */
 function vanDiep(){
   var n=doneCount(), pct=Math.min(1,n/TOTAL_ACTS), nseal=AIS.filter(function(a){ return S.seals[a.n]; }).length;
   var nx=nextTarget();
@@ -221,14 +221,14 @@ function vanDiep(){
     var on=!!S.seals[a.n];
     return '<div class="seal'+(on?' on':'')+(S.d.sealNew===a.n?' drop':'')+'" title="'+esc(a.vn)+'">'+(on?sealSVG(a.badge?a.badge.k:a.k,44):'<span>'+a.n+'</span>')+'</div>';
   }).join('');
-  var cta = S.seals[8] ? '<div class="vdx__done">'+sealSVG('到',34)+'<span>Đã đến Phù Tang ngày '+fmtDate(S.seals[8])+'</span></div><button class="btn btn--full" data-act="ticket">Xem vé hoàn thành</button>'
+  var cta = S.seals[8] ? '<div class="vdx__done">'+sealSVG('到',34)+'<span>Về đích ngày '+fmtDate(S.seals[8])+'</span></div><button class="btn btn--full" data-act="ticket">Xem vé hoàn thành</button>'
     : (nx?'<button class="btn btn--full invite" data-act="ai" data-n="'+nx.n+'">'+esc(nx.label)+'</button>':'');
-  return '<section class="vdx" aria-label="Văn điệp thông quan"><div class="vdx__rod"></div><div class="vdx__paper">'+
-    '<div class="vdx__side jp">通関文牒</div><div class="vdx__main">'+
-      '<div class="vdx__top"><div><div class="vdx__title">Văn điệp thông quan</div><div class="vdx__sub">'+esc(COURSE)+'</div></div>'+
+  return '<section class="vdx" aria-label="Sổ hành trình"><div class="vdx__rod"></div><div class="vdx__paper">'+
+    '<div class="vdx__side jp">旅のしおり</div><div class="vdx__main">'+
+      '<div class="vdx__top"><div><div class="vdx__title">Sổ hành trình</div><div class="vdx__sub">'+esc(COURSE)+'</div></div>'+
       '</div>'+
-      '<div class="vdx__route"><div><small class="jp">しゅっぱつ</small><b>JPC</b></div><div class="vdx__line"><span class="mini" style="left:'+(6+pct*84)+'%">'+av('hau','cheer')+'</span></div><div style="text-align:right"><small class="jp">ふそう</small><b>Phù Tang</b></div></div>'+
-      '<div class="vdx__f"><span>Người lữ hành</span><b>'+esc(S.name)+'</b></div>'+
+      '<div class="vdx__route"><div><small class="jp">しゅっぱつ</small><b>JPC</b></div><div class="vdx__line"><span class="mini" style="left:'+(6+pct*84)+'%">'+av('hau','cheer')+'</span></div><div style="text-align:right"><small class="jp">にほん</small><b>Nhật Bản</b></div></div>'+
+      '<div class="vdx__f"><span>Học viên</span><b>'+esc(S.name)+'</b></div>'+
       '<div class="vdx__f2"><div class="vdx__f"><span>Lớp</span><b>'+esc(S.cls)+'</b></div><div class="vdx__f"><span>Diện</span><b>'+esc(S.path||'Chưa rõ')+'</b></div></div>'+
       '<div class="vdx__st"><span>Lên đường '+fmtDate(S.created)+'</span><b>Con dấu '+nseal+'/7</b></div>'+
       '<div class="seals">'+seals+'</div>'+
@@ -238,7 +238,7 @@ function vanDiep(){
 function nodeHTML(a, kind){
   var n=a.n, code, st, chip, meta='', act='', lock=false, dots='';
   {
-    code = n===0 ? 'CHUẨN BỊ' : (n===8 ? 'ĐÍCH' : 'CỬA ẢI '+pad(n));
+    code = n===0 ? 'CHUẨN BỊ' : (n===8 ? 'ĐÍCH' : 'TRẠM '+pad(n));
     var built = n===0 || BUILT[n];
     if(!built){ lock=true; chip='<span class="chip chip--lock">Sắp mở</span>'; }
     else if(!aiOpen(n)){ lock=true; chip='<span class="chip chip--lock">'+icon('lock',13)+' Chưa mở</span>'; }
@@ -263,17 +263,17 @@ function hcloud(){ return '<svg viewBox="0 0 120 50" aria-hidden="true"><path d=
 function shade(hex){ var c=parseInt(hex.slice(1),16), r=(c>>16)&255, g=(c>>8)&255, b=c&255; var f=.72; return '#'+[r,g,b].map(function(x){ return pad2(Math.round(x*f).toString(16)); }).join(''); }
 function pad2(s){ return s.length<2?'0'+s:s; }
 function homeLine(){
-  if(!anyDone(0)) return T('[Tên] ơi, đoàn lữ hành đang chờ ở điểm Lên đường. Mình đi thôi!');
+  if(!anyDone(0)) return T('[Tên] ơi, Shin đang chờ ở điểm Lên đường. Mình đi thôi!');
   if(!startDone()) return T('Còn một chặng nữa ở điểm Lên đường là xong phần chuẩn bị đó [Tên]!');
   var nx=nextTarget();
-  if(nx){ var a=aiOf(nx.n); if(aiDone(nx.n)) return T('Bạn đã xong cả 3 chặng của '+a.vn+'. Mở rương bí kíp để đóng dấu văn điệp nhé [Tên]!'); return T((anyDone(nx.n)?'Mình đang ở ':'Cửa ')+a.vn+(anyDone(nx.n)?'. Đi tiếp thôi [Tên]!':' mở rồi. Đi thôi [Tên]!')); }
-  return T('[Tên] đã đến Phù Tang! Đi đến nơi, về đến chốn nhé. Vé hoàn thành ở ngay trên văn điệp.');
+  if(nx){ var a=aiOf(nx.n); if(aiDone(nx.n)) return T('Bạn đã xong cả 3 chặng của trạm '+a.vn+'. Nhận thẻ ghi nhớ để đóng dấu vào sổ hành trình nhé [Tên]!'); return T((anyDone(nx.n)?'Mình đang ở trạm ':'Trạm ')+a.vn+(anyDone(nx.n)?'. Đi tiếp thôi [Tên]!':' mở rồi. Đi thôi [Tên]!')); }
+  return T('[Tên] đã về đích! Đi đến nơi, về đến chốn nhé. Vé hoàn thành ở ngay trên sổ hành trình.');
 }
 function vHome(){
-  var h='<div class="wrap">'+vanDiep()+
+  var h='<div class="wrap">'+vanDiep()+'<p class="supnote">Học liệu hỗ trợ cho môn học trên lớp</p>'+
     '<div class="pwa-install-inline"><button type="button" class="pwa-install-chip" data-pwa="install">'+icon('download',16)+'<span data-pwa-label>Cài ứng dụng</span></button><span>Mở nhanh từ màn hình chính</span></div>'+
     sayHTML('hau', startDone()?'cheer':'hi', homeLine())+
-    '<div class="sec"><h2>Bản đồ du ký</h2><p>Từ Đất Việt vượt biển đến xứ Phù Tang. Mây mù sẽ tan dần trên hành trình bạn đi. Chạm vào một ải trên hành trình để bước vào.</p></div>'+
+    '<div class="sec"><h2>Bản đồ hành trình</h2><p>Từ Việt Nam sang Nhật Bản, qua 7 trạm chuẩn bị. Chạm vào một trạm để bắt đầu.</p></div>'+
     mapHTML()+
     '<details class="maplist"><summary>'+icon('map',16)+' Xem dạng danh sách</summary><div class="map">'+nodeHTML(START)+AIS.map(function(a){ return nodeHTML(a); }).join('')+nodeHTML(FINAL)+'</div></details>'+
     foot()+'</div>';
@@ -284,12 +284,12 @@ function afterHome(){
   if(S.d.sealNew){ setTimeout(function(){ delete S.d.sealNew; save(); }, 1500); }
 }
 
-/* ---------- 4. Trang ải ---------- */
+/* ---------- 4. Trang trạm ---------- */
 function vAi(n){
   var a=aiOf(n);
   if(!aiOpen(n) || !a.acts){ V={v:'home'}; return vHome(); }
   var acts=a.acts, dn=acts.filter(actDone).length, mins=acts.reduce(function(s,x){ return s+ACTS[x].mins; },0);
-  var code = n===0 ? 'ĐIỂM XUẤT PHÁT' : (n===8 ? 'ĐIỂM ĐÍCH' : 'CỬA ẢI '+pad(n));
+  var code = n===0 ? 'ĐIỂM XUẤT PHÁT' : (n===8 ? 'ĐIỂM ĐÍCH' : 'TRẠM '+pad(n));
   var h='<div class="wrap">'+
     '<section class="aihero"><span class="hc hc1">'+hcloud()+'</span><span class="hc hc2">'+hcloud()+'</span>'+
       '<div class="aihero__row"><div class="kseal'+(a.k.length>1?' k2':'')+'" style="--ac:'+a.col+'"><span>'+a.k+'</span></div>'+
@@ -300,11 +300,11 @@ function vAi(n){
   S.d.aiv=S.d.aiv||{}; var vis=S.d.aiv[n]||0, mini = vis>=1 && S.d.dlgOpen!==n;
   var beat=acts.every(actDone), bm=beat?(a.boss==='yeu'?'deflated':'angry'):'sly';
   if(mini){
-    h+='<button class="dlg__mini" data-act="dlgOpen" data-n="'+n+'"><span class="dlg__av">'+(a.boss?av(a.boss,bm):av('hau','hi'))+'</span><span>'+(a.boss?'<b>'+esc(CHAR[a.boss].n)+'</b> '+(beat?'đã bị đánh bại':'đang chờ'):'<b>Ngộ Không</b> có lời nhắn')+' · Xem lời thoại</span>'+icon('next',16)+'</button>';
+    h+='<button class="dlg__mini" data-act="dlgOpen" data-n="'+n+'"><span class="dlg__av">'+(a.boss?av(a.boss,bm):av('hau','hi'))+'</span><span>'+(a.boss?'<b>'+esc(CHAR[a.boss].n)+'</b> '+(beat?'· bạn đã nhận ra':'· cần để ý'):'<b>Shin</b> có lời nhắn')+' · Xem lời thoại</span>'+icon('next',16)+'</button>';
   } else {
     h+='<div class="dlg'+(beat?' beat':'')+'">'+
-      (a.bossLine?'<div class="dlg__r foe"><span class="dlg__av">'+av(a.boss,bm)+'</span><div class="dlg__b"><small>'+(beat?'Đã bị đánh bại!':'Yêu quái của ải')+'</small><b class="dlg__n">'+esc(CHAR[a.boss].n)+'</b><p>'+esc(a.bossLine)+'</p></div></div>':'')+
-      '<div class="dlg__r hau"><div class="dlg__b"><b class="dlg__n">Ngộ Không</b><p>'+T(a.intro||'')+'</p></div><span class="dlg__av">'+av('hau', dn===acts.length?'cheer':'hi')+'</span></div></div>';
+      (a.bossLine?'<div class="dlg__r foe"><span class="dlg__av">'+av(a.boss,bm)+'</span><div class="dlg__b"><small>'+(beat?'Bạn đã nhận ra!':'Bẫy thường gặp ở trạm này')+'</small><b class="dlg__n">'+esc(CHAR[a.boss].n)+'</b><p>'+esc(a.bossLine)+'</p></div></div>':'')+
+      '<div class="dlg__r hau"><div class="dlg__b"><b class="dlg__n">Shin</b><p>'+T(a.intro||'')+'</p></div><span class="dlg__av">'+av('hau', dn===acts.length?'cheer':'hi')+'</span></div></div>';
   }
   if(!S.d._aivMark || S.d._aivMark!==n){ S.d.aiv[n]=vis+1; S.d._aivMark=n; save(); }
   h+='<div class="steps">';
@@ -323,7 +323,7 @@ function vAi(n){
   if(a.kinh){
     var all=openAll() || acts.every(actDone), got=!!S.seals[n];
     h+='<button class="stp chest'+(all?'':' lock')+'" data-act="'+(all?'chest':'lockedAct')+'" data-n="'+n+'"><span class="stp__n">'+icon('scroll',20)+'</span>'+
-      '<span><b>'+(got?'Đã nhận: '+esc(a.badge.n):(all?(n===8?'Nhận vé hoàn thành!':'Mở rương bí kíp!'):(n===8?'Vé hoàn thành':'Rương bí kíp của ải')))+'</b><small>'+(got?esc(a.badge.d):(all?(n===8?'Nhận bí kíp trọn bộ và vé hoàn thành':'Nhận bí kíp, huy hiệu và đóng dấu văn điệp'):'Xong 3 chặng để mở'))+'</small></span>'+(all&&!got?'<span class="chip chip--y">Mới</span>':'')+'</button>';
+      '<span><b>'+(got?'Đã nhận: '+esc(a.badge.n):(all?(n===8?'Nhận vé hoàn thành!':'Nhận thẻ ghi nhớ!'):(n===8?'Vé hoàn thành':'Thẻ ghi nhớ của trạm')))+'</b><small>'+(got?esc(a.badge.d):(all?(n===8?'Nhận đủ bộ thẻ ghi nhớ và vé hoàn thành':'Nhận thẻ, huy hiệu và đóng dấu sổ hành trình'):'Xong 3 chặng để mở'))+'</small></span>'+(all&&!got?'<span class="chip chip--y">Mới</span>':'')+'</button>';
   }
   h+='</div>';
   if(n===8) h+=todoHTML();
@@ -339,7 +339,7 @@ function xs(id,i){ var k='x.'+id+'.'+i; if(!S.d[k]) S.d[k]={}; return S.d[k]; }
 function vAct(id){
   var a=ACTS[id]; if(!a || !actOpen(id)){ V={v:'home'}; return vHome(); }
   var ai=aiOf(a.ai), st=stOf(id), idx=ai.acts.indexOf(id);
-  var lbl = a.warm ? (a.ai?'CỬA ẢI '+pad(a.ai)+' · ':'')+'KHỞI ĐỘNG' : (a.ai===0?'CHUẨN BỊ':(a.ai===8?'PHÙ TANG':'CỬA ẢI '+pad(a.ai)))+' · CHẶNG '+(idx+1);
+  var lbl = a.warm ? (a.ai?'TRẠM '+pad(a.ai)+' · ':'')+'KHỞI ĐỘNG' : (a.ai===0?'CHUẨN BỊ':(a.ai===8?'NGÀY VỀ':'TRẠM '+pad(a.ai)))+' · CHẶNG '+(idx+1);
   var prog=a.steps.map(function(s,i){ return '<i class="'+(i<st.i?'on':(i===st.i?'cur':''))+'"></i>'; }).join('');
   return '<div class="wrap">'+
     '<header class="acthead"><small>'+lbl+'</small><h1>'+esc(a.t)+'</h1>'+(a.steps.length>1?'<div class="prog" aria-label="Bước '+(st.i+1)+' trên '+a.steps.length+'">'+prog+'</div>':'')+'</header>'+
@@ -384,7 +384,7 @@ function nextStep(){
 }
 /* chặng còn bước bỏ qua (chế độ mở hết); but: không tính bước này */
 function skipped(id, but){ var sk=stOf(id).sk||{}; return Object.keys(sk).some(function(k){ return +k!==but; }); }
-/* xem hết chặng nhưng chưa làm đủ: về ải, mời sang chặng kế, không đóng dấu "đã xong" */
+/* xem hết chặng nhưng chưa làm đủ: về trạm, mời sang chặng kế, không đóng dấu "đã xong" */
 function leaveAct(){
   var id=CUR.id, a=ACTS[id], ai=aiOf(a.ai), st=stOf(id), nx=ai.acts[ai.acts.indexOf(id)+1];
   st.i=0; save(true); go('ai',{n:a.ai});
@@ -404,10 +404,10 @@ function finishAct(){
     var tot=0; for(var k in S.xp){ if(k.split('.')[1]===id) tot+=S.xp[k]; }
     if(first) pointToast(tot,0,msg); else toast('Ôn xong chặng này! Kết quả lần đầu vẫn được giữ.',4000); 
     var nx=null; (ai.acts||[]).forEach(function(x){ if(!nx && x!==id && !actDone(x) && actOpen(x) && !ACTS[x].warm) nx=x; });
-    if(nx) setTimeout(function(){ if(V.v==='ai' && !nbOpen && !askOpen) endNav(ai, nx); }, first?900:300); /* PS1.3.55 (ý 25): Tiếp theo + Về ải */
+    if(nx) setTimeout(function(){ if(V.v==='ai' && !nbOpen && !askOpen) endNav(ai, nx); }, first?900:300); /* PS1.3.55 (ý 25): Tiếp theo + Về trạm */
     if(first && !a.warm && ai.acts.every(actDone) && ai.kinh && a.ai>=1 && a.ai<=7) setTimeout(function(){ if(!S.seals[a.ai] && V.v==='ai') victory(a.ai); }, 1400);
-    if(first && a.ai===8 && ai.acts.every(actDone)) setTimeout(function(){ if(!S.seals[8] && V.v==='ai') toast('Bạn đã đi hết hành trình. Chạm "Nhận vé hoàn thành" để mở trang bí kíp cuối cùng.',6000); }, 1400);
-    if(first && a.ai===0 && startDone()) setTimeout(function(){ if(V.v==='ai') toast('Xong phần Lên đường! Ải 1 · Cổng Làng đã mở cửa.'); }, 4300);
+    if(first && a.ai===8 && ai.acts.every(actDone)) setTimeout(function(){ if(!S.seals[8] && V.v==='ai') toast('Bạn đã đi hết hành trình. Chạm "Nhận vé hoàn thành" để xem lại lời hứa của bạn.',6000); }, 1400);
+    if(first && a.ai===0 && startDone()) setTimeout(function(){ if(V.v==='ai') toast('Xong phần Lên đường! Trạm 1 · Trước ngày bay đã mở.'); }, 4300);
   }, noMotion()?50:950);
 }
 function endNav(ai, nx){

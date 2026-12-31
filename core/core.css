@@ -207,7 +207,7 @@ html.ps-bb.ps-bbh,html.ps-bb.ps-kb{--psbb:0px}
 .psnav__pg{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px}
 .psnav__pg em{flex:0 1 20px;min-width:8px;height:6px;border-radius:3px;background:rgba(20,24,60,.1)}
 .psnav__pg em.dn{background:var(--c-d,#151D52);opacity:.45}.psnav__pg em.cu{background:var(--c-d,#151D52)}
-.psnav__pg small{margin-left:4px;font-size:13px;font-weight:800;color:#555A66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psnav__pg small{flex:none;margin-left:4px;font-size:13px;font-weight:800;color:#555A66;white-space:nowrap}
 .psnav__ic{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--c-d,#151D52);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .psnav__ic.on{background:var(--c-t,#ECEEFA)}
 /* chấm lưu bài nằm ở ảnh đại diện */
