@@ -411,7 +411,7 @@ function ticketHTML(){
 }
 function openTicket(){
   var ov=document.createElement('div'); ov.className='ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
-  ov.innerHTML='<div class="ov__box"><div style="width:120px;margin:0 auto">'+av('hau','cheer')+'</div><h2>Đi đến nơi, về đến chốn</h2><p class="muted">'+T('Chúc mừng [Tên] đã đi hết hành trình!')+'</p>'+ticketHTML()+
+  ov.innerHTML='<div class="ov__box"><div style="width:120px;margin:0 auto">'+av('hau','cheer')+'</div><h2>Sẵn sàng sang Nhật!</h2><p class="muted">'+T('Chúc mừng [Tên] đã đi hết hành trình!')+'</p>'+ticketHTML()+
     '<div class="btnrow" style="justify-content:center"><button class="btn" data-act="ticketSave">'+icon('download',18)+' Lưu vé thành ảnh</button><button class="btn btn--soft" data-act="closeOv">Đóng</button></div></div>';
   ov.addEventListener('click', function(e){ if(e.target===ov) ov.remove(); });
   document.body.appendChild(ov);

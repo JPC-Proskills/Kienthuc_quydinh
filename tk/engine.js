@@ -245,7 +245,7 @@ function homeLine(){
   if(!startDone()) return T('Còn một chặng nữa ở điểm Lên đường là xong phần chuẩn bị đó [Tên]!');
   var nx=nextTarget();
   if(nx){ var a=aiOf(nx.n); if(aiDone(nx.n)) return T('Bạn đã xong cả 3 chặng của trạm '+a.vn+'. Nhận thẻ ghi nhớ để đóng dấu vào sổ hành trình nhé [Tên]!'); return T((anyDone(nx.n)?'Mình đang ở trạm ':'Trạm ')+a.vn+(anyDone(nx.n)?'. Đi tiếp thôi [Tên]!':' mở rồi. Đi thôi [Tên]!')); }
-  return T('[Tên] đã về đích! Đi đến nơi, về đến chốn nhé. Vé hoàn thành ở ngay trên sổ hành trình.');
+  return T('[Tên] đã sẵn sàng sang Nhật rồi! Vé hoàn thành ở ngay trên sổ hành trình.');
 }
 function vHome(){
   var h='<div class="wrap">'+bookHTML()+'<p class="supnote">Học liệu hỗ trợ cho môn học trên lớp</p>'+
