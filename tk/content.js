@@ -1032,6 +1032,14 @@ a63:{ai:6, t:'Gặp chuyện thì gọi ai?', d:'Biết liên hệ đúng ngư�
         why:'Bị đe dọa là khẩn cấp: gọi 110 trước. Sau đó báo Công ty, Hiệp hội hoặc Esuhai.'}
     ]},
   {k:'write', intro:'Viết một lời nhắc cho chính mình: một điều bạn muốn luôn nhớ. Một câu ngắn là đủ.',
+    noi:{luot:[
+        {ask:'Cho tớ mượn tài khoản ngân hàng vài hôm nhé!', viec:'Nói to một câu từ chối thật rõ.', vd:'Không được đâu. Tài khoản đứng tên tớ thì tớ không cho ai mượn.', khen:'Bạn đã nói không với Tuấn.', re:'Ơ… cậu không giúp tớ à?'},
+        {ask:'Tớ gửi cậu 3 man mà. Bạn bè mà không tin nhau à?', viec:'Tuấn vẫn nài. Từ chối lần nữa mà không làm mất lòng nhau.', vd:'Tớ quý cậu, nhưng bao nhiêu tiền tớ cũng không cho mượn.', khen:'Bạn vẫn giữ lời, dù Tuấn đưa tiền.', re:'Nhưng mà… tớ kẹt quá.'},
+        {ask:'Chỉ một lần này thôi, không ai biết đâu!', viec:'Từ chối hẳn, rồi rủ Tuấn đi hỏi người giúp được.', vd:'Một lần cũng không. Mai mình cùng đi hỏi chị Hiệp hội nhé.', khen:'Bạn nói dứt khoát và còn chỉ cho Tuấn cách khác.', re:'Ừ, tớ hiểu rồi. Mai cậu đi cùng tớ nhé.'}],
+      ket:['Ba lần rủ, ba lần bạn từ chối', 'Người ta hay nài thêm vài lần. Bạn đã nói quen miệng thì lúc gặp thật sẽ đỡ lúng túng.'],
+      tick:['Tôi nói rõ từ "không"','Tôi nói to, không ngập ngừng','Tôi không hẹn "để tớ xem đã"'],
+      luat:'Bán, cho thuê, cho mượn tài khoản hay thẻ rút tiền là phạm luật. Từ 10/7/2026, mức phạt tăng lên đến 3 năm tù hoặc 5 triệu yên.',
+      src:'Luật phòng chống chuyển giao tiền do phạm tội (犯罪収益移転防止法), Điều 28'},
     fields:[{key:'bua', label:'Khi có người nhờ mình "giúp một chút" bằng tài khoản, địa chỉ hay giấy tờ của mình, thì tôi sẽ…', ph:'Ví dụ: …từ chối ngay và nhắn cho người hướng dẫn ở Công ty.', req:1, min:4}],
     opt:{key:'tuchoi', label:'Nếu người rủ rê là bạn thân, bạn học cùng lớp cũ thì bạn sẽ nói gì để từ chối mà vẫn giữ tình bạn?', ph:'Ví dụ: Tớ quý cậu, nhưng thứ gì đứng tên tớ thì tớ không đưa ai được. Mình cùng hỏi chị Hiệp hội nhé.'}}
 ]}
