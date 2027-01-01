@@ -57,6 +57,7 @@ document.addEventListener('click', function(e){
     case 'veh': vehAns(i,t.getAttribute('data-v')); break;
     case 'rd': rideAns(+t.getAttribute('data-j')); break;
     case 'rdn': rideNext(); break;
+    case 'hs': hsDo(t.getAttribute('data-j')); break;
     case 'noi': noiDo(t.getAttribute('data-j')); break;
     case 'sign': signAns(i,j); break;
     case 'scn': scnTap(t.getAttribute('data-k')); break;
