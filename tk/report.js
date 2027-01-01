@@ -56,6 +56,7 @@ function solveStep(id,i,s){
     case 'order': x={mix:s.items.map(function(t,k){ return k; }).reverse(),seq:s.items.map(function(t,k){ return k; })}; break;
     case 'rcard': x.seen=RC_FIELDS.map(function(f){ return f.k; }); break;
     case 'explore': x.seen=s.items.filter(function(it){ return !it.sub; }).map(function(it){ return it.k; }); break;
+    case 'slips': x={k:s.ps.length-1,r:{}}; s.ps.forEach(function(p,k){ x.r[k]={w:[],p:[],f:1,ok:1}; }); break;
     case 'street': x={done:{},bad:{},cur:s.spots[s.spots.length-1].k}; s.spots.forEach(function(p){ x.done[p.k]=1; }); break;
     case 'tikme': x.a={}; s.qs.forEach(function(q,k){ x.a[k]={ok:1,bad:[]}; }); S.d.tik=S.d.tik||{}; S.d.tik[s.url]={o:Date.now()-86400000}; break;
     case 'video': x={seg:s.segs.length-1,w:{},a:{}}; s.segs.forEach(function(g,k){ x.w[k]=1; x.a[k]={ok:1,bad:k===1?[1]:[]}; }); break;
