@@ -51,6 +51,11 @@ var TIENG=(function(){
       [['C4',0],['E4',1],['G4',2],['F4',6],['A4',7],['C5',8],['G4',9],['B4',10],['C4',12],['E4',13],['C5',14]].forEach(function(e){hop(c,o,n(e[0]),t+e[1]*b,.5);});lap(c,o,t+15*b);},
     open:function(c,o){hat(c,o,hop,[['C5',0,.7],['G5',1,.7],['E6',2,.8]],.1,0);z(c,o,.1,.25,2600,.07,.7,5600);},
     pin:function(c,o){tach(c,o);lap(c,o,.08);hop(c,o,n('G6'),.3,.5);},
+    bay:function(c,o){   /* chuyến bay 9 giây: động cơ tăng dần, nhạc trên biển, bánh chạm đường băng, chuông báo tới nơi */
+      z(c,o,.3,2.6,260,.5,.6,1500); s(c,o,70,.3,2.4,.16,'triangle',.5,190); z(c,o,2.5,.9,900,.16,.6,3200); z(c,o,5.9,.9,2400,.14,.6,800);
+      hat(c,o,hop,[['C5',0],['E5',1],['G5',2],['C6',3],['B5',5],['G5',6],['A5',7],['C6',8],['E6',9],['D6',11],['G5',12],['C6',13]],.24,2.8);
+      [['C4',0],['G4',2],['F4',5],['A4',7],['G4',10],['C4',13]].forEach(function(e){hop(c,o,n(e[0]),2.8+e[1]*.24,.45);});
+      z(c,o,7.55,.16,1900,.3,2,900); z(c,o,7.65,1.1,700,.22,.6,200); hop(c,o,n('E6'),8.25); hop(c,o,n('C6'),8.55);},
     vao:function(c,o){hat(c,o,hop,[['C5',0,.6],['E5',1,.6],['G5',2,.6],['C6',3,.7]],.15,.15);},
     not:function(c,o,i){hop(c,o,n(['C5','D5','E5','G5','A5','C6'][i%6]),0,.7);}
   };
@@ -58,7 +63,7 @@ var TIENG=(function(){
 var SFO=null;
 function sfx(k,i){
   if(!sndOn()) return; var c=ac(); if(!c) return;
-  if(k==='badge'||k==='stamp'){ if(SFO) SFO.disconnect(); SFO=null; }   /* nhạc dài: tắt tiếng đang chạy để không chồng lên nhau */
+  if(k==='badge'||k==='stamp'||k==='bay'){ if(SFO) SFO.disconnect(); SFO=null; }   /* nhạc dài: tắt tiếng đang chạy để không chồng lên nhau */
   if(!SFO){ SFO=c.createGain(); SFO.gain.value=.6; SFO.connect(c.destination); }
   (TIENG[k]||TIENG.tap)(c,SFO,i);
 }
