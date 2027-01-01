@@ -2,7 +2,7 @@
    Vẽ trên canvas theo thời gian: bayVe(t) vẽ đúng một khung ở giây thứ t, nên muốn xem khung nào cũng được.
    Mốc từng cảnh ở BAYM: cận cảnh Shin bên cửa sổ · cận cảnh bánh xe · toàn cảnh cất cánh · trên biển mây ·
    từ trong khoang nhìn xuống biển · bay vào bờ biển Nhật · bánh xe chạm đường băng · dừng trước Trạm 02.
-   Tiếng đi theo đúng các mốc này (TIENG.bay trong tk/pin.js). Chỉ tự hiện một lần, khi vào Trạm 02 lần đầu (go() trong tk/engine.js). */
+   Tiếng đi theo đúng các mốc này (TIENG.bay trong tk/pin.js). Tự hiện mỗi lần bấm vào Trạm 02, có nút Bỏ qua (go() trong tk/engine.js). */
 var BAYN=2;   /* phim tự chạy trước khi vào trạm này */
 var BAY=null, BAYT=15, BAYM=[0,1.6,2.9,5,7.1,9.9,11.9,12.7];
 
