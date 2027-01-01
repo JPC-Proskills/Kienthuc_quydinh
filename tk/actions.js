@@ -104,6 +104,8 @@ document.addEventListener('click', function(e){
     case 'ginSkip': if(GINF) GINF(); break;
     case 'dlgOpen': S.d.dlgOpen=+t.getAttribute('data-n'); render(false); break;
     case 'trnSkip': endTransition(); break;
+    case 'bayBo': bayXong(); break;
+    case 'bayLai': bayChieu(); break;
     case 'redoAsk': redoAsk(t.getAttribute('data-id')); break;
     case 'redoGo': redoGo(t.getAttribute('data-id')); break;
     case 'costq': costAns(j); break;
