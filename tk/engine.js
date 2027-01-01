@@ -162,7 +162,7 @@ function hideToast(){ $('#toast').classList.remove('show'); }
 window.addEventListener('scroll', function(){ if($('#toast').classList.contains('show') && Date.now()-toastShownAt>800) hideToast(); }, {passive:true});
 var toastShownAt=0;
 function pointToast(xp, ins, msg){
-  var h=(msg?esc(msg)+' ':'')+(xp?'<span class="pt xp">+'+xp+' XP</span>':'')+(ins?'<span class="pt ins">+'+ins+' Insight</span>':'');
+  var h=(msg?esc(msg)+' ':'')+(xp?'<span class="pt xp">+'+xp+' XP</span>':'')+(ins?'<span class="pt ins">+'+ins+' điểm suy ngẫm</span>':'');
   toastShownAt=Date.now(); toast(h, 4000);
 }
 

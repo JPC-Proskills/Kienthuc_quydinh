@@ -1,5 +1,5 @@
 /* Khám chiếc xe lạ: bước `xela` (thay bước `vehicles`, x.a của bài cũ vẫn để nguyên trong bài đã lưu).
-   Ba phần: chạm vào xe tìm điểm lạ, giữ nút để vặn thử tay ga, rồi khuyên Linh có mua hay không.
+   Ba phần: chạm vào xe tìm điểm lạ, giữ nút để vặn thử tay ga, rồi khuyên Yến có mua hay không.
    s.diem = [{k, x, y (theo khung hình 320x190), la: điểm lạ hay bình thường, t, p}], s.loai, s.mua = {v cảnh, t, q, o:[[câu, đúng?, lời nhắc]]}.
    x.d {mã:1}, x.ga đã vặn ga, x.lok, x.w câu sai đang giữ, x.xong */
 var XL={id:'',at:'',fb:'',moi:0,v:0,t:null,giu:0};
@@ -63,7 +63,7 @@ STEP.xela={
     b.addEventListener('contextmenu',function(e){ e.preventDefault(); });
     b.addEventListener('click',function(e){ if(e.detail===0) len(e); });   /* bàn phím, trình đọc màn hình: bấm một lần là ga tự lên */
   },
-  state:function(s,x){ if(x.xong) return {ok:true}; x.d=x.d||{}; var n=s.diem.filter(function(d){ return d.la&&!x.d[d.k]; }).length; return {ok:false,msg:n?'Còn '+n+' điểm lạ chưa tìm':!x.ga?'Chưa vặn thử tay ga':!x.lok?'Chưa biết đây là xe gì':'Chưa khuyên Linh',q:'#xl'}; }
+  state:function(s,x){ if(x.xong) return {ok:true}; x.d=x.d||{}; var n=s.diem.filter(function(d){ return d.la&&!x.d[d.k]; }).length; return {ok:false,msg:n?'Còn '+n+' điểm lạ chưa tìm':!x.ga?'Chưa vặn thử tay ga':!x.lok?'Chưa biết đây là xe gì':'Chưa khuyên Yến',q:'#xl'}; }
 };
 function xlTat(){ if(XL.t){ clearInterval(XL.t); XL.t=null; } XL.giu=0; }
 function xlTick(){
