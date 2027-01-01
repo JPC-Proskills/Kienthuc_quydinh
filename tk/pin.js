@@ -1,0 +1,64 @@
+/* Huy hiệu cài áo và âm thanh hộp nhạc của khóa.
+   pinSVG(n, cỡ): n = số trạm 1 đến 7, 8 là đích, 0 là huy hiệu Shin khi xong một chặng. Màu lấy theo `col` của trạm. */
+/* Hình trên huy hiệu, khung 64x64. p = {k đậm, m chính, l nhạt, x nhấn, w giấy} */
+var PINH={
+1:function(p){return '<path d="M4 56q3-7 10-5 3-8 12-5 8 1 8 6 6-1 7 4Z" fill="'+p.l+'"/><g transform="rotate(-20 32 32)"><path d="M33 30L25 16q5-1 8 2l11 12Z" fill="'+p.x+'"/><path d="M9 32L3 19q5-1 8 2l9 10Z" fill="'+p.x+'"/><path d="M5 33q3-5 14-5h27q13 1 15 7-3 6-15 6H19Q8 41 5 33Z" fill="'+p.m+'"/><path d="M51 30.500q6 1.500 8 4h-9q-2-2 1-4Z" fill="'+p.w+'"/><g fill="'+p.w+'"><circle cx="24" cy="33.500" r="1.700"/><circle cx="30" cy="33.500" r="1.700"/><circle cx="36" cy="33.500" r="1.700"/><circle cx="42" cy="33.500" r="1.700"/></g><path d="M26 37q8-1 15 0L27 55q-4 1-7 0Z" fill="'+p.k+'"/></g>'},
+2:function(p){return '<rect x="6" y="15" width="52" height="35" rx="6" fill="'+p.w+'" stroke="'+p.m+'" stroke-width="3"/><path d="M6 24v-3q0-6 6-6h40q6 0 6 6v3Z" fill="'+p.m+'"/><rect x="38" y="28" width="15" height="18" rx="4" fill="'+p.l+'"/><circle cx="45.500" cy="35" r="4" fill="'+p.x+'"/><path d="M39 46q1-7 6.500-7t6.500 7Z" fill="'+p.k+'"/><path d="M12 31h19M12 37h14M12 43h17" stroke="'+p.x+'" stroke-width="3" stroke-linecap="round"/>'},
+3:function(p){return '<path d="M45 8q5 3 1 7t2 8" fill="none" stroke="'+p.l+'" stroke-width="3" stroke-linecap="round"/><path d="M14 31h36v19q0 4-4 4H18q-4 0-4-4Z" fill="'+p.l+'"/><path d="M4 33q18-5 28-21 10 16 28 21-2 5-8 4-12-3-20-11-8 8-20 11-6 1-8-4Z" fill="'+p.m+'"/><path d="M19 54V43q0-5 5-5t5 5v11Z" fill="'+p.k+'"/><rect x="34" y="38" width="12" height="10" rx="3" fill="'+p.x+'"/><path d="M40 38v10M34 43h12" stroke="'+p.w+'" stroke-width="2"/>'},
+4:function(p){return '<path d="M10 41q-1-26 22-26t22 26Z" fill="'+p.m+'"/><path d="M26 16q6-4 12 0l1 14q-7 3-14 0Z" fill="'+p.l+'"/><path d="M15 33q2-10 8-13" fill="none" stroke="'+p.w+'" stroke-width="2.500" stroke-linecap="round"/><path d="M6 41q26-6 52 0 4 7-5 8-21-4-42 0-9-1-5-8Z" fill="'+p.k+'"/><path d="M29 21h6v4h4v6h-4v4h-6v-4h-4v-6h4Z" fill="'+p.x+'" stroke="'+p.w+'" stroke-width="1.500" stroke-linejoin="round"/>'},
+5:function(p){return '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="43" r="11" stroke="'+p.k+'" stroke-width="3.500"/><circle cx="48" cy="43" r="11" stroke="'+p.k+'" stroke-width="3.500"/><path d="M16 43q4-10 9-16 10 2 18 0 3 8 5 16M25 27q2 10 7 16 7-7 11-16M16 43h16" stroke="'+p.m+'" stroke-width="3.500"/><path d="M43 27q-1-6-3-8h-5M23 22l2 5" stroke="'+p.k+'" stroke-width="3"/></g><path d="M17 21q6-3 12 0-2 3-6 3t-6-3Z" fill="'+p.k+'"/><path d="M44 21h13l-2 9q-4 2-9 0Z" fill="'+p.x+'"/><circle cx="48" cy="18" r="3.500" fill="'+p.l+'"/><circle cx="53.500" cy="18.500" r="3" fill="'+p.m+'"/>'},
+6:function(p){return '<path d="M41 41l13 13" stroke="'+p.k+'" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="27" r="20" fill="'+p.w+'" stroke="'+p.m+'" stroke-width="4"/><path d="M16 26h22v11q0 2-2 2H18q-2 0-2-2Z" fill="'+p.x+'"/><rect x="14" y="21" width="26" height="7" rx="2.500" fill="'+p.m+'"/><path d="M25 21h4v18h-4Z" fill="'+p.l+'"/><path d="M27 21q-9 0-7-6 4-2 7 6 3-8 7-6 2 6-7 6Z" fill="'+p.m+'"/><path d="M14 17q3-4 6-5" stroke="'+p.l+'" stroke-width="2.500" stroke-linecap="round" fill="none"/>'},
+7:function(p){return '<circle cx="42" cy="17" r="11" fill="'+p.x+'"/><circle cx="42" cy="17" r="3.500" fill="'+p.w+'"/><circle cx="42" cy="17" r="7.500" fill="none" stroke="'+p.w+'" stroke-width="1.500"/><path d="M12 30q-8 9-5 18 3 8 25 8t25-8q3-9-5-18Z" fill="'+p.m+'"/><path d="M10 31q22-8 44 0" fill="none" stroke="'+p.k+'" stroke-width="5" stroke-linecap="round"/><circle cx="28.500" cy="23" r="3.500" fill="'+p.k+'"/><circle cx="35" cy="22.500" r="3.500" fill="'+p.k+'"/><g fill="'+p.l+'"><circle cx="20" cy="42" r="3"/><circle cx="32" cy="47" r="3"/><circle cx="44" cy="42" r="3"/></g>'},
+8:function(p){var h='<path d="M24 16v-6q0-4 8-4t8 4v6" fill="none" stroke="'+p.k+'" stroke-width="4" stroke-linecap="round"/><circle cx="19" cy="57" r="3.500" fill="'+p.k+'"/><circle cx="45" cy="57" r="3.500" fill="'+p.k+'"/><rect x="9" y="15" width="46" height="41" rx="9" fill="'+p.m+'"/><path d="M17 16v39M47 16v39" stroke="'+p.l+'" stroke-width="3"/>';
+  for(var i=0;i<5;i++) h+='<path transform="rotate('+(i*72)+' 32 36)" d="M32 36q-6-5-3-11l3 2 3-2q3 6-3 11Z" fill="'+p.w+'"/>'; return h+'<circle cx="32" cy="36" r="2.500" fill="'+p.x+'"/>';}
+};
+var PINC=0;
+function pinMix(a,b,t){ return '#'+[1,3,5].map(function(i){ var v=Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16); return v.length<2?'0'+v:v; }).join(''); }
+function pinSVG(n, sz){
+  var a=n?aiOf(n):null, c=a?a.col:'#3B85C6', u='pin'+(++PINC), p={k:'#1D3F66',m:pinMix(c,'#1A2B42',.1),l:'#FFE6A3',x:'#F4B63B',w:'#FFFFFF'};
+  return '<svg class="hhieu" width="'+sz+'" height="'+sz+'" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="'+u+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".5" stop-color="#D9A437"/><stop offset="1" stop-color="#F7D982"/></linearGradient></defs>'+
+    '<ellipse cx="62" cy="114" rx="38" ry="4" fill="#1A2B42" opacity=".14"/><circle cx="60" cy="58" r="54" fill="url(#'+u+')"/><circle cx="60" cy="58" r="47.500" fill="'+pinMix(c,'#FFFFFF',.66)+'"/>'+
+    (n?'<g transform="translate(24 22) scale(1.120)">'+PINH[n](p)+'</g>':hau('cheer').replace('<svg ','<svg x="24" y="20" width="74" height="74" '))+
+    '<path d="M24 40q8-18 26-24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>';
+}
+/* huy hiệu thành ảnh để vẽ lên canvas: gọi cb([ảnh trạm 1..7]) khi đã nạp đủ */
+function pinImgs(cb){
+  var out=[], left=7;
+  [1,2,3,4,5,6,7].forEach(function(n,i){ var m=new Image(); out[i]=m; m.onload=m.onerror=function(){ if(!--left) cb(out); };
+    m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pinSVG(n,240).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')); });
+}
+/* giấy màu bay khi xong trạm */
+function hoaGiay(n){ var h='', c=['#F4B63B','#E0558E','#14A874','#3B85C6','#F5B6C8']; for(var j=0;j<(n||26);j++) h+='<i style="left:'+(j*100/(n||26)+1).toFixed(1)+'%;background:'+c[j%5]+';animation-delay:'+(.3+(j*7%11)/10).toFixed(1)+'s"></i>'; return '<div class="giay" aria-hidden="true">'+h+'</div>'; }
+
+/* ---------- Âm thanh: tiếng hộp nhạc, tạo bằng Web Audio, không cần tập tin ---------- */
+var TIENG=(function(){
+  var n=function(s){var m=/^([A-G])(#?)(\d)$/.exec(s),k={C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2}[m[1]]+(m[2]?1:0);return 440*Math.pow(2,(k+(m[3]-4)*12)/12);};
+  function s(c,o,f,t,d,v,ty,at,f2){var a=c.createOscillator(),g=c.createGain(),T=c.currentTime+t+.02;a.type=ty||'sine';a.frequency.setValueAtTime(f,T);if(f2)a.frequency.exponentialRampToValueAtTime(f2,T+d*.7);
+    g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+(at||.004));g.gain.exponentialRampToValueAtTime(.0001,T+d);a.connect(g);g.connect(o);a.start(T);a.stop(T+d+.03);}
+  function z(c,o,t,d,f,v,q,f2){var N=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,N,c.sampleRate),x=b.getChannelData(0),i,r=c.createBufferSource(),k=c.createBiquadFilter(),g=c.createGain(),T=c.currentTime+t+.02;for(i=0;i<N;i++)x[i]=Math.random()*2-1;
+    r.buffer=b;k.type='bandpass';k.Q.value=q||.8;k.frequency.setValueAtTime(f,T);if(f2)k.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+Math.min(.02,d/4));g.gain.exponentialRampToValueAtTime(.0001,T+d);r.connect(k);k.connect(g);g.connect(o);r.start(T);}
+  var hop=function(c,o,f,t,v){v=v||1;s(c,o,f,t,.8,.2*v,'triangle');s(c,o,f*2,t,.5,.1*v);s(c,o,f*5.4,t,.12,.05*v);};
+  var lap=function(c,o,t){for(var i=0;i<5;i++)s(c,o,2093*Math.pow(1.19,i),t+i*.05,.25,.05);};
+  var hat=function(c,o,nc,L,b,t){L.forEach(function(e){nc(c,o,n(e[0]),t+e[1]*b,e[2]||1);});};
+  var tach=function(c,o){ s(c,o,2400,0,.05,.18,'triangle'); z(c,o,0,.03,3000,.3); };   /* tiếng cài huy hiệu */
+  return {
+    tap:function(c,o){hop(c,o,n('E6'),0,.45);},
+    ok:function(c,o){hop(c,o,n('G5'),0,.9);hop(c,o,n('D6'),.1);lap(c,o,.16);},
+    no:function(c,o){hop(c,o,n('A4'),0,.9);hop(c,o,n('F4'),.18,.9);},
+    whoosh:function(c,o){z(c,o,0,.22,2200,.14,.7,5200);hop(c,o,n('A5'),.08,.3);},
+    stamp:function(c,o){s(c,o,2400,0,.05,.18,'triangle');z(c,o,0,.03,3000,.3);lap(c,o,.08);hat(c,o,hop,[['C6',0],['B5',1],['C6',2],['G6',3]],.12,.25);},
+    badge:function(c,o){var b=.16,t=.25;s(c,o,2400,0,.05,.18,'triangle');hat(c,o,hop,[['G5',0],['C6',2],['E6',3],['D6',4],['C6',5],['A5',6],['C6',8],['G5',9],['C6',11],['E6',12],['G6',13],['C6',14]],b,t);
+      [['C4',0],['E4',1],['G4',2],['F4',6],['A4',7],['C5',8],['G4',9],['B4',10],['C4',12],['E4',13],['C5',14]].forEach(function(e){hop(c,o,n(e[0]),t+e[1]*b,.5);});lap(c,o,t+15*b);},
+    open:function(c,o){hat(c,o,hop,[['C5',0,.7],['G5',1,.7],['E6',2,.8]],.1,0);z(c,o,.1,.25,2600,.07,.7,5600);},
+    pin:function(c,o){tach(c,o);lap(c,o,.08);hop(c,o,n('G6'),.3,.5);},
+    vao:function(c,o){hat(c,o,hop,[['C5',0,.6],['E5',1,.6],['G5',2,.6],['C6',3,.7]],.15,.15);},
+    not:function(c,o,i){hop(c,o,n(['C5','D5','E5','G5','A5','C6'][i%6]),0,.7);}
+  };
+})();
+var SFO=null;
+function sfx(k,i){
+  if(!sndOn()) return; var c=ac(); if(!c) return;
+  if(k==='badge'||k==='stamp'){ if(SFO) SFO.disconnect(); SFO=null; }   /* nhạc dài: tắt tiếng đang chạy để không chồng lên nhau */
+  if(!SFO){ SFO=c.createGain(); SFO.gain.value=.6; SFO.connect(c.destination); }
+  (TIENG[k]||TIENG.tap)(c,SFO,i);
+}

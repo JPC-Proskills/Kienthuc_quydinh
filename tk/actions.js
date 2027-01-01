@@ -39,7 +39,7 @@ document.addEventListener('click', function(e){
     case 'bkOpen': case 'bkClose': case 'bkTurn': case 'bkDel': bookAct(a,i); break;
     case 'ai': go('ai',{n:n}); break;
     case 'open': go('act',{id:t.getAttribute('data-id')}); break;
-    case 'locked': toast(!BUILT[n] ? 'Trạm này đang được xây dựng, sẽ mở ở bản sau.' : (!startDone() ? 'Hoàn thành điểm Lên đường để mở trạm này.' : 'Qua trạm '+aiOf(n-1).vn+' và nhận con dấu để mở trạm này.')); break;
+    case 'locked': toast(!BUILT[n] ? 'Trạm này đang được xây dựng, sẽ mở ở bản sau.' : (!startDone() ? 'Hoàn thành điểm Lên đường để mở trạm này.' : 'Qua trạm '+aiOf(n-1).vn+' và nhận huy hiệu để mở trạm này.')); break;
     case 'lockedAct': toast('Xong chặng trước để mở chặng này nhé.'); break;
     case 'nextStep': nextStep(); break;
     case 'prevStep': prevStep(); break;

@@ -43,7 +43,7 @@ function aiTransition(n, cb){
     '<div class="trn__say"><span class="trn__shin">'+av2(full?SHIN_IN[n]:'hop')+'</span><p>'+(full?T(a.gain):T('Mình đi tiếp nhé [Tên]!'))+'</p></div>'+
     (full?'<button class="btn btn--full trn__go" data-act="trnSkip">'+(n===0?'Bắt đầu':(n===8?'Vào chặng cuối':'Vào trạm'))+' '+icon('next',16)+'</button>':'')+'</div>';
   document.body.appendChild(el); document.documentElement.classList.add('trn-on');
-  if(full && !noMotion()) [523,659,784].forEach(function(f,i){ tone(f,.15+i*.14,.45,'sine',.35); });
+  if(full && !noMotion()) sfx('vao');
   TRN={cb:cb, t:full?null:setTimeout(endTransition,noMotion()?300:1500)};
   if(full){ var b=el.querySelector('.trn__go'); setTimeout(function(){ if(b.isConnected) b.focus({preventScroll:true}); },60); }
   else el.addEventListener('click', endTransition);
