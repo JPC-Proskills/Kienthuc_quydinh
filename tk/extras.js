@@ -171,7 +171,7 @@ STEP.cost = {
       '<div class="card cost" id="cost"><h3 style="font-size:17px;margin-bottom:6px">Cái giá thật của 3 man</h3><p class="small muted" style="margin:0 0 8px">Số liệu minh họa. Bạn kéo các thanh theo hoàn cảnh của mình.</p>'+
       '<label class="cost__r"><span>Lương thực lĩnh mỗi tháng ở Nhật</span><b>'+x.l+' man</b><input type="range" min="10" max="22" value="'+x.l+'" data-c="l"></label>'+
       '<label class="cost__r"><span>Số tháng hợp đồng còn lại nếu bị cho về nước</span><b>'+x.m+' tháng</b><input type="range" min="1" max="36" value="'+x.m+'" data-c="m"></label>'+
-      '<label class="cost__r"><span>Số năm làm Kỹ năng đặc định bạn có thể mất (tính lương khoảng 18 man một tháng)</span><b>'+x.y+' năm</b><input type="range" min="0" max="5" value="'+x.y+'" data-c="y"></label>'+
+      '<label class="cost__r"><span>Số năm làm Kỹ năng đặc định bạn có thể mất (tính lương khoảng 18 man, tức 180.000 yên một tháng)</span><b>'+x.y+' năm</b><input type="range" min="0" max="5" value="'+x.y+'" data-c="y"></label>'+
       '<div class="cost__bars"><div><span>Tiền bán tài khoản</span><div class="cbar">'+bar(3,mx,'sm')+'</div><b>3 man</b></div>'+
       '<div><span>Thu nhập có thể mất</span><div class="cbar">'+bar(lost,mx,'lg')+'</div><b class="neg">'+lost.toLocaleString('vi-VN')+' man</b></div></div>'+
       '<p class="cost__x">Gấp khoảng <b>'+ratio.toLocaleString('vi-VN')+' lần</b> số tiền kẻ lừa đảo trả cho bạn.</p>'+goalHit(3)+'</div>';

@@ -7,7 +7,7 @@ var CALLEE=[
   {n:'Hiệp hội', s:'Đơn vị quản lý', x:'anh', hi:'Hiệp hội xin nghe. Em cần giúp gì?'},
   {n:'Esuhai tại Nhật', s:'Nói tiếng Việt', x:'chị', hi:'Esuhai nghe đây em. Em kể chị nghe nhé.'},
   {n:'OTIT', s:'0120-250-168', x:'tôi', hi:''},
-  {n:'Cảnh sát', s:'110', x:'tôi', hi:'110 xin nghe. Có vụ việc hay tai nạn?', ja:'事件ですか、事故ですか。'},
+  {n:'Cảnh sát', s:'110', x:'tôi', hi:'110 xin nghe. Có vụ việc (đánh nhau, trộm cắp, đe dọa) hay tai nạn giao thông?', ja:'事件ですか、事故ですか。'},
   {n:'Cảnh sát tư vấn', s:'#9110', x:'tôi', hi:'Đường dây tư vấn của cảnh sát xin nghe. Bạn cần hỏi chuyện gì?'},
   {n:'Nhóm Facebook', s:'Đồng hương', x:'mình', hi:''}
 ];

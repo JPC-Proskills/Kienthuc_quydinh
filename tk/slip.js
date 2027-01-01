@@ -2,7 +2,7 @@
    why, no:{mã dòng: lời nhắc}, q, o:[[câu, đúng?, lời nhắc]], end, law:{p,src}}.
    x.k phiếu đang xem; x.r[k] = {w dòng chạm sai, f đã tìm ra, p câu chọn sai, fb lời nhắc, ok} */
 var SLR=[['kb','基本給','Lương cơ bản'],['zg','残業手当','Phụ cấp tăng ca'],['tg','総支給額','Tổng thu nhập',1],['st','所得税','Thuế thu nhập'],['jm','住民税','Thuế cư trú'],['kk','健康保険','Bảo hiểm y tế'],['nk','厚生年金','Bảo hiểm hưu trí'],['ky','雇用保険','Bảo hiểm thất nghiệp'],['ry','寮費','Tiền nhà (KTX)'],['td','手取り','Thực lĩnh',1]];
-var SLNO={kb:'Lương cơ bản đúng như trong hợp đồng.',st:'Thuế thu nhập tháng nào cũng trừ, nên dòng này đúng.',jm:'Năm đầu ở Nhật thường chưa phải đóng thuế cư trú, nên số 0 là đúng.',kk:'Ai đi làm cũng đóng bảo hiểm y tế. Nhờ vậy khi đi khám bạn chỉ trả 30%.',nk:'Khoản này khá lớn nhưng đúng quy định. Khi về nước, bạn có thể xin nhận lại một phần.',ky:'Bảo hiểm thất nghiệp chỉ trừ một khoản nhỏ, dòng này đúng.',ry:'Tiền nhà đúng như trong hợp đồng.',zg:'Phụ cấp tăng ca khớp với số giờ làm thêm.'};
+var SLNO={kb:'Lương cơ bản đúng như trong hợp đồng.',st:'Thuế thu nhập tháng nào cũng trừ, nên dòng này đúng.',jm:'Năm đầu ở Nhật thường chưa phải đóng thuế cư trú, nên số 0 là đúng.',kk:'Ai đi làm cũng đóng bảo hiểm y tế. Nhờ vậy khi đi khám bạn chỉ trả 30%.',nk:'Khoản này khá lớn nhưng đúng quy định. Khi về nước, bạn có thể xin nhận lại một phần.',ky:'Bảo hiểm thất nghiệp chỉ trừ một khoản nhỏ, dòng này đúng.',ry:'Tiền nhà đúng như trong hợp đồng.',zg:'Phụ cấp tăng ca khớp với số giờ tăng ca.'};
 var SLF=(function(){
   var P=function(d,c){ return '<path d="'+d+'" fill="'+c+'"/>'; }, cf=P('M29 62.500l11 9 11-9-4-3-7 6-7-6z','#EEF3F6'), m='<path d="M35.500 50.500q4.500 3.500 9 0" stroke="#3A2A24" stroke-width="2" fill="none" stroke-linecap="round"/>';
   return {
@@ -25,7 +25,7 @@ STEP.slips={
     if(!r.f){
       h+='<p class="chat__q sl__q">Chạm vào dòng bạn thấy sai.</p>'+'<div class="pslip sl" id="pslip">'+slHead(p);
       SLR.forEach(function(q){ h+=q[3]?'<div class="psr tot">'+slRow(q,p)+'</div>':'<button class="psr sl__r'+(r.w.indexOf(q[0])>=0?' on':'')+'" data-act="sl" data-k="'+q[0]+'">'+slRow(q,p)+'</button>'+(r.fb&&r.at===q[0]?fb:''); });
-      return h+'</div>'+(r.fb&&!r.at?fb:'')+'<button class="sl__ok" data-act="sl" data-k="">Phiếu này đúng, không có dòng nào sai</button>';
+      return h+'</div>'+(r.fb&&!r.at?fb:'')+'<button class="sl__ok" data-act="sl" data-k="">Phiếu này không có dòng nào sai</button>';
     }
     h+='<div class="pslip sl" id="pslip">'+slHead(p)+SLR.filter(function(q){ return q[0]===(p.bad||p.see); }).map(function(q){ return '<div class="psr sl__x'+(p.bad?'':' sl__x--ok')+'">'+slRow(q,p,p.bad)+'</div>'; }).join('')+'<p class="sl__w"><b>'+(p.bad?'Bạn tìm đúng dòng sai rồi.':'Đúng, phiếu này không sai.')+'</b> '+esc(p.why)+'</p></div>';
     if(!r.ok) return h+'<p class="chat__q sl__q" id="slq">'+esc(p.q)+'</p>'+fb+'<div class="chat__o sl__o">'+p.o.map(function(o,i){ return '<button data-act="sla" data-i="'+i+'"'+(r.p.indexOf(i)>=0?' disabled':'')+'>'+esc(o[0])+'</button>'; }).join('')+'</div>';

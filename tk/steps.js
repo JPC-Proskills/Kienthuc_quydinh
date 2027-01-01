@@ -190,7 +190,7 @@ STEP.branch = {
   state:function(s,x){
     if(x.solved) return {ok:true};
     if(s.chat) return {ok:false, msg:(x.pick!=null||x.b2)?'Quay lại lúc nhắn tin và trả lời khác đi':'Trả lời tin nhắn để đi tiếp', q:'#opts'};
-    if(s.comic) return {ok:false, msg:x.pick!=null?'Đổi khung cuối để đi tiếp':'Chọn khung cuối để đi tiếp', q:'#opts'};
+    if(s.comic) return {ok:false, msg:x.pick!=null?'Bạn chọn lại khung cuối để đi tiếp nhé':'Chọn khung cuối để đi tiếp', q:'#opts'};
     if(x.pick!=null) return {ok:false, msg:'Bấm "Thử chọn lại" để chọn lối khác', q:'[data-act=retry]'};
     return {ok:false, msg:'Chọn một lối đi', q:'#opts'};
   }
