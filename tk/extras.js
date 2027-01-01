@@ -22,8 +22,8 @@ function spk(t){ return ('speechSynthesis' in window) ? '<button class="spk" dat
 /* --- Xe nào cần bằng lái? --- */
 var VEH=[
   {k:'bike', n:'Xe đạp thường', need:0, why:'Xe đạp thường không cần bằng lái. Nhớ luật: đi bên trái lòng đường, bật đèn, không dùng điện thoại, không đeo tai nghe khi đang đạp xe.'},
-  {k:'assist', n:'Xe đạp trợ lực điện', need:0, why:'Có pin và mô tơ nhưng phải đạp mới chạy, mô tơ chỉ hỗ trợ. Không cần bằng lái.'},
-  {k:'moped', n:'Xe có tay ga, có bàn đạp', need:1, why:'Nhìn giống xe đạp, nhưng tự chạy bằng ga không cần đạp nên thường được xếp là xe gắn máy: cần bằng lái, biển số, bảo hiểm bắt buộc.'},
+  {k:'assist', n:'Xe đạp trợ lực', need:0, why:'Có pin và mô tơ nhưng phải đạp mới chạy, mô tơ chỉ hỗ trợ. Không cần bằng lái.'},
+  {k:'moped', n:'Xe có tay ga, có bàn đạp', need:1, why:'Nhìn giống xe đạp, nhưng tự chạy bằng ga không cần đạp nên thường được xếp là xe máy: cần bằng lái, biển số, bảo hiểm bắt buộc.'},
   {k:'scooter', n:'Xe máy 50cc', need:1, why:'Xe máy cần bằng lái Nhật, biển số và bảo hiểm bắt buộc. Bằng lái Việt Nam không dùng trực tiếp được.'}
 ];
 
@@ -191,7 +191,7 @@ function a4Sections(){
   var top='<section class="rsec rsec--top"><small>BẢN GHI CHÉP · '+esc(COURSE)+'</small><h1>Hành trang sang Nhật</h1>'+
     '<div class="rgrid"><div><small>Học viên</small><b>'+esc(S.name)+'</b></div><div><small>Lớp · Diện</small><b>'+esc(S.cls)+' · '+esc(S.path)+'</b></div><div><small>Lên đường</small><b>'+fmtDate(S.created)+'</b></div></div>'+
     (goalText()?'<div class="rgoal"><small>Mục tiêu của tôi</small><p>'+esc(goalText())+'</p></div>':'')+
-    '<div class="tiles rtiles"><div class="tl dau"><small>Chặng đã xong</small><b>'+doneCount()+'<span>/'+TOTAL_ACTS+'</span></b></div><div class="tl xp"><small>XP</small><b>'+xpTotal()+'</b></div><div class="tl ins"><small>Insight</small><b>'+insTotal()+'</b></div><div class="tl fire"><small>Chuỗi ngày</small><b>'+streak()+'</b></div></div></section>';
+    '<div class="tiles rtiles"><div class="tl dau"><small>Chặng đã xong</small><b>'+doneCount()+'<span>/'+TOTAL_ACTS+'</span></b></div><div class="tl xp"><small>XP</small><b>'+xpTotal()+'</b></div><div class="tl ins"><small>Điểm suy ngẫm</small><b>'+insTotal()+'</b></div><div class="tl fire"><small>Chuỗi ngày</small><b>'+streak()+'</b></div></div></section>';
   var out=[top]; AIS.forEach(function(a){ var h=repSection(a); if(h) out.push(h); }); var f=repSection(FINAL); if(f) out.push(f);
   if(S.seals[8]) out.push('<section class="rsec">'+ticketHTML()+'</section>');
   out.push(statsHTML());
@@ -304,7 +304,7 @@ var LAYERS5=[
   ['Luật cư trú cho người nước ngoài','Luật Quản lý xuất nhập cảnh: quy định bạn được ở Nhật bao lâu, được làm gì theo tư cách lưu trú (TTS, Ikusei Shuro, Kỹ năng đặc định).','Luôn mang thẻ cư trú; chỉ làm ở nơi đã đăng ký; khai báo địa chỉ trong 14 ngày.','Bị phạt, bị thu hồi tư cách lưu trú, có thể bị trục xuất và cấm nhập cảnh nhiều năm.'],
   ['Luật Việt Nam','Luật số 69/2020/QH14 về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng.','Đi qua doanh nghiệp có giấy phép, thực hiện đúng hợp đồng đã ký, không ở lại nước ngoài trái phép.','Có thể bị phạt tiền, phải bồi thường theo hợp đồng và khó được đi nước ngoài làm việc lần sau.'],
   ['Quy định của Hiệp hội','Nội quy của đơn vị quản lý bạn tại Nhật (Hiệp hội, Nghiệp đoàn). Mỗi nơi có thể khác nhau.','Không nên cho vay mượn tiền, chơi hụi; mua điện thoại nên báo trước người hướng dẫn.','Bị nhắc nhở, lập biên bản; vi phạm nặng có thể bị dừng chương trình.'],
-  ['Quy định của Công ty và KTX','Nội quy nơi làm việc và hợp đồng thuê nhà ở ký túc xá.','Đúng giờ; không quay phim trong xưởng khi chưa được phép; không đưa người ngoài vào ở; giữ yên lặng sau 10 giờ tối.','Bị nhắc nhở, lập biên bản, mất lòng tin; có thể ảnh hưởng đến chỗ ở của cả nhóm.']
+  ['Quy định của Công ty và KTX','Nội quy nơi làm việc và hợp đồng thuê nhà ở ký túc xá.','Đúng giờ; không quay phim trong xưởng khi chưa được phép; không đưa người ngoài vào ở; giữ yên lặng sau 22 giờ.','Bị nhắc nhở, lập biên bản, mất lòng tin; có thể ảnh hưởng đến chỗ ở của cả nhóm.']
 ];
 STEP.layers = {
   view:function(s,x){
@@ -317,7 +317,7 @@ STEP.layers = {
         (op?'<div class="layer2__b"><p><b>Là gì:</b> '+esc(l[1])+'</p><p><b>Ví dụ:</b> '+esc(l[2])+'</p><p><b>Vi phạm thì sao:</b> '+esc(l[3])+'</p></div>':'')+'</div>';
     });
     h+='</div>';
-    if(x.seen.length>=5) h+='<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Ai đang là Thực tập sinh vào ngày đó vẫn được thực tập tiếp. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ.</p></div>';
+    if(x.seen.length>=5) h+='<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Ai đang là Thực tập sinh vào ngày đó vẫn được thực tập tiếp. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ. Còn Kỹ năng đặc định là diện đi làm bạn có thể xin sau khi xong chương trình và đủ điều kiện.</p></div>';
     return h;
   },
   state:function(s,x){ x.seen=x.seen||[]; var n=5-x.seen.length; return n>0?{ok:false,msg:'Còn '+n+' tầng chưa xem',q:'#layers'}:{ok:true}; }

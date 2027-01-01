@@ -37,7 +37,7 @@ function nbOverview(){
   return '<div class="tiles">'+
     '<div class="tl dau" data-t="dn"><small>'+icon('seal',16)+' Chặng đã xong</small><b><span data-n="'+dn+'">'+dn+'</span><span style="font-size:16px;color:var(--muted)">/'+TOTAL_ACTS+'</span></b></div>'+
     '<div class="tl xp" data-t="xp"><small>'+icon('star',16)+' XP</small><b data-n="'+xp+'">'+xp+'</b></div>'+
-    '<div class="tl ins" data-t="ins"><small>'+icon('bulb',16)+' Insight</small><b data-n="'+ins+'">'+ins+'</b></div>'+
+    '<div class="tl ins" data-t="ins"><small>'+icon('bulb',16)+' Điểm suy ngẫm</small><b data-n="'+ins+'">'+ins+'</b></div>'+
     '<div class="tl fire" data-t="sk"><small>'+icon('flame',16)+' Chuỗi ngày học</small><b data-n="'+sk+'">'+sk+'</b></div></div>'+
     '<div class="card" style="margin-top:12px"><h3 style="font-size:16px">Thời gian học 7 ngày qua</h3><p class="small muted" style="margin:2px 0 0">Tính bằng phút, chỉ đếm khi bạn đang học.</p>'+
     '<div class="chart">'+days.map(function(x,i){ var hgt=Math.max(4,Math.round(x[1]/mx*86)); return '<div><span>'+(x[1]?Math.round(x[1]):'')+'</span><i class="'+(i===6?'today':'')+'" style="height:'+hgt+'px;animation-delay:'+(i*.06)+'s"></i><span>'+(i===6?'Nay':wd[x[2]])+'</span></div>'; }).join('')+'</div></div>'+

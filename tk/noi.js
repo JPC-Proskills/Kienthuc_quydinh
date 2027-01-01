@@ -29,7 +29,7 @@ function noiHTML(s,x){
   if(NO.id!==CUR.id+CUR.i){ noiTat(); NO.url.forEach(function(u){ if(u) URL.revokeObjectURL(u); }); NO={id:CUR.id+CUR.i,at:null,st:'',url:[],fb:'',no:NO.no}; }
   if(noiViet(s,x)) return STEP.write.viewV(s,x)+'<div class="no__k"><button data-act="noi" data-j="noi">'+icon('mic',16)+' Tập nói thay vì viết</button></div>';
   var D=s.noi, N=D.luot.length, r=noiAt(s,x), n=(x.noi||[]).filter(Boolean).length;
-  var bong=function(t){ return '<div class="no__q"><b>Tuấn</b> <span id="noq">'+esc(t)+'</span></div>'; };
+  var bong=function(t){ return '<div class="no__q"><b>Quân</b> <span id="noq">'+esc(t)+'</span></div>'; };
   if(r<0){
     var o=s.opt;
     return '<div id="noi"><div class="one__c no__c" id="noc">'+NOIV(N-1,1,'xem')+bong(D.luot[N-1].re)+'</div><div class="chat__good one__w"><b>'+icon('check',18,3)+' '+esc(D.ket[0])+'</b><p>'+esc(D.ket[1])+'</p></div>'+

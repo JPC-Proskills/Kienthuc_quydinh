@@ -75,7 +75,7 @@ STEP.layers = {
     var L=[['Luật Nhật Bản','lao động, dân sự, hình sự: áp dụng cho mọi người'],['Luật cư trú cho người nước ngoài','khác nhau theo từng diện: TTS, Ikusei Shuro, Kỹ năng đặc định'],['Luật Việt Nam','cho người lao động đi làm việc ở nước ngoài'],['Quy định của Hiệp hội','đơn vị quản lý bạn tại Nhật'],['Quy định của Công ty và KTX','nơi bạn làm việc và nơi bạn ở']];
     return sayHTML('tan','hi', 'Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Làm sai một việc có thể vi phạm nhiều quy định cùng lúc. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.', 'say--tan')+
       '<div class="layers">'+L.map(function(l,i){ return '<div class="layer" style="background:'+LAYER_COL[i]+'"><i>'+(i+1)+'</i><span>'+esc(l[0])+'<br><span style="font-weight:400;font-size:13px;opacity:.85">'+esc(l[1])+'</span></span></div>'; }).join('')+'</div>'+
-      '<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Ai đang là Thực tập sinh vào ngày đó vẫn được thực tập tiếp. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ.</p></div>'+
+      '<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Ai đang là Thực tập sinh vào ngày đó vẫn được thực tập tiếp. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ. Còn Kỹ năng đặc định là diện đi làm bạn có thể xin sau khi xong chương trình và đủ điều kiện.</p></div>'+
       '';
   },
   state:function(){ return {ok:true}; }
@@ -367,7 +367,7 @@ STEP.channels = {
     ];
     return sayHTML('hau','hi',T('Gặp chuyện khó thì không cần tự xử lý một mình. [Tên] xem trước nên gọi ai trong từng trường hợp nhé.'))+
       '<div class="dial"><div class="dial__top"><span>9:41</span><b>Danh bạ khẩn cấp</b><span>'+icon('phone',14)+'</span></div><div class="dial__sos"><div><b>110</b><small>Cảnh sát</small></div><div><b>119</b><small>Cứu thương · cứu hỏa</small></div></div><div class="chan">'+C.map(function(c){ return '<div class="'+(c[3]||'')+'"><span class="ic">'+icon(c[0],20)+'</span><span><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></span></div>'; }).join('')+'</div></div>'+
-      '<div class="fix"><b>Bỏ túi nhanh</b><p>Thường thì báo từng bước, bắt đầu từ người gần mình nhất. Nhưng khi bị bạo lực, đe dọa hay bị giữ giấy tờ, bạn được gọi thẳng cảnh sát hoặc OTIT. Luật cấm Công ty, Hiệp hội xử lý bất lợi với bạn vì đã tố cáo vi phạm.</p></div>'+
+      '<div class="fix"><b>Bỏ túi nhanh</b><p>Thường thì báo từng bước, bắt đầu từ người gần mình nhất. Nhưng khi bị bạo lực, đe dọa hay bị giữ giấy tờ, bạn được gọi thẳng cảnh sát hoặc OTIT. Luật không cho Công ty hay Hiệp hội gây khó cho bạn vì bạn đã báo vi phạm.</p></div>'+
       '<p class="small muted">Khi chế độ Ikusei Shuro bắt đầu (4/2027), tên tổ chức và số điện thoại có thể thay đổi. Esuhai sẽ cập nhật cho bạn.</p>'+
       srcLine(L_TTKN+', Điều 49 (quyền tố cáo) · '+SRC_SOTAY+', mục 13–14');
   },
@@ -426,7 +426,7 @@ STEP.write = {
     return miss.length ? {ok:false, msg:'Còn '+miss.length+' câu chưa viết', q:'#wf_'+miss[0].key} : {ok:true};
   },
   wire:function(s,x){
-    var upd=function(key){ var n=words(x[key]); var el=$('#wc_'+key); if(el) el.textContent = n>8 ? (n>=20?'Đã đủ 20 chữ · +5 Insight':n+'/20 chữ để +5 Insight') : ''; };
+    var upd=function(key){ var n=words(x[key]); var el=$('#wc_'+key); if(el) el.textContent = n>8 ? (n>=20?'Đã đủ 20 chữ · +5 điểm suy ngẫm':n+'/20 chữ để +5 điểm suy ngẫm') : ''; };
     $$('textarea[data-w]').forEach(function(t){
       var key=t.getAttribute('data-w'); upd(key);
       t.addEventListener('input', function(){
@@ -639,7 +639,7 @@ STEP.video = {
         (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> '+esc(g.why)+'</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Chưa phải lựa chọn an toàn.</span> Nghĩ thêm một chút rồi chọn lại nhé.</div>':''))+'</div>';
       if(r.ok) h+='<button class="btn btn--soft btn--full" data-act="vnext">Xem đoạn tiếp theo '+icon('next',18)+'</button>';
     }
-    if(watched && !g.q) h+='<div class="out out--good"><div class="out__t">'+icon('check',20)+' Bạn đã xem hết phim</div><p>Phim kết thúc bằng những câu "もしもあの時…" (giá như lúc đó…). Ở chặng sau, bạn sẽ sắp lại vòng xoáy và viết câu "giá như" của mình.</p></div>'+'<div class="src">'+icon('scroll',15)+'<span>Phim: '+esc(s.src)+'</span></div>';
+    if(watched && !g.q) h+='<div class="out out--good"><div class="out__t">'+icon('check',20)+' Bạn đã xem hết phim</div><p>Phim kết thúc bằng những câu "もしもあの時…" (giá như lúc đó…). Ở chặng sau, bạn sẽ xếp lại các việc trong phim theo thứ tự, để thấy mọi chuyện bắt đầu từ đâu.</p></div>'+'<div class="src">'+icon('scroll',15)+'<span>Phim: '+esc(s.src)+'</span></div>';
     return h;
   },
   state:function(s,x){
