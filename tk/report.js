@@ -16,7 +16,7 @@ function openAsk(ch){
 function closeAsk(fromPop){ var el=$('#ask'); if(el) el.remove(); $$('.sheetback').forEach(function(b){ b.remove(); }); askOpen=false; document.body.style.overflow=''; updateNav(); }
 function qaHit(q,s){ var n=norm(q.q+' '+q.a); return norm(s).length<2 || s.split(/\s+/).every(function(w){ return n.indexOf(norm(w))>=0; }); }
 function drawAsk(){
-  var h='<div class="nb__in"><div class="grab"></div><div class="nb__top"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px">'+av('tan','')+'</div><div><h2 style="font-size:20px">Hỏi nhanh chú Tanaka</h2><p class="small muted" style="margin:0">'+QA.length+' câu hỏi học viên hay hỏi nhất</p></div></div><button class="nb__x" data-act="askClose" aria-label="Đóng">'+icon('close',20)+'</button></div>'+
+  var h='<div class="nb__in"><div class="grab"></div><div class="nb__top"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px">'+av('tan','')+'</div><div><h2 style="font-size:20px">Hỏi nhanh chú Tanaka</h2><p class="small muted" style="margin:0">Chú ghi sẵn câu trả lời cho '+QA.length+' câu học viên hay hỏi nhất</p></div></div><button class="nb__x" data-act="askClose" aria-label="Đóng">'+icon('close',20)+'</button></div>'+
     '<div class="qsearch">'+icon('search',18)+'<input class="inp" id="askIn" placeholder="Gõ để tìm, ví dụ: xe đạp, thẻ cư trú, Nenkin" value="'+esc(askQ)+'" autocomplete="off"></div><div id="askBody"></div></div>';
   $('#ask').innerHTML=h; drawAskBody();
   var inp=$('#askIn'); inp.addEventListener('input',function(){ askQ=inp.value; drawAskBody(); });

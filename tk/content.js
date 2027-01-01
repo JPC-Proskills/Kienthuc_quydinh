@@ -169,7 +169,7 @@ w1:{ai:1, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh'
   ]}
 ]},
 a11:{ai:1, t:'Ai lo việc gì cho bạn?', d:'Biết ai lo việc gì, để khi cần là tìm đúng người', mins:4, steps:[
-  {k:'say', who:'hau', mood:'hi', text:'Để [Tên] sang được Nhật, có nhiều nơi cùng lo, mỗi nơi một việc. Biết ai lo việc gì thì khi cần, bạn sẽ tìm đúng người.'},
+  {k:'say', who:'hau', mood:'hi', text:'[Tên] biết không, để bạn sang được Nhật thì có tới mấy nơi cùng lo đấy. Mỗi nơi một việc. Mình cùng xem nhé, để khi cần bạn biết tìm ai.'},
   {k:'classify', one:1, pics:['w_0','w_1','w_2','w_3','w_4'], ci:['book','seal','people','shield','gear'], ask:'Câu này nói về nơi nào?', dv:'câu', hint:[
       'Esuhai và JPC lo đào tạo và đưa bạn sang Nhật. Câu này nói về nơi khác.',
       'DOLAB là cơ quan Việt Nam, quản lý doanh nghiệp phái cử. Câu này nói về nơi khác.',
@@ -198,7 +198,7 @@ a12:{ai:1, t:'Ba lời mời trước ngày bay', d:'Ba kiểu mời chào của
       end:'Bạn tra giấy phép trên trang của DOLAB và hỏi trung tâm. Doanh nghiệp cho bạn xem rõ từng khoản phí trước khi ký.'},
     ctx:'Bạn đang tìm hiểu đi Nhật. Chú Tư hàng xóm ở quê nhắn qua Zalo:',
     from:'Chú Tư', sub:'Hàng xóm ở quê',
-    msgs:['Chú quen công ty này, đi Nhật bao đậu đi nhanh, 3 tháng là bay.','Con đóng trước 50 triệu tiền giữ suất cho chú, còn lại chú lo hết.','Đừng hỏi bên trung tâm, họ chỉ làm chậm thôi.'],
+    msgs:['Chú quen bên công ty này nè con. Bao đậu, đi nhanh, 3 tháng là bay.','Con đưa trước chú 50 triệu giữ suất, còn lại để chú lo hết cho.','Khỏi hỏi bên trung tâm chi, họ làm lâu lắm con ơi.'],
     flags:['Hứa "bao đậu, đi nhanh": chỉ nhà tuyển dụng mới quyết định bạn đậu hay không','Đóng tiền cho cá nhân, không qua doanh nghiệp, không phiếu thu','Bảo bạn đừng hỏi trung tâm'],
     opts:[
       {t:'Đóng tiền cho chú. Chú hứa có giấy tờ đầy đủ nên mình yên tâm.', ok:0, out:{t:'Ba tháng, rồi sáu tháng…', p:'Chú Tư hẹn hết lần này đến lần khác rồi không nghe máy. Khoản tiền không có hợp đồng, không có phiếu thu nên rất khó đòi lại. Bạn mất tiền, lại mất rất nhiều thời gian đi đòi.'}},
@@ -214,7 +214,7 @@ a12:{ai:1, t:'Ba lời mời trước ngày bay', d:'Ba kiểu mời chào của
   {k:'branch', title:'Lời mời 2 · Người "hỗ trợ" giục ký',
     chat:{
       note:'Hôm nay là buổi ký hợp đồng. Một người tự giới thiệu là "nhân viên hỗ trợ" nhắn cho bạn.',
-      rep:['Dạ em ký luôn rồi chuyển khoản cho anh ạ.','Em chuyển, nhưng anh nhắn xác nhận đã nhận tiền giúp em nhé.','Em xin đọc kỹ hợp đồng trước, còn khoản phí này để em hỏi phòng tư vấn ạ.'],
+      rep:['Dạ em ký luôn rồi chuyển khoản cho anh ạ.','Dạ em chuyển. Anh nhận được tiền thì nhắn lại cho em làm bằng chứng nhé.','Em xin đọc kỹ hợp đồng trước, còn khoản phí này để em hỏi phòng tư vấn ạ.'],
       res:[{them:['Nhanh gọn vậy là tốt. Số tài khoản đây em.'], when:'Khi có chuyện', t:'Ký mà không biết mình ký gì', p:'Khoản "phí ưu tiên" không ai chịu trách nhiệm. Đọc kỹ trước khi ký là quyền của bạn, không phải là khó tính.'},{them:['Ok em, chuyển đi rồi anh nhắn.'], when:'Bạn chuyển tiền', t:'Tin nhắn không thay được hợp đồng', p:'Khoản tiền này nằm ngoài hợp đồng. Người nhận có thể không phải nhân viên của doanh nghiệp.'},null],
       push:['Em mà hỏi phòng tư vấn thì hồ sơ bị dời xuống cuối đó.','Các bạn khác chuyển hết rồi, còn mỗi em thôi.'],
       good:'Dạ chậm một chút cũng được. Em chỉ đóng khoản có ghi trong hợp đồng ạ.', bad:'Dạ vậy em chuyển liền, anh đừng dời hồ sơ của em nha.',
@@ -222,7 +222,7 @@ a12:{ai:1, t:'Ba lời mời trước ngày bay', d:'Ba kiểu mời chào của
       end:'Phòng tư vấn cho biết không có khoản phí nào ngoài hợp đồng. Người kia không phải nhân viên, và các bạn khác đã được cảnh báo.'},
     ctx:'Đến buổi ký hợp đồng. Một người tự giới thiệu là "nhân viên hỗ trợ" gọi điện hẹn bạn café:',
     from:'Anh Long', sub:'Tự giới thiệu là "hỗ trợ hồ sơ"',
-    msgs:['Ký nhanh đi em, đọc làm gì cho mất thời gian.','Khoản "phí ưu tiên" này em chuyển khoản riêng cho anh nhé, không ghi vào hợp đồng.','Ai hỏi thì bảo là em tự nguyện.'],
+    msgs:['Ký nhanh đi em, đọc làm gì cho mất thời gian.','Còn "phí ưu tiên" thì em chuyển riêng cho anh nhé, khỏi ghi vào hợp đồng.','Ai hỏi thì bảo là em tự nguyện.'],
     flags:['Giục ký, ngăn bạn đọc hợp đồng','Khoản tiền nằm ngoài hợp đồng, chuyển vào tài khoản cá nhân','Dặn nói dối nếu có ai hỏi'],
     opts:[
       {t:'Ký luôn, chuyển khoản luôn, không muốn bị cho là khó tính.', ok:0, out:{t:'Ký mà không biết mình ký gì', p:'Bạn không biết khi nào hợp đồng bị dừng, khi nào mình phải bồi thường, và nếu có tranh cãi thì giải quyết thế nào. Khoản "phí ưu tiên" thì không ai bảo đảm. Đọc kỹ trước khi ký là quyền của bạn, không phải là khó tính.'}},
@@ -292,10 +292,10 @@ w2:{ai:2, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh'
 ]},
 a21:{ai:2, t:'Đọc thẻ cư trú', d:'Mỗi dòng trên thẻ cư trú có nghĩa là gì', mins:4, steps:[
   {k:'rcard', intro:'Bạn chạm vào từng ô trên thẻ để xem ô đó nghĩa là gì. Có 6 ô, kể cả mặt sau.'},
-  {k:'say', who:'tan', mood:'', text:'Ngoài thẻ cư trú, cháu còn có thẻ My Number, dùng khi làm thủ tục thuế, bảo hiểm và nhận hỗ trợ lúc có thiên tai. Từ 14/6/2026, cháu có thể gộp hai thẻ làm một nếu muốn. Không gộp cũng không sao.'}
+  {k:'say', who:'tan', mood:'', text:'Ngoài thẻ cư trú, cháu còn có thẻ My Number nữa. Thẻ này dùng khi làm thủ tục thuế, bảo hiểm và nhận hỗ trợ lúc có thiên tai. Từ 14/6/2026, cháu muốn gộp hai thẻ làm một cũng được, để riêng như cũ cũng không sao.'}
 ]},
 a22:{ai:2, t:'Ba lúc tự nhủ "một lần thôi"', d:'Ba lúc mình dễ chủ quan với tấm thẻ', mins:6, steps:[
-  {k:'say', who:'hau', mood:'think', text:'Có cái bẫy không đến từ ai cả, mà từ chính suy nghĩ của mình. Khi trong đầu [Tên] hiện ra câu "một lần thôi", hãy dừng lại nghĩ một chút. Quân domino đầu tiên nhỏ xíu, nhưng nó làm đổ cả hàng phía sau đấy.'},
+  {k:'say', who:'hau', mood:'think', text:'Cái bẫy này lạ lắm nhé: chẳng ai gài cả, do tự mình nghĩ ra thôi. Lần sau trong đầu hiện ra câu "một lần thôi", [Tên] dừng lại nghĩ một chút nhé. Quân domino đầu tiên nhỏ xíu, mà đổ một cái là đổ cả hàng đấy!'},
   {k:'branch', title:'Tình huống 1 · Quên thẻ ở nhà',
     comic:{f:[{v:'q_cong',t:'Sáng Chủ nhật, bạn đạp xe đi siêu thị. Ra đến cổng mới nhớ quên thẻ.'},{v:'q_nghi',t:'"Gần mà, quay về mất công. Quên một lần thôi."'}],
       pick:['Đi tiếp, mua nhanh rồi về','Nhờ bạn cùng phòng chụp ảnh thẻ gửi qua','Quay về lấy ví rồi mới đi'], th:['t_xe','t_dt','t_the'],
@@ -320,14 +320,14 @@ a22:{ai:2, t:'Ba lúc tự nhủ "một lần thôi"', d:'Ba lúc mình dễ ch�
     chat:{
       note:'Thẻ cư trú của Hiếu đang chờ gia hạn, mà bạn ấy muốn mua điện thoại trả góp.',
       rep:['Thẻ thì tớ không cho mượn được. Tớ đi hỏi người hướng dẫn cùng cậu nhé.','Ừ, cậu cầm đi, mai trả tớ nhé.','Vậy để tớ ra cửa hàng đứng tên giúp cậu.'],
-      res:[null,{them:['Cảm ơn nha, mai tớ trả liền!'], when:'Vài tháng sau', t:'Thẻ của bạn, hợp đồng của người khác', p:'Hiếu về nước, để lại hóa đơn chưa trả. Số điện thoại làm bằng thẻ của bạn đã bị dùng để lừa đảo. Vì hợp đồng đứng tên bạn, cảnh sát gọi bạn lên hỏi.'},{them:['Cậu tốt quá! Chiều nay đi luôn nha.'], when:'Sau khi ký hợp đồng', t:'Mọi khoản nợ mang tên bạn', p:'Số điện thoại đó bị dùng làm chuyện gì thì người ta cũng tìm đến bạn. Đưa điện thoại đứng tên mình cho người khác dùng còn là phạm luật.'}],
-      push:['Trời, ở chung mà cậu không tin tớ à?','Mai hết khuyến mãi rồi. Tớ mượn có một tiếng thôi.'],
-      good:'Tớ tin cậu, nhưng thẻ của ai người nấy giữ. Mình đi hỏi cách làm đúng nhé.', bad:'Thôi được, một tiếng thôi nha.',
-      bres:{them:['Ok, tớ đi liền đây!'], t:'Một tiếng là đủ để ký hợp đồng', p:'Thẻ đã về lại tay bạn, nhưng hợp đồng thì đứng tên bạn. Cho mượn thẻ cư trú còn có thể bị phạt.'},
+      res:[null,{them:['Cảm ơn cậu nhé, mai tớ trả ngay!'], when:'Vài tháng sau', t:'Thẻ của bạn, hợp đồng của người khác', p:'Hiếu về nước, để lại hóa đơn chưa trả. Số điện thoại làm bằng thẻ của bạn đã bị dùng để lừa đảo. Vì hợp đồng đứng tên bạn, cảnh sát gọi bạn lên hỏi.'},{them:['Cậu tốt quá! Chiều nay mình đi luôn nhé.'], when:'Sau khi ký hợp đồng', t:'Mọi khoản nợ mang tên bạn', p:'Số điện thoại đó bị dùng làm chuyện gì thì người ta cũng tìm đến bạn. Đưa điện thoại đứng tên mình cho người khác dùng còn là phạm luật.'}],
+      push:['Ở chung phòng mà cậu không tin tớ à?','Mai hết khuyến mãi rồi. Tớ mượn có một tiếng thôi.'],
+      good:'Tớ tin cậu chứ, nhưng thẻ của ai thì người ấy giữ. Để tớ đi hỏi cùng cậu nhé.', bad:'Thôi được, một tiếng thôi đấy nhé.',
+      bres:{them:['Ok, tớ đi ngay đây!'], t:'Một tiếng là đủ để ký hợp đồng', p:'Thẻ đã về lại tay bạn, nhưng hợp đồng thì đứng tên bạn. Cho mượn thẻ cư trú còn có thể bị phạt.'},
       end:'Người hướng dẫn giúp Hiếu chờ gia hạn xong rồi làm hợp đồng bằng thẻ của chính mình. Hai bạn vẫn vui vẻ.'}, real:1, foe:'yeu',
     ctx:'Bạn cùng phòng muốn làm hợp đồng điện thoại trả góp, nhưng thẻ của bạn ấy đang chờ gia hạn. Bạn ấy nhắn:',
     from:'Hiếu', sub:'Bạn cùng phòng',
-    msgs:['Cho tớ mượn thẻ cư trú đi làm hợp đồng điện thoại nhé, mai trả liền.'],
+    msgs:['Cậu cho tớ mượn thẻ cư trú đi làm hợp đồng điện thoại nhé, mai tớ trả ngay.'],
     whisper:'Bạn cùng phòng mà, giúp một lần thôi.',
     flags:['Thẻ mang tên bạn, hợp đồng sẽ đứng tên bạn','Không ai được dùng thẻ cư trú của người khác','Có cách hợp lệ: hỏi người hướng dẫn'],
     opts:[
@@ -345,14 +345,14 @@ a22:{ai:2, t:'Ba lúc tự nhủ "một lần thôi"', d:'Ba lúc mình dễ ch�
     chat:{swap:1,
       note:'Video nấu món Việt của bạn trên TikTok được 10.000 lượt xem. Một người lạ nhắn cho bạn.',
       rep:['Hay quá, để em bật thử xem sao.','Em cảm ơn, nhưng em chỉ đăng cho vui thôi ạ.','Em bật rồi đóng thuế đầy đủ thì được không ạ?'],
-      res:[{them:['Chuẩn rồi, bật đi em!'], when:'Khi tiền về tài khoản', t:'Đây là thu nhập ngoài công việc thực tập', p:'Đã có bạn Thực tập sinh phải về nước vì bật kiếm tiền trên TikTok.'},null,{them:['Được chứ, đóng thuế là hợp pháp rồi.'], when:'Bạn nghe theo', t:'Có đóng thuế thì vẫn sai luật', p:'Bạn muốn làm đúng luật là rất tốt. Nhưng thẻ cư trú chỉ cho bạn làm công việc đã đăng ký. Dù có đóng thuế, bạn vẫn không được bật kiếm tiền.'}],
+      res:[{them:['Chuẩn rồi, bật đi em!'], when:'Khi tiền về tài khoản', t:'Đây là thu nhập ngoài công việc thực tập', p:'Đã có bạn Thực tập sinh phải về nước vì bật kiếm tiền trên TikTok.'},null,{them:['Được chứ em, đóng thuế đàng hoàng thì ai nói gì nữa.'], when:'Bạn nghe theo', t:'Có đóng thuế thì vẫn sai luật', p:'Bạn muốn làm đúng luật là rất tốt. Nhưng thẻ cư trú chỉ cho bạn làm công việc đã đăng ký. Dù có đóng thuế, bạn vẫn không được bật kiếm tiền.'}],
       push:['Nhiều bạn Thực tập sinh làm rồi có sao đâu. Phí lắm em ơi!','Hay để anh đứng tên nhận tiền, rồi chia em một nửa.'],
-      good:'Dạ không ạ. Em đang là Thực tập sinh nên không kiếm tiền từ kênh này.', bad:'Anh đứng tên thì được ạ, chia em một nửa nhé.',
+      good:'Dạ không ạ. Em đang là Thực tập sinh nên không được kiếm tiền từ kênh đâu ạ.', bad:'Anh đứng tên thì được ạ, chia em một nửa nhé.',
       bres:{them:['Ok em, gửi anh mật khẩu kênh nha.'], t:'Người khác đứng tên, nhưng người nhận tiền vẫn là bạn', p:'Đó vẫn là thu nhập ngoài công việc đã đăng ký. Bạn còn có thể mất luôn kênh vào tay người lạ.'},
       end:'Bạn vẫn đăng video nấu ăn như bình thường, chỉ là không bật kiếm tiền. Nhớ không quay phim trong xưởng khi chưa được Công ty cho phép.'}, real:1, foe:'yeu',
     ctx:'Video nấu món Việt của bạn trên TikTok được 10.000 lượt xem. Một người lạ nhắn:',
     from:'Người lạ', sub:'Tin nhắn TikTok',
-    msgs:['Kênh em hay quá, bật chế độ kiếm tiền đi, tháng được vài man (vài chục nghìn yên) đó!'],
+    msgs:['Kênh em hay quá! Bật kiếm tiền đi em, tháng vài man (vài chục nghìn yên) chứ ít gì!'],
     whisper:'Chỉ là quay video thôi, đâu phải đi làm thêm bên ngoài. Thử một lần thôi.',
     flags:['Tiền từ mạng xã hội là thu nhập','Thẻ cư trú của bạn ghi rõ hạn chế làm việc','Đã có Thực tập sinh phải về nước vì việc này'],
     opts:[
@@ -398,7 +398,7 @@ a31:{ai:3, t:'Ba đêm ở ký túc xá', d:'Ba tình huống dễ chủ quan �
       rep:['Ừ, qua đi, sáng sớm cậu về là được.','KTX không cho người ngoài ngủ lại. Để tớ gọi hỏi người hướng dẫn, rồi tìm chỗ nghỉ gần ga cho cậu.','Qua đi, nhưng đi nhẹ nói khẽ, 6 giờ sáng cậu về nhé.'],
       res:[{them:['Cảm ơn cậu, 15 phút nữa tớ tới!'], when:'Nửa đêm', t:'Hàng xóm báo chủ nhà', p:'Hợp đồng thuê nhà ghi rõ số người ở. Chủ nhà gọi Công ty đến nói chuyện, còn bạn nhận biên bản nhắc nhở.'},null,{them:['Yên tâm, tớ im như tờ luôn.'], when:'Sáng hôm sau', t:'Nói khẽ vẫn là vi phạm nội quy', p:'Dù không ai phàn nàn, bạn vẫn cho người ngoài ở lại. Lần sau Công ty sẽ khó tin bạn.'}],
       push:['Nhà nghỉ tốn tiền lắm. Tớ nằm dưới sàn cũng được mà.','Bạn thân mà nỡ để tớ ngoài đường à? 😢'],
-      good:'Tớ không để cậu ngoài đường đâu. Tớ tìm chỗ nghỉ gần ga cho cậu liền đây.', bad:'Thôi cậu qua đi, đừng để ai thấy là được.',
+      good:'Ai nỡ để cậu ngoài đường chứ. Tớ tìm chỗ nghỉ gần ga cho cậu ngay đây.', bad:'Thôi cậu qua đi, đừng để ai thấy là được.',
       bres:{them:['Ok, tớ đi cửa sau cho chắc!'], t:'Giấu thì càng khó giải thích', p:'Có người thấy người lạ vào KTX lúc nửa đêm. Bạn vừa vi phạm nội quy, vừa bị xem là cố tình giấu.'},
       end:'Người hướng dẫn chỉ một nhà nghỉ nhỏ gần ga. Tuấn có chỗ ngủ an toàn, còn bạn vẫn giữ đúng nội quy.'}, real:1, foe:'yeu',
     ctx:'Bạn thân từ tỉnh khác đến thăm, lỡ chuyến tàu cuối lúc 23 giờ. Bạn ấy nhắn:',
@@ -421,10 +421,10 @@ a31:{ai:3, t:'Ba đêm ở ký túc xá', d:'Ba tình huống dễ chủ quan �
     chat:{swap:1,okt:'Bạn vẫn đi chơi, và đã báo trước',
       note:'Nghỉ lễ Obon (giữa tháng 8) được 5 ngày. Nhóm đồng hương rủ bạn đi Osaka, ngủ lại nhà một người bạn.',
       rep:['Đi chứ! Tớ gửi địa chỉ cho bạn cùng phòng là được.','Đi luôn! Nghỉ lễ là thời gian của mình mà.','Tớ đi, nhưng để tớ báo trước cho Công ty và Hiệp hội đã.'],
-      res:[{them:['Chuẩn, bạn cùng phòng biết là đủ rồi.'], when:'Khi có tai nạn', t:'Chỉ bạn cùng phòng biết thì chưa đủ', p:'Có anh chị đi chơi bị tai nạn, lúc đầu phải tự lo hết gần 50 triệu tiền viện phí, vì không kịp báo cho ai để được hỗ trợ ngay.'},{them:['Quá đã! Mai 6 giờ gặp ở ga nha.'], when:'3 ngày sau', t:'Công ty và Hiệp hội tìm bạn suốt 3 ngày', p:'Điện thoại bạn hết pin nên không ai gọi được. Ngày về, bạn nhận biên bản cảnh cáo.'},null],
+      res:[{them:['Chuẩn, bạn cùng phòng biết là đủ rồi.'], when:'Khi có tai nạn', t:'Chỉ bạn cùng phòng biết thì chưa đủ', p:'Có anh chị đi chơi bị tai nạn, lúc đầu phải tự lo hết gần 50 triệu tiền viện phí, vì không kịp báo cho ai để được hỗ trợ ngay.'},{them:['Quá đã! Mai 6 giờ gặp ở ga nhé.'], when:'3 ngày sau', t:'Công ty và Hiệp hội tìm bạn suốt 3 ngày', p:'Điện thoại bạn hết pin nên không ai gọi được. Ngày về, bạn nhận biên bản cảnh cáo.'},null],
       push:['Báo rồi Công ty không cho đi thì sao?','Cả nhóm có ai báo đâu, mỗi cậu báo là lộ hết đó.'],
       good:'Nhắn một tin là xong mà. Có chuyện gì còn có người giúp mình.', bad:'Ừ, thôi tớ không báo nữa.',
-      bres:{them:['Vậy đi, giữ kín nha cả nhà!'], t:'Cả nhóm đi mà không ai biết', p:'Nếu có chuyện xảy ra, Công ty và Hiệp hội không biết tìm các bạn ở đâu để giúp.'},
+      bres:{them:['Vậy đi, giữ kín nhé cả nhà!'], t:'Cả nhóm đi mà không ai biết', p:'Nếu có chuyện xảy ra, Công ty và Hiệp hội không biết tìm các bạn ở đâu để giúp.'},
       end:'Bạn gửi địa chỉ, số điện thoại và ngày về. Công ty dặn vài lưu ý, bạn đi chơi vui và về đúng hẹn.'}, real:1, foe:'yeu',
     ctx:'Kỳ nghỉ lễ Obon 5 ngày. Nhóm đồng hương rủ đi Osaka, ngủ lại nhà một người bạn.',
     from:'Nhóm Đi Chơi Obon', sub:'Nhóm chat 6 người',
@@ -491,7 +491,7 @@ a33:{ai:3, t:'Nhập gia tùy tục', d:'Đọc bài Tikme về văn hóa và qu
       {t:'Vứt rác kiểu nào mới là phạm pháp và có thể bị phạt rất nặng?', o:['Bỏ rác sai ngày','Phân loại sai chai nhựa và lon, bị dán nhãn nhắc nhở','Đổ trộm rác, vứt rác bừa bãi nơi công cộng'], a:2, why:'Bài viết nêu mức phạt có thể đến 5 năm tù, hoặc 10 triệu yên, hoặc cả hai.'},
       {t:'Trên tàu điện, xe buýt, bạn nên làm gì với điện thoại?', o:['Để chế độ im lặng, không gọi điện hay nghe máy','Nghe gọi bình thường nhưng nói nhỏ, che miệng lại','Mở loa ngoài xem video'], a:0, why:'Nói chuyện ồn ào nơi công cộng là không tôn trọng người xung quanh.'}
     ],
-    after:'Vứt rác sai còn làm phiền cả khu nhà. Có bạn Thực tập sinh mới sang một tháng, vì vứt rác sai mà chủ nhà không cho thuê tiếp. Từ đó, khu nhà ấy ngại cho người nước ngoài thuê. Mấy tuần đầu chưa quen, bạn cứ hỏi người hướng dẫn cách phân loại nhé.',
+    after:'Vứt rác sai còn làm phiền cả khu nhà. Có bạn Thực tập sinh mới sang một tháng đã phải chuyển đi, vì vứt rác sai nhiều lần nên chủ nhà không cho thuê nữa. Từ đó, khu nhà ấy ngại cho người nước ngoài thuê. Mấy tuần đầu chưa quen, cháu cứ hỏi người hướng dẫn cách phân loại, đừng ngại nhé.',
     src:'Luật xử lý chất thải Nhật Bản (廃棄物処理法) · '+NOIQUY}
 ], cuw:{i:1, f:[{key:'phong', label:'Ba quy tắc tôi muốn cả phòng thống nhất ngay tuần đầu là…'}, {key:'mauthuan', label:'Khi có mâu thuẫn với bạn cùng phòng, bạn sẽ mở lời thế nào để không thành cãi nhau?'}]}},
 
@@ -527,7 +527,7 @@ a41:{ai:4, t:'Đọc phiếu lương', d:'Từ tổng thu nhập đến thực l
       {t:'Theo bài viết, khi bị Công ty đối xử không tốt hoặc nợ lương, nhiều người hay làm sai điều gì?', o:['Báo OTIT hoặc Hiệp hội','Bỏ trốn vì nghĩ mình không có quyền lên tiếng','Ghi lại chuyện đã xảy ra rồi hỏi người hướng dẫn trước'], a:1, why:'Bỏ trốn thì bạn có thể mất tư cách lưu trú, và càng khó đòi lại tiền lương. Bạn nên báo người hướng dẫn, Hiệp hội, Esuhai hoặc OTIT.'},
       {t:'Làm thêm buổi tối ở quán bar, dù chỉ rửa bát, thì sao?', o:['Được, vì chỉ rửa bát','Được nếu chỉ làm ngày nghỉ và quán trả lương đủ','Vi phạm nghiêm trọng, có thể bị trục xuất'], a:2, why:'Thực tập sinh không được làm thêm ở bất kỳ đâu, càng không được làm ở quán bar hay nơi giải trí về đêm, kể cả việc phụ như rửa bát.'}
     ],
-    after:'Bạn nhớ giữ phiếu lương của từng tháng. Sau này bạn cần dùng để đối chiếu, quyết toán thuế và làm thủ tục nhận lại Nenkin khi về nước.',
+    after:'Tháng nào cháu cũng giữ lại phiếu lương nhé. Sau này cháu sẽ cần để đối chiếu, quyết toán thuế và làm thủ tục nhận lại Nenkin khi về nước.',
     src:L_LD+' · '+L_XNC},
   {k:'slips', ps:[
     {who:'Nam', m:'Tháng 5', t:'Nam mới sang Nhật. Tháng này Nam tăng ca 20 giờ. Lương mỗi giờ của Nam là 1.200 yên.',
@@ -638,7 +638,7 @@ a43:{ai:4, t:'Ai đúng, ai sai?', d:'Lỗi của ai, và cách đòi lại ti�
       {t:'Làm hỏng dụng cụ vì không làm theo hướng dẫn.', a:0, why:'Lỡ làm hỏng thì bạn báo ngay, đừng giấu, vì có trường hợp phải bồi thường. Chỗ nào chưa hiểu, bạn cứ hỏi người hướng dẫn cho đến khi hiểu.', src:''}
     ]},
   {k:'say', who:'tan', mood:'', src:L_TTKN+' · '+L_IKU,
-    text:'Muốn đổi chỗ làm thì tùy chương trình, cháu nhé. Thực tập sinh chỉ được đổi khi có lý do bắt buộc, ví dụ Công ty ngừng hoạt động, không trả lương, hoặc cháu bị bạo hành, quấy rối. Khi đó cháu báo Hiệp hội, chưa xong thì gọi OTIT. Ikusei Shuro được xin đổi khi đã làm đủ 1 hoặc 2 năm tùy ngành, đậu kỳ thi kỹ năng và đủ trình độ tiếng Nhật (từ A2.1, khoảng N4).'},
+    text:'Muốn đổi chỗ làm thì tùy chương trình, cháu nhé. Thực tập sinh chỉ được đổi khi có lý do bắt buộc, ví dụ Công ty ngừng hoạt động, không trả lương, hoặc cháu bị bạo hành, quấy rối. Gặp chuyện như vậy, cháu báo Hiệp hội trước, chưa xong thì gọi OTIT. Còn Ikusei Shuro thì được xin đổi khi đã làm đủ 1 hoặc 2 năm tùy ngành, đậu kỳ thi kỹ năng và đủ trình độ tiếng Nhật (từ A2.1, khoảng N4).'},
   {k:'doitien', ten:'Đòi lại tiền tăng ca', mo:'Hùng làm ở công trường, tuần nào cũng làm sáu ngày. Bạn chạm vào từng ngày trong sổ của Hùng để đếm giờ.',
     ngay:[['Thứ 2',8,'8h đến 17h'],['Thứ 3',8,'8h đến 17h'],['Thứ 4',8,'8h đến 17h'],['Thứ 5',8,'8h đến 17h'],['Thứ 6',8,'8h đến 17h'],['Thứ 7',8,'8h đến 17h']],
     qua:'Giờ nghỉ trưa không tính. Luật quy định một tuần làm 40 giờ, nên phần màu vàng là giờ tăng ca.',
@@ -804,7 +804,7 @@ a52:{ai:5, t:'Xe đạp hay xe máy?', d:'Khám một chiếc xe lạ, và luậ
       {t:'Mất xe nhưng không báo, mượn tạm xe bạn đi.', a:'trap', why:'Có bạn mất xe mà im lặng, đến khi cảnh sát kiểm tra mới lộ ra nên rắc rối hơn nhiều. Mất xe thì báo cảnh sát ngay nhé.'}
     ], src:'Luật Giao thông đường bộ Nhật Bản (道路交通法, vé xanh cho xe đạp từ 1/4/2026) · Luật về sử dụng xe đạp an toàn (đăng ký chống trộm)'},
   {k:'say', who:'tan', mood:'',
-    text:'Xe đạp ở Nhật được đăng ký theo tên người dùng. Năm 2026, một nhóm Thực tập sinh đổi xe cho nhau mà không báo. Sau đó có người dùng một chiếc để đi trộm đồ, và Hiệp hội bị hỏi vì xe đứng tên Hiệp hội. Cháu nhớ nhé: mất xe thì báo cảnh sát, còn cho, bán hay đổi xe thì báo Hiệp hội.'}
+    text:'Chú kể cháu nghe chuyện này. Ở Nhật, xe đạp được đăng ký theo tên. Năm 2026, một nhóm Thực tập sinh đổi xe cho nhau mà không báo ai. Sau đó có người dùng một chiếc để đi trộm đồ, và Hiệp hội bị hỏi vì xe đứng tên Hiệp hội. Cháu nhớ nhé: mất xe thì báo cảnh sát, còn cho, bán hay đổi xe thì báo Hiệp hội.'}
 ]},
 a53:{ai:5, t:'Phép lịch sự nơi công cộng', d:'Bốn từ tiếng Nhật bạn sẽ gặp trên áp phích', mins:5, steps:[
   {k:'classify', one:1, pics:['x_0','x_1','x_2','x_3','x_4'], ci:['sound','eye','siren','building'], ask:'Việc này gọi là gì?', dv:'việc', hint:[
@@ -822,7 +822,7 @@ a53:{ai:5, t:'Phép lịch sự nơi công cộng', d:'Bốn từ tiếng Nhật
       {t:'Chụp lén người khác bằng điện thoại.', a:0, why:'Nhiều tỉnh ở Nhật xếp chụp lén, quay lén vào nhóm gây phiền nhiễu. Đây là việc bị cấm, có thể bị cảnh sát xử lý.'}
     ]},
   {k:'say', who:'tan', mood:'serious', src:'Luật quy định về hành vi đeo bám (ストーカー規制法) · Luật Bình đẳng cơ hội việc làm nam nữ (phòng chống quấy rối tình dục nơi làm việc)',
-    text:'Cháu nghĩ là đùa, nhưng quan trọng là người kia cảm thấy thế nào. Có bạn Thực tập sinh trêu một chị đồng nghiệp, làm chị ấy hoảng sợ phải nghỉ một tuần. Mấy bạn Kohai cười theo cũng bị nhắc nhở. Riêng bạn ấy vẫn tiếp tục trêu nên phải về nước. Nếu lỡ làm ai khó chịu, cháu xin lỗi và dừng lại ngay nhé.'}
+    text:'Cháu thấy vui, nhưng người kia có vui không mới là điều quan trọng. Chú kể cháu nghe: có bạn Thực tập sinh trêu một chị đồng nghiệp, làm chị ấy hoảng sợ phải nghỉ một tuần. Mấy bạn Kohai cười theo cũng bị nhắc nhở. Riêng bạn ấy vẫn tiếp tục trêu nên phải về nước. Nếu lỡ làm ai khó chịu, cháu xin lỗi và dừng lại ngay nhé.'}
 ], cuw:{i:2, f:[{key:'pho', label:'Khi thấy bạn mình đùa quá trớn với người khác, tôi sẽ…'}, {key:'pho2', label:'Ở phố Nhật, điều gì khiến bạn thấy khác Việt Nam nhất, và bạn sẽ thay đổi thói quen nào?'}]}},
 
 /* ===== TRẠM 7 ===== */
@@ -835,7 +835,7 @@ w7:{ai:7, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh'
 ]},
 a71:{ai:7, t:'Vòng xoáy nợ', d:'Xem phim của Sở Cảnh sát Tokyo, dừng lại và chọn', mins:22, steps:[
   {k:'video', vid:'ppPxUuyRwSo', title:'Downward Spiral · Vòng xoáy đi xuống',
-    intro:'Chú mời cháu xem bộ phim do Sở Cảnh sát Tokyo làm cho người nước ngoài. Phim nói tiếng Nhật, có phụ đề tiếng Việt. Xem từng đoạn, rồi chọn xem nhân vật nên làm gì.',
+    intro:'Cháu xem phim với chú nhé. Phim này do Sở Cảnh sát Tokyo làm cho người nước ngoài, nói tiếng Nhật, có phụ đề tiếng Việt. Hết mỗi đoạn, chú sẽ hỏi cháu: nhân vật nên làm gì?',
     who:'Minh là du học sinh muốn thành kỹ sư. Dũng là thực tập sinh, bạn cùng quê. Thảo là bạn cùng lớp của Minh.',
     segs:[
       {s:0, e:216, lbl:'Đoạn 1 · Người bạn cùng quê',
@@ -878,8 +878,8 @@ a73:{ai:7, t:'Cờ bạc và vay nóng', d:'Từ chối lời rủ đánh lô đ
     chat:{swap:1,
       note:'Nhóm chat đồng hương mở "lô đề online". Hôm qua có người trúng 20 man (200.000 yên).',
       rep:['Mình không chơi đâu. Mình xin rời nhóm nhé.','Cho mình đánh thử 1 man, thua thì thôi.','Ai đánh hộ mình với, mình ngại đứng tên.'],
-      res:[null,{them:['Chơi vậy mới vui! Chuyển cho admin nha.'], when:'Vài tháng sau', t:'"Thua thì thôi" không dừng ở 1 man', p:'Năm 2025, một bạn Kỹ năng đặc định mê lô đề rồi mắc nợ, phải đưa cả giấy tờ của mình để vay tiền. Bạn ấy bị cho về nước.'},{them:['Để tớ đánh hộ cho, kín lắm.'], when:'Bạn nhờ đánh hộ', t:'Không đứng tên vẫn là đánh bạc', p:'Tiền là của bạn. Nhờ đánh hộ chỉ kéo thêm một người nữa vào vòng nguy hiểm.'}],
-      push:['Nhát thế! Cả nhóm chơi có ai bị gì đâu.','Thôi admin tặng cậu 1.000 yên đánh thử, thua không mất gì.'],
+      res:[null,{them:['Chơi vậy mới vui! Chuyển cho admin nhé.'], when:'Vài tháng sau', t:'"Thua thì thôi" không dừng ở 1 man', p:'Năm 2025, một bạn Kỹ năng đặc định mê lô đề rồi mắc nợ, phải đưa cả giấy tờ của mình để vay tiền. Bạn ấy bị cho về nước.'},{them:['Để tớ đánh hộ cho, kín lắm.'], when:'Bạn nhờ đánh hộ', t:'Không đứng tên vẫn là đánh bạc', p:'Tiền là của bạn. Nhờ đánh hộ chỉ kéo thêm một người nữa vào vòng nguy hiểm.'}],
+      push:['Nhát thế! Cả nhóm chơi có ai bị gì đâu.','Thôi, admin tặng cậu 1.000 yên đánh thử này, thua cũng có mất gì đâu.'],
       good:'Miễn phí mình cũng không chơi. Chào cả nhóm nhé.', bad:'Không mất gì thì mình thử một lần vậy.',
       bres:{them:['Trúng rồi kìa! Nạp thêm đi, đang hên đó.'], t:'Lần đầu miễn phí là mồi câu', p:'Họ cho bạn thắng để bạn nạp tiền thật. Đánh bằng tiền được tặng thì vẫn là đánh bạc.'},
       end:'Bạn rời nhóm và báo người hướng dẫn. Vài tháng sau, admin bị bắt, và cảnh sát gọi nhiều người trong nhóm lên hỏi.'}, real:1, foe:'ngu',
@@ -961,7 +961,7 @@ f4:{ai:8, t:'Ca trực của Senpai', d:'Năm bạn Kohai cùng nhắn tin nhờ
       {k:'phuc',n:'Phúc',o:'Phòng 203',xem:'Bạn cùng phòng em đêm nào cũng mở nhạc…',da:'Tụi em viết quy tắc phòng rồi ạ!',
         tin:['Bạn cùng phòng em đêm nào cũng mở nhạc tới 1 giờ sáng.','Tối nay mà còn mở nữa là em đập loa luôn!'],
         mo:[['Mất ngủ hoài thì ai cũng bực. Mình hiểu mà.',1],['Có chút xíu mà cũng giận!',0,'Senpai ngủ phòng khác nên đâu có biết ạ!']],
-        lam:[['Em cũng mở nhạc thật to cho bạn ấy biết.',0,'Vậy thì cả dãy nhà mất ngủ, rồi người bị nhắc lại là em…'],['Em đăng lên Facebook cho mọi người biết.',0,'Đăng rồi thì tụi em nhìn mặt nhau sao nữa ạ?'],['Chờ bớt giận rồi em nói chuyện, nhờ bạn ấy tắt nhạc sau 22 giờ.',1]],
+        lam:[['Em cũng mở nhạc thật to cho bạn ấy biết.',0,'Vậy thì cả dãy nhà mất ngủ, rồi người bị nhắc lại là em…'],['Em đăng lên Facebook cho mọi người biết.',0,'Đăng rồi thì tụi em nhìn mặt nhau sao nữa ạ?'],['Em chờ nguôi giận đã, rồi nhờ bạn ấy tắt nhạc sau 22 giờ nhé.',1]],
         ai:{ok:['khong','cong'],no:{hh:'Chuyện trong phòng, em thử nói với bạn ấy trước đã ạ. Không được thì em mới nhờ người khác.',tuvan:'Gọi cảnh sát vì bạn mở nhạc thì hơi quá ạ…',canh:'Gọi cảnh sát vì bạn mở nhạc thì hơi quá ạ…'}},
         xong:'Bạn ấy xin lỗi em, bảo không biết là em nghe thấy. Tụi em viết quy tắc phòng dán lên tường rồi ạ!',nho:['Hai bạn nói chuyện được với nhau','Nói lúc đang giận thì dễ thành cãi nhau. Nói rồi mà không đổi thì mới nhờ người hướng dẫn.'],
         luat:'Nhiều ký túc xá yêu cầu giữ yên lặng sau 22 giờ. Bạn xem nội quy nơi mình ở.'},
@@ -970,19 +970,19 @@ f4:{ai:8, t:'Ca trực của Senpai', d:'Năm bạn Kohai cùng nhắn tin nhờ
         mo:[['Em nhắn mình là đúng rồi. Bình tĩnh nhé.',1],['Trời ơi, sao em dại thế!',0,'Dạ… em xin lỗi. Thôi để em tự lo ạ.']],
         lam:[['Em hỏi họ trong túi có gì đã.',0,'Họ bảo chỉ có quần áo. Nhưng sao em biết họ nói thật hay không ạ?'],['Đừng nhận túi. Em rời khỏi đó ngay và giữ lại tin nhắn.',1],['Cứ nhận túi rồi mang về, mình xem giúp cho.',0,'Cầm túi rồi thì em thành người lấy tiền giúp kẻ lừa đảo ạ…']],
         ai:{ok:['tuvan','canh','hh','cong'],no:{khong:'Em về rồi mà họ vẫn nhắn liên tục. Không ai biết chuyện này, em sợ lắm ạ.'}},
-        xong:'Em rời ga rồi. Em đã kể hết và cho họ xem tin nhắn. May mà em hỏi Senpai trước!',nho:['Tín dừng lại kịp lúc','Người thuê lấy túi, lấy thẻ thường là người của nhóm lừa đảo. Nếu họ đi theo hoặc dọa thì gọi 110 ngay.'],
+        xong:'Em rời ga rồi ạ. Em kể hết chuyện, cũng đưa cả tin nhắn ra rồi. May mà em hỏi Senpai trước!',nho:['Tín dừng lại kịp lúc','Người thuê lấy túi, lấy thẻ thường là người của nhóm lừa đảo. Nếu họ đi theo hoặc dọa thì gọi 110 ngay.'],
         luat:'Người chỉ đi lấy tiền, lấy túi giúp nhóm lừa đảo cũng có thể bị bắt và xét xử.'},
       {k:'vy',ngoai:1,n:'Vy',o:'Đang trên tàu',xem:'Bạn em vừa quay lén một chị trên tàu…',da:'Bạn em xóa video rồi ạ.',
         tin:['Bạn em vừa quay lén một chị trên tàu vì thấy tóc chị ấy lạ.','Bạn ấy đang định đăng lên TikTok cho vui.'],
         mo:[['Kệ đi, chuyện của bạn ấy mà.',0,'Nhưng em ngồi ngay cạnh. Đăng lên rồi thì chị ấy buồn lắm ạ.'],['Em thấy không ổn là đúng đó.',1]],
         lam:[['Em bảo bạn ấy đừng đăng và xóa video ngay.',1],['Em bảo bạn ấy che mặt chị kia rồi hãy đăng.',0,'Che mặt rồi mà người quen của chị ấy vẫn nhận ra thì sao ạ?'],['Em cứ cười cho qua, về nhà rồi tính.',0,'Bạn ấy tưởng em cũng thấy vui nên sắp bấm đăng rồi ạ!']],
         ai:{ok:['khong'],no:{cong:'Nếu bạn ấy không nghe thì em mới báo ạ. Giờ em nhắc bạn ấy trước.',hh:'Nếu bạn ấy không nghe thì em mới báo ạ. Giờ em nhắc bạn ấy trước.',tuvan:'Em nhắc ngay lúc này thì nhanh hơn ạ. Video còn chưa đăng mà.',canh:'Em nhắc ngay lúc này thì nhanh hơn ạ. Video còn chưa đăng mà.'}},
-        xong:'Bạn em xóa rồi. Bạn ấy bảo không nghĩ là chị kia sẽ khó chịu.',nho:['Vy nhắc bạn đúng lúc','Thấy bạn đùa quá trớn thì đừng cười theo. Một câu nhắc nhẹ ngay lúc đó là giúp cả hai người.'],
+        xong:'Bạn em xóa rồi ạ. Bạn ấy bảo lúc đó chỉ thấy vui, không nghĩ chị kia sẽ khó chịu.',nho:['Vy nhắc bạn đúng lúc','Thấy bạn đùa quá trớn thì đừng cười theo. Một câu nhắc nhẹ ngay lúc đó là giúp cả hai người.'],
         luat:'Quay lén, chụp lén là xâm phạm người khác. Có trường hợp còn bị cảnh sát xử lý.'},
       {k:'long',n:'Đạt',o:'Phòng 103',xem:'Em thua cá độ, đang nợ 5 man…',da:'Em vẫn giữ hộ chiếu và đã rời nhóm đó.',
         tin:['Em thua cá độ, đang nợ 5 man.','Họ bảo đưa hộ chiếu thì cho khất thêm một tháng.'],
         mo:[['Em nói ra được là tốt rồi. Mình cùng gỡ nhé.',1],['Ai bảo chơi làm gì, ráng chịu!',0,'Em biết là em sai rồi. Nhưng em không biết hỏi ai nữa…']],
-        lam:[['Mình cho em mượn 5 man trả cho xong.',0,'Trả xong em sợ mình lại chơi để gỡ. Em nghĩ cách đó không ổn đâu ạ.'],['Cứ đưa hộ chiếu, tháng sau chuộc lại.',0,'Nếu họ không trả lại thì em đâu còn giấy tờ gì nữa ạ?'],['Đừng đưa hộ chiếu, đừng vay thêm và dừng chơi từ hôm nay.',1]],
+        lam:[['Mình cho em mượn 5 man trả cho xong.',0,'Trả xong, em sợ mình lại ngứa tay chơi để gỡ. Senpai đừng cho em mượn ạ.'],['Cứ đưa hộ chiếu, tháng sau chuộc lại.',0,'Nếu họ không trả lại thì em đâu còn giấy tờ gì nữa ạ?'],['Đừng đưa hộ chiếu, đừng vay thêm và dừng chơi từ hôm nay.',1]],
         ai:{ok:['hh','cong','tuvan'],no:{canh:'Họ chưa dọa gì em ạ. Nếu họ tới dọa thì em gọi 110 ngay.',khong:'Một mình em không gỡ nổi đâu ạ…'}},
         xong:'Em kể hết rồi. Em vẫn giữ hộ chiếu và đã rời nhóm cá độ ạ.',nho:['Đạt không phải gỡ một mình','Cho bạn mượn tiền để trả nợ cờ bạc thường không giúp được bạn. Hãy rủ bạn ấy đi gặp người giúp được.'],
         luat:'Cá độ ăn tiền là phạm luật ở Nhật. Hộ chiếu là giấy tờ của bạn, đừng đưa cho ai giữ để khất nợ.'}],
@@ -1001,13 +1001,13 @@ f1:{ai:8, t:'Trước ngày về', d:'Làm xong mọi việc trước khi về �
       {it:'coin', ic:'coin', t:'Làm thủ tục nhận lại tiền hưu trí (Nenkin) trong 2 năm sau khi rời Nhật.', a:'safe', why:'Đây là quyền lợi của bạn: nhận lại một phần tiền hưu trí đã đóng.'},
       {t:'Muốn về sớm thì tự đặt vé bay, không cần báo ai.', a:'trap', why:'Nếu mệt hay nhớ nhà quá, bạn nói với Công ty và Esuhai trước, mọi người sẽ cùng bạn tìm cách. Nếu tự đặt vé bỏ về, nhiều giấy tờ của bạn sẽ bị bỏ dở, và bạn có thể mất một số quyền lợi.'}
     ], src:L_XNC+' (nộp lại thẻ cư trú khi rời Nhật) · Luật Bảo hiểm hưu trí phúc lợi (khoản nhận lại một lần) · Luật phòng chống chuyển giao tiền do phạm tội · '+SRC_SOTAY+', mục 8(2)'},
-  {k:'say', who:'tan', mood:'', text:'Cháu lo xong mọi việc trước khi về thì sau này dễ quay lại Nhật, dù là đi làm Kỹ năng đặc định, làm Kỹ sư hay chỉ đi du lịch thăm Công ty cũ.'}
+  {k:'say', who:'tan', mood:'', text:'Trước khi về, cháu lo cho xong mọi việc nhé. Như vậy sau này muốn quay lại Nhật cũng dễ hơn, dù là đi làm Kỹ năng đặc định, làm Kỹ sư hay chỉ sang chơi, thăm Công ty cũ.'}
 ]},
 f2:{ai:8, t:'Thẻ liên hệ khẩn cấp', d:'Một tấm thẻ mang theo suốt những năm ở Nhật', mins:4, steps:[
   {k:'sos'}
 ]},
 f3:{ai:8, t:'Lời hứa của bạn', d:'Trang cuối cùng do chính bạn viết', mins:5, steps:[
-  {k:'say', who:'hau', mood:'think', text:'Bạn đã có đủ bảy thẻ ghi nhớ. Trang cuối trong sổ hành trình vẫn còn trống, vì trang này phải do chính [Tên] viết để nhắc nhở mình.'},
+  {k:'say', who:'hau', mood:'think', text:'Đủ bảy thẻ ghi nhớ rồi, [Tên] giỏi quá! Sổ hành trình chỉ còn trống trang cuối thôi. Trang này Shin không viết hộ được, phải chính tay bạn viết.'},
   {k:'write', intro:'Viết lời hứa của riêng bạn. Lời hứa này sẽ in trên vé hoàn thành.',
     fields:[{key:'kinh', label:'Ba điều tôi hứa giữ suốt những năm ở Nhật là…', ph:'Ví dụ: Không bao giờ cho mượn thẻ, tài khoản, điện thoại. Nghi ngờ thì hỏi người hướng dẫn trước. Đi đến nơi, về đến chốn để bố mẹ yên lòng.', req:1, min:10}],
     opt:{key:'tang', label:'Ngày về nước, bạn muốn tặng món quà đầu tiên cho ai? Vì sao?', ph:'Ví dụ: Tặng mẹ, vì mẹ đã vay tiền cho mình đi học và chưa từng than một câu.'}}
@@ -1022,14 +1022,14 @@ w6:{ai:6, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh'
   ]}
 ]},
 a61:{ai:6, t:'Ba lời nhờ quen thuộc', d:'Ba kiểu lừa đảo hay gặp, và cái giá thật của 3 man', mins:9, steps:[
-  {k:'say', who:'hau', mood:'think', text:'Kẻ lừa đảo có thể đóng nhiều vai khác nhau. Ở mỗi tình huống dưới đây, [Tên] hãy chọn cách mình sẽ làm. Chọn sai cũng không sao, bạn sẽ thấy chuyện gì xảy ra, rồi quay lại chọn cho đúng.'},
+  {k:'say', who:'hau', mood:'think', text:'Kẻ lừa đảo giỏi đóng vai lắm, lúc là đồng hương, lúc là người yêu. Gặp từng người dưới đây, [Tên] sẽ làm gì? Cứ chọn thử nhé. Chọn sai cũng không sao, bạn xem chuyện gì xảy ra rồi chọn lại.'},
   {k:'branch', title:'Lời nhờ 1 · Người đồng hương tốt bụng',
     chat:{swap:1,
       note:'Còn 2 tuần nữa bạn về nước. Anh Hải quen qua Facebook, từng chở bạn đi mua đồ.',
-      rep:['Dạ được anh. Em có thêm 3 man mua quà cho bố mẹ.','Anh dùng vào việc gì vậy ạ?','Em không để lại được ạ. Em sẽ đóng tài khoản trước khi về.'],
+      rep:['Dạ được anh. Vậy là em có thêm 3 man mua quà cho bố mẹ rồi.','Anh dùng vào việc gì vậy ạ?','Em không để lại được ạ. Em sẽ đóng tài khoản trước khi về.'],
       res:[{them:['Cảm ơn em nha! Em nhớ đưa anh cả mật khẩu thẻ luôn.'], when:'4 tháng sau', t:'Hồ sơ quay lại Nhật không được duyệt', p:'Tài khoản của bạn bị dùng để nhận tiền lừa đảo. Cảnh sát tìm theo tên chủ tài khoản, là bạn.'},
         {them:['Anh nhận tiền làm thêm thôi, có gì đâu em.','Vậy em để lại cho anh nhé!'], when:'Bạn tin và đưa cho anh ấy', t:'Lý do nào nghe cũng hợp lý', p:'Cho người khác dùng tài khoản đứng tên mình đã là phạm luật, dù họ dùng vào việc gì.'}, null],
-      push:['Có mỗi việc nhỏ mà em cũng khó khăn với anh à?','Anh từng chở em đi mua đồ suốt còn gì. Thôi, anh trả 5 man nhé.'],
+      push:['Có mỗi việc cỏn con mà em cũng tính toán với anh à?','Anh từng chở em đi mua đồ suốt còn gì. Thôi, anh trả 5 man nhé.'],
       good:'Em cảm ơn anh đã giúp em, nhưng chuyện này em không làm được ạ.', bad:'Dạ, vậy 5 man thì được ạ.',
       bres:{them:['Chốt nhé, mai anh qua lấy.'], t:'Trả thêm tiền vẫn là phạm luật', p:'Tài khoản vẫn đứng tên bạn. Có chuyện gì, cảnh sát vẫn tìm bạn trước.'},
       end:'Anh Hải không nhắn nữa. Bạn đóng tài khoản, hủy hợp đồng điện thoại rồi yên tâm về nước.'}, real:1,
@@ -1053,15 +1053,15 @@ a61:{ai:6, t:'Ba lời nhờ quen thuộc', d:'Ba kiểu lừa đảo hay gặp,
     chat:{
       note:'Bạn quen Linh qua ứng dụng hẹn hò hơn 1 tháng. Tối nào hai người cũng nói chuyện, nhưng chưa gặp nhau lần nào.',
       rep:['Tớ không nhận hàng hộ được, cậu thông cảm nhé.','Cậu cứ gửi đi, tớ nhận cho 😊','Tớ nhận giúp lần này thôi, không lấy tiền công đâu.'],
-      res:[null,{them:['Cậu dễ thương quá! Mai hàng tới nha.'], when:'2 tuần sau', t:'Cảnh sát đến KTX tìm bạn', p:'Thùng hàng là đồ mua bằng thẻ tín dụng bị đánh cắp. Bạn bị đưa về đồn hỏi chuyện. Linh đã xóa tài khoản.'},
+      res:[null,{them:['Cậu dễ thương quá! Mai hàng tới nhé.'], when:'2 tuần sau', t:'Cảnh sát đến KTX tìm bạn', p:'Thùng hàng là đồ mua bằng thẻ tín dụng bị đánh cắp. Bạn bị đưa về đồn hỏi chuyện. Linh đã xóa tài khoản.'},
         {them:['Cậu tốt quá! Tớ gửi luôn nhé.'], when:'2 tuần sau', t:'Giúp một lần cũng đủ gặp rắc rối', p:'Không lấy tiền công thì vẫn là chuyển hàng giúp người lạ. Địa chỉ KTX và tên bạn đã nằm trong hồ sơ của cảnh sát.'}],
       push:['Ơ, tớ tưởng cậu quý tớ… 😢','Có một thùng nhỏ thôi mà. Tớ không biết nhờ ai nữa.'],
-      good:'Tớ vẫn không nhận được. Cậu đổi ngày giao hàng nhé.', bad:'Vậy cho tớ suy nghĩ thêm nhé.',
-      bres:{them:['Tớ lỡ ghi địa chỉ của cậu rồi, mai hàng tới nha!'], t:'Chưa nói "không" là họ coi như đồng ý', p:'Bạn ngại nên trả lời lửng lơ, và Linh cứ thế gửi hàng đến.'},
+      good:'Tớ không nhận hộ được đâu. Cậu hẹn họ giao hôm khác nhé.', bad:'Ừm, để tớ xem đã nhé.',
+      bres:{them:['Tớ lỡ ghi địa chỉ của cậu rồi, mai hàng tới nhé!'], t:'Chưa nói "không" là họ coi như đồng ý', p:'Bạn ngại nên trả lời lửng lơ, và Linh cứ thế gửi hàng đến.'},
       end:'Linh giận dỗi rồi biến mất. Bạn kể với người hướng dẫn và biết thêm: nhiều anh chị Thực tập sinh đã gặp chiêu này.'}, real:1,
     ctx:'Bạn quen Linh qua một ứng dụng hẹn hò được hơn 1 tháng. Hai người nói chuyện mỗi tối, rất hợp nhau. Một hôm Linh nhắn:',
     from:'Linh', sub:'Quen qua ứng dụng hẹn hò',
-    msgs:['[Tên] ơi, tớ đặt ít đồ online mà hôm nay có việc bận không ở nhà.','Cho tớ gửi về địa chỉ KTX của cậu nhé. Cậu nhận rồi gửi tiếp giúp tớ.','Tớ gửi cậu 5.000 yên tiền công nha 😊'],
+    msgs:['[Tên] ơi, tớ có đặt ít đồ online, mà hôm nay tớ bận không ở nhà được.','Cho tớ gửi về địa chỉ KTX của cậu nhé. Cậu nhận rồi gửi tiếp giúp tớ.','Tớ gửi cậu 5.000 yên tiền công nhé 😊'],
     flags:['Chưa gặp nhau ngoài đời lần nào mà đã nhờ nhận hàng, xin địa chỉ','Trả tiền công cho một việc quá dễ','Hàng không gửi thẳng cho người đặt mà phải qua tay bạn'],
     opts:[
       {t:'Từ chối nhẹ nhàng, rồi kể chuyện với người hướng dẫn hoặc Esuhai.', ok:1, out:{t:'Linh lộ mục đích thật', p:'Bị từ chối, Linh giận dỗi rồi biến mất. Người hướng dẫn kể cho bạn: chiêu "quen qua mạng, nhờ nhận hàng" này nhiều anh chị Thực tập sinh đã gặp.'}},
@@ -1086,7 +1086,7 @@ a61:{ai:6, t:'Ba lời nhờ quen thuộc', d:'Ba kiểu lừa đảo hay gặp,
       end:'Bạn chụp màn hình gửi người hướng dẫn. Cả nhóm Thực tập sinh trong Công ty được nhắc để cùng tránh.'}, real:1,
     ctx:'Bạn đang ở năm thứ nhất, lương chưa nhiều. Trong nhóm Facebook người Việt ở tỉnh, có tài khoản "Việc Thơm" nhắn riêng:',
     from:'Việc Thơm', sub:'Nhắn từ nhóm Facebook',
-    msgs:['Cuối tuần rảnh không em? Chạy xe đạp giao hàng quanh ga thôi.','3 man một ngày, trả tiền mặt ngay cuối buổi.','Không cần thẻ cư trú, em nhớ đừng nói với Công ty nha.'],
+    msgs:['Cuối tuần rảnh không em? Chạy xe đạp giao hàng quanh ga thôi.','3 man một ngày, trả tiền mặt ngay cuối buổi.','Khỏi cần thẻ cư trú luôn. Mà em đừng nói với Công ty nha.'],
     flags:['Việc rất nhẹ mà trả nhiều tiền bất thường','Không giấy tờ, lại trả tiền mặt, nên có chuyện gì thì bạn không có bằng chứng','Dặn bạn giấu Công ty'],
     opts:[
       {t:'Đi thử một buổi cuối tuần cho biết, không ai biết đâu.', ok:0, out:{t:'Buổi đầu tiên…', p:'Bạn được giao chở mấy thùng hàng. Cảnh sát chặn xe lại để kiểm tra: hàng không rõ nguồn gốc, bạn không giải thích được. Bạn vừa làm việc ngoài tư cách lưu trú, vừa có thể bị xem là đồng phạm.', r:4}},
@@ -1159,7 +1159,7 @@ a63:{ai:6, t:'Gặp chuyện thì gọi ai?', d:'Biết liên hệ đúng ngư�
       {t:'Một người lạ nhắn tin, trả 3 man (30.000 yên) để mua tài khoản ngân hàng của bạn.',
         c:{v:'g_mua', say:[
             ['Em có chuyện này hơi ngại… Thôi, không có gì đâu ạ.',0,'Em cứ nói nhé, {x} nghe đây.','Bạn không làm gì sai cả. Cứ kể thẳng chuyện đang xảy ra.'],
-            ['Có người lạ trả 3 man để mua tài khoản ngân hàng của em. Em chưa trả lời và còn giữ tin nhắn.',1,'Em làm đúng rồi. Em đừng trả lời họ, chụp màn hình gửi {x}. {x} sẽ nhắc cả nhóm cùng tránh.'],
+            ['Có người lạ trả 3 man để mua tài khoản ngân hàng của em. Em chưa trả lời và còn giữ tin nhắn.',1,'Em làm đúng rồi. Em đừng trả lời họ nữa nhé. Chụp màn hình gửi {x}, để {x} nhắc cả nhóm cùng tránh.'],
             ['Nếu em bán tài khoản thì có sao không ạ?',0,'Bán tài khoản là phạm luật đó em. Ai hỏi mua vậy?','Người nghe chưa biết chuyện gì. Hãy nói ai nhắn, họ muốn gì.']],
           no:{3:'OTIT cũng giúp được. Nhưng chuyện này bạn gọi người gần mình nhất sẽ nhanh hơn.', 4:'110 dành cho lúc có nguy hiểm trước mắt. Chuyện này bạn báo người gần mình trước nhé.', 5:'#9110 cũng tư vấn được. Nhưng bạn gọi người gần mình nhất sẽ nhanh hơn.', 6:'Nhóm đông người lạ, có thể có cả kẻ mua tài khoản trong đó. Hãy gọi người có trách nhiệm giúp bạn.', 7:'Nếu bạn im lặng, kẻ đó sẽ nhắn tiếp cho bạn khác trong nhóm. Một cuộc gọi là đủ để cả nhóm được nhắc.'}}, good:[0,1,2], ok:[3,5], bad:[4,6,7], must:[],
         why:'Báo người hướng dẫn, Hiệp hội hoặc Esuhai để họ cảnh báo cả nhóm. Chưa có nguy hiểm trước mắt nên chưa cần gọi 110.'},
@@ -1182,7 +1182,7 @@ a63:{ai:6, t:'Gặp chuyện thì gọi ai?', d:'Biết liên hệ đúng ngư�
   {k:'write', intro:'Bạn viết cho mình một lời nhắc nhé. Một câu ngắn là đủ.',
     noi:{luot:[
         {ask:'Cho tớ mượn tài khoản ngân hàng vài hôm nhé!', viec:'Nói to một câu từ chối thật rõ.', vd:'Không được đâu. Tài khoản đứng tên tớ thì tớ không cho ai mượn.', khen:'Bạn đã nói không với Quân.', re:'Ơ… cậu không giúp tớ à?'},
-        {ask:'Tớ gửi cậu 3 man mà. Bạn bè mà không tin nhau à?', viec:'Quân vẫn nài. Từ chối lần nữa mà không làm mất lòng nhau.', vd:'Tớ quý cậu, nhưng bao nhiêu tiền tớ cũng không cho mượn.', khen:'Bạn vẫn giữ lời, dù Quân đưa tiền.', re:'Nhưng mà… tớ kẹt quá.'},
+        {ask:'Tớ gửi cậu 3 man mà. Bạn bè mà không tin nhau à?', viec:'Quân vẫn nài. Từ chối lần nữa mà không làm mất lòng nhau.', vd:'Tớ quý cậu, nhưng cậu trả bao nhiêu tớ cũng không cho mượn đâu.', khen:'Bạn vẫn giữ lời, dù Quân đưa tiền.', re:'Nhưng mà… tớ kẹt quá.'},
         {ask:'Chỉ một lần này thôi, không ai biết đâu!', viec:'Từ chối hẳn, rồi rủ Quân đi hỏi người giúp được.', vd:'Một lần cũng không. Mai mình cùng đi hỏi chị ở Hiệp hội nhé.', khen:'Bạn nói dứt khoát và còn chỉ cho Quân cách khác.', re:'Ừ, tớ hiểu rồi. Mai cậu đi cùng tớ nhé.'}],
       ket:['Ba lần rủ, ba lần bạn từ chối', 'Người ta hay nài thêm vài lần. Bạn đã nói quen miệng thì lúc gặp thật sẽ đỡ lúng túng.'],
       tick:['Tôi nói rõ từ "không"','Tôi nói to, không ngập ngừng','Tôi không hẹn "để tớ xem đã"'],
