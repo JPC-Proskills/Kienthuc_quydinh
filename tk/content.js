@@ -937,14 +937,30 @@ a62:{ai:6, t:'Soi bài đăng tuyển người', d:'Tìm dấu hiệu đáng ng�
 ]},
 a63:{ai:6, t:'Gặp chuyện thì gọi ai?', d:'Biết liên hệ đúng người khi nghi bị lừa', mins:4, steps:[
   {k:'channels'},
-  {k:'sits', intro:'Mỗi tình huống, chọn những người bạn sẽ liên hệ rồi bấm "Kiểm tra".',
+  {k:'sits', /* chơi bằng tk/call.js */ intro:'Mỗi tình huống, chọn những người bạn sẽ liên hệ rồi bấm "Kiểm tra".',
     chips:['Người hướng dẫn ở Công ty','Hiệp hội','Esuhai tại Nhật','OTIT 0120-250-168','Cảnh sát 110','Cảnh sát tư vấn #9110','Hỏi nhóm Facebook đồng hương','Im lặng, tự xử lý'],
     sits:[
-      {t:'Một người lạ nhắn tin, trả 3 man để mua tài khoản ngân hàng của bạn.', good:[0,1,2], ok:[3,5], bad:[4,6,7], must:[],
+      {t:'Một người lạ nhắn tin, trả 3 man để mua tài khoản ngân hàng của bạn.',
+        c:{v:'g_mua', say:[
+            ['Em có chuyện này hơi ngại… Thôi, không có gì đâu ạ.',0,'Em cứ nói nhé, {x} nghe đây.','Bạn không làm gì sai cả. Cứ kể thẳng chuyện đang xảy ra.'],
+            ['Có người lạ trả 3 man để mua tài khoản ngân hàng của em. Em chưa trả lời và còn giữ tin nhắn.',1,'Em làm đúng rồi. Em đừng trả lời họ, chụp màn hình gửi {x}. {x} sẽ nhắc cả nhóm cùng tránh.'],
+            ['Nếu em bán tài khoản thì có sao không ạ?',0,'Bán tài khoản là phạm luật đó em. Ai hỏi mua vậy?','Người nghe chưa biết chuyện gì. Hãy nói ai nhắn, họ muốn gì.']],
+          no:{3:'OTIT cũng giúp được. Nhưng chuyện này bạn gọi người gần mình nhất sẽ nhanh hơn.', 4:'110 dành cho lúc có nguy hiểm trước mắt. Chuyện này bạn báo người gần mình trước nhé.', 5:'#9110 cũng tư vấn được. Nhưng bạn gọi người gần mình nhất sẽ nhanh hơn.', 6:'Nhóm đông người lạ, có thể có cả kẻ mua tài khoản trong đó. Hãy gọi người có trách nhiệm giúp bạn.', 7:'Nếu bạn im lặng, kẻ đó sẽ nhắn tiếp cho bạn khác trong nhóm. Một cuộc gọi là đủ để cả nhóm được nhắc.'}}, good:[0,1,2], ok:[3,5], bad:[4,6,7], must:[],
         why:'Báo người hướng dẫn, Hiệp hội hoặc Esuhai để họ cảnh báo cả nhóm. Chưa có nguy hiểm trước mắt nên chưa cần gọi 110.'},
-      {t:'Bạn lỡ nhận giúp một thùng hàng lạ. Người gửi đang giục bạn gửi tiếp.', good:[0,1,2,5], ok:[3], bad:[6,7], must:[],
+      {t:'Bạn lỡ nhận giúp một thùng hàng lạ. Người gửi đang giục bạn gửi tiếp.',
+        c:{v:'g_hang', say:[
+            ['Em lỡ nhận một thùng hàng lạ, người gửi đang giục em gửi tiếp. Em chưa mở và chưa gửi đi.',1,'Em báo vậy là tốt rồi. Đừng mở, đừng gửi tiếp. Em giữ nguyên thùng hàng và tin nhắn nhé.'],
+            ['Em gửi nốt lần này rồi thôi, được không ạ?',0,'Đừng gửi em nhé. Thùng hàng đó có thể do lừa đảo mà có.','Gửi thêm một lần là thêm một lần giúp kẻ lừa đảo. Hãy kể chuyện đang xảy ra.'],
+            ['Có thùng hàng lạ. Để em mở ra xem rồi báo lại ạ.',0,'Khoan mở em nhé. Em kể {x} nghe chuyện từ đầu đi.','Đừng mở thùng hàng. Hãy kể ai gửi, họ đang yêu cầu gì.']],
+          no:{3:'OTIT cũng giúp được. Nhưng chuyện này bạn gọi người gần mình nhất sẽ nhanh hơn.', 4:'110 dành cho lúc có nguy hiểm trước mắt. Muốn hỏi cảnh sát về thùng hàng này, bạn gọi #9110.', 6:'Hỏi trên nhóm thì mỗi người nói một kiểu, mà thùng hàng vẫn ở chỗ bạn. Hãy gọi người giúp được ngay.', 7:'Người gửi sẽ giục bạn tiếp. Càng để lâu càng khó giải thích, bạn nên gọi ngay.'}}, good:[0,1,2,5], ok:[3], bad:[6,7], must:[],
         why:'Đừng mở, đừng gửi tiếp. Báo Công ty hoặc Hiệp hội ngay, có thể gọi #9110 để cảnh sát tư vấn.'},
-      {t:'Một nhóm người đến trước cửa KTX đòi nợ người bạn cùng phòng và dọa đánh.', good:[4,0,1,2], ok:[3,5], bad:[6,7], must:[4],
+      {t:'Một nhóm người đến trước cửa KTX đòi nợ người bạn cùng phòng và dọa đánh.',
+        c:{v:'g_no', say:[
+            ['Bạn tôi nợ tiền nên họ đến đòi thôi ạ.',0,'Có ai bị đe dọa không? Bạn đang ở đâu?','Họ đang dọa đánh. Hãy nói điều nguy hiểm đó trước.'],
+            ['Tôi sợ quá, đến nhanh đi!',0,'Bạn bình tĩnh nhé. Có chuyện gì? Bạn đang ở đâu?','Cảnh sát cần biết hai điều: chuyện gì và ở đâu.'],
+            ['Có vụ việc ạ! Có người dọa đánh chúng tôi. Địa chỉ của tôi là…',1,'Cảnh sát đến ngay. Bạn khóa cửa, ở trong phòng và đừng cúp máy.']],
+          ja:['Câu tiếng Nhật nên thuộc','Jiken desu. Tasukete kudasai.','事件です。助けてください。Nghĩa là: "Có vụ việc. Xin giúp tôi." Cảnh sát có thể nối máy với phiên dịch, bạn đừng cúp máy nhé.'],
+          no:{0:'Nhóm người đó đang ở trước cửa và dọa đánh. Gọi cảnh sát trước, rồi báo người hướng dẫn sau.', 1:'Nhóm người đó đang ở trước cửa và dọa đánh. Gọi cảnh sát trước, rồi báo Hiệp hội sau.', 2:'Nhóm người đó đang ở trước cửa và dọa đánh. Gọi cảnh sát trước, rồi báo Esuhai sau.', 3:'Đang nguy hiểm trước mắt. Bạn cần người đến ngay, hãy gọi cảnh sát trước.', 5:'#9110 là số tư vấn khi chưa khẩn cấp. Lúc này đang nguy hiểm, bạn gọi số khác nhé.', 6:'Chờ người trên mạng trả lời thì quá muộn. Hãy gọi số khẩn cấp.', 7:'Mở cửa nói chuyện một mình rất nguy hiểm. Hãy gọi số khẩn cấp.'}}, good:[4,0,1,2], ok:[3,5], bad:[6,7], must:[4],
         why:'Bị đe dọa là khẩn cấp: gọi 110 trước. Sau đó báo Công ty, Hiệp hội hoặc Esuhai.'}
     ]},
   {k:'write', intro:'Viết một lời nhắc cho chính mình: một điều bạn muốn luôn nhớ. Một câu ngắn là đủ.',
