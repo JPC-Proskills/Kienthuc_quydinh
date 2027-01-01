@@ -167,7 +167,7 @@ function vehSVG(k){
   return h+'</svg>';
 }
 function vehRow(){
-  return '<div class="vrow">'+[['assist','Xe đạp trợ lực','Pin trên khung, phải đạp mới chạy','ok'],['moped','Xe có ga, có bàn đạp','Tay ga, động cơ, biển số','no'],['scooter','Xe máy 50cc','Tay ga, biển số','no']].map(function(v){
+  return '<div class="vrow">'+[['assist','Xe đạp trợ lực','Pin trên khung, phải đạp mới chạy','ok'],['moped','Xe có tay ga, có bàn đạp','Tay ga, động cơ, biển số','no'],['scooter','Xe máy 50cc','Tay ga, biển số','no']].map(function(v){
     return '<div class="vcell"><div class="vimg">'+vehSVG(v[0])+'</div><b>'+v[1]+'</b><small>'+v[2]+'</small><span class="vtag '+v[3]+'">'+(v[3]==='ok'?'Không cần bằng':'Cần bằng lái')+'</span></div>'; }).join('')+'</div>';
 }
 function signSVG(k){

@@ -98,7 +98,7 @@ function buildDemo(){
   s.seals[8]=Date.now()-3600000; s.xp['chest.8']=100;
   s.ins={'w.a63.tuchoi':5,'w.a43.bannat':5,'w.f3.tang':5};
   for(var k=0;k<7;k++){ var d=new Date(); d.setDate(d.getDate()-k); s.days[dkey(d)]=[18,25,12,30,22,15,20][k]; }
-  s.d.sos={hd:'Chị Tanaka 090-1234-5678',hh:'Hiệp hội Aichi 052-000-0000',es:'Esuhai Japan'};
+  s.d.sos={hd:'Chị Suzuki 090-1234-5678',hh:'Hiệp hội Aichi 052-000-0000',es:'Esuhai Japan'};
   s.d.tour=1; s.d.tip1=1; s.d.horen=1; s.goal={k:'nha',t:'Để dành 500 triệu xây lại nhà cho bố mẹ, và lên Kỹ năng đặc định.'};
   return s;
 }
