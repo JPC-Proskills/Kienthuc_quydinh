@@ -51,6 +51,17 @@ var TIENG=(function(){
       [['C4',0],['E4',1],['G4',2],['F4',6],['A4',7],['C5',8],['G4',9],['B4',10],['C4',12],['E4',13],['C5',14]].forEach(function(e){hop(c,o,n(e[0]),t+e[1]*b,.5);});lap(c,o,t+15*b);},
     open:function(c,o){hat(c,o,hop,[['C5',0,.7],['G5',1,.7],['E6',2,.8]],.1,0);z(c,o,.1,.25,2600,.07,.7,5600);},
     pin:function(c,o){tach(c,o);lap(c,o,.08);hop(c,o,n('G6'),.3,.5);},
+    bay:function(c,o){   /* phim chuyến bay 15 giây, mốc theo BAYM trong tk/bay.js */
+      var nen=function(L,t,d,v){L.forEach(function(x){s(c,o,n(x),t,d,v||.05,'triangle',d*.35);s(c,o,n(x)*1.004,t,d,(v||.05)*.6,'sine',d*.35);});};
+      hop(c,o,n('G5'),.2,.5);hop(c,o,n('C6'),.5,.5);hop(c,o,n('E6'),.85,.5);
+      z(c,o,.9,2.2,180,.42,.6,1300);s(c,o,58,1,2,.16,'triangle',.9,170);z(c,o,2.3,1.1,700,.3,.5,3600);      /* động cơ, chạy đà, rời đất */
+      nen(['C4','G4','E5'],2.6,2.6);s(c,o,65.4,2.5,2.4,.18,'sine',.5);z(c,o,4.5,1.1,1200,.24,.5,4800);        /* toàn cảnh, xuyên mây */
+      nen(['F4','A4','C5'],4.9,2.5,.06);s(c,o,87.3,4.9,2.3,.17,'sine',.3);
+      hat(c,o,hop,[['C6',0],['F6',1],['E6',2],['C6',3],['A5',5],['C6',6]],.3,5.1);
+      z(c,o,7,2.7,320,.07,.5,300);nen(['A4','C5','E5'],7.1,2.8,.04);hat(c,o,hop,[['E6',0,.6],['D6',2,.6],['C6',3,.6],['A5',5,.6],['G5',6,.6]],.33,7.3);   /* trong khoang, êm lại */
+      z(c,o,9.1,1,600,.3,.5,4200);nen(['G4','B4','D5','G5'],9.8,2.2,.055);s(c,o,98,9.8,2,.18,'sine',.3);hat(c,o,hop,[['G5',0],['B5',1],['D6',2],['G6',3],['D6',5],['G6',6]],.27,10);
+      z(c,o,12.13,.17,2100,.36,2,900);z(c,o,12.15,1.3,520,.34,.5,150);s(c,o,70,12.13,.35,.22,'sine',.005,42);      /* bánh chạm đường băng */
+      nen(['C4','E4','G4','C5','E5'],12.8,2.3,.05);hat(c,o,hop,[['G5',0],['C6',1],['E6',2],['G6',4],['C6',5.5]],.24,12.9);hop(c,o,n('E6'),14.35,.7);hop(c,o,n('C6'),14.62,.7);},
     vao:function(c,o){hat(c,o,hop,[['C5',0,.6],['E5',1,.6],['G5',2,.6],['C6',3,.7]],.15,.15);},
     not:function(c,o,i){hop(c,o,n(['C5','D5','E5','G5','A5','C6'][i%6]),0,.7);}
   };
@@ -58,7 +69,7 @@ var TIENG=(function(){
 var SFO=null;
 function sfx(k,i){
   if(!sndOn()) return; var c=ac(); if(!c) return;
-  if(k==='badge'||k==='stamp'){ if(SFO) SFO.disconnect(); SFO=null; }   /* nhạc dài: tắt tiếng đang chạy để không chồng lên nhau */
+  if(k==='badge'||k==='stamp'||k==='bay'){ if(SFO) SFO.disconnect(); SFO=null; }   /* nhạc dài: tắt tiếng đang chạy để không chồng lên nhau */
   if(!SFO){ SFO=c.createGain(); SFO.gain.value=.6; SFO.connect(c.destination); }
   (TIENG[k]||TIENG.tap)(c,SFO,i);
 }

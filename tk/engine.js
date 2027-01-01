@@ -126,7 +126,10 @@ function go(v, opt){
   var nv={v:v}; for(var k in (opt||{})) nv[k]=opt[k];
   var from=V.v; NAV.go(nv); V=nv; if(v==='act') sfx('whoosh');
   if(v!=='ai' && v!=='act'){ S.d._aivMark=null; S.d.dlgOpen=null; }
-  if(v==='ai' && from!=='act' && S.gate && S.onb){ aiTransition(nv.n, function(){ render(true); }); return; }
+  if(v==='ai' && from!=='act' && S.gate && S.onb){
+    var vao=function(){ aiTransition(nv.n, function(){ render(true); }); };
+    if(nv.n===BAYN && !(S.d.tr&&S.d.tr[BAYN]) && !noMotion()) bayChieu(vao); else vao();   /* chuyến bay sang Nhật, chỉ ở lần đầu vào Trạm 02 (tk/bay.js) */
+    return; }
   render(true);
 }
 /* PS1.3.55 (ý 25): nút ‹ và Back Android cùng "về một cấp" (lõi PS.nav) */
@@ -142,7 +145,7 @@ var NAV = PS.nav({ mod: TK_ID, tag: 'tk', get: function(){ return V; }, parent: 
     if(h.v==='home') return {v:'home'};
     return null; },
   show: function(v, y){ V=v; if(v.v!=='ai' && v.v!=='act'){ S.d._aivMark=null; S.d.dlgOpen=null; } render(false); window.scrollTo(0, y||0); },
-  intercept: function(){ if(nbOpen){ closeNb(true); return 1; } if(askOpen){ closeAsk(true); return 1; } return 0; },
+  intercept: function(){ if(BAY){ bayXong(); return 1; } if(nbOpen){ closeNb(true); return 1; } if(askOpen){ closeAsk(true); return 1; } return 0; },
   beforeLeave: function(){ save(true); } });
 /* PS1.3.55 (ý 24): hoạt động kế tiếp cho nút Học tiếp ở trang chủ */
 function nextInfo(){
@@ -297,6 +300,7 @@ function vAi(n){
       '<span><b>'+(got?'Đã nhận: '+esc(a.badge.n):(all?(n===8?'Nhận vé hoàn thành!':'Nhận huy hiệu!'):(n===8?'Vé hoàn thành':'Thẻ ghi nhớ của trạm')))+'</b><small>'+(got?esc(a.badge.d):(all?(n===8?'Nhận đủ bộ thẻ ghi nhớ và vé hoàn thành':'Nhận thẻ và cài huy hiệu vào sổ hành trình'):'Xong '+acts.length+' chặng để mở'))+'</small></span>'+(all&&!got?'<span class="chip chip--y">Mới</span>':'')+'</button>';
   }
   h+='</div>';
+  if(n===BAYN) h+='<button class="btn btn--soft btn--full" style="margin-top:14px" data-act="bayLai">Xem lại chuyến bay sang Nhật</button>';
   if(n===8) h+=todoHTML();
   var nxa=nextTarget();
   if(n===0 && startDone() && nxa) h+='<div style="margin-top:16px"><button class="btn btn--full invite" data-act="ai" data-n="'+nxa.n+'">'+esc(nxa.label)+'</button></div>';
