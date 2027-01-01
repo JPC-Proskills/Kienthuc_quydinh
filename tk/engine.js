@@ -379,7 +379,7 @@ function finishAct(){
     if(nx) setTimeout(function(){ if(V.v==='ai' && !nbOpen && !askOpen) endNav(ai, nx); }, first?900:300); /* PS1.3.55 (ý 25): Tiếp theo + Về trạm */
     if(first && !a.warm && ai.acts.every(actDone) && ai.kinh && a.ai>=1 && a.ai<=7) setTimeout(function(){ if(!S.seals[a.ai] && V.v==='ai') victory(a.ai); }, 1400);
     if(first && a.ai===8 && ai.acts.every(actDone)) setTimeout(function(){ if(!S.seals[8] && V.v==='ai') toast('Bạn đã đi hết hành trình. Chạm "Nhận vé hoàn thành" để xem lại lời hứa của bạn.',6000); }, 1400);
-    if(first && a.ai===0 && startDone()) setTimeout(function(){ if(V.v==='ai') toast('Xong phần Lên đường! Trạm 1 · Trước ngày bay đã mở.'); }, 4300);
+    if(first && a.ai===0 && startDone()) setTimeout(function(){ if(V.v==='ai') toast('Xong phần Lên đường! Trạm 01 · Trước ngày bay đã mở.'); }, 4300);
   }, noMotion()?50:950);
 }
 function endNav(ai, nx){
