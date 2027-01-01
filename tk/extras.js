@@ -251,7 +251,6 @@ function redoGo(id){
   a.steps.forEach(function(s,i){
     var k='x.'+id+'.'+i, x=S.d[k]||{};
     if(s.k==='write'||s.cu){ var keep={}; (s.fields||s.cu).concat(s.opt?[s.opt]:[]).forEach(function(f){ if(x[f.key]) keep[f.key]=x[f.key]; }); S.d[k]=keep; }
-    else if(s.k==='check'){ S.d[k]={c:x.c||[],luat:x.luat||''}; }
     else if(s.k==='sos'||s.k==='goal'){ /* giữ nguyên */ }
     else delete S.d[k];
   });
@@ -268,7 +267,7 @@ function writtenWords(){
   Object.keys(ACTS).forEach(function(id){ ACTS[id].steps.forEach(function(s,i){
     var x=S.d['x.'+id+'.'+i]||{};
     if(s.k==='write'||s.cu) (s.fields||s.cu).concat(s.opt?[s.opt]:[]).forEach(function(f){ n+=words(x[f.key]); });
-    if(s.k==='check') n+=words(x.luat);
+    if(s.k==='luong') n+=words((S.d['x.'+id+'.2']||{}).luat);
   }); });
   return n;
 }

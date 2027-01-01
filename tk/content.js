@@ -885,7 +885,7 @@ a72:{ai:7, t:'Giá như lúc đó', d:'Mỗi lần đồng ý là lún sâu thê
     fields:[{key:'gianhu', label:'Giá như lúc đó Minh…', ph:'Ví dụ: …nghe lời Thảo, đi cùng bạn đến gặp thầy cô ngay hôm đó.', req:1, min:5}],
     opt:{key:'gianhu2', label:'Còn bạn thì sao? Điều mà bạn nhất quyết sẽ không làm, không để xảy ra với mình ở Nhật là gì?', ph:'Ví dụ: Mình sẽ không bao giờ phải nói "giá như mình đã từ chối ván bài đầu tiên".'}}
 ]},
-a73:{ai:7, t:'Cờ bạc và vay nóng', d:'Lô đề, vay nóng và chuyện chơi game', mins:7, steps:[
+a73:{ai:7, t:'Cờ bạc và vay nóng', d:'Lời rủ đánh lô đề, và một tháng giữ ví', mins:7, steps:[
   {k:'branch', title:'Lô đề trong nhóm đồng hương',
     chat:{swap:1,
       note:'Nhóm chat đồng hương mở "lô đề online". Hôm qua có người trúng 20 man.',
@@ -910,8 +910,45 @@ a73:{ai:7, t:'Cờ bạc và vay nóng', d:'Lô đề, vay nóng và chuyện ch
       'Nợ cờ bạc rồi thì dễ vay nóng, đưa giấy tờ cho người ta giữ để vay tiền, rồi bị rủ bán tài khoản.'],
       src:L_HS+', Điều 185 và 186 (tội đánh bạc)'},
     fix:'Lỡ đánh rồi: dừng ngay, không vay mượn thêm tiền đánh "gỡ". Nếu đã nợ hoặc bị đòi tiền, kể ngay với Hiệp hội hoặc Esuhai trước khi nợ lớn thêm.'},
-  {k:'calc'},
-  {k:'check'}
+  {k:'luong', ten:'Một tháng lương', luong:163680, an:1000,
+    mo:'Mai vừa nhận lương 163.680 yên. Bạn giữ tay vào từng phong bì để chia tiền giúp Mai. Tiền ăn khoảng 1.000 yên một ngày, còn hóa đơn thì trả bằng tiền trong ví.',
+    thieuan:'Mai chưa có tiền ăn. Bạn bỏ thêm tiền vào phong bì "Tiền ăn" nhé.',
+    gui:'Mai đã gửi tiền về nhà qua ngân hàng.', troi:'Mỗi ngày tiền ăn bớt đi 1.000 yên. Bạn giữ nút để ngày trôi.',
+    can:'Mai đã hết tiền. Mấy ngày này Mai phải ăn nhờ bạn cùng phòng.',
+    hetvi:'Ví, tiền ăn và tiền để dành đều đã hết. Mai phải hỏi mượn bạn cùng phòng.',
+    cuoi:'Hết tháng rồi. Đây là sổ chi tiêu của Mai.',
+    su:[
+      {d:5,v:'bill',so:'Điện, nước, gas, điện thoại',t:'Hóa đơn điện, nước, gas và điện thoại tới cùng lúc, hết 13.000 yên. Tiền nhà thì Công ty đã trừ vào lương.',q:'',o:[
+        {c:'Trả ngay hôm nay',n:13000,ok:1,kq:'Xong một việc. Tháng nào cũng có khoản này, nên Mai cần chừa sẵn.'}]},
+      {d:9,v:'game',so:'Nạp game',t:'Game Mai thích đang bán nhân vật hiếm, chỉ còn 3 giờ. Bạn bè ai cũng khoe đã có.',q:'Mai nên làm gì?',o:[
+        {c:'Nạp 10.000 yên để quay',n:10000,mat:10000,kq:'Mai quay hết 10.000 yên mà không ra nhân vật đó. Số tiền này bằng 10 ngày ăn.'},
+        {c:'Chơi bình thường, không nạp, 23 giờ tắt máy',n:0,ok:1,kq:'Tuần sau, game lại bán một nhân vật hiếm khác. Mai không tiếc gì, ngủ đủ và đi làm đúng giờ.'},
+        {c:'Nạp 1.000 yên, đúng mức đã tự đặt cho cả tháng',n:1000,ok:1,kq:'Mai đặt mức từ đầu tháng và dừng đúng mức đó. Giải trí như vậy không ảnh hưởng tới tiền ăn.'}]},
+      {d:14,v:'ca',so:'Cá độ bóng đá',t:'Tối thứ Bảy, cả phòng xem bóng đá. Một bạn rủ Mai cá 5.000 yên cho vui.',q:'Mai nên làm gì?',o:[
+        {c:'Cá thử một trận',n:15000,mat:15000,kq:'Trận đầu Mai thắng 5.000 yên. Hôm sau Mai cá gấp đôi rồi thua, cá thêm để gỡ lại thua tiếp. Tính ra Mai mất 15.000 yên. Cá độ ăn tiền còn phạm luật ở Nhật.'},
+        {c:'Xem bóng cùng mọi người, không cá tiền',n:0,ok:1,kq:'Mai vẫn vui với cả phòng mà không mất đồng nào. Cá độ ăn tiền, kể cả giữa bạn bè, là phạm luật ở Nhật.'}]},
+      {d:19,v:'om',so:'Khám bệnh và mua thuốc',t:'Mai sốt 38,5 độ. Mai sợ tốn tiền nên định nằm chịu cho qua.',q:'Bạn khuyên Mai thế nào?',o:[
+        {c:'Báo Công ty rồi đi khám, mang theo giấy tờ bảo hiểm',n:3000,ok:1,kq:'Tiền khám và thuốc hết 10.000 yên, bảo hiểm trả 7.000, Mai trả 3.000. Nghỉ một ngày là khỏe lại.'},
+        {c:'Nằm chịu thêm vài ngày',n:8000,mat:5000,kq:'Mai sốt cao hơn, phải đi khám ban đêm và hết 8.000 yên. Mai nghỉ bốn ngày nên lương tháng sau cũng ít đi.'}]},
+      {d:24,v:'me',vay:1,so:'Gửi thêm để sửa mái nhà',t:'Mẹ gọi: mái nhà bị dột, cần thêm 30.000 yên để sửa. Cùng lúc đó, một người lạ trong nhóm chat nhắn sẽ cho Mai vay 15 man ngay trong tối nay.',q:'Mai nên làm gì?',o:[
+        {c:'Vay 15 man của người đó',n:0,kq:'Họ đòi giữ giấy tờ và trừ luôn 3 man tiền lãi tháng đầu, nên Mai chỉ cầm về 12 man. May là Mai dừng lại kịp và chưa ký gì. Bạn xem thử nếu vay thì sao nhé.'},
+        {c:'Lấy 30.000 yên từ tiền để dành gửi cho mẹ',n:30000,tu:'danh',ok:1,kq:'Nhờ để dành từ trước, Mai giúp được mẹ mà không phải vay ai. Vậy nếu hôm đó Mai vay thì sao?'},
+        {c:'Nói thật với mẹ là phải chờ tới ngày lĩnh lương',n:0,ok:1,kq:'Mẹ bảo che tạm bằng tấm bạt cũng được, con đừng lo. Nói thật giúp Mai không phải đi vay. Vậy nếu hôm đó Mai vay thì sao?'}]}],
+    vay:{t:'Vay 15 man, bị trừ lãi trước nên chỉ cầm về 12 man. Mỗi tháng phải trả 3 man tiền lãi. Bạn giữ nút để xem nếu Mai chỉ trả được tiền lãi.',
+      xong:'Từ tháng thứ 4, tiền lãi đã bằng số tiền cầm về. Sau 12 tháng, Mai trả 36 man tiền lãi mà vẫn còn nợ nguyên 15 man.',
+      q:'Lãi 3 man một tháng cho 15 man là 240% một năm. Luật Nhật cho phép tối đa bao nhiêu với khoản vay này?',o:[
+        ['18% một năm',1],
+        ['60% một năm',0,'Mức này vẫn cao hơn luật cho phép rất nhiều. Bạn thử số nhỏ hơn nhé.'],
+        ['240% một năm, vì hai bên đã đồng ý',0,'Hai bên đồng ý cũng không được lấy lãi quá mức luật cho phép.']]},
+    ket:{tot:['Mai đi qua cả tháng mà không phải vay ai','Mai chừa sẵn tiền ăn, tiền hóa đơn và một khoản để dành. Nhờ vậy lúc ốm hay lúc nhà cần thì vẫn có tiền.'],
+      mat:['Tháng này Mai mất {m} yên vào những khoản tránh được','Bạn xem các dòng màu đỏ trong sổ. Thử lại và chọn khác đi, xem cuối tháng Mai còn bao nhiêu nhé.'],
+      no:['Tháng này Mai bị hết tiền giữa chừng','Hết tiền là lúc dễ nghĩ tới vay nóng nhất. Bạn thử gửi về nhà ít hơn một chút, chừa lại tiền ăn, tiền hóa đơn và một ít để dành nhé.']},
+    luat:['Vay từ 10 man đến dưới 100 man thì lãi tối đa là 18% một năm. Vay dưới 10 man thì tối đa 20%.','Người chuyên cho vay mà lấy lãi quá 109,5% một năm thì hợp đồng vay đó bị coi là vô hiệu.','Lỡ vay rồi thì bạn đừng vay chỗ khác để trả và đừng đưa giấy tờ. Hãy báo ngay Hiệp hội hoặc Esuhai. Bị đe dọa thì gọi 110.','Houterasu (法テラス) có đường dây tiếng Việt về pháp luật: 0570-078377, từ 9 giờ đến 17 giờ các ngày trong tuần.'],
+    src:'Luật Hạn chế lãi suất (利息制限法), Điều 1 · Luật Kinh doanh cho vay (貸金業法), Điều 42 · '+L_HS+', Điều 185 (đánh bạc)',
+    game:'Chơi game không có gì sai. Nhưng nếu bạn thấy mình trong nhiều câu dưới đây, bạn nên đặt giờ chơi, đặt mức nạp và nói chuyện với thầy cô hoặc người thân.',
+    that:'khảo sát của Cục Quản lý Xuất nhập cảnh Nhật Bản công bố năm 2022 cho thấy khoảng 80% TTS Việt Nam được hỏi có vay tiền trước khi sang Nhật, trung bình khoảng 67 man. Các mức lãi trong mục "Xem luật" cũng là thật.',
+    dung:'Mai, các câu chuyện trong tháng và số tiền chi tiêu. Lương lấy theo phiếu lương mẫu ở Trạm 04. Tiền ăn, tiền điện của bạn có thể khác.',
+    link:'https://www.nippon.com/ja/japan-data/h01411'}
 ]},
 
 /* ===== NGÀY VỀ ===== */

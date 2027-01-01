@@ -62,8 +62,7 @@ function solveStep(id,i,s){
     case 'street': x={done:{},bad:{},cur:s.spots[s.spots.length-1].k}; s.spots.forEach(function(p){ x.done[p.k]=1; }); break;
     case 'tikme': x.a={}; s.qs.forEach(function(q,k){ x.a[k]={ok:1,bad:[]}; }); S.d.tik=S.d.tik||{}; S.d.tik[s.url]={o:Date.now()-86400000}; break;
     case 'video': x={seg:s.segs.length-1,w:{},a:{}}; s.segs.forEach(function(g,k){ x.w[k]=1; x.a[k]={ok:1,bad:k===1?[1]:[]}; }); break;
-    case 'calc': x={m:6,slid:1,q:{ok:1,bad:[]}}; break;
-    case 'check': x={c:[0],seen:1,luat:'Chỉ chơi sau khi học xong, tắt máy trước 23 giờ, không nạp quá 1.000 yên mỗi tháng.'}; break;
+    case 'luong': x={p:{nha:80000,an:30000,danh:30000},v:{vi:7680,an:0,danh:0},bd:1,d:30,e:5,dg:0,tt:3,no:0,noan:0,ch:[0,1,1,0,1],het:1,xong:1}; break;
     case 'sos': x={saved:1}; break;
     case 'goal': break;
     case 'cost': x={l:14,m:12,y:3,q:{ok:1,bad:[]}}; break;
@@ -150,7 +149,7 @@ function repSection(a){
     if(s.k==='video' && fx.a) s.segs.forEach(function(g,k){ if(g.q && fx.a[k] && fx.a[k].ok) choices.push([g.lbl,(fx.a[k].bad||[]).length]); });
     if(s.k==='write'||s.cu) (s.fields||s.cu).concat(s.opt?[s.opt]:[]).forEach(function(f){ if(x[f.key]) writes.push([f.label,x[f.key]]); });
     if(s.noi && (x.noi||[]).filter(Boolean).length===s.noi.luot.length) writes.push(['Tập nói lời từ chối','Đã nói đủ ba câu từ chối.']);
-    if(s.k==='check' && x.luat) writes.push(['Luật chơi game của tôi',x.luat]);
+    if(s.k==='luong'){ var cu=S.d['x.'+id+'.2']; if(cu && cu.luat) writes.push(['Luật chơi game của tôi',cu.luat]); }   /* bài viết ở bản cũ */
   }); });
   if(choices.length) h+='<div class="rsec__t">Ngã rẽ</div><ul class="rsec__l">'+choices.map(function(c){ return '<li><span>'+esc(c[0])+'</span><b class="'+(c[1]?'re':'ok')+'">'+(c[1]?'Chọn lại '+c[1]+' lần':'Đúng ngay')+'</b></li>'; }).join('')+'</ul>';
   if(writes.length) h+='<div class="rsec__t">Lời của bạn</div>'+writes.map(function(w){ return '<div class="rsec__w"><small>'+esc(w[0])+'</small><p>'+esc(w[1])+'</p></div>'; }).join('');
