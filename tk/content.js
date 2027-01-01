@@ -498,21 +498,21 @@ w4:{ai:4, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh'
   ]}
 ]},
 a41:{ai:4, t:'Đọc phiếu lương', d:'Từ tổng thu nhập đến số tiền thực lĩnh', mins:7, steps:[
-  {k:'explore', style:'payslip', intro:'Đây là phiếu lương mẫu của một TTS trên Tikme, số tiền chỉ để tập đọc. Lương của bạn có thể khác. Chạm vào từng dòng có dấu chấm để hiểu tiền của bạn đi đâu.',
+  {k:'explore', style:'payslip', intro:'Đây là phiếu lương mẫu, số tiền chỉ để tập đọc. Lương của bạn có thể khác. Chạm vào từng dòng có dấu chấm để hiểu tiền của bạn đi đâu.',
     items:[
-      {k:'kb', jp:'基本給', lbl:'Lương cơ bản', val:'170,000', why:'Lương ghi trong hợp đồng, bằng tiền lương mỗi giờ nhân với số giờ làm. Lương mỗi giờ không được thấp hơn mức tối thiểu của tỉnh bạn làm việc.'},
+      {k:'kb', jp:'基本給', lbl:'Lương cơ bản', val:'192,000', why:'Lương ghi trong hợp đồng, bằng tiền lương mỗi giờ nhân với số giờ làm. Lương mỗi giờ không được thấp hơn mức tối thiểu của tỉnh bạn làm việc.'},
       {k:'zg', jp:'残業手当', lbl:'Phụ cấp tăng ca', val:'+30,000', why:'Làm quá 8 tiếng một ngày hoặc 40 tiếng một tuần thì được trả tiền tăng ca. Mỗi giờ tăng ca được ít nhất 1,25 lần lương giờ bình thường.'},
       {k:'pc', jp:'諸手当', lbl:'Phụ cấp khác', val:'+10,000', sub:1},
-      {k:'tg', jp:'総支給額', lbl:'Tổng thu nhập', val:'210,000', tot:1, sub:1},
-      {k:'st', jp:'所得税', lbl:'Thuế thu nhập', val:'−6,500', why:'Mỗi tháng Công ty tạm trừ một khoản. Cuối năm Công ty tính lại (quyết toán thuế). Nếu bạn đang nuôi người thân, ví dụ bố mẹ, bạn có thể được trả lại một phần.'},
+      {k:'tg', jp:'総支給額', lbl:'Tổng thu nhập', val:'232,000', tot:1, sub:1},
+      {k:'st', jp:'所得税', lbl:'Thuế thu nhập', val:'−4,700', why:'Mỗi tháng Công ty tạm trừ một khoản. Cuối năm Công ty tính lại (quyết toán thuế). Nếu bạn đang nuôi người thân, ví dụ bố mẹ, bạn có thể được trả lại một phần.'},
       {k:'jm', jp:'住民税', lbl:'Thuế cư trú', val:'−8,500', why:'Tính trên thu nhập năm trước, nên năm đầu thường chưa phải đóng. Từ năm thứ 2 lương thực lĩnh sẽ giảm, hãy chuẩn bị trước.'},
-      {k:'kk', jp:'健康保険', lbl:'Bảo hiểm y tế', val:'−10,500', why:'Nhờ khoản này, khi khám chữa bệnh bạn chỉ trả 30% chi phí.'},
-      {k:'nk', jp:'厚生年金', lbl:'Bảo hiểm hưu trí (Nenkin)', val:'−18,900', why:'Đây là khoản lớn trong các khoản bảo hiểm, nhưng bạn không mất hết. Sau khi rời Nhật, bạn có 2 năm để nộp đơn xin nhận lại một phần (tính tối đa 5 năm đóng).'},
-      {k:'ky', jp:'雇用保険', lbl:'Bảo hiểm thất nghiệp', val:'−1,260', sub:1},
+      {k:'kk', jp:'健康保険', lbl:'Bảo hiểm y tế', val:'−12,000', why:'Nhờ khoản này, khi khám chữa bệnh bạn chỉ trả 30% chi phí.'},
+      {k:'nk', jp:'厚生年金', lbl:'Bảo hiểm hưu trí (Nenkin)', val:'−21,960', why:'Đây là khoản lớn trong các khoản bảo hiểm, nhưng bạn không mất hết. Sau khi rời Nhật, bạn có 2 năm để nộp đơn xin nhận lại một phần (tính tối đa 5 năm đóng).'},
+      {k:'ky', jp:'雇用保険', lbl:'Bảo hiểm thất nghiệp', val:'−1,160', sub:1},
       {k:'ry', jp:'寮費', lbl:'Tiền nhà (KTX)', val:'−20,000', why:'Tiền KTX trừ thẳng vào lương. Điện, nước, gas thường bạn tự trả thêm.'},
-      {k:'td', jp:'手取り', lbl:'Thực lĩnh', val:'≈144,340', tot:1, sub:1}
+      {k:'td', jp:'手取り', lbl:'Thực lĩnh', val:'163,680', tot:1, sub:1}
     ],
-    done:'Từ 210.000 yên tổng thu nhập, bạn thực lĩnh khoảng 144.340 yên. Hãy tìm hiểu trước cách tính để không bị bất ngờ hay nghĩ mình bị "trừ oan" nhé.',
+    done:'Từ 232.000 yên tổng thu nhập, bạn thực lĩnh khoảng 163.680 yên. Hãy tìm hiểu trước cách tính để không bị bất ngờ hay nghĩ mình bị "trừ oan" nhé.',
     src:L_LD+', Điều 32 (giờ làm) và Điều 37 (tiền tăng ca)'},
   {k:'tikme', url:'https://tikme.com/kien-thuc/thue-bao-hiem', title:'Pháp luật & Bảo hiểm tại Nhật: Nắm vững kiến thức, làm chủ cuộc sống', cat:'Tikme · Quy định & Bảo hiểm', mins:8,
     intro:'Đọc mục "Thuế & Bảo hiểm" và "Những điều tuyệt đối KHÔNG được làm", rồi quay lại trả lời 3 câu hỏi.',
@@ -522,7 +522,39 @@ a41:{ai:4, t:'Đọc phiếu lương', d:'Từ tổng thu nhập đến số ti�
       {t:'Làm thêm buổi tối ở quán bar, dù chỉ rửa bát, thì sao?', o:['Được, vì chỉ rửa bát','Được nếu chỉ làm ngày nghỉ và quán trả lương đủ','Vi phạm nghiêm trọng, có thể bị trục xuất'], a:2, why:'TTS không được làm thêm ở bất kỳ đâu, càng không được làm ở quán bar hay nơi giải trí về đêm, kể cả việc phụ như rửa bát.'}
     ],
     after:'Phiếu lương là của bạn. Giữ lại từng tháng để đối chiếu, làm quyết toán thuế và thủ tục nhận lại Nenkin khi về nước.',
-    src:L_LD+' · '+L_XNC}
+    src:L_LD+' · '+L_XNC},
+  {k:'slips', ps:[
+    {who:'Nam', m:'Tháng 5', t:'Nam mới sang Nhật. Tháng này Nam làm thêm 20 giờ. Lương mỗi giờ của Nam là 1.200 yên.',
+      r:{kb:'192,000',zg:'0',tg:'192,000',st:'−3,200',jm:'0',kk:'−9,500',nk:'−17,385',ky:'−960',ry:'−20,000',td:'140,955'}, bad:'zg', fix:'30,000',
+      no:{'':'Bạn đọc lại chuyện của Nam nhé. Tháng này Nam có làm thêm giờ.'},
+      why:'Giờ làm thêm được trả ít nhất 1,25 lần: 1.200 × 1,25 × 20 giờ = 30.000 yên.',
+      q:'Nam nên làm gì trước?', o:[
+        ['Im lặng, chờ xem tháng sau có trả bù không',0,'Để càng lâu càng khó nhớ mình đã làm bao nhiêu giờ. Nên hỏi ngay trong tháng này.'],
+        ['Hỏi người hướng dẫn, mang theo giờ làm đã ghi',1],
+        ['Đăng phiếu lương lên Facebook hỏi mọi người',0,'Phiếu lương có thông tin riêng của bạn và của Công ty. Người trên mạng cũng không sửa phiếu giúp bạn được.']],
+      end:'Có thể Công ty chỉ tính nhầm. Nếu hỏi rồi mà vẫn không được trả, Nam báo Hiệp hội, Esuhai hoặc gọi OTIT.',
+      law:{p:['Làm quá 8 tiếng một ngày hoặc 40 tiếng một tuần thì được trả ít nhất 1,25 lần lương giờ bình thường.','Mỗi ngày bạn nên tự ghi giờ vào làm và giờ về. Khi cần hỏi, bạn có số để đối chiếu.'],src:L_LD+', Điều 32 (giờ làm) và Điều 37 (tiền tăng ca)'}},
+    {who:'Hoa', m:'Tháng 5', t:'Hoa mới sang Nhật. Hợp đồng ghi tiền nhà 20.000 yên một tháng. Tháng này Hoa làm thêm 10 giờ, mỗi giờ làm thêm 1.500 yên.',
+      r:{kb:'192,000',zg:'+15,000',tg:'207,000',st:'−3,700',jm:'0',kk:'−9,500',nk:'−17,385',ky:'−1,035',ry:'−35,000',td:'140,380'}, bad:'ry', fix:'−20,000',
+      no:{'':'Bạn so phiếu lương với hợp đồng của Hoa nhé. Có một khoản bị trừ nhiều hơn.'},
+      why:'Hợp đồng ghi 20.000 yên, phiếu lương trừ 35.000 yên. Hoa bị trừ thừa 15.000 yên.',
+      q:'Hoa nên làm gì trước?', o:[
+        ['Nghỉ làm vài ngày để phản đối',0,'Tự ý nghỉ làm thì Hoa lại thành người sai. Hỏi cho rõ trước đã.'],
+        ['Bỏ qua, chắc Công ty tính đúng',0,'Công ty cũng có lúc nhầm. Nếu không hỏi, tháng sau có thể lại bị trừ như vậy.'],
+        ['Mang hợp đồng và phiếu lương đi hỏi người hướng dẫn',1]],
+      end:'Hai tờ giấy đặt cạnh nhau thì ai cũng thấy chỗ lệch. Nếu Công ty có lý do tăng tiền nhà, Hoa cần được giải thích và đồng ý trước.',
+      law:{p:['Thuế và bảo hiểm được trừ theo luật. Các khoản khác như tiền nhà thì Công ty phải có thỏa thuận bằng văn bản với đại diện người lao động mới được trừ vào lương.','Bạn nên giữ hợp đồng và phiếu lương từng tháng để đối chiếu.'],src:L_LD+', Điều 24 (trả lương)'}},
+    {who:'Tú', m:'Tháng 6', t:'Tú sang Nhật từ đầu năm ngoái. Tháng này không làm thêm giờ, tiền nhà vẫn 20.000 yên. Nhưng lương nhận về ít hơn tháng trước 7.100 yên.',
+      r:{kb:'192,000',zg:'0',tg:'192,000',st:'−3,200',jm:'−7,100',kk:'−9,500',nk:'−17,385',ky:'−960',ry:'−20,000',td:'133,855'}, bad:'', see:'jm',
+      no:{zg:'Tháng này Tú không làm thêm giờ, nên số 0 là đúng.',jm:'Dòng này mới xuất hiện từ tháng 6, nhưng không sai. Tú đã ở Nhật sang năm thứ hai rồi.'},
+      why:'Lương giảm 7.100 yên vì bắt đầu trừ thuế cư trú. Thuế này tính trên thu nhập năm trước, nên năm đầu thường chưa phải đóng.',
+      q:'Tú nên làm gì tiếp?', o:[
+        ['Tính lại chi tiêu, vì các tháng sau cũng bị trừ',1],
+        ['Yêu cầu Công ty trả lại 7.100 yên',0,'Công ty trừ khoản này để nộp cho thành phố nơi Tú ở, Công ty không giữ lại.'],
+        ['Tìm chỗ làm khác vì lương bị giảm',0,'Đi làm ở đâu tại Nhật cũng phải đóng thuế cư trú. TTS tự ý đổi chỗ làm còn vi phạm quy định.']],
+      end:'Thuế cư trú thường trừ từ tháng 6 đến tháng 5 năm sau. Thấy lương giảm mà chưa hiểu vì sao, bạn cứ hỏi người hướng dẫn.',
+      law:{p:['Ai có địa chỉ ở Nhật vào ngày 1 tháng 1 và năm trước có thu nhập trên một mức nhất định thì phải đóng thuế cư trú, kể cả người nước ngoài.','Công ty trừ vào lương mỗi tháng rồi nộp cho thành phố nơi bạn ở.'],src:'Luật Thuế địa phương Nhật Bản (地方税法), Điều 321-3 và 321-5'}}
+  ]}
 ]},
 a42:{ai:4, t:'Ba tình huống ở nơi làm việc', d:'Trung thực với Công ty, lên tiếng khi bị xâm phạm', mins:7, steps:[
   {k:'branch', img:'clock', title:'Tình huống 1 · Năm phút giờ nghỉ',
