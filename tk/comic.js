@@ -127,7 +127,9 @@ var CMX = (function(){
     p_4:[80,80,'<rect width="80" height="80" fill="#DCE4EE"/>'+ca()],
     p_5:[80,80,'<rect width="80" height="80" fill="#DCE4EE"/>'+ca()]
   };
-  return function(k){ var a=S[k]; return '<svg viewBox="0 0 '+a[0]+' '+a[1]+'" aria-hidden="true">'+a[2]+'</svg>'; };
+  var cm=function(k){ var a=S[k]; return '<svg viewBox="0 0 '+a[0]+' '+a[1]+'" aria-hidden="true">'+a[2]+'</svg>'; };
+  cm.kit={L:L,P:P,G:G,W:W,ca:ca,ql:ql,ken:ken,mo:mo,ko:ko,lo:lo,chu:chu};   /* đồ vẽ dùng lại ở tk/ride.js */
+  return cm;
 })();
 function comicHTML(s,x){
   var c=s.comic, e=x.pick!=null?c.end[x.pick]:null, ok=x.solved, h='<h3>'+esc(s.title)+'</h3>'+(s.real?'<span class="real">Dựa trên chuyện đã từng xảy ra</span>':'')+
