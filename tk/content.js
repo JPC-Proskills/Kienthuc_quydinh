@@ -1011,7 +1011,7 @@ a62:{ai:6, t:'Soi bài đăng tuyển người', d:'Tìm dấu hiệu đáng ng�
     ket:['Bạn đã tìm ra cơ hội cuối cùng','Việc nào bắt bạn giấu tên, xóa tin nhắn hay nói dối thì dừng ngay. Chưa chắc thì hỏi người hướng dẫn, Esuhai, hoặc gọi #9110.'],
     luat:['Lừa lấy tiền của người khác có thể bị phạt đến 10 năm tù. Người chỉ đi lấy tiền cũng bị bắt và xét xử về tội này.','Nói "tôi chỉ đi lấy đồ giúp" không có nghĩa là bạn sẽ được bỏ qua.'],
     src:'Bộ luật Hình sự Nhật Bản, Điều 246 (tội lừa đảo)',
-    that:'cô gái 28 tuổi từng là TTS, bỏ nơi làm việc, quen người ra lệnh qua mạng, cùng người khác lừa ông cụ 76 tuổi lấy 600 man và được trả 3 man. Khi báo đăng ngày 23/11/2026, bài viết chưa nói mức án.',
+    that:'cô gái 28 tuổi từng là TTS, bỏ nơi làm việc, quen người ra lệnh qua mạng, cùng người khác lừa ông cụ 76 tuổi lấy 600 man và được trả 3 man. Tháng 9/2026 cô ra tòa và nhận là đã làm. Khi báo đăng ngày 23/11/2026, bài viết chưa nói mức án.',
     dung:'tên "Chị Ly", lời tin nhắn, tờ giấy dặn dò, giấy báo vắng mặt và cảnh giao tiền.',
     link:'https://www.kyodo.co.jp/col/2026-11-23_4050945/',
     cards:[
