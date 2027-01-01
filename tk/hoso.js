@@ -54,7 +54,7 @@ STEP.hoso={
       var q=HS.at&&hsMon(s,HS.at), het=x.xong&&!q;
       h+=het?khung('can',0,esc(s.can)):q?khung(q.k,1,'<b>'+esc(q.d[0])+'</b> '+esc(q.d[1])):'<div class="one__w hs__i"><h3>'+esc(s.hoi)+'</h3><p>'+esc(s.cach)+'</p></div>';
       h+='<div class="hs__m one__w">'+s.mon.map(function(m){ return '<button data-act="hs" data-j="'+m.k+'" class="'+(HS.at===m.k?'chon ':'')+(x.xong&&m.k===s.chot?'dung':x.thu[m.k]?'thu':'')+'"><i></i><span>'+HSV(m.k)+'</span>'+esc(m.moc)+'</button>'; }).join('')+'</div>';
-      if(x.xong&&q) h+='<button class="btn btn--gold btn--full one__w" data-act="hs" data-j="+ket">Xem kết quả hồ sơ</button>';
+      if(x.xong&&q) h+='<button class="btn btn--gold btn--full one__w" data-act="hs" data-j="+ket">Xem chuyện kết thúc ra sao</button>';
       if(het) h+='<div class="chat__good one__w"><b>'+icon('check',18,3)+' '+esc(s.ket[0])+'</b><p>'+esc(s.ket[1])+'</p></div><details class="chat__d one__w"><summary>Xem luật</summary>'+s.luat.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')+srcLine(s.src)+'</details>'+
         '<details class="chat__d one__w"><summary>Phần nào có thật?</summary><p><b>Có thật:</b> '+esc(s.that)+'</p><p><b>Dựng thêm để học:</b> '+esc(s.dung)+'</p><p><a href="'+esc(s.link)+'" target="_blank" rel="noopener">Đọc bài báo gốc (tiếng Nhật)</a></p></details>'+
         '<details class="chat__d one__w"><summary>Những bẫy khác hay gặp</summary>'+s.cards.map(function(c){ return '<p><b>'+(c.a==='trap'?'Đừng làm: ':'Nên làm: ')+esc(c.t)+'</b><br>'+esc(c.why)+'</p>'; }).join('')+srcLine(s.srcThe)+'</details>';
