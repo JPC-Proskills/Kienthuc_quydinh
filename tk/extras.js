@@ -142,7 +142,7 @@ STEP.goal = {
       '<p class="small" style="margin:8px 0 0;color:var(--ink-2)">'+icon('bulb',14)+' Nhìn lại điều bạn đã viết ở ga Nhìn Xa và ga Ước Mơ trong khóa Career Design nhé.</p>'+
       '<details class="tip"'+((S.goal||{}).k?' open':'')+'><summary>Gợi ý nhỏ</summary><p class="small muted" style="margin:6px 0">Chạm một gợi ý để chép vào ô, rồi sửa lại theo cách của bạn.</p><div class="chips">'+
         GOALS.filter(function(o){ return o[0]!=='khac'; }).map(function(o){ return '<button class="chp" data-act="goalk" data-k="'+o[0]+'">'+esc(o[1])+'</button>'; }).join('')+'</div></details></div>'+
-      '<p class="small muted">Khi bạn chọn sai ở một tình huống, mình sẽ nhắc bạn nhớ lại mục tiêu này.</p>';
+      '<p class="small muted">Khi gặp tình huống khó, mình sẽ nhắc lại mục tiêu này để tiếp sức cho bạn.</p>';
   },
   state:function(){ var g=S.goal||{}; return words(g.t)>=5 ? {ok:true} : {ok:false,msg:'Viết mục tiêu của bạn (1–2 câu)',q:'#goalbox'}; },
   wire:function(){ var t=$('#goalT'); if(!t) return; t.addEventListener('input',function(){ S.goal=S.goal||{}; S.goal.t=t.value; save(); drawBar(); }); }
@@ -156,8 +156,8 @@ function goalPick(k){
 function goalText(){ var g=S.goal||{}; return (g.t||'').trim(); }
 function goalHit(r){
   var g=goalText().replace(/[.!?…\s]+$/,''); if(!g) return '';
-  var msg = r==null ? 'Mục tiêu "'+g+'" của [Tên] có thể chưa kịp bắt đầu đã dừng lại.' :
-    (r>=2 ? 'Mục tiêu "'+g+'" của [Tên] có thể dừng lại giữa chừng.' : 'Mục tiêu "'+g+'" của [Tên] sẽ chậm lại, vì lòng tin rất khó lấy lại.');
+  var msg = r==null ? 'Bạn thử chọn lại nhé, để giữ mục tiêu "'+g+'" của mình.' :
+    (r>=2 ? 'Nếu chuyện này xảy ra thật, mục tiêu "'+g+'" của [Tên] có thể phải dừng giữa chừng. May là bây giờ bạn đã biết trước.' : 'Nếu chuyện này xảy ra thật, mục tiêu "'+g+'" của [Tên] có thể chậm lại, vì bạn cần thời gian để lấy lại lòng tin.');
   return '<div class="goalhit">'+icon('flame',16)+'<span>'+T(msg)+'</span></div>';
 }
 /* --- Cái giá của 3 man --- */

@@ -10,7 +10,7 @@ function lawHTML(L,mood){
     (L.img==='veh'?vehRow():(L.img==='rec'?okReceipt():''))+'<ul>'+L.p.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+srcLine(L.src)+'</div>';
 }
 function ladderHTML(hit){
-  var h='<div class="ladder"><div class="ladder__t">'+(hit==null?'Thang hậu quả · càng lên cao càng nặng':'Bạn đang ở nấc này trên thang hậu quả')+'</div>';
+  var h='<div class="ladder"><div class="ladder__t">'+(hit==null?'Thang hậu quả · càng lên cao càng nặng':'Nếu xảy ra thật, hậu quả có thể ở nấc này')+'</div>';
   for(var i=LADDER.length-1;i>=0;i--){
     var c = hit==null ? '' : (i===hit ? ' hit' : (i<hit?' pass':''));
     h+='<div class="rung'+c+'"><i>'+(i+1)+'</i><span>'+esc(LADDER[i])+'</span></div>';
@@ -131,7 +131,7 @@ function clsPick(i,j){
 /* --- thang hậu quả --- */
 STEP.ladder = {
   view:function(){
-    return '<h3>Thang hậu quả</h3><p class="hint" style="margin-top:4px">Ở mỗi trạm, khi bạn chọn sai, Chú Tanaka sẽ chỉ ra bạn có thể bị nhắc nhở hay xử phạt mức độ nào trên thang này.</p>'+
+    return '<h3>Thang hậu quả</h3><p class="hint" style="margin-top:4px">Mỗi trạm có vài tình huống để bạn thử. Chọn sai cũng không sao, bạn được chọn lại. Chú Tanaka sẽ chỉ cho bạn biết, nếu chuyện đó xảy ra thật thì hậu quả ở nấc nào.</p>'+
       ladderHTML(null)+
 
       sayHTML('hau','cheer',T('Nhưng [Tên] đừng lo. Bạn biết trước chiếc thang này để không bao giờ phải bước lên đó.'));
@@ -403,7 +403,7 @@ function sitCheck(i){
   if(!bad.length && good && must){ r.ok=1; r.fb=''; sfx('ok'); if(!r.tries) addXP('sit.'+CUR.id+'.'+i, 5, true); }
   else {
     r.tries=(r.tries||0)+1; sfx('no');
-    r.fb = bad.length ? '"'+s.chips[bad[0]]+'" chưa phải lựa chọn tốt trong tình huống này.' : (!must ? 'Tình huống này có nguy hiểm trước mắt. Bạn cần gọi ngay một số khẩn cấp.' : 'Chọn thêm người có thể giúp bạn.');
+    r.fb = bad.length ? '"'+s.chips[bad[0]]+'" chưa giúp được bạn trong tình huống này. Bạn bỏ chọn rồi thử người khác nhé.' : (!must ? 'Tình huống này có nguy hiểm trước mắt. Bạn cần gọi ngay một số khẩn cấp.' : 'Chọn thêm người có thể giúp bạn.');
   }
   save(); drawStep();
 }
@@ -551,7 +551,7 @@ document.addEventListener('visibilitychange', function(){
   if(document.visibilityState!=='visible' || !S.d || !S.d.tikAway) return;
   var a=S.d.tikAway; delete S.d.tikAway; save();
   if(Date.now()-a.t>40000){ var g=addXP('tik.'+a.u,10,true); pointToast(g,0,'Chào mừng quay lại! Trả lời câu hỏi bên dưới nhé.'); }
-  else toast('Bạn quay lại hơi nhanh. Đọc kỹ mục được gợi ý rồi trả lời nhé.');
+  else toast('Bạn đọc nhanh thật! Nếu câu nào chưa chắc, bạn mở lại bài và xem mục được gợi ý nhé.');
 });
 function mcqPick(i,j){
   var s=CUR.s, x=xs(CUR.id,CUR.i); x.a=x.a||{}; var r=x.a[i]=x.a[i]||{bad:[]};
