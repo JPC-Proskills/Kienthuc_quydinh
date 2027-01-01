@@ -139,7 +139,7 @@ STEP.goal = {
     return sayHTML('hau','think',T('Trước khi lên đường, cho mình hỏi bạn một câu: Sau những năm tháng ở Nhật, [Tên] muốn mang về điều gì nhất? Mình sẽ nhớ mục tiêu này suốt hành trình.'))+
       '<div class="card" id="goalbox"><div class="formula">Viết thật ngắn gọn nhé: mục tiêu của tôi là…</div>'+
       '<textarea class="inp" id="goalT" placeholder="Viết 1–2 câu bằng lời của bạn.">'+esc(g.t||'')+'</textarea>'+
-      '<p class="small" style="margin:8px 0 0;color:var(--ink-2)">'+icon('bulb',14)+' Nhìn lại điều bạn đã viết ở ga Nhìn Xa và ga Ước Mơ trong khóa Career Design nhé.</p>'+
+      '<p class="small" style="margin:8px 0 0;color:var(--ink-2)">'+icon('bulb',14)+' Nếu đã học khóa Career Design, bạn xem lại điều mình viết ở ga Nhìn Xa và ga Ước Mơ nhé.</p>'+
       '<details class="tip"'+((S.goal||{}).k?' open':'')+'><summary>Gợi ý nhỏ</summary><p class="small muted" style="margin:6px 0">Chạm một gợi ý để chép vào ô, rồi sửa lại theo cách của bạn.</p><div class="chips">'+
         GOALS.filter(function(o){ return o[0]!=='khac'; }).map(function(o){ return '<button class="chp" data-act="goalk" data-k="'+o[0]+'">'+esc(o[1])+'</button>'; }).join('')+'</div></details></div>'+
       '<p class="small muted">Khi gặp tình huống khó, mình sẽ nhắc lại mục tiêu này để tiếp sức cho bạn.</p>';
@@ -292,15 +292,15 @@ function nbSettings(){
     remindHTML();
   var sos='<div class="form">'+SOS_FIELDS.map(function(f){ return '<label>'+esc(f[1])+'<input class="inp" data-sos="'+f[0]+'" maxlength="40" value="'+esc((S.d.sos||{})[f[0]]||'')+'"></label>'; }).join('')+'</div>'+sosCardHTML()+
     '<div class="btnrow"><button class="btn btn--sm" data-act="sosSave">'+icon('download',16)+' Lưu thẻ thành ảnh</button></div>';
-  var gate='<p class="ps-small">'+(openAll()?'Bạn đang ở chế độ mở sẵn tất cả các trạm, chặng và hoạt động.':'Bạn đang học theo thứ tự: xong chặng trước thì mở chặng sau.')+' Muốn đổi, hãy nhập lại mật khẩu. Bài làm vẫn được giữ.</p>'+
-    '<div class="ps-btnrow"><button type="button" class="ps-btn ps-btn--sm ps-btn--soft" data-act="relock">'+icon('lock',16)+' Nhập lại mật khẩu</button></div>';
+  var gate='<p class="ps-small">'+(openAll()?'Bạn đang ở chế độ mở sẵn tất cả các trạm, chặng và hoạt động.':'Bạn đang học theo thứ tự: xong chặng trước thì mở chặng sau.')+' Muốn đổi, bạn nhập lại mã mở khóa. Bài làm vẫn được giữ.</p>'+
+    '<div class="ps-btnrow"><button type="button" class="ps-btn ps-btn--sm ps-btn--soft" data-act="relock">'+icon('lock',16)+' Nhập lại mã mở khóa</button></div>';
   return PS.settingsHTML({ ctx:'module', mod:TK_ID, ver:VERSION,
     pace:{ status:pace()+' trạm/ngày', body:pc },
     extra:[{ k:'gate', ic:'lock', title:'Chế độ học', status:openAll()?'Mở tất cả':'Theo thứ tự', body:gate }, { k:'sos', ic:'phone', title:'Thẻ liên hệ khẩn cấp', status:(S.d.sos&&S.d.sos.hd)?'Đã điền':'Chưa điền', body:sos }] });
 }
 /* --- Năm tầng quy định: chạm để mở --- */
 var LAYERS5=[
-  ['Luật Nhật Bản','Luật chung của nước Nhật (lao động, dân sự, hình sự, giao thông), áp dụng cho mọi người đang ở Nhật.','Trộm cắp dù chỉ 100 yên, đánh bạc ăn tiền, vừa đạp xe vừa dùng điện thoại.','Bị cảnh sát điều tra, phạt tiền hoặc phạt tù, kèm theo thường là bị cho về nước.'],
+  ['Luật Nhật Bản','Luật chung của nước Nhật (lao động, dân sự, hình sự, giao thông), áp dụng cho mọi người đang ở Nhật.','Trộm cắp dù chỉ 100 yên, đánh bạc ăn tiền, vừa đạp xe vừa dùng điện thoại.','Bị cảnh sát điều tra, có thể bị phạt tiền hoặc phạt tù, và thường phải về nước.'],
   ['Luật cư trú cho người nước ngoài','Luật Quản lý xuất nhập cảnh: quy định bạn được ở Nhật bao lâu, được làm gì theo tư cách lưu trú (TTS, Ikusei Shuro, Kỹ năng đặc định).','Luôn mang thẻ cư trú; chỉ làm ở nơi đã đăng ký; khai báo địa chỉ trong 14 ngày.','Bị phạt, bị thu hồi tư cách lưu trú, có thể bị trục xuất và cấm nhập cảnh nhiều năm.'],
   ['Luật Việt Nam','Luật số 69/2020/QH14 về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng.','Đi qua doanh nghiệp có giấy phép, thực hiện đúng hợp đồng đã ký, không ở lại nước ngoài trái phép.','Có thể bị phạt tiền, phải bồi thường theo hợp đồng và khó được đi nước ngoài làm việc lần sau.'],
   ['Quy định của Hiệp hội','Nội quy của đơn vị quản lý bạn tại Nhật (Hiệp hội, Nghiệp đoàn). Mỗi nơi có thể khác nhau.','Không nên cho vay mượn tiền, chơi hụi; mua điện thoại nên báo trước người hướng dẫn.','Bị nhắc nhở, lập biên bản; vi phạm nặng có thể bị dừng chương trình.'],

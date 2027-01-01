@@ -60,7 +60,7 @@ function safeList(){
     '<li>Dùng một máy và một trình duyệt (Chrome, Safari…) suốt khóa.</li>'+
     '<li>Không mở khóa học trong Zalo hay Messenger, không dùng tab ẩn danh.</li>'+
     '<li>Thêm khóa học vào màn hình chính ngay hôm nay. Nếu dùng iPhone, bạn chỉ học ở một nơi: trong ứng dụng hoặc trong Safari. Hai nơi này không dùng chung bài làm.</li>'+
-    '<li>Sau mỗi trạm, vào Sổ tay › Cài đặt để tải tập tin sao lưu.</li></ul>';
+    '<li>Sau mỗi trạm, vào Sổ tay › Cài đặt để tải tệp sao lưu.</li></ul>';
 }
 STEP.safe = {
   view:function(){ return '<div class="card"><h3>Giữ bài làm an toàn</h3><p class="hint" style="margin-top:4px">Bài làm của bạn lưu ngay trên máy này, không cần tài khoản.</p>'+safeList()+'</div>'+
@@ -362,11 +362,11 @@ STEP.channels = {
       ['building','Hiệp hội (đơn vị quản lý)','Khi cần tư vấn thêm, hoặc Công ty chưa giải quyết được.'],
       ['people','Esuhai tại Nhật','Anh chị Esuhai nói tiếng Việt, đồng hành cùng bạn suốt chương trình.'],
       ['phone','OTIT 0120-250-168 · tiếng Việt, miễn phí','Thứ Hai đến Thứ Sáu 11:00–19:00, Thứ Bảy 9:00–17:00. Bị đánh, bị đe dọa, bị ép về nước: nghe hướng dẫn xong bấm phím 1.'],
-      ['siren','Cảnh sát 110 · Cứu thương, cứu hỏa 119','Khi có nguy hiểm trước mắt.','em'],
+      ['siren','Cảnh sát 110 · Cấp cứu, cứu hỏa 119','Khi có nguy hiểm trước mắt.','em'],
       ['siren','Cảnh sát tư vấn #9110','Khi cần hỏi cảnh sát nhưng chưa khẩn cấp.']
     ];
     return sayHTML('hau','hi',T('Gặp chuyện khó thì không cần tự xử lý một mình. [Tên] xem trước nên gọi ai trong từng trường hợp nhé.'))+
-      '<div class="dial"><div class="dial__top"><span>9:41</span><b>Danh bạ khẩn cấp</b><span>'+icon('phone',14)+'</span></div><div class="dial__sos"><div><b>110</b><small>Cảnh sát</small></div><div><b>119</b><small>Cứu thương · cứu hỏa</small></div></div><div class="chan">'+C.map(function(c){ return '<div class="'+(c[3]||'')+'"><span class="ic">'+icon(c[0],20)+'</span><span><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></span></div>'; }).join('')+'</div></div>'+
+      '<div class="dial"><div class="dial__top"><span>9:41</span><b>Danh bạ khẩn cấp</b><span>'+icon('phone',14)+'</span></div><div class="dial__sos"><div><b>110</b><small>Cảnh sát</small></div><div><b>119</b><small>Cấp cứu · cứu hỏa</small></div></div><div class="chan">'+C.map(function(c){ return '<div class="'+(c[3]||'')+'"><span class="ic">'+icon(c[0],20)+'</span><span><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></span></div>'; }).join('')+'</div></div>'+
       '<div class="fix"><b>Bỏ túi nhanh</b><p>Thường thì báo từng bước, bắt đầu từ người gần mình nhất. Nhưng khi bị bạo lực, đe dọa hay bị giữ giấy tờ, bạn được gọi thẳng cảnh sát hoặc OTIT. Luật không cho Công ty hay Hiệp hội gây khó cho bạn vì bạn đã báo vi phạm.</p></div>'+
       '<p class="small muted">Khi chế độ Ikusei Shuro bắt đầu (4/2027), tên tổ chức và số điện thoại có thể thay đổi. Esuhai sẽ cập nhật cho bạn.</p>'+
       srcLine(L_TTKN+', Điều 49 (quyền tố cáo) · '+SRC_SOTAY+', mục 13–14');
@@ -444,7 +444,7 @@ var RC_FIELDS = [
   {k:'tc', lbl:'Tư cách lưu trú', why:'Ô này cho biết bạn sang Nhật để làm gì, ví dụ Thực tập kỹ năng hay Kỹ năng đặc định. Bạn chỉ được làm những việc mà tư cách này cho phép.'},
   {k:'han', lbl:'Thời hạn lưu trú', why:'Ngày cuối cùng bạn được ở Nhật, trừ khi đã gia hạn. Nếu ở quá ngày này mà chưa gia hạn, bạn đang ở Nhật trái phép (cư trú bất hợp pháp).'},
   {k:'lam', lbl:'Hạn chế làm việc', why:'Ô này ghi bạn chỉ được làm công việc đã đăng ký. Vì vậy, bạn không được làm thêm, bán hàng hay bật kiếm tiền trên mạng.'},
-  {k:'hl', lbl:'Thẻ có hiệu lực đến', why:'Thẻ có ngày hết hiệu lực riêng. Nhớ để ý khi gia hạn.'},
+  {k:'hl', lbl:'Thẻ có hiệu lực đến', why:'Sau ngày này thì thẻ không dùng được nữa. Bạn nhớ xem ngày này để làm thủ tục trước khi hết hạn.'},
   {k:'dc', lbl:'Địa chỉ (mặt sau)', why:'Trong 14 ngày sau khi có chỗ ở, bạn phải đến tòa hành chính (市役所, nơi làm giấy tờ của thành phố) để khai báo địa chỉ. Địa chỉ được ghi ở mặt sau thẻ. Bạn chỉ sống ở nơi Công ty chỉ định.'}
 ];
 function rcVal(k){
@@ -659,7 +659,7 @@ function vNext(){ var x=xs(CUR.id,CUR.i); x.seg++; save(); drawStep(); setTimeou
 var GAMECHK=['Tôi thường chơi game quá giờ ngủ mình định.','Tôi từng đi học hoặc đi làm muộn vì thức khuya chơi game.','Tôi thấy bứt rứt, khó chịu khi không được chơi.','Tôi từng nạp tiền vào game nhiều hơn mình định.','Tôi bỏ bữa, bỏ giờ tự học để chơi.','Tôi từng nói với người khác là mình chơi ít hơn thực tế.'];
 
 /* --- Túi liên hệ khẩn cấp: thẻ cá nhân lưu thành ảnh --- */
-var SOS_FIX=[['110','Cảnh sát (khẩn cấp)'],['119','Cứu thương, cứu hỏa'],['#9110','Cảnh sát tư vấn (không khẩn cấp)'],['0120-250-168','OTIT, tiếng Việt, miễn phí · khẩn cấp bấm 1']];
+var SOS_FIX=[['110','Cảnh sát (khẩn cấp)'],['119','Cấp cứu, cứu hỏa'],['#9110','Cảnh sát tư vấn (không khẩn cấp)'],['0120-250-168','OTIT, tiếng Việt, miễn phí · khẩn cấp bấm 1']];
 var SOS_FIELDS=[['hd','Người hướng dẫn ở Công ty'],['hh','Hiệp hội'],['es','Esuhai tại Nhật']];
 STEP.sos = {
   view:function(s,x){

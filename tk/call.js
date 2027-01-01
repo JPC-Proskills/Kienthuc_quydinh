@@ -61,7 +61,7 @@ function callAct(k,i){
     i=+i; r.num='';
     var vao=st.must.length?st.must.indexOf(i)>=0:st.good.indexOf(i)>=0;
     if(vao){ r.who=i; r.st='goi'; r.w=[]; r.fb=''; r.pad=0; }
-    else { r.fb=i===8?'119 là số gọi xe cứu thương và cứu hỏa.':st.c.no[i]; if(i<8&&r.sel.indexOf(i)<0) r.sel.push(i); if(st.ok.indexOf(i)<0){ r.tries=(r.tries||0)+1; sfx('no'); } }
+    else { r.fb=i===8?'119 là số gọi cấp cứu và cứu hỏa.':st.c.no[i]; if(i<8&&r.sel.indexOf(i)<0) r.sel.push(i); if(st.ok.indexOf(i)<0){ r.tries=(r.tries||0)+1; sfx('no'); } }
   }
   if(k==='noi'){
     i=+i; if(r.st!=='noi') return;

@@ -84,7 +84,7 @@ function wireSettings(){
   var rt=$('#rmT'); if(rt) rt.addEventListener('change',function(){ remind().t=rt.value||'20:00'; save(); var g=$('#rmG'); if(g) g.href=gcalUrl(); });
   $$('#nb [data-sos]').forEach(function(el){ el.addEventListener('input',function(){ S.d.sos=S.d.sos||{}; S.d.sos[el.getAttribute('data-sos')]=el.value; save(); var c=$('#nb #sosCard'); if(c) c.outerHTML=sosCardHTML(); }); });
 }
-/* Sao lưu, khôi phục, xóa bài làm: dùng lõi Proskills (một tập tin cho mọi module) */
+/* Sao lưu, khôi phục, xóa bài làm: dùng lõi Proskills (một tệp cho mọi module) */
 function toggleFull(){
   var d=document, el=d.documentElement;
   if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); }
