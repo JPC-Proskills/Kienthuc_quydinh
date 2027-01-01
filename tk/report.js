@@ -145,7 +145,7 @@ function repSection(a){
     if(s.k==='luong'){ var cu=S.d['x.'+id+'.2']; if(cu && cu.luat) writes.push(['Luật chơi game của tôi',cu.luat]); }   /* bài viết ở bản cũ */
   }); var cw=ACTS[id].cuw, cx=cw&&S.d['x.'+id+'.'+cw.i]; if(cx) cw.f.forEach(function(f){ if(cx[f.key]) writes.push([f.label,cx[f.key]]); });   /* bài viết ở bản cũ, nay thay bằng tk/senpai.js */
   });
-  if(choices.length) h+='<div class="rsec__t">Ngã rẽ</div><ul class="rsec__l">'+choices.map(function(c){ return '<li><span>'+esc(c[0])+'</span><b class="'+(c[1]?'re':'ok')+'">'+(c[1]?'Chọn lại '+c[1]+' lần':'Đúng ngay')+'</b></li>'; }).join('')+'</ul>';
+  if(choices.length) h+='<div class="rsec__t">Cách bạn chọn trong các tình huống</div><ul class="rsec__l">'+choices.map(function(c){ return '<li><span>'+esc(c[0])+'</span><b class="'+(c[1]?'re':'ok')+'">'+(c[1]?'Chọn lại '+c[1]+' lần':'Đúng ngay')+'</b></li>'; }).join('')+'</ul>';
   if(writes.length) h+='<div class="rsec__t">Lời của bạn</div>'+writes.map(function(w){ return '<div class="rsec__w"><small>'+esc(w[0])+'</small><p>'+esc(w[1])+'</p></div>'; }).join('');
   if(a.kinh && S.seals[a.n]) h+='<div class="rsec__t">'+esc(a.kinh.t)+'</div><ul class="rsec__k">'+a.kinh.p.map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ul>';
   return h+'</section>';

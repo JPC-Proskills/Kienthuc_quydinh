@@ -2,8 +2,8 @@
    Tách từ TK13 (một tệp) sang Proskills PS1.2.1. ES5, biến toàn cục dùng chung giữa các tệp tk/*.js; thứ tự nạp xem index.html. */
 /* =========================================================
    PHẦN 2 · NỘI DUNG KHÓA HỌC
-   Nguồn ưu tiên: Bài giảng "Quy định pháp lý TTS cần quan tâm" (09.2026),
-   Tikme, Casestudy TTS Esuhai (chỉ dùng để xây tình huống), Sổ tay TTS của OTIT (bản tiếng Việt),
+   Nguồn ưu tiên: Bài giảng "Quy định pháp lý Thực tập sinh cần quan tâm" (09.2026),
+   Tikme, Casestudy Thực tập sinh Esuhai (chỉ dùng để xây tình huống), Sổ tay Thực tập sinh của OTIT (bản tiếng Việt),
    Sổ tay hướng dẫn cư trú và lao động 2024 (Cơ quan Quản lý XNC & cư trú Nhật Bản).
    ========================================================= */
 var VERSION = 'TK18.0';
@@ -24,7 +24,7 @@ var AIS = [
     kinh:{t:'Thẻ ghi nhớ số 1 · Đi Đúng Đường', p:[
       'Chỉ đi qua doanh nghiệp phái cử có giấy phép còn hạn. Bạn kiểm tra giấy phép trên trang web của DOLAB (Cục Quản lý lao động ngoài nước).',
       'Đọc kỹ hợp đồng. Mọi khoản phí phải ghi rõ trong hợp đồng, đóng cho doanh nghiệp và có phiếu thu.',
-      'Ai hứa "bao đậu, đi nhanh" và đòi tiền riêng: báo thầy cô hoặc anh chị Esuhai.'],
+      'Nếu có ai hứa "bao đậu, đi nhanh" và đòi tiền riêng, bạn báo thầy cô hoặc anh chị Esuhai.'],
       jp:'急がば回れ', ro:'Isogaba maware', vi:'Càng vội, càng nên đi đường chắc chắn.'}},
   {n:2, gain:'Đố [Tên] nhé: thẻ cư trú có những ô nào cần nhớ, lỡ làm mất thì làm gì trước? Hết trạm này là bạn trả lời được ngay.', k:'在留', kana:'ざいりゅう', ro:'Zairyū · Cư trú', vn:'Thẻ cư trú', d:'Giữ thẻ an toàn và những việc được phép làm', ic:'card', col:'#14A874', boss:'yeu',
     intro:'Thẻ cư trú cho biết [Tên] đang ở Nhật hợp pháp. Giữ thẻ an toàn, và đọc kỹ để hiểu trên thẻ ghi những gì.',
@@ -33,14 +33,14 @@ var AIS = [
     acts:['a21','a22','a23'], warm:'w2',
     badge:{n:'Giữ Thẻ', d:'Bạn biết giữ và đọc thẻ cư trú đúng cách.'},
     kinh:{t:'Thẻ ghi nhớ số 2 · Giữ Thẻ', p:[
-      'Thẻ cư trú luôn mang theo người. Không cho mượn, không gửi ai giữ hộ, không đăng ảnh thẻ lên mạng.',
+      'Bạn luôn mang thẻ cư trú theo người. Đừng cho ai mượn, đừng nhờ ai giữ hộ, và đừng đăng ảnh thẻ lên mạng.',
       'Thẻ ghi rõ bạn được làm gì: chỉ làm ở nơi đã đăng ký (Công ty tiếp nhận) và không được kiếm thêm thu nhập nào khác.',
-      'Số My Number chỉ khai cho tòa hành chính, Công ty hoặc ngân hàng khi làm thủ tục cần đến số này. Mất thẻ: báo cảnh sát và xin cấp lại trong 14 ngày.'],
+      'Số My Number chỉ khai cho tòa hành chính, Công ty hoặc ngân hàng khi làm thủ tục cần đến số này. Nếu mất thẻ cư trú, bạn báo cảnh sát và xin cấp lại trong 14 ngày.'],
       jp:'備えあれば憂いなし', ro:'Sonae areba urei nashi', vi:'Chuẩn bị sẵn thì không phải lo.'}},
   {n:3, gain:'Ở chung vui lắm, mà cũng dễ giận nhau lắm! Xong trạm này, bạn sẽ nắm nội quy KTX và biết cách sống êm ấm với cả phòng.', k:'寮', kana:'りょう', ro:'Ryō · Ký túc xá', vn:'Nhà chung', d:'Sống chung đúng nội quy', ic:'house', col:'#7C5CE0', boss:'yeu',
     intro:'KTX là nhà của [Tên] suốt những năm ở Nhật, và cũng là nhà của các em Kohai sau này. Sống đúng nội quy là giữ nhà cho cả người đi sau.',
     shield:'Hợp đồng thuê nhà và nội quy giúp bạn có chỗ ở ổn định, yên tĩnh, và giữ chỗ ở cho các em Kohai sau này.',
-    bossLine:'Ở KTX, suy nghĩ này xuất hiện ngay trong phòng: "ngủ nhờ một đêm thôi mà", "ai cũng vứt rác vậy mà".',
+    bossLine:'Ở KTX, mình cũng dễ tự nhủ những câu như: "ngủ nhờ một đêm thôi mà", "ai cũng vứt rác vậy mà".',
     acts:['a31','a32','a33'], warm:'w3',
     badge:{n:'Hòa Khí', d:'Bạn giữ được nhà chung yên ổn cho mình và cho Kohai.'},
     kinh:{t:'Thẻ ghi nhớ số 3 · Hòa Khí', p:[
@@ -51,7 +51,7 @@ var AIS = [
   {n:4, gain:'Đội mũ bảo hộ vào, mình đi làm thôi! Sau trạm này, bạn đọc hiểu phiếu lương của mình và biết tìm ai khi quyền lợi bị xâm phạm.', k:'職場', kana:'しょくば', ro:'Shokuba · Nơi làm việc', vn:'Nơi làm việc', d:'Hợp đồng, lương và quyền lợi của bạn', ic:'gear', col:'#0E9F9E', boss:'yeu',
     intro:'Ở xưởng, [Tên] nhớ hai điều nhé: làm việc trung thực, và khi bị đối xử sai thì tìm đúng người để nói.',
     shield:'Luật lao động Nhật bảo vệ giờ làm, tiền tăng ca, ngày phép của bạn. Nếu bị đối xử sai, bạn có quyền báo lên cơ quan chức năng. Công ty không được vì vậy mà gây khó cho bạn.',
-    bossLine:'Ở xưởng, suy nghĩ này có hai kiểu: "ăn gian năm phút ai biết" và "bị bắt nạt thì cứ chịu, nói ra mất việc".',
+    bossLine:'Ở xưởng, mình dễ tự nhủ một trong hai câu: "ăn gian năm phút ai biết" và "bị bắt nạt thì cứ chịu, nói ra mất việc".',
     acts:['a41','a42','a43'], warm:'w4',
     badge:{n:'Ngay Thẳng', d:'Bạn trung thực với Công ty và biết bảo vệ quyền lợi đúng cách.'},
     kinh:{t:'Thẻ ghi nhớ số 4 · Ngay Thẳng', p:[
@@ -67,8 +67,8 @@ var AIS = [
     badge:{n:'Cẩn Trọng', d:'Bạn đi giữa phố Nhật mà không "vấp" luật nào.'},
     kinh:{t:'Thẻ ghi nhớ số 5 · Cẩn Trọng', p:[
       'Không lấy thứ không phải của mình: xe đạp bỏ đi, đồ ở điểm rác, rau quả nhà người khác, sò ốc ở vùng cấm.',
-      'Xe đạp: đi bên trái lòng đường, bật đèn, không điện thoại, không tai nghe, không chở người. Xe tự chạy bằng ga thường cần bằng lái, chưa chắc thì hỏi trước khi mua.',
-      'Tôn trọng người khác: không làm ồn, không đeo bám, không đụng chạm, không đùa quá trớn. Biển cấm là để giữ bạn an toàn.'],
+      'Khi đi xe đạp, bạn đi bên trái lòng đường và bật đèn khi trời tối. Đừng dùng điện thoại, đừng đeo tai nghe, đừng chở người. Xe tự chạy bằng ga thường cần bằng lái, chưa chắc thì hỏi trước khi mua.',
+      'Bạn tôn trọng người khác: đừng làm ồn, đừng đeo bám, đừng đụng chạm khi người ta không muốn, và đừng đùa quá trớn. Biển cấm là để giữ bạn an toàn.'],
       jp:'君子危うきに近寄らず', ro:'Kunshi ayauki ni chikayorazu', vi:'Người khôn không đến gần chỗ nguy hiểm.'}},
   {n:6, gain:'Suỵt, mình cùng làm thám tử nhé! Hết trạm này, [Tên] sẽ nhìn ra dấu hiệu lừa đảo trong một tin nhắn và biết nên gọi cho ai.', k:'詐欺', kana:'さぎ', ro:'Sagi · Lừa đảo', vn:'Cảnh giác', d:'Nhận ra lừa đảo, không tiếp tay cho kẻ xấu', ic:'shield', col:'#F07A3E', boss:'ho',
     intro:'Kẻ lừa đảo ít khi trông đáng sợ. Đó có thể là người quen, người tốt bụng, bạn đồng hương, thậm chí người yêu qua mạng. [Tên] cùng Shin tập nhìn ra dấu hiệu nhé!',
@@ -77,7 +77,7 @@ var AIS = [
     acts:['a61','a62','a63'], warm:'w6',
     badge:{n:'Tinh Mắt', d:'Bạn đã nhận ra ba kiểu lừa đảo hay gặp.'},
     kinh:{t:'Thẻ ghi nhớ số 6 · Tinh Mắt', p:[
-      'Tài khoản, thẻ, điện thoại, địa chỉ đứng tên mình: không bán, không cho thuê, không cho mượn.',
+      'Tài khoản, thẻ, điện thoại và địa chỉ đứng tên mình thì không bán, không cho thuê, không cho ai mượn.',
       'Chỉ làm việc ở nơi đã đăng ký. Ai mời việc nhẹ lương cao rồi dặn bạn giấu Công ty thì đó là bẫy.',
       'Nghi ngờ thì hỏi người hướng dẫn, Hiệp hội, Esuhai. Bị đe dọa thì gọi 110.'],
       jp:'うまい話には裏がある', ro:'Umai hanashi ni wa ura ga aru', vi:'Chuyện ngon ăn luôn có mặt trái.'}},
@@ -89,9 +89,9 @@ var AIS = [
     badge:{n:'Tự Chủ', d:'Bạn làm chủ được đồng tiền và thời gian của mình.'},
     kinh:{t:'Thẻ ghi nhớ số 7 · Tự Chủ', p:[
       'Không đánh bạc ăn tiền: lô đề, cá độ, đánh bài, kể cả qua mạng hay với bạn bè.',
-      'Không vay nóng (vay ngoài với lãi rất cao). Không nên cho vay tiền hay chơi hụi. Bị đòi nợ, đe dọa: báo cảnh sát, Hiệp hội, Esuhai.',
-      'Giải trí có giới hạn: tự đặt luật chơi game, ngủ đủ, giữ mục tiêu ban đầu.'],
-      jp:'身から出た錆', ro:'Mi kara deta sabi', vi:'Gỉ sét sinh ra từ chính thanh sắt: tự giữ mình là cách giữ chắc nhất.'}}
+      'Không vay nóng (vay ngoài với lãi rất cao). Không nên cho vay tiền hay chơi hụi. Nếu bị đe dọa đòi nợ, bạn gọi cảnh sát trước, rồi báo Hiệp hội hoặc Esuhai.',
+      'Chơi game thì bạn tự đặt giờ và số tiền tối đa. Nhớ ngủ đủ và đừng quên mục tiêu ban đầu của mình.'],
+      jp:'身から出た錆', ro:'Mi kara deta sabi', vi:'Thanh sắt hỏng vì gỉ sinh ra từ chính nó. Người cũng vậy, giữ được mình hay không là do mình.'}}
 ];
 var FINAL = {n:8, gain:'Đến đích rồi, [Tên] giỏi quá! Xong chặng cuối, bạn có thẻ liên hệ khẩn cấp, có lời hứa của riêng mình và sẵn sàng sang Nhật làm việc.', k:'準備完了', kana:'じゅんびかんりょう', ro:'Junbi kanryō · Đã chuẩn bị xong', vn:'Sẵn sàng', d:'Đủ hành trang để sang Nhật làm việc', ic:'peak', col:'#C98A12',
   intro:'[Tên] đã qua đủ 7 trạm, sắp sẵn sàng sang Nhật rồi. Còn bốn việc nữa thôi: thử một buổi tối làm Senpai, xem trước những việc cần làm khi hết hợp đồng, làm thẻ liên hệ khẩn cấp và viết lời hứa của mình.',
@@ -99,7 +99,7 @@ var FINAL = {n:8, gain:'Đến đích rồi, [Tên] giỏi quá! Xong chặng cu
   badge:{n:'Sẵn Sàng Sang Nhật', d:'Bạn đã chuẩn bị đủ hành trang để sang Nhật làm việc.'},
   kinh:{t:'Đủ bộ thẻ ghi nhớ · Lời hứa của bạn', p:[
     'Bảy thẻ đầu là quy định cần nhớ. Trang cuối là lời hứa bạn tự viết.',
-    'Thu xếp chu toàn trước khi về nước: đóng tài khoản, hủy điện thoại, trả hết nợ, làm thủ tục Nenkin.',
+    'Trước khi về nước, bạn đóng tài khoản ngân hàng, hủy hợp đồng điện thoại, trả hết nợ và chuẩn bị thủ tục nhận lại tiền hưu trí (Nenkin).',
     'Luôn mang theo các số khẩn cấp: 110, 119, #9110, OTIT, Hiệp hội, Esuhai.'],
     jp:'石の上にも三年', ro:'Ishi no ue ni mo sannen', vi:'Ngồi trên đá ba năm, đá cũng ấm: kiên trì thì thành.'}};
 var TOTAL_ACTS = 2 + 7*3 + 4;
@@ -146,7 +146,7 @@ s2:{ai:0, t:'Năm tầng quy định', d:'Sang Nhật, bạn phải tuân thủ 
       'Luật này áp dụng cho mọi người ở Nhật. Quy định vừa rồi chỉ dành cho một nhóm người thôi.',
       'Luật này nói về tư cách lưu trú và việc làm của người nước ngoài. Bạn thử tầng khác nhé.',
       'Luật này quản lý doanh nghiệp và thủ tục trước khi bạn đi Nhật. Bạn thử tầng khác nhé.',
-      'Hiệp hội có quy định riêng để TTS tránh rắc rối. Nhưng quy định vừa rồi thuộc tầng khác, bạn thử lại nhé.',
+      'Hiệp hội có quy định riêng để Thực tập sinh tránh rắc rối. Nhưng quy định vừa rồi thuộc tầng khác, bạn thử lại nhé.',
       'Công ty và KTX có nội quy cho nơi làm, nơi ở. Nhưng quy định vừa rồi thuộc tầng khác, bạn thử lại nhé.'],
     sum:'Ở Nhật, bạn tuân thủ cả năm tầng cùng lúc. Chưa chắc việc nào được làm thì hỏi người hướng dẫn trước.', intro:'Mỗi quy định dưới đây thuộc tầng nào? Chạm vào ô để chọn.',
     cats:['Luật Nhật Bản','Luật cư trú cho người nước ngoài','Luật Việt Nam','Hiệp hội','Công ty và KTX'],
@@ -154,7 +154,7 @@ s2:{ai:0, t:'Năm tầng quy định', d:'Sang Nhật, bạn phải tuân thủ 
       {t:'Không được lấy xe đạp bỏ ngoài đường, kể cả xe cũ hỏng.', a:0, why:'Lấy đồ không phải của mình là trộm cắp theo luật Nhật, áp dụng cho mọi người.', src:L_HS},
       {t:'Chỉ được làm việc ở nơi đã đăng ký, không làm thêm chỗ khác.', a:1, why:'Luật Quản lý xuất nhập cảnh chỉ cho bạn làm đúng hoạt động ghi trên tư cách lưu trú.', src:L_XNC+' · '+SRC_SOTAY+', mục 5'},
       {t:'Doanh nghiệp phái cử không được dùng "cò" trung gian để tuyển người.', a:2, why:'Đây là quy định của Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng (Luật số 69/2020/QH14).', src:L_69},
-      {t:'Không nên cho vay mượn tiền, chơi hụi.', a:3, why:'Nhiều Hiệp hội có quy định này để TTS không vướng vào nợ nần, mâu thuẫn. Hiệp hội quản lý bạn có thể có thêm quy định khác.', src:NOIQUY},
+      {t:'Không nên cho vay mượn tiền, chơi hụi.', a:3, why:'Nhiều Hiệp hội có quy định này để Thực tập sinh không vướng vào nợ nần, mâu thuẫn. Hiệp hội quản lý bạn có thể có thêm quy định khác.', src:NOIQUY},
       {t:'Sau 22 giờ nên giữ yên lặng.', a:4, why:'Nội quy của nhiều nơi ở. Hàng xóm phàn nàn nhiều lần thì Công ty khó thuê nhà cho các em Kohai (người đi sau).', src:NOIQUY}
     ]},
   {k:'ladder'}
@@ -168,7 +168,7 @@ w1:{ai:1, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh'
     {t:'Sang Nhật rồi thì Hiệp hội và OTIT không liên quan gì đến Thực tập sinh.', a:false, why:'Hiệp hội quản lý, hỗ trợ bạn. OTIT kiểm tra Công ty và Hiệp hội, có đường dây tư vấn tiếng Việt.'}
   ]}
 ]},
-a11:{ai:1, t:'Ai là ai trên đường đi?', d:'Biết đúng người lo đúng việc cho mình', mins:4, steps:[
+a11:{ai:1, t:'Ai là ai trên đường đi?', d:'Biết ai lo việc gì, để khi cần là tìm đúng người', mins:4, steps:[
   {k:'say', who:'hau', mood:'hi', text:'Đường sang Nhật của [Tên] có nhiều bên cùng lo, mỗi bên một việc. Biết ai làm gì thì khi cần, bạn tìm đúng người.'},
   {k:'classify', one:1, pics:['w_0','w_1','w_2','w_3','w_4'], ci:['book','seal','people','shield','gear'], ask:'Mô tả này nói về bên nào?', dv:'mô tả', hint:[
       'Esuhai và JPC lo đào tạo và đưa bạn sang Nhật. Mô tả này nói về bên khác.',
@@ -234,10 +234,10 @@ a12:{ai:1, t:'Ba lời mời trước ngày bay', d:'Ba kiểu mời chào của
       'Esuhai không thu tiền đặt cọc. Các khoản phí được liệt kê rõ trong hợp đồng phái cử, học viên không phải đóng khoản nào khác.',
       'Thấy dấu hiệu cò mồi, bạn báo thầy cô chủ nhiệm, nhân viên tư vấn hoặc anh chị Esuhai.'],
       src:L_69},
-    fix:'Lỡ chuyển khoản ngoài hợp đồng: chụp lại giao dịch, báo ngay thầy cô và phòng tư vấn Esuhai để kiểm tra.'},
+    fix:'Nếu lỡ chuyển khoản ngoài hợp đồng, bạn chụp lại giao dịch rồi báo ngay thầy cô và phòng tư vấn Esuhai để họ kiểm tra giúp.'},
   {k:'branch', title:'Lời mời 3 · Giấy tờ "làm nhanh"',
     chat:{swap:1,
-      note:'Công việc bạn thích yêu cầu bằng tốt nghiệp THPT, mà bạn chưa có. Một người trong nhóm Zalo nhắn riêng.',
+      note:'Công việc bạn thích cần bằng cấp 3, mà bạn chưa có. Một người trong nhóm Zalo nhắn riêng cho bạn.',
       rep:['Em không làm đâu ạ. Em sẽ nói thật với thầy cô.','Em học hết lớp 12 rồi. Em mượn bằng của anh trai rồi sửa tên được không anh?','Dạ anh làm giúp em, em gửi 5 triệu.'],
       res:[null,{them:['Được luôn, gửi ảnh bằng qua anh sửa cho.'], when:'Khi hồ sơ được xác minh', t:'Sửa giấy tờ cũng là làm giả', p:'Hồ sơ của bạn bị dừng. Anh trai cũng gặp rắc rối vì cho mượn bằng.'},{them:['Ok em, 3 ngày là có.'], when:'Khi hồ sơ được xác minh', t:'Hồ sơ đi Nhật bị dừng', p:'Năm 2025, một học viên dùng bằng giả đã phải thừa nhận chưa tốt nghiệp. Khai gian còn có thể khiến bạn bị từ chối vào Nhật sau này.'}],
       push:['Nói thật là mất luôn công việc đó, em nghĩ kỹ chưa?','Thôi anh bớt cho em còn 3 triệu.'],
@@ -258,7 +258,7 @@ a12:{ai:1, t:'Ba lời mời trước ngày bay', d:'Ba kiểu mời chào của
       'Khai gian trong hồ sơ có thể làm hồ sơ bị dừng, visa bị từ chối, ảnh hưởng cả những lần xin sau.',
       'Chưa đủ điều kiện thì nói thật: thầy cô sẽ cùng bạn tìm con đường phù hợp.'],
       src:'Bộ luật Hình sự Việt Nam 2015, Điều 341 (tội làm giả và sử dụng tài liệu giả của cơ quan, tổ chức)'},
-    fix:'Lỡ nộp rồi: nói thật ngay với thầy cô và phòng hồ sơ. Tự nói ra sớm thì nhẹ hơn nhiều so với lúc bị phát hiện.'}
+    fix:'Nếu lỡ nộp giấy tờ giả, bạn nói thật ngay với thầy cô và phòng hồ sơ. Tự nói ra sớm thì nhẹ hơn nhiều so với lúc bị phát hiện.'}
 ]},
 a13:{ai:1, t:'Kiểm tra giấy biên nhận', d:'Nhìn ra 5 dấu hiệu của tiền đóng sai chỗ', mins:4, steps:[
   {k:'flags', doc:1, intro:'Một bạn học viên khóa trước đưa cho bạn xem tờ giấy này. Có 5 dấu hiệu cho thấy tiền đã đóng sai chỗ. Chạm vào từng dòng đáng ngờ.',
@@ -286,7 +286,7 @@ a13:{ai:1, t:'Kiểm tra giấy biên nhận', d:'Nhìn ra 5 dấu hiệu của 
 w2:{ai:2, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh', mins:1, steps:[
   {k:'tf', items:[
     {t:'Đi siêu thị gần KTX thì không cần mang thẻ cư trú.', a:false, why:'Bạn có nghĩa vụ luôn mang thẻ cư trú theo người, đi gần hay xa đều vậy.'},
-    {t:'Công ty có thể "giữ hộ" thẻ cư trú để bạn khỏi làm mất.', a:false, why:'Không được gửi ai giữ hộ, kể cả Công ty hay Hiệp hội. Giữ hộ chiếu, thẻ cư trú của TTS là hành vi vi phạm của đơn vị đó.'},
+    {t:'Công ty có thể "giữ hộ" thẻ cư trú để bạn khỏi làm mất.', a:false, why:'Không được gửi ai giữ hộ, kể cả Công ty hay Hiệp hội. Giữ hộ chiếu, thẻ cư trú của Thực tập sinh là hành vi vi phạm của đơn vị đó.'},
     {t:'Chỉ cho biết số My Number khi tòa hành chính, Công ty hoặc ngân hàng cần để làm thủ tục.', a:true, why:'My Number dùng cho thuế, bảo hiểm và hỗ trợ khi có thiên tai. Công ty cũng cần số này để làm thuế cho bạn. Ngoài ra, bạn không cho ai biết.'}
   ]}
 ]},
@@ -340,23 +340,23 @@ a22:{ai:2, t:'Ba lúc tự nhủ "một lần thôi"', d:'Ba lúc mình dễ ch�
       'Đưa điện thoại đứng tên mình cho người khác dùng vi phạm Luật phòng chống sử dụng trái phép điện thoại di động.',
       'Trước khi mua điện thoại, bạn nên báo người hướng dẫn hoặc Hiệp hội. Một số Hiệp hội bắt buộc việc này.'],
       src:L_XNC+' · Luật phòng chống sử dụng trái phép điện thoại di động · '+SRC_SOTAY+', mục 8(2) và 9'},
-    fix:'Lỡ cho mượn: lấy lại thẻ ngay. Nếu đã làm hợp đồng, báo người hướng dẫn để cùng ra nhà mạng xử lý.'},
+    fix:'Nếu lỡ cho mượn thẻ, bạn lấy lại ngay. Nếu người kia đã dùng thẻ làm hợp đồng điện thoại, bạn báo người hướng dẫn để cùng ra cửa hàng của nhà mạng giải quyết.'},
   {k:'branch', title:'Tình huống 3 · Việc không được phép làm',
     chat:{swap:1,
       note:'Video nấu món Việt của bạn trên TikTok được 10.000 lượt xem. Một người lạ nhắn cho bạn.',
       rep:['Hay quá, để em bật thử xem sao.','Em cảm ơn, nhưng em chỉ đăng cho vui thôi ạ.','Em bật rồi đóng thuế đầy đủ thì được không ạ?'],
-      res:[{them:['Chuẩn rồi, bật đi em!'], when:'Khi tiền về tài khoản', t:'Đây là thu nhập ngoài công việc thực tập', p:'Đã có bạn TTS phải về nước vì bật kiếm tiền trên TikTok.'},null,{them:['Được chứ, đóng thuế là hợp pháp rồi.'], when:'Bạn nghe theo', t:'Đóng thuế không làm việc này hợp pháp', p:'Bạn muốn làm đúng luật là rất tốt. Nhưng thẻ cư trú chỉ cho bạn làm công việc đã đăng ký. Dù có đóng thuế, bạn vẫn không được bật kiếm tiền.'}],
-      push:['Nhiều bạn TTS làm rồi có sao đâu. Phí lắm em ơi!','Hay để anh đứng tên nhận tiền, rồi chia em một nửa.'],
-      good:'Dạ không ạ. Em đang là TTS nên không kiếm tiền từ kênh này.', bad:'Anh đứng tên thì được ạ, chia em một nửa nhé.',
-      bres:{them:['Ok em, gửi anh mật khẩu kênh nha.'], t:'Ai đứng tên thì bạn vẫn nhận tiền', p:'Đó vẫn là thu nhập ngoài công việc đã đăng ký. Bạn còn có thể mất luôn kênh vào tay người lạ.'},
+      res:[{them:['Chuẩn rồi, bật đi em!'], when:'Khi tiền về tài khoản', t:'Đây là thu nhập ngoài công việc thực tập', p:'Đã có bạn Thực tập sinh phải về nước vì bật kiếm tiền trên TikTok.'},null,{them:['Được chứ, đóng thuế là hợp pháp rồi.'], when:'Bạn nghe theo', t:'Đóng thuế không làm việc này hợp pháp', p:'Bạn muốn làm đúng luật là rất tốt. Nhưng thẻ cư trú chỉ cho bạn làm công việc đã đăng ký. Dù có đóng thuế, bạn vẫn không được bật kiếm tiền.'}],
+      push:['Nhiều bạn Thực tập sinh làm rồi có sao đâu. Phí lắm em ơi!','Hay để anh đứng tên nhận tiền, rồi chia em một nửa.'],
+      good:'Dạ không ạ. Em đang là Thực tập sinh nên không kiếm tiền từ kênh này.', bad:'Anh đứng tên thì được ạ, chia em một nửa nhé.',
+      bres:{them:['Ok em, gửi anh mật khẩu kênh nha.'], t:'Người khác đứng tên, nhưng người nhận tiền vẫn là bạn', p:'Đó vẫn là thu nhập ngoài công việc đã đăng ký. Bạn còn có thể mất luôn kênh vào tay người lạ.'},
       end:'Bạn vẫn đăng video nấu ăn như bình thường, chỉ là không bật kiếm tiền. Nhớ không quay phim trong xưởng khi chưa được Công ty cho phép.'}, real:1, foe:'yeu',
     ctx:'Video nấu món Việt của bạn trên TikTok được 10.000 lượt xem. Một người lạ nhắn:',
     from:'Người lạ', sub:'Tin nhắn TikTok',
     msgs:['Kênh em hay quá, bật chế độ kiếm tiền đi, tháng được vài man (vài chục nghìn yên) đó!'],
     whisper:'Chỉ là quay video thôi, đâu phải đi làm thêm bên ngoài. Thử một lần thôi.',
-    flags:['Tiền từ mạng xã hội là thu nhập','Thẻ cư trú của bạn ghi rõ hạn chế làm việc','Đã có TTS phải về nước vì việc này'],
+    flags:['Tiền từ mạng xã hội là thu nhập','Thẻ cư trú của bạn ghi rõ hạn chế làm việc','Đã có Thực tập sinh phải về nước vì việc này'],
     opts:[
-      {t:'Bật kiếm tiền, chỉ là video vui thôi mà.', ok:0, out:{t:'Thu nhập ngoài tư cách lưu trú', p:'Tiền từ TikTok là thu nhập ngoài công việc thực tập. Đã có bạn TTS phải về nước vì việc này.', r:2}},
+      {t:'Bật kiếm tiền, chỉ là video vui thôi mà.', ok:0, out:{t:'Thu nhập ngoài tư cách lưu trú', p:'Tiền từ TikTok là thu nhập ngoài công việc thực tập. Đã có bạn Thực tập sinh phải về nước vì việc này.', r:2}},
       {t:'Không bật kiếm tiền, vẫn đăng video vui như bình thường.', ok:1, out:{t:'Vui vẫn được vui', p:'Bạn vẫn chia sẻ cuộc sống ở Nhật lên mạng xã hội được, chỉ là không bật kiếm tiền. Nhớ thêm điều này nữa: không chụp ảnh, quay phim trong xưởng khi chưa được Công ty cho phép.'}},
       {t:'Bật kiếm tiền, nhưng tự đăng ký đóng thuế đầy đủ cho đúng luật.', ok:0, out:{t:'Đóng thuế không làm việc này hợp pháp', p:'Bạn muốn làm đúng luật là rất tốt, và từng có học viên hỏi y như vậy. Nhưng thẻ cư trú chỉ cho bạn làm công việc đã đăng ký. Vì vậy, có đóng thuế thì vẫn không được bật kiếm tiền.', r:2}}
     ],
@@ -365,7 +365,7 @@ a22:{ai:2, t:'Ba lúc tự nhủ "một lần thôi"', d:'Ba lúc mình dễ ch�
       'Thực tập sinh không được tham gia hoạt động buôn bán kiếm lợi nhuận trong thời gian thực tập.',
       'Ikusei Shuro cũng chỉ được làm việc ở nơi đã đăng ký.'],
       src:L_XNC+', Điều 19 (hoạt động ngoài tư cách lưu trú) · '+SRC_SOTAY+', mục 9'},
-    fix:'Lỡ bật rồi: tắt ngay, báo người hướng dẫn để được tư vấn cách xử lý. Nói thật sớm thì tốt hơn nhiều so với lúc bị phát hiện.'}
+    fix:'Nếu lỡ bật kiếm tiền, bạn tắt ngay rồi hỏi người hướng dẫn xem cần làm gì tiếp. Nói thật sớm thì tốt hơn nhiều so với lúc bị phát hiện.'}
 ]},
 a23:{ai:2, t:'Giữ thẻ đúng cách', d:'Mất thẻ thì làm gì, việc nào nên và không nên', mins:4, steps:[
   {k:'order', intro:'Lỡ làm mất thẻ cư trú. Chạm vào các việc theo đúng thứ tự cần làm.',
@@ -387,8 +387,8 @@ a23:{ai:2, t:'Giữ thẻ đúng cách', d:'Mất thẻ thì làm gì, việc n�
 w3:{ai:3, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh', mins:1, steps:[
   {k:'tf', items:[
     {t:'Bố mẹ sang Nhật thăm thì được ngủ lại KTX vài đêm.', a:false, why:'Người ngoài không được vào ở trong KTX. Hợp đồng thuê nhà ghi rõ số người ở, muốn đón người thân phải theo quy định của Công ty.'},
-    {t:'Ở Nhật, đủ 18 tuổi là được hút thuốc, uống rượu.', a:false, why:'Ở Nhật phải đủ 20 tuổi. Đã có TTS 18 tuổi bị nhắc nhở vì hút thuốc.'},
-    {t:'Phân loại rác sai nhiều lần có thể bị chủ nhà không cho thuê nữa.', a:true, why:'Có bạn TTS mới sang 1 tháng đã phải chuyển đi vì vứt rác sai nhiều lần. Quy định này có ghi trong hợp đồng thuê nhà.'}
+    {t:'Ở Nhật, đủ 18 tuổi là được hút thuốc, uống rượu.', a:false, why:'Ở Nhật phải đủ 20 tuổi. Đã có Thực tập sinh 18 tuổi bị nhắc nhở vì hút thuốc.'},
+    {t:'Phân loại rác sai nhiều lần có thể bị chủ nhà không cho thuê nữa.', a:true, why:'Có bạn Thực tập sinh mới sang 1 tháng đã phải chuyển đi vì vứt rác sai nhiều lần. Quy định này có ghi trong hợp đồng thuê nhà.'}
   ]}
 ]},
 a31:{ai:3, t:'Ba đêm ở ký túc xá', d:'Ba tình huống dễ chủ quan ở KTX', mins:7, steps:[
@@ -416,12 +416,12 @@ a31:{ai:3, t:'Ba đêm ở ký túc xá', d:'Ba tình huống dễ chủ quan �
       'Hợp đồng thuê nhà ghi rõ số người ở. Vi phạm làm Công ty khó thuê nhà cho các em Kohai sau này.',
       'Muốn mời người quen đến chơi, phải theo quy định của Công ty.'],
       src:NOIQUY+' · hợp đồng thuê nhà'},
-    fix:'Lỡ cho ở rồi: báo người hướng dẫn ngay sáng hôm sau, nói thật và xin lỗi. Giấu đi dễ thành chuyện lớn khi bị phát hiện.'},
+    fix:'Nếu lỡ cho bạn ngủ nhờ, sáng hôm sau bạn báo ngay người hướng dẫn, nói thật và xin lỗi. Nếu giấu, đến lúc bị phát hiện thì chuyện nhỏ cũng thành chuyện lớn.'},
   {k:'branch', title:'Đêm 2 · Đi chơi xa dịp lễ',
     chat:{swap:1,okt:'Bạn vẫn đi chơi, và đã báo trước',
       note:'Nghỉ lễ Obon (giữa tháng 8) được 5 ngày. Nhóm đồng hương rủ bạn đi Osaka, ngủ lại nhà một người bạn.',
       rep:['Đi chứ! Tớ gửi địa chỉ cho bạn cùng phòng là được.','Đi luôn! Nghỉ lễ là thời gian của mình mà.','Tớ đi, nhưng để tớ báo trước cho Công ty và Hiệp hội đã.'],
-      res:[{them:['Chuẩn, bạn cùng phòng biết là đủ rồi.'], when:'Khi có tai nạn', t:'Bạn cùng phòng không phải Công ty', p:'Có anh chị đi chơi bị tai nạn, lúc đầu phải tự lo hết gần 50 triệu tiền viện phí, vì không kịp báo cho ai để được hỗ trợ ngay.'},{them:['Quá đã! Mai 6 giờ gặp ở ga nha.'], when:'3 ngày sau', t:'Công ty và Hiệp hội tìm bạn suốt 3 ngày', p:'Điện thoại bạn hết pin nên không ai gọi được. Ngày về, bạn nhận biên bản cảnh cáo.'},null],
+      res:[{them:['Chuẩn, bạn cùng phòng biết là đủ rồi.'], when:'Khi có tai nạn', t:'Chỉ bạn cùng phòng biết thì chưa đủ', p:'Có anh chị đi chơi bị tai nạn, lúc đầu phải tự lo hết gần 50 triệu tiền viện phí, vì không kịp báo cho ai để được hỗ trợ ngay.'},{them:['Quá đã! Mai 6 giờ gặp ở ga nha.'], when:'3 ngày sau', t:'Công ty và Hiệp hội tìm bạn suốt 3 ngày', p:'Điện thoại bạn hết pin nên không ai gọi được. Ngày về, bạn nhận biên bản cảnh cáo.'},null],
       push:['Báo rồi Công ty không cho đi thì sao?','Cả nhóm có ai báo đâu, mỗi cậu báo là lộ hết đó.'],
       good:'Nhắn một tin là xong mà. Có chuyện gì còn có người giúp mình.', bad:'Ừ, thôi tớ không báo nữa.',
       bres:{them:['Vậy đi, giữ kín nha cả nhà!'], t:'Cả nhóm đi mà không ai biết', p:'Nếu có chuyện xảy ra, Công ty và Hiệp hội không biết tìm các bạn ở đâu để giúp.'},
@@ -432,15 +432,15 @@ a31:{ai:3, t:'Ba đêm ở ký túc xá', d:'Ba tình huống dễ chủ quan �
     whisper:'Nghỉ lễ là thời gian của mình. Đi một lần thôi mà.',
     flags:['Ngủ lại ở bên ngoài thì cần báo trước','Công ty, Hiệp hội cần biết bạn ở đâu khi có chuyện','Đi xa không báo, mọi người sẽ lo lắng nếu không liên lạc được'],
     opts:[
-      {t:'Đi, nhưng gửi bạn cùng phòng địa chỉ, số điện thoại để có chuyện gì còn liên lạc được ngay.', ok:0, out:{t:'Bạn cùng phòng không phải Công ty', p:'Công ty và Hiệp hội vẫn không biết bạn ở đâu. Có anh chị đi chơi bị tai nạn, lúc đầu phải tự lo hết gần 50 triệu tiền viện phí, vì không kịp báo cho ai để được hỗ trợ ngay.', r:1}},
+      {t:'Đi, nhưng gửi bạn cùng phòng địa chỉ, số điện thoại để có chuyện gì còn liên lạc được ngay.', ok:0, out:{t:'Chỉ bạn cùng phòng biết thì chưa đủ', p:'Công ty và Hiệp hội vẫn không biết bạn ở đâu. Có anh chị đi chơi bị tai nạn, lúc đầu phải tự lo hết gần 50 triệu tiền viện phí, vì không kịp báo cho ai để được hỗ trợ ngay.', r:1}},
       {t:'Đi luôn, nghỉ lễ là thời gian riêng của mình.', ok:0, out:{t:'Không ai liên lạc được', p:'Điện thoại hết pin. Công ty và Hiệp hội tìm bạn suốt 3 ngày, lo không biết đi đâu. Ngày về, bạn được mời lên gặp quản lý và nhận biên bản cảnh cáo.', r:1}},
       {t:'Báo trước cho Công ty và Hiệp hội, ghi rõ địa chỉ, số điện thoại.', ok:1, out:{t:'Đi chơi mà Công ty vẫn yên tâm', p:'Công ty dặn vài lưu ý, lưu số điện thoại của bạn. Bạn đi chơi vui và về cũng đúng hẹn.'}}
     ],
-    law:{t:'Đi xa, trọ bên ngoài: báo trước cho Công ty và Hiệp hội.', p:[
+    law:{t:'Đi xa hay ngủ lại bên ngoài thì bạn báo trước cho Công ty và Hiệp hội.', p:[
       'Trước khi ngủ lại bên ngoài, bạn báo cho Công ty và Hiệp hội địa chỉ, số điện thoại và ngày về.',
       'Nếu bạn đi xa mà không báo, Công ty và Hiệp hội sẽ rất lo khi không gọi được cho bạn.'],
       src:NOIQUY},
-    fix:'Lỡ đi rồi mới nhớ: gọi ngay cho người hướng dẫn, báo bạn đang ở đâu và ngày nào về.'},
+    fix:'Nếu đi rồi mới nhớ là chưa báo, bạn gọi ngay cho người hướng dẫn, nói mình đang ở đâu và ngày nào về.'},
   {k:'branch', title:'Đêm 3 · Camera trong phòng',
     comic:{f:[{v:'r_do',t:'Ngăn tủ của bạn lại bị ai đó mở ra. Bạn nghi là bạn cùng phòng.'},{v:'r_mua',t:'"Gắn lén một cái camera, có bằng chứng là xong. Một lần này thôi."'}],
       pick:['Hỏi thẳng bạn ấy trước mặt cả phòng','Cất đồ vào tủ có khóa, báo người hướng dẫn','Gắn lén camera để có bằng chứng'], th:['t_noi','t_khoa','t_mt'],
@@ -455,12 +455,12 @@ a31:{ai:3, t:'Ba đêm ở ký túc xá', d:'Ba tình huống dễ chủ quan �
       {t:'Cất đồ có giá trị vào tủ có khóa và báo người hướng dẫn để được hỗ trợ.', ok:1, out:{t:'Chuyện được giải quyết đúng cách', p:'Người hướng dẫn nói chuyện riêng với hai bạn và cả phòng thống nhất lại quy tắc. Đồ của bạn an toàn, tình cảm trong phòng không vỡ.'}},
       {t:'Gắn lén camera nhỏ trong phòng để có bằng chứng rõ ràng trước khi nói chuyện.', ok:0, out:{t:'Người gặp rắc rối lại là bạn', p:'Camera có thể ghi cả những hình ảnh nhạy cảm. Gắn camera lén là xâm phạm đời sống riêng của người khác, nên người bị xử lý lại là bạn.', r:3}}
     ],
-    law:{t:'Sống chung: tôn trọng riêng tư, giải quyết bằng lời nói.', p:[
+    law:{t:'Sống chung thì tôn trọng chuyện riêng của nhau, có gì thì nói với nhau.', p:[
       'Tự ý gắn camera ở chỗ người khác sinh hoạt là xâm phạm quyền riêng tư, có thể bị kiện hoặc bị cảnh sát xử lý.',
       'Gắn camera phải xin phép Công ty và người ở chung, và chỉ đặt ở khu vực sinh hoạt chung.',
       'Đánh nhau, gây thương tích hay cầm dao: có thể bị cảnh sát xử lý, bị dừng chương trình và phải về nước.'],
       src:NOIQUY},
-    fix:'Lỡ gắn rồi: tháo ngay, xóa dữ liệu, báo người hướng dẫn và xin lỗi bạn cùng phòng.'}
+    fix:'Nếu lỡ gắn camera, bạn tháo ra ngay, xóa hết những gì đã quay, rồi báo người hướng dẫn và xin lỗi bạn cùng phòng.'}
 ]},
 a32:{ai:3, t:'Nội quy nhà chung', d:'Căn phòng KTX, việc nên và không nên làm', mins:6, steps:[
   {k:'scene', intro:'Chạm vào từng góc trong căn phòng KTX để xem những nội quy hay gặp.',
@@ -476,10 +476,10 @@ a32:{ai:3, t:'Nội quy nhà chung', d:'Căn phòng KTX, việc nên và không 
       {t:'Đi giày dép vào trong phòng cho nhanh.', a:'trap', why:'Ở Nhật, tháo giày ở lối vào (Genkan) trước khi vào nhà.'},
       {t:'Nuôi một chú mèo nhỏ trong phòng cho đỡ buồn.', a:'trap', why:'Nội quy KTX không cho nuôi thú vật. Lúc buồn, bạn rủ cả phòng nấu ăn hoặc gọi về nhà nhé.'},
       {t:'Kiểm tra bếp ga và tàn thuốc trước khi ra khỏi phòng.', a:'safe', why:'Một đốm lửa quên tắt có thể cháy cả dãy nhà. Chú ý nhìn lại bếp đã tắt chưa trước khi khóa cửa.'},
-      {t:'Vừa bật điều hòa vừa mở cửa sổ cho thoáng.', a:'trap', why:'Tiền điện thường chia đều cho cả phòng, nên một người lãng phí là mọi người cùng trả. Đã có hai bạn TTS mâu thuẫn với nhau chỉ vì chuyện này.'},
+      {t:'Vừa bật điều hòa vừa mở cửa sổ cho thoáng.', a:'trap', why:'Tiền điện thường chia đều cho cả phòng, nên một người lãng phí là mọi người cùng trả. Đã có hai bạn Thực tập sinh mâu thuẫn với nhau chỉ vì chuyện này.'},
       {t:'Gọi video với gia đình thật to lúc 23 giờ.', a:'trap', why:'Sau 22 giờ nên giữ yên lặng. Tiếng ồn là lý do hàng xóm phàn nàn nhiều nhất.'},
       {t:'Tự lắp internet trong phòng cho tiện.', a:'trap', why:'Lắp internet hay truyền hình cáp phải được Công ty đồng ý.'},
-      {t:'Dọn sạch phòng và phân loại rác trước ngày về nước.', a:'safe', why:'Khi về nước, TTS phải tự trả tiền dọn phòng và vứt rác. Để lại phòng sạch cũng là giữ chỗ ở cho Kohai.'}
+      {t:'Dọn sạch phòng và phân loại rác trước ngày về nước.', a:'safe', why:'Khi về nước, Thực tập sinh phải tự trả tiền dọn phòng và vứt rác. Để lại phòng sạch cũng là giữ chỗ ở cho Kohai.'}
     ], src:NOIQUY+' · hợp đồng thuê nhà'},
   {k:'age'}
 ]},
@@ -491,7 +491,7 @@ a33:{ai:3, t:'Nhập gia tùy tục', d:'Đọc bài Tikme về văn hóa và qu
       {t:'Hành vi nào về rác mới thực sự phạm pháp, có thể bị phạt rất nặng?', o:['Bỏ rác sai ngày','Phân loại sai chai nhựa và lon, bị dán nhãn nhắc nhở','Đổ trộm rác, vứt rác bừa bãi nơi công cộng'], a:2, why:'Bài viết nêu mức phạt có thể đến 5 năm tù, hoặc 10 triệu yên, hoặc cả hai.'},
       {t:'Trên tàu điện, xe buýt, bạn nên làm gì với điện thoại?', o:['Chuyển sang chế độ im lặng, không nghe gọi','Nghe gọi bình thường nhưng nói nhỏ, che miệng lại','Mở loa ngoài xem video'], a:0, why:'Gây ồn nơi công cộng bị xem là thiếu tôn trọng người xung quanh.'}
     ],
-    after:'Vứt rác sai còn làm phiền cả khu nhà. Có bạn TTS mới sang một tháng, vì vứt rác sai mà chủ nhà không cho thuê tiếp. Từ đó, khu nhà ấy ngại cho người nước ngoài thuê. Mấy tuần đầu chưa quen, bạn cứ hỏi người hướng dẫn cách phân loại nhé.',
+    after:'Vứt rác sai còn làm phiền cả khu nhà. Có bạn Thực tập sinh mới sang một tháng, vì vứt rác sai mà chủ nhà không cho thuê tiếp. Từ đó, khu nhà ấy ngại cho người nước ngoài thuê. Mấy tuần đầu chưa quen, bạn cứ hỏi người hướng dẫn cách phân loại nhé.',
     src:'Luật xử lý chất thải Nhật Bản (廃棄物処理法) · '+NOIQUY}
 ], cuw:{i:1, f:[{key:'phong', label:'Ba quy tắc tôi muốn cả phòng thống nhất ngay tuần đầu là…'}, {key:'mauthuan', label:'Khi có mâu thuẫn với bạn cùng phòng, bạn sẽ mở lời thế nào để không thành cãi nhau?'}]}},
 
@@ -525,7 +525,7 @@ a41:{ai:4, t:'Đọc phiếu lương', d:'Từ tổng thu nhập đến thực l
     qs:[
       {t:'Trong các khoản bị trừ, khoản nào năm đầu thường chưa phải đóng?', o:['Bảo hiểm y tế','Thuế cư trú (住民税)','Bảo hiểm hưu trí (厚生年金)'], a:1, why:'Thuế cư trú tính trên thu nhập năm trước nên thường bắt đầu trừ từ năm thứ 2.'},
       {t:'Theo bài viết, khi bị Công ty đối xử không tốt hoặc nợ lương, nhiều người hay làm sai điều gì?', o:['Báo OTIT hoặc Hiệp hội','Bỏ trốn vì nghĩ mình không có quyền lên tiếng','Ghi chép lại sự việc rồi hỏi người hướng dẫn trước'], a:1, why:'Bỏ trốn thì bạn có thể mất tư cách lưu trú, và khó đòi lại quyền lợi hơn nhiều. Bạn nên báo người hướng dẫn, Hiệp hội, Esuhai hoặc OTIT.'},
-      {t:'Làm thêm buổi tối ở quán bar, dù chỉ rửa bát, thì sao?', o:['Được, vì chỉ rửa bát','Được nếu chỉ làm ngày nghỉ và quán trả lương đủ','Vi phạm nghiêm trọng, có thể bị trục xuất'], a:2, why:'TTS không được làm thêm ở bất kỳ đâu, càng không được làm ở quán bar hay nơi giải trí về đêm, kể cả việc phụ như rửa bát.'}
+      {t:'Làm thêm buổi tối ở quán bar, dù chỉ rửa bát, thì sao?', o:['Được, vì chỉ rửa bát','Được nếu chỉ làm ngày nghỉ và quán trả lương đủ','Vi phạm nghiêm trọng, có thể bị trục xuất'], a:2, why:'Thực tập sinh không được làm thêm ở bất kỳ đâu, càng không được làm ở quán bar hay nơi giải trí về đêm, kể cả việc phụ như rửa bát.'}
     ],
     after:'Phiếu lương là của bạn. Giữ lại từng tháng để đối chiếu, làm quyết toán thuế và thủ tục nhận lại Nenkin khi về nước.',
     src:L_LD+' · '+L_XNC},
@@ -557,7 +557,7 @@ a41:{ai:4, t:'Đọc phiếu lương', d:'Từ tổng thu nhập đến thực l
       q:'Tú nên làm gì tiếp?', o:[
         ['Tính lại chi tiêu, vì các tháng sau cũng bị trừ',1],
         ['Yêu cầu Công ty trả lại 7.100 yên',0,'Công ty trừ khoản này để nộp cho thành phố nơi Tú ở, Công ty không giữ lại.'],
-        ['Tìm chỗ làm khác vì lương bị giảm',0,'Đi làm ở đâu tại Nhật cũng phải đóng thuế cư trú. TTS tự ý đổi chỗ làm còn vi phạm quy định.']],
+        ['Tìm chỗ làm khác vì lương bị giảm',0,'Đi làm ở đâu tại Nhật cũng phải đóng thuế cư trú. Thực tập sinh tự ý đổi chỗ làm còn vi phạm quy định.']],
       end:'Thuế cư trú thường trừ từ tháng 6 đến tháng 5 năm sau. Thấy lương giảm mà chưa hiểu vì sao, bạn cứ hỏi người hướng dẫn.',
       law:{p:['Ngày 1 tháng 1, ai đang có địa chỉ ở Nhật và năm trước có thu nhập đủ mức quy định thì phải đóng thuế cư trú. Người nước ngoài cũng vậy.','Công ty trừ vào lương mỗi tháng rồi nộp cho thành phố nơi bạn ở.'],src:'Luật Thuế địa phương Nhật Bản (地方税法), Điều 321-3 và 321-5'}}
   ]}
@@ -567,33 +567,33 @@ a42:{ai:4, t:'Ba tình huống ở nơi làm việc', d:'Trung thực với Côn
     comic:{f:[{v:'cham',t:'Giờ nghỉ trưa, ai ra khỏi xưởng phải chấm công.'},{v:'lo',t:'"Hâm đồ ăn trước, chấm công sau. Một lần thôi mà!"'}],
       pick:['Chấm công đúng giờ rồi mới đi ăn','Hâm đồ ăn trước, chỉ hôm nay thôi','Lấy thêm một gói đồ ăn của Công ty, vì hôm nay làm mệt quá'], th:['t_may','t_lo','t_goi'],
       end:[{v:'dung',t:'Giờ nào việc nấy',p:'Bạn nghỉ đủ và vào ca đúng giờ. Đồng nghiệp tin bạn, Công ty dễ giao việc mới cho bạn.'},
-        {v:'camket',t:'Một lần thành nhiều lần',p:'Một bạn TTS từng làm vậy, bị nhắc rồi vẫn làm lại. Đồng nghiệp báo lên Công ty, và bạn ấy phải viết giấy cam kết.'},
-        {v:'cam',t:'Một gói đồ ăn, mất cả lòng tin',p:'Một bạn lấy hai gói đồ ăn nhưng chỉ trả tiền gói rẻ. Camera ghi lại được, Công ty không còn tin bạn ấy như trước.'}]}, real:1, foe:'yeu',
+        {v:'camket',t:'Một lần thành nhiều lần',p:'Một bạn Thực tập sinh từng làm vậy, bị nhắc rồi vẫn làm lại. Đồng nghiệp báo lên Công ty, và bạn ấy phải viết giấy cam kết.'},
+        {v:'cam',t:'Mất lòng tin chỉ vì một gói đồ ăn',p:'Một bạn lấy hai gói đồ ăn nhưng chỉ trả tiền gói rẻ. Camera ghi lại được, Công ty không còn tin bạn ấy như trước.'}]}, real:1, foe:'yeu',
     ctx:'Giờ nghỉ trưa, ai ra khỏi xưởng phải chấm công. Bạn nghĩ: "Mình đi hâm đồ ăn trước, lát nữa quay lại chấm công sau. Vậy là được nghỉ thêm vài phút."',
     whisper:'Có năm phút thôi, ai mà để ý. Một lần thôi mà.',
     flags:['Chấm công là lời hứa về thời gian của bạn với Công ty','Đồng nghiệp người Nhật để ý rất kỹ','Lòng tin mất rồi rất khó lấy lại'],
     opts:[
       {t:'Chấm công đúng giờ, tranh thủ ngủ trưa trong giờ nghỉ.', ok:1, out:{t:'Giờ nào việc nấy', p:'Bạn nghỉ đủ, vào ca đúng giờ với đồ bảo hộ chỉnh tề. Đồng nghiệp tin bạn, Công ty dễ giao việc mới cho bạn.'}},
-      {t:'Hâm đồ ăn trước rồi chấm công sau, chỉ hôm nay thôi.', ok:0, out:{t:'Một lần thành nhiều lần', p:'Một bạn TTS từng làm đúng như vậy, bị nhắc nhở rồi vẫn làm tiếp. Đồng nghiệp bức xúc báo lên Công ty, và bạn ấy phải viết cam kết không làm lại.', r:1}},
-      {t:'Lấy thêm một gói đồ ăn của Công ty, coi như bù cho buổi làm mệt.', ok:0, out:{t:'Một gói đồ ăn, mất cả lòng tin', p:'Một bạn đã lên Kỹ năng đặc định lấy hai gói đồ ăn nhưng chỉ trả tiền gói rẻ. Camera ghi lại được, và Công ty không còn tin bạn ấy như trước.', r:1}}
+      {t:'Hâm đồ ăn trước rồi chấm công sau, chỉ hôm nay thôi.', ok:0, out:{t:'Một lần thành nhiều lần', p:'Một bạn Thực tập sinh từng làm đúng như vậy, bị nhắc nhở rồi vẫn làm tiếp. Đồng nghiệp bức xúc báo lên Công ty, và bạn ấy phải viết cam kết không làm lại.', r:1}},
+      {t:'Lấy thêm một gói đồ ăn của Công ty, coi như bù cho buổi làm mệt.', ok:0, out:{t:'Mất lòng tin chỉ vì một gói đồ ăn', p:'Một bạn đã lên Kỹ năng đặc định lấy hai gói đồ ăn nhưng chỉ trả tiền gói rẻ. Camera ghi lại được, và Công ty không còn tin bạn ấy như trước.', r:1}}
     ],
     law:{t:'Trung thực trong việc nhỏ giữ được việc lớn.', p:[
       'Giờ nghỉ trưa thường 45 đến 60 phút, đủ để ăn và nghỉ. Ngoài giờ đó là giờ làm.',
       'Lấy đồ của Công ty, của đồng nghiệp khi chưa được phép là trộm cắp, dù món nhỏ.',
       'Bị sa thải vì hành vi sai trái thì bạn mất việc, mất thu nhập và có thể phải về nước sớm.'],
       src:L_LD+', Điều 34 (giờ nghỉ) · '+L_HS+' (tội trộm cắp)'},
-    fix:'Lỡ làm rồi: chủ động xin lỗi người hướng dẫn, nói rõ chuyện đã xảy ra và hứa không làm lại. Tự nhận lỗi vẫn hơn để Công ty xem camera rồi mới biết.'},
+    fix:'Nếu lỡ làm rồi, bạn nên tự đến xin lỗi người hướng dẫn, kể rõ chuyện đã xảy ra và hứa không làm lại. Mình tự nhận lỗi vẫn tốt hơn là để Công ty xem camera rồi mới biết.'},
   {k:'branch', title:'Tình huống 2 · Câu nói của Senpai',
     comic:{f:[{v:'s_mang',t:'Ngày nào Senpai cũng nói trước mặt mọi người: "Chậm thế. Về nước đi."'},{v:'s_buon',t:'"Cứ chịu thêm lần này thôi, nói ra lại mất việc."'}],
       pick:['Im lặng chịu đựng, cố làm nhanh hơn','Đăng lên Facebook để mọi người lên tiếng giúp','Báo người hướng dẫn, Hiệp hội hoặc Esuhai'], th:['t_im','t_fb','t_hd'],
-      end:[{v:'s_im',nr:1,t:'Một năm rưỡi im lặng',p:'Một bạn TTS đã chịu đựng như vậy đến khi không chịu nổi nữa. Lúc đó mọi chuyện đã khó gỡ hơn rất nhiều. Bị bắt nạt không phải lỗi của bạn, nên bạn cứ nói ra sớm nhé.'},
+      end:[{v:'s_im',nr:1,t:'Một năm rưỡi im lặng',p:'Một bạn Thực tập sinh đã chịu đựng như vậy đến khi không chịu nổi nữa. Lúc đó mọi chuyện đã khó gỡ hơn rất nhiều. Bị bắt nạt không phải lỗi của bạn, nên bạn cứ nói ra sớm nhé.'},
         {v:'s_mang2',t:'Nhiều người biết nhưng lại khó giúp đỡ được ngay',p:'Bài đăng lan đi, chuyện rối thêm. Người có thể giúp bạn thì vẫn chưa được nghe bạn kể.'},
         {v:'s_ke',t:'Nói ra đúng người, đúng lúc',p:'Hiệp hội và Công ty vào cuộc, nói chuyện với Senpai. Bạn được lắng nghe, công việc ổn định lại.'}]}, real:1, foe:'yeu',
     ctx:'Mấy tuần nay, một Senpai (người đi trước) trong tổ ngày nào cũng nói trước mặt mọi người: "Chậm thế. Không cho tăng ca nữa. Về nước đi." Bạn thấy rất nặng nề.',
     whisper:'Cứ chịu thêm lần này thôi, nói ra lại mất việc. Chắc rồi sẽ qua.',
     flags:['Lời đe dọa lặp lại, dọa cắt tăng ca, đuổi về nước','Khác với nhắc nhở về cách làm việc','Người thực lòng muốn giúp bạn tiến bộ sẽ không đe dọa vậy'],
     opts:[
-      {t:'Im lặng chịu đựng, cố làm nhanh hơn.', ok:0, out:{t:'Một năm rưỡi im lặng', p:'Một bạn TTS đã chịu đựng như vậy suốt một năm rưỡi, đến khi không chịu nổi thì đòi chuyển vị trí hoặc về nước. Lúc đó mọi chuyện đã khó gỡ hơn rất nhiều. Bị bắt nạt không phải lỗi của bạn, nên bạn cứ nói ra sớm nhé.', r:2}},
+      {t:'Im lặng chịu đựng, cố làm nhanh hơn.', ok:0, out:{t:'Một năm rưỡi im lặng', p:'Một bạn Thực tập sinh đã chịu đựng như vậy suốt một năm rưỡi, đến khi không chịu nổi thì đòi chuyển vị trí hoặc về nước. Lúc đó mọi chuyện đã khó gỡ hơn rất nhiều. Bị bắt nạt không phải lỗi của bạn, nên bạn cứ nói ra sớm nhé.', r:2}},
       {t:'Đăng bài lên Facebook kể tội Công ty để mọi người biết và lên tiếng giúp mình.', ok:0, out:{t:'Nhiều người biết nhưng lại khó giúp đỡ được ngay', p:'Bài đăng lan đi, nhưng người có thể giúp bạn lại chưa được nghe bạn kể. Chuyện chưa được giải quyết mà còn rối thêm. Bạn kể thẳng với người hướng dẫn, Hiệp hội hoặc Esuhai thì sẽ được giúp nhanh hơn.', r:1}},
       {t:'Báo người hướng dẫn, Hiệp hội hoặc Esuhai.', ok:1, out:{t:'Nói ra đúng người, đúng lúc', p:'Hiệp hội và Công ty vào cuộc, xác nhận lời nói đó là không phù hợp và nói chuyện với Senpai. Bạn được lắng nghe, công việc ổn định lại.'}}
     ],
@@ -602,32 +602,32 @@ a42:{ai:4, t:'Ba tình huống ở nơi làm việc', d:'Trung thực với Côn
       'Bị nhắc vì làm sai thì bạn lắng nghe và sửa. Bị bắt nạt thì bạn báo sớm, kèm những gì đã ghi lại: ngày nào, ai nói gì.',
       'Thấy bạn mình bị bắt nạt, đừng im lặng. Hãy cùng bạn đi báo.'],
       src:'Luật phòng chống quấy rối quyền lực nơi làm việc (パワハラ防止法) · '+L_TTKN+', Điều 49 (quyền tố cáo)'},
-    fix:'Nếu đã chịu đựng lâu rồi: vẫn chưa muộn. Kể với anh chị Esuhai, mang theo những gì bạn đã ghi lại.'},
+    fix:'Nếu bạn đã chịu đựng lâu rồi thì bây giờ nói ra vẫn chưa muộn. Bạn kể với anh chị Esuhai và mang theo những gì mình đã ghi lại nhé.'},
   {k:'branch', title:'Tình huống 3 · Giữ hộ hộ chiếu',
     comic:{f:[{v:'h_thu',t:'Quản lý thu hộ chiếu, thẻ cư trú của cả nhóm: "Giữ hộ cho khỏi mất."'},{v:'h_cam',t:'"Công ty giữ hộ thì càng an toàn. Lần này cứ đưa thôi."'}],
       pick:['Cả nhóm nghỉ làm một ngày để phản đối','Lễ phép xin giữ lại, không được thì báo Hiệp hội','Đưa luôn, Công ty bảo gì làm nấy'], th:['t_nghi','t_giu','t_dua'],
-      end:[{v:'h_nghi',t:'Đúng ý, sai cách',p:'Nghỉ làm không báo là vi phạm nội quy. Cả nhóm bị nhắc nhở, còn chuyện giấy tờ vẫn chưa được giải quyết.'},
+      end:[{v:'h_nghi',t:'Muốn lên tiếng là đúng, nhưng làm cách này thì sai',p:'Nghỉ làm không báo là vi phạm nội quy. Cả nhóm bị nhắc nhở, còn chuyện giấy tờ vẫn chưa được giải quyết.'},
         {v:'h_tra',t:'Giấy tờ về đúng chủ',p:'Hiệp hội hoặc OTIT nói chuyện với Công ty, và từng người được nhận lại giấy tờ. Công ty không được gây khó cho bạn vì bạn đã báo.'},
         {v:'h_dua',t:'Lúc cần thì không có trong tay',p:'Khi đi khám bệnh hay bị cảnh sát hỏi giấy tờ, bạn không có gì để đưa ra. Người làm sai ở đây là bên giữ giấy tờ, không phải bạn. Nếu lỡ đưa rồi, bạn vẫn có quyền xin lại.'}]}, real:1, foe:'yeu',
-    ctx:'Một buổi sáng, quản lý thu hộ chiếu và thẻ cư trú của cả nhóm TTS, nói là "giữ hộ cho khỏi mất".',
+    ctx:'Một buổi sáng, quản lý thu hộ chiếu và thẻ cư trú của cả nhóm Thực tập sinh, nói là "giữ hộ cho khỏi mất".',
     whisper:'Công ty giữ hộ thì càng an toàn. Lần này cứ đưa thôi.',
-    flags:['Thẻ cư trú phải luôn mang theo người','Giữ hộ chiếu, thẻ cư trú của TTS là vi phạm','Có nơi để báo như Hiệp hội, OTIT, bạn không cần cãi nhau với Công ty'],
+    flags:['Thẻ cư trú phải luôn mang theo người','Giữ hộ chiếu, thẻ cư trú của Thực tập sinh là vi phạm','Có nơi để báo như Hiệp hội, OTIT, bạn không cần cãi nhau với Công ty'],
     opts:[
-      {t:'Cả nhóm cùng tự ý nghỉ làm một ngày để Công ty thấy mình phản đối việc này.', ok:0, out:{t:'Đúng ý, sai cách', p:'Nghỉ làm không báo là vi phạm nội quy, chuyện giấy tờ chưa được giải quyết mà cả nhóm còn bị nhắc nhở.', r:0}},
+      {t:'Cả nhóm cùng tự ý nghỉ làm một ngày để Công ty thấy mình phản đối việc này.', ok:0, out:{t:'Muốn lên tiếng là đúng, nhưng làm cách này thì sai', p:'Nghỉ làm không báo là vi phạm nội quy, chuyện giấy tờ chưa được giải quyết mà cả nhóm còn bị nhắc nhở.', r:0}},
       {t:'Lễ phép xin giữ lại thẻ cư trú; nếu không được, báo Hiệp hội hoặc OTIT.', ok:1, out:{t:'Giấy tờ về đúng chủ', p:'Hiệp hội trao đổi với Công ty, hộ chiếu và thẻ cư trú được trả lại cho từng người. Bạn không bị đối xử bất lợi vì đã báo cáo.'}},
       {t:'Đưa luôn, Công ty bảo gì thì làm nấy.', ok:0, out:{t:'Giấy tờ không còn trong tay bạn', p:'Khi cần đi khám bệnh, bị cảnh sát hỏi giấy tờ hay muốn đổi chỗ thực tập, bạn không có gì trong tay. Người làm sai ở đây là bên giữ giấy tờ, không phải bạn. Nếu lỡ đưa rồi, bạn vẫn có quyền xin lại.'}}
     ],
     law:{t:'Hộ chiếu và thẻ cư trú phải ở trong tay bạn.', p:[
-      'Lấy hộ chiếu, thẻ cư trú của TTS với lý do giữ hộ là vi phạm Luật Thực tập kỹ năng.',
+      'Lấy hộ chiếu, thẻ cư trú của Thực tập sinh với lý do giữ hộ là vi phạm Luật Thực tập kỹ năng.',
       'Bạn có quyền báo vi phạm lên cơ quan chức năng. Công ty và Hiệp hội không được vì vậy mà dừng thực tập hay gây khó cho bạn.',
-      'Các vi phạm khác cũng cần báo: không trả lương đúng hợp đồng, không trả tăng ca, hạn chế đi lại.'],
+      'Các vi phạm khác cũng cần báo: không trả đúng lương trong hợp đồng, không trả tiền tăng ca, cấm bạn ra ngoài.'],
       src:L_TTKN+', Điều 48 (cấm giữ hộ chiếu, thẻ cư trú) và Điều 49 (quyền tố cáo); '+L_IKU+' có quy định tương tự · '+SRC_SOTAY+', mục 14'},
-    fix:'Lỡ đã nộp rồi: lễ phép xin lại thẻ cư trú để mang theo người, rồi gọi Hiệp hội, Esuhai hoặc đường dây tiếng Việt của OTIT 0120-250-168.'}
+    fix:'Nếu lỡ nộp giấy tờ rồi, bạn lễ phép xin lại thẻ cư trú vì luật bắt mình phải mang theo người. Sau đó, bạn gọi Hiệp hội, Esuhai hoặc đường dây tiếng Việt của OTIT, số 0120-250-168.'}
 ]},
-a43:{ai:4, t:'Phải trái phân minh', d:'Lỗi của ai, và cách đòi lại tiền tăng ca bị thiếu', mins:7, steps:[
+a43:{ai:4, t:'Ai đúng, ai sai?', d:'Lỗi của ai, và cách đòi lại tiền tăng ca bị thiếu', mins:7, steps:[
   {k:'classify', one:1, pics:['v_0','v_1','v_2','v_3','v_4','v_5','v_6'], ci:['user','building','check'], ask:'Chuyện này thuộc nhóm nào?', dv:'chuyện', hint:['Trong chuyện này, bạn không làm gì sai. Bạn thử nhóm khác nhé.','Công ty không làm sai trong chuyện này. Bạn đọc kỹ lại nhé.','Chuyện này không bình thường đâu. Đây là lỗi của mình, hay quyền lợi của mình bị ảnh hưởng?'],
     sum:'Lỗi của mình thì mình sửa. Thấy quyền lợi bị ảnh hưởng thì hỏi Công ty trước, chưa xong thì tìm Hiệp hội.', intro:'Mỗi chuyện dưới đây thuộc nhóm nào? Chạm vào nhóm đúng.',
-    cats:['Mình cần điều chỉnh','Cần trao đổi lại với Công ty','Bình thường ở Nhật'],
+    cats:['Mình cần sửa','Cần trao đổi lại với Công ty','Bình thường ở Nhật'],
     items:[
       {t:'Bị nhắc nhiều lần vì đến muộn 5 phút.', a:0, why:'Ở Nhật, đến đúng giờ là cách để mọi người tin mình. Bạn thử đến sớm 5 đến 10 phút nhé.', src:''},
       {t:'Tăng ca nhưng phiếu lương không tính tiền tăng ca.', a:1, why:'Hỏi lại Công ty trước, có thể do nhầm lẫn. Nếu đúng là không trả, đó là vi phạm Luật Tiêu chuẩn lao động: báo Hiệp hội.', src:L_LD+', Điều 37'},
@@ -667,8 +667,8 @@ a43:{ai:4, t:'Phải trái phân minh', d:'Lỗi của ai, và cách đòi lại
     ket:['Hùng lấy lại được tiền vì có giấy tờ','Từ tháng lương đầu tiên, bạn ghi lại giờ làm mỗi ngày và giữ phiếu lương. Thấy thiếu thì hỏi người hướng dẫn trước, chưa xong thì gọi Hiệp hội, Esuhai hoặc OTIT 0120-250-168.'],
     luat:['Làm quá 8 giờ một ngày hoặc quá 40 giờ một tuần là tăng ca, và được trả ít nhất 1,25 lần. Có ngành được xếp giờ khác, ví dụ mùa bận làm nhiều hơn, mùa rảnh làm ít hơn. Vì vậy bạn hỏi lại Công ty trước khi kết luận.','Bạn có quyền báo cho cơ quan thanh tra lao động. Công ty không được đuổi việc hay gây khó cho bạn vì đã báo.'],
     src:L_LD+', Điều 32, 37 và 104',
-    that:'một TTS làm ở công ty xây dựng báo là mình không được trả tiền tăng ca. Cơ quan thanh tra lao động đến kiểm tra. Họ thấy số giờ quá 40 giờ một tuần không được trả theo mức tăng ca. Sau đó Công ty trả khoảng 110 man. Bộ Lao động Nhật Bản công bố vụ này vào tháng 9/2026.',
-    dung:'tên Hùng, sổ giờ làm, mức lương, số tuần và các lời nói. Tài liệu không kể bạn TTS đã hỏi những ai trước khi báo.',
+    that:'một Thực tập sinh làm ở công ty xây dựng báo là mình không được trả tiền tăng ca. Cơ quan thanh tra lao động đến kiểm tra. Họ thấy số giờ quá 40 giờ một tuần không được trả theo mức tăng ca. Sau đó Công ty trả khoảng 110 man. Bộ Lao động Nhật Bản công bố vụ này vào tháng 9/2026.',
+    dung:'tên Hùng, sổ giờ làm, mức lương, số tuần và các lời nói. Tài liệu không kể bạn Thực tập sinh đã hỏi những ai trước khi báo.',
     link:'https://www.mhlw.go.jp/content/11202000/001747791.pdf',
     cu:[{key:'xuong', label:'Khi gặp chuyện ở xưởng mà chưa rõ lỗi của ai, tôi sẽ…', ph:'Ví dụ: …ghi lại sự việc, hỏi người hướng dẫn trước, nếu là vi phạm thì báo Hiệp hội hoặc Esuhai.', req:1, min:5}].concat([{key:'bannat', label:'Nếu thấy một bạn cùng nhóm bị bắt nạt, bạn sẽ làm gì?', ph:'Ví dụ: Mình sẽ hỏi chuyện bạn, đi cùng bạn đến gặp người hướng dẫn, không nói "mình không biết".'}])}
 ]},
@@ -692,22 +692,22 @@ a51:{ai:5, t:'Bản đồ phố', d:'Sáu góc phố và bốn biển báo', min
       {k:'st', name:'Siêu thị', jp:'スーパー', x:44, y:27,
         q:'Hộp kem dưỡng da 800 yên, quầy đang đông. Bạn chợt nghĩ: "Cho vào túi, ai mà biết."',
         o:['Cho vào túi, lỡ bị hỏi thì nói là mình quên chưa trả','Bóc ra dùng thử rồi đặt lại kệ','Không lấy. Muốn mua thì xếp hàng trả tiền'], a:2,
-        why:'Một bạn TTS từng lấy hộp kem ở siêu thị, hai hôm sau cảnh sát đến vì camera ghi lại. Trộm cắp có thể bị cảnh sát xử lý, bị đuổi việc và phải về nước. Nếu lỡ quên trả tiền món nào, bạn quay lại quầy nói ngay với nhân viên nhé.',
+        why:'Một bạn Thực tập sinh từng lấy hộp kem ở siêu thị, hai hôm sau cảnh sát đến vì camera ghi lại. Trộm cắp có thể bị cảnh sát xử lý, bị đuổi việc và phải về nước. Nếu lỡ quên trả tiền món nào, bạn quay lại quầy nói ngay với nhân viên nhé.',
         src:L_HS+' (tội trộm cắp)'},
       {k:'vu', name:'Ruộng khoai', jp:'畑', x:76, y:24,
         q:'Ruộng khoai bên đường vừa thu hoạch, còn sót nhiều củ. Bạn cùng phòng rủ nhặt về nấu.',
         o:['Nhặt thôi, ruộng thu hoạch xong rồi','Không nhặt; muốn thì hỏi xin chủ ruộng','Nhặt ít thôi, vài củ sót lại thì chủ cũng bỏ đi'], a:1,
-        why:'Hai bạn nữ TTS từng bị bắt vì lấy 25 củ khoai trong vườn. Trong tiếng Nhật, "hái trộm" và "ăn cắp" là cùng một chữ: 盗む (nusumu).',
+        why:'Hai bạn nữ Thực tập sinh từng bị bắt vì lấy 25 củ khoai trong vườn. Trong tiếng Nhật, "hái trộm" và "ăn cắp" là cùng một chữ: 盗む (nusumu).',
         src:L_HS+' (tội trộm cắp)'},
       {k:'bien', name:'Bãi biển', jp:'浜', x:60, y:80,
         q:'Bãi biển có nhiều sò, nhiều người đang cào. Bạn cũng muốn bắt một ít.',
         o:['Tìm biển báo, hỏi người địa phương; không chắc thì không bắt','Cào luôn, vì nhiều người địa phương cũng đang cào ngay bên cạnh','Cào một ít ăn tại chỗ'], a:0,
-        why:'Ba bạn TTS ở Aichi từng bị giữ lại vì bắt sò, Công ty phải đến đón về. Nơi đó có biển cấm, nhưng các bạn thấy nhiều người bắt nên không để ý. Ở Nhật, nhiều vùng biển chỉ người có quyền đánh bắt mới được lấy hải sản.',
+        why:'Ba bạn Thực tập sinh ở Aichi từng bị giữ lại vì bắt sò, Công ty phải đến đón về. Nơi đó có biển cấm, nhưng các bạn thấy nhiều người bắt nên không để ý. Ở Nhật, nhiều vùng biển chỉ người có quyền đánh bắt mới được lấy hải sản.',
         src:'Luật Thủy sản Nhật Bản (漁業法) và quy định về quyền đánh bắt của địa phương'},
       {k:'de', name:'Đê chắn sóng', jp:'防波堤', x:84, y:66,
         q:'Đầu đê có biển "Cấm vào", nhưng cuối đê câu được cá to. Tuần trước nhóm bạn vào câu vẫn không sao.',
         o:['Vào câu, tuần trước có sao đâu','Vào nhưng mặc áo phao cho chắc','Câu ở khu vực được phép'], a:2,
-        why:'Từng có một bạn TTS đi câu ở khu vực cấm bị sóng cuốn và may mắn sống sót. Người ta cấm vì chỗ đó rất nguy hiểm, và vào là phạm luật. Vẫn còn nhiều chỗ câu cá an toàn, bạn chọn nơi được phép nhé.',
+        why:'Từng có một bạn Thực tập sinh đi câu ở khu vực cấm bị sóng cuốn và may mắn sống sót. Người ta cấm vì chỗ đó rất nguy hiểm, và vào là phạm luật. Vẫn còn nhiều chỗ câu cá an toàn, bạn chọn nơi được phép nhé.',
         src:'Biển cấm của cơ quan quản lý cảng và chính quyền địa phương'},
       {k:'cv', name:'Công viên', jp:'公園', x:30, y:68,
         q:'Một bé gái khoảng 5 tuổi đứng khóc một mình. Trong túi bạn có kẹo.',
@@ -741,7 +741,7 @@ a51:{ai:5, t:'Bản đồ phố', d:'Sáu góc phố và bốn biển báo', min
       {k:'churin', jp:'駐輪禁止', ro:'Chūrin kinshi', o:['Cấm đi xe đạp qua đây, phải dắt bộ cho đến hết đoạn','Bãi đỗ xe đạp miễn phí','Cấm đỗ xe đạp ở đây, xe có thể bị thu giữ'], a:2, why:'Đỗ xe đạp ở nơi cấm, xe có thể bị chính quyền thu giữ và bạn phải trả phí để lấy lại.'}
     ], src:'Luật Giao thông đường bộ Nhật Bản (道路交通法) · quy định về đỗ xe đạp của địa phương'}
 ]},
-a52:{ai:5, t:'Hai bánh xe', d:'Khám một chiếc xe lạ, và luật đi xe đạp', mins:9, steps:[
+a52:{ai:5, t:'Xe đạp hay xe máy?', d:'Khám một chiếc xe lạ, và luật đi xe đạp', mins:9, steps:[
   {k:'xela', ten:'Khám chiếc xe lạ', mo:'Yến thấy bài rao "xe đạp điện 3 man (30.000 yên), không cần bằng lái" nên nhờ bạn đi xem cùng. Chiếc xe có bốn điểm lạ. Bạn chạm vào các chấm để khám xe.',
     diem:[{k:'ga',x:180,y:46,la:1,t:'có tay ga',p:'Xe đạp không có tay ga. Vặn chỗ này thì xe tự chạy, giống xe máy.'},
       {k:'man',x:222,y:34,la:1,t:'chạy tới 45 km/h',p:'Xe đạp trợ lực là xe có mô tơ giúp bạn đạp nhẹ hơn. Loại đúng chuẩn chỉ giúp đến 24 km/h, nhanh hơn nữa thì bạn phải tự đạp.'},
@@ -771,10 +771,10 @@ a52:{ai:5, t:'Hai bánh xe', d:'Khám một chiếc xe lạ, và luật đi xe �
     chat:{okt:'Bạn đã hỏi trước khi mua',
       note:'Anh họ bán lại chiếc "xe đạp điện" giá 2 man. Xe có tay ga, không cần đạp vẫn chạy được 30 km/h.',
       rep:['Em mua, nhưng em chỉ chạy đường làng vắng thôi ạ.','Rẻ quá, em lấy luôn nha anh.','Để em hỏi người hướng dẫn trước đã ạ.'],
-      res:[{them:['Đường làng thì càng khỏi lo.'], when:'Trên đường làng', t:'Cảnh sát tuần tra dừng xe', p:'Đường vắng hay đông thì chạy xe máy không bằng lái vẫn là vi phạm.'},{them:['Ok, cuối tuần qua lấy xe nhé.'], when:'Sau khi bạn chạy xe', t:'Bị gọi lên đồn suốt hơn một tháng', p:'Năm 2026, một bạn TTS đi loại xe này đã bị cảnh sát gọi lên nhiều lần. Công ty cho bạn ấy nghỉ việc tạm thời 5 ngày.'},null],
+      res:[{them:['Đường làng thì càng khỏi lo.'], when:'Trên đường làng', t:'Cảnh sát tuần tra chặn xe của bạn lại', p:'Đường vắng hay đông thì chạy xe máy không bằng lái vẫn là vi phạm.'},{them:['Ok, cuối tuần qua lấy xe nhé.'], when:'Sau khi bạn chạy xe', t:'Bị gọi lên đồn suốt hơn một tháng', p:'Năm 2026, một bạn Thực tập sinh đi loại xe này đã bị cảnh sát gọi lên nhiều lần. Công ty cho bạn ấy nghỉ việc tạm thời 5 ngày.'},null],
       push:['Hỏi làm gì, anh đi 3 năm có ai bắt đâu.','Anh bớt cho em còn 1 man. Không lấy là anh bán cho người khác đó.'],
       good:'Dạ anh cứ bán cho người khác ạ. Em hỏi rõ rồi mới mua xe.', bad:'Dạ 1 man thì em lấy ạ.',
-      bres:{them:['Vậy mai qua chạy về luôn nhé.'], t:'Giá rẻ không đổi được luật', p:'Xe tự chạy bằng ga thường được xếp là xe máy. Bạn chưa có bằng lái Nhật nên không được chạy.'},
+      bres:{them:['Vậy mai qua chạy về luôn nhé.'], t:'Xe rẻ đến mấy cũng phải đúng luật', p:'Xe tự chạy bằng ga thường được xếp là xe máy. Bạn chưa có bằng lái Nhật nên không được chạy.'},
       end:'Người hướng dẫn giải thích: xe phải đạp mới chạy thì không cần bằng lái, còn xe tự chạy bằng ga là xe máy. Bạn không mua chiếc xe đó.'}, real:1, foe:'yeu',
     ctx:'Anh họ ở tỉnh bên sắp về nước, bán lại chiếc "xe đạp điện" giá 2 man. Xe có tay ga, không cần đạp vẫn chạy được 30 km/h.',
     from:'Anh họ', sub:'Sắp về nước',
@@ -782,16 +782,16 @@ a52:{ai:5, t:'Hai bánh xe', d:'Khám một chiếc xe lạ, và luật đi xe �
     whisper:'Anh họ ở Nhật lâu rồi. Đi thử một lần thôi, chắc không sao.',
     flags:['Xe tự chạy bằng ga, không cần đạp','Nhiều người đi không có nghĩa là đúng luật','Hỏi Hiệp hội trước khi mua chỉ mất có một tin nhắn'],
     opts:[
-      {t:'Mua, nhưng chỉ đi đường làng vắng, không đi qua chỗ đông người.', ok:0, out:{t:'Đường vắng vẫn là đường', p:'Cảnh sát tuần tra dừng xe. Đường vắng hay đông thì xe máy không bằng lái vẫn là vi phạm.', r:3}},
-      {t:'Mua luôn, rẻ mà tiện.', ok:0, out:{t:'Hơn một tháng lên đồn', p:'Năm 2026, một bạn TTS đi loại xe này bị cảnh sát yêu cầu dừng lại. Hơn một tháng trời, bạn ấy nhiều lần bị gọi lên đồn để trả lời cảnh sát. Công ty cũng cho nghỉ việc tạm thời 5 ngày.', r:3}},
+      {t:'Mua, nhưng chỉ đi đường làng vắng, không đi qua chỗ đông người.', ok:0, out:{t:'Đường vắng vẫn là đường', p:'Cảnh sát tuần tra chặn xe của bạn lại. Đường vắng hay đông thì xe máy không bằng lái vẫn là vi phạm.', r:3}},
+      {t:'Mua luôn, rẻ mà tiện.', ok:0, out:{t:'Hơn một tháng lên đồn', p:'Năm 2026, một bạn Thực tập sinh đi loại xe này bị cảnh sát yêu cầu dừng lại. Hơn một tháng trời, bạn ấy nhiều lần bị gọi lên đồn để trả lời cảnh sát. Công ty cũng cho nghỉ việc tạm thời 5 ngày.', r:3}},
       {t:'Hỏi người hướng dẫn hoặc Hiệp hội trước khi mua.', ok:1, out:{t:'Một tin nhắn, tránh cả tháng rắc rối', p:'Người hướng dẫn giải thích: xe đạp trợ lực phải đạp mới chạy thì không cần bằng; xe tự chạy bằng ga là xe máy. Bạn không mua chiếc xe đó.'}}
     ],
     law:{img:'veh', t:'Xe đạp trợ lực và xe có ga: nhìn giống nhau, luật khác nhau.', p:[
       'Xe đạp trợ lực: phải đạp mới chạy, mô tơ chỉ hỗ trợ. Không cần bằng lái.',
       'Xe tự chạy bằng ga, kể cả loại có bàn đạp, thường được xếp là xe máy: cần bằng lái, biển số, bảo hiểm bắt buộc, mũ bảo hiểm.',
-      'TTS không được lái xe máy, ô tô khi chưa có bằng lái Nhật. Bằng lái Việt Nam không dùng trực tiếp ở Nhật được.'],
+      'Thực tập sinh không được lái xe máy, ô tô khi chưa có bằng lái Nhật. Bằng lái Việt Nam không dùng trực tiếp ở Nhật được.'],
       src:'Luật Giao thông đường bộ Nhật Bản (道路交通法) · Luật Bảo đảm bồi thường tai nạn xe cơ giới (自賠法)'},
-    fix:'Lỡ mua rồi: đừng đi, cất xe lại và hỏi ngay người hướng dẫn hoặc Hiệp hội cách xử lý.'},
+    fix:'Nếu lỡ mua xe rồi, bạn đừng chạy ra đường. Bạn cất xe lại và hỏi người hướng dẫn hoặc Hiệp hội xem nên làm gì.'},
   {k:'swipe', labels:{trap:'Không nên', safe:'Nên'}, intro:'Việc nào nên làm khi đi xe đạp? Chọn "Nên" hoặc "Không nên". "Vé xanh" là giấy phạt tiền, áp dụng từ 1/4/2026 cho người từ 16 tuổi.',
     cards:[
       {t:'Vừa đạp xe vừa nhắn tin.', a:'trap', why:'Vé xanh 12.000 yên. Gây nguy hiểm còn có thể bị xử lý nặng hơn.'},
@@ -804,7 +804,7 @@ a52:{ai:5, t:'Hai bánh xe', d:'Khám một chiếc xe lạ, và luật đi xe �
       {t:'Mất xe nhưng không báo, mượn tạm xe bạn đi.', a:'trap', why:'Có bạn mất xe mà im lặng, đến khi cảnh sát kiểm tra mới lộ ra nên rắc rối hơn nhiều. Mất xe thì báo cảnh sát ngay nhé.'}
     ], src:'Luật Giao thông đường bộ Nhật Bản (道路交通法; vé xanh cho xe đạp từ 1/4/2026) · Luật về sử dụng xe đạp an toàn (đăng ký chống trộm)'},
   {k:'say', who:'tan', mood:'',
-    text:'Xe đạp ở Nhật được đăng ký theo tên người dùng. Năm 2026, một nhóm TTS đổi xe cho nhau mà không báo. Sau đó có người dùng một chiếc để đi trộm đồ, và Hiệp hội bị hỏi vì xe đứng tên Hiệp hội. Cháu nhớ nhé: mất xe thì báo cảnh sát, còn cho, bán hay đổi xe thì báo Hiệp hội.'}
+    text:'Xe đạp ở Nhật được đăng ký theo tên người dùng. Năm 2026, một nhóm Thực tập sinh đổi xe cho nhau mà không báo. Sau đó có người dùng một chiếc để đi trộm đồ, và Hiệp hội bị hỏi vì xe đứng tên Hiệp hội. Cháu nhớ nhé: mất xe thì báo cảnh sát, còn cho, bán hay đổi xe thì báo Hiệp hội.'}
 ]},
 a53:{ai:5, t:'Phép lịch sự nơi công cộng', d:'Bốn từ tiếng Nhật bạn sẽ gặp trên áp phích', mins:5, steps:[
   {k:'classify', one:1, pics:['x_0','x_1','x_2','x_3','x_4'], ci:['sound','eye','siren','building'], ask:'Hành vi này gọi là gì?', dv:'hành vi', hint:[
@@ -822,14 +822,14 @@ a53:{ai:5, t:'Phép lịch sự nơi công cộng', d:'Bốn từ tiếng Nhật
       {t:'Chụp lén người khác bằng điện thoại.', a:0, why:'Nhiều tỉnh ở Nhật xếp chụp lén, quay lén vào nhóm gây phiền nhiễu. Đây là việc bị cấm, có thể bị cảnh sát xử lý.'}
     ]},
   {k:'say', who:'tan', mood:'serious', src:'Luật quy định về hành vi đeo bám (ストーカー規制法) · Luật Bình đẳng cơ hội việc làm nam nữ (phòng chống quấy rối tình dục nơi làm việc)',
-    text:'Cháu nghĩ là đùa, nhưng quan trọng là người kia cảm thấy thế nào. Có bạn TTS trêu một chị đồng nghiệp, làm chị ấy hoảng sợ phải nghỉ một tuần. Mấy bạn Kohai cười theo cũng bị nhắc nhở. Riêng bạn ấy vẫn tiếp tục trêu nên phải về nước. Nếu lỡ làm ai khó chịu, cháu xin lỗi và dừng lại ngay nhé.'}
+    text:'Cháu nghĩ là đùa, nhưng quan trọng là người kia cảm thấy thế nào. Có bạn Thực tập sinh trêu một chị đồng nghiệp, làm chị ấy hoảng sợ phải nghỉ một tuần. Mấy bạn Kohai cười theo cũng bị nhắc nhở. Riêng bạn ấy vẫn tiếp tục trêu nên phải về nước. Nếu lỡ làm ai khó chịu, cháu xin lỗi và dừng lại ngay nhé.'}
 ], cuw:{i:2, f:[{key:'pho', label:'Khi thấy bạn mình đùa quá trớn với người khác, tôi sẽ…'}, {key:'pho2', label:'Ở phố Nhật, điều gì khiến bạn thấy khác Việt Nam nhất, và bạn sẽ thay đổi thói quen nào?'}]}},
 
 /* ===== TRẠM 7 ===== */
 w7:{ai:7, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh', mins:1, steps:[
   {k:'tf', items:[
     {t:'Đánh bài ăn tiền với bạn bè qua mạng thì không sao, vì không ở sòng bạc.', a:false, why:'Ở Nhật, đánh bạc ăn tiền là phạm luật, dù chơi qua mạng hay chơi với bạn bè.'},
-    {t:'Hiệp hội có thể cấm TTS cho vay mượn tiền và chơi hụi.', a:true, why:'Nhiều Hiệp hội cấm hoặc nhắc TTS đừng làm vậy, vì đã có nhiều bạn vướng vào nợ nần, mâu thuẫn.'},
+    {t:'Hiệp hội có thể cấm Thực tập sinh cho vay mượn tiền và chơi hụi.', a:true, why:'Nhiều Hiệp hội cấm hoặc nhắc Thực tập sinh đừng làm vậy, vì đã có nhiều bạn vướng vào nợ nần, mâu thuẫn.'},
     {t:'Vay nóng để trả nợ cũ là cách nhanh nhất để thoát nợ.', a:false, why:'Vay nóng chồng thêm lãi lên nợ cũ, đó lại là cách nhanh nhất để nợ không bao giờ hết.'}
   ]}
 ]},
@@ -841,7 +841,7 @@ a71:{ai:7, t:'Vòng xoáy nợ', d:'Xem phim của Sở Cảnh sát Tokyo, dừn
       {s:0, e:216, lbl:'Đoạn 1 · Người bạn cùng quê',
         q:'Dũng nói đã bỏ khỏi nơi thực tập, visa hết hạn, xin ở chung với Minh và chia tiền nhà. Minh nên làm gì?',
         o:['Cho ở chung, giúp đồng hương lúc khó khăn','Cho ở tạm vài hôm, đến khi Dũng tìm được việc làm mới thì bảo Dũng chuyển đi','Không cho ở chung; khuyên Dũng liên hệ cơ quan chức năng, và kể với thầy cô'], a:2,
-        why:'Trong phim, Minh đồng ý vì thấy Dũng đáng thương. Cho người đã hết hạn visa ở cùng và che giấu họ cũng là phạm luật. Với TTS, KTX còn không được cho người ngoài vào ở.'},
+        why:'Trong phim, Minh đồng ý vì thấy Dũng đáng thương. Cho người đã hết hạn visa ở cùng và che giấu họ cũng là phạm luật. Với Thực tập sinh, KTX còn không được cho người ngoài vào ở.'},
       {s:216, e:408, lbl:'Đoạn 2 · Thẻ cư trú giả và ván bài',
         q:'Dũng khoe đồ đắt tiền, rủ Minh chơi bài cá cược với nhóm tìm được qua mạng xã hội. Minh nên làm gì?',
         o:['Không chơi, dù chỉ một ván','Chơi thử một ván cho biết','Chỉ ngồi xem, không đặt tiền'], a:0,
@@ -857,7 +857,7 @@ a71:{ai:7, t:'Vòng xoáy nợ', d:'Xem phim của Sở Cảnh sát Tokyo, dừn
       {s:548, e:658, lbl:'Đoạn 5 · Lời của Thảo',
         q:'Thảo phát hiện Minh làm thêm quá giờ và gặp chuyện nguy hiểm. Thảo nói sẽ đi cùng Minh đến gặp thầy cô hoặc cảnh sát. Nếu bạn là Minh?',
         o:['"Kệ tớ, không liên quan đến cậu"','Hứa để mai tính','Nhận lời, đi cùng Thảo ngay'], a:2,
-        why:'Trong phim, Minh gạt Thảo đi. Minh không hiểu người dám can ngăn mình mới là bạn thật sự. Du học sinh chỉ được làm thêm tối đa 28 giờ/tuần; TTS thì không được làm thêm chỗ nào khác.'},
+        why:'Trong phim, Minh gạt Thảo đi. Minh không hiểu người dám can ngăn mình mới là bạn thật sự. Du học sinh chỉ được làm thêm tối đa 28 giờ/tuần; Thực tập sinh thì không được làm thêm chỗ nào khác.'},
       {s:658, e:990, lbl:'Đoạn 6 · Kết cục và "Giá như…"', q:''}
     ],
     src:'Video "Downward Spiral" (Phụ đề tiếng Việt), kênh chính thức Cảnh sát Thủ đô Tokyo (警視庁), 2023'}
@@ -865,7 +865,7 @@ a71:{ai:7, t:'Vòng xoáy nợ', d:'Xem phim của Sở Cảnh sát Tokyo, dừn
 a72:{ai:7, t:'Giá như lúc đó', d:'Mỗi lần đồng ý là lún sâu thêm một chút', mins:5, steps:[
   {k:'order', spiral:1, intro:'Chuyện gì xảy ra trước, chuyện gì xảy ra sau? Bạn chạm vào từng việc theo đúng thứ tự trong phim.',
     items:['Dũng bỏ nơi thực tập, ở quá hạn visa','Cho người cư trú bất hợp pháp ở chung','Dùng thẻ cư trú giả đi xin việc','Chơi bài ăn tiền qua mạng xã hội','Nợ 50 man (500.000 yên), bị dọa bắt bố mẹ trả','Bán tài khoản ngân hàng, đi nhận tiền của người bị lừa'],
-    done:'Không bước nào trông như một vi phạm lớn. Mỗi lần chỉ là một cái gật đầu nhỏ. Chính vì vậy nó mới là vòng xoáy.',
+    done:'Nhìn riêng từng việc thì việc nào cũng có vẻ nhỏ, mỗi lần chỉ là một cái gật đầu. Cứ thế mà lún dần, nên người ta gọi là vòng xoáy.',
     src:''},
   {k:'law', law:{t:'Những việc phạm luật trong bộ phim 16 phút vừa xem.', p:[
       'Ở quá hạn visa và che giấu người cư trú bất hợp pháp: vi phạm Luật Quản lý xuất nhập cảnh.',
@@ -894,10 +894,10 @@ a73:{ai:7, t:'Cờ bạc và vay nóng', d:'Lời rủ đánh lô đề, và m�
     ],
     law:{t:'Cờ bạc ăn tiền là phạm luật, và rất dễ phải về nước.', p:[
       'Đánh bạc ăn tiền, kể cả lô đề, cá độ online, là phạm luật ở Nhật. Tổ chức đánh bạc còn bị xử nặng hơn.',
-      'TTS chơi cờ bạc, lô đề mà bị phát hiện thì rất dễ bị dừng chương trình và phải về nước.',
+      'Thực tập sinh chơi cờ bạc, lô đề mà bị phát hiện thì rất dễ bị dừng chương trình và phải về nước.',
       'Nợ cờ bạc rồi thì dễ vay nóng, đưa giấy tờ cho người ta giữ để vay tiền, rồi bị rủ bán tài khoản.'],
       src:L_HS+', Điều 185 và 186 (tội đánh bạc)'},
-    fix:'Lỡ đánh rồi: dừng ngay, không vay mượn thêm tiền đánh "gỡ". Nếu đã nợ hoặc bị đòi tiền, kể ngay với Hiệp hội hoặc Esuhai trước khi nợ lớn thêm.'},
+    fix:'Nếu lỡ chơi rồi, bạn dừng ngay và đừng vay thêm tiền để chơi "gỡ". Nếu đã mắc nợ hoặc đang bị đòi tiền, bạn kể ngay với Hiệp hội hoặc Esuhai, đừng để nợ lớn thêm.'},
   {k:'luong', ten:'Một tháng lương', luong:163680, an:1000,
     mo:'Mai vừa nhận lương 163.680 yên. Bạn giữ tay vào từng phong bì để chia tiền giúp Mai. Tiền ăn cần khoảng 1.000 yên một ngày. Nhớ chừa lại một ít trong ví để trả hóa đơn.',
     thieuan:'Mai chưa có tiền ăn. Bạn bỏ thêm tiền vào phong bì "Tiền ăn" nhé.',
@@ -934,7 +934,7 @@ a73:{ai:7, t:'Cờ bạc và vay nóng', d:'Lời rủ đánh lô đề, và m�
     luat:['Vay từ 10 man đến dưới 100 man thì lãi tối đa là 18% một năm. Vay dưới 10 man thì tối đa 20%.','Người chuyên cho vay mà lấy lãi quá 109,5% một năm thì hợp đồng vay đó không có giá trị.','Lỡ vay rồi thì bạn đừng vay chỗ khác để trả và đừng đưa giấy tờ. Hãy báo ngay Hiệp hội hoặc Esuhai. Bị đe dọa thì gọi 110.','Houterasu (法テラス) là trung tâm hỗ trợ pháp luật của Nhật, có đường dây tiếng Việt: 0570-078377, từ 9 giờ đến 17 giờ, thứ Hai đến thứ Sáu.'],
     src:'Luật Hạn chế lãi suất (利息制限法), Điều 1 · Luật Kinh doanh cho vay (貸金業法), Điều 42 · '+L_HS+', Điều 185 (đánh bạc)',
     game:'Chơi game không có gì sai. Nhưng nếu bạn thấy mình trong nhiều câu dưới đây, bạn nên đặt giờ chơi, đặt mức nạp và nói chuyện với thầy cô hoặc người thân.',
-    that:'khảo sát của Cục Quản lý xuất nhập cảnh Nhật Bản công bố năm 2022 cho thấy khoảng 80% TTS Việt Nam được hỏi có vay tiền trước khi sang Nhật, trung bình khoảng 67 man. Các mức lãi trong mục "Xem luật" cũng là thật.',
+    that:'khảo sát của Cục Quản lý xuất nhập cảnh Nhật Bản công bố năm 2022 cho thấy khoảng 80% Thực tập sinh Việt Nam được hỏi có vay tiền trước khi sang Nhật, trung bình khoảng 67 man. Các mức lãi trong mục "Xem luật" cũng là thật.',
     dung:'Mai, các câu chuyện trong tháng và số tiền chi tiêu. Lương lấy theo phiếu lương mẫu ở Trạm 04. Tiền ăn, tiền điện của bạn có thể khác.',
     link:'https://www.nippon.com/ja/japan-data/h01411'}
 ]},
@@ -994,9 +994,9 @@ f1:{ai:8, t:'Trước ngày về', d:'Làm xong mọi việc trước khi về �
     cards:[
       {it:'bank', ic:'bank', t:'Ra ngân hàng làm thủ tục đóng tài khoản.', a:'safe', why:'Tài khoản đã đóng thì không ai lợi dụng tên bạn được.'},
       {t:'Bán lại điện thoại kèm SIM đứng tên mình cho đồng hương.', a:'trap', why:'Đưa điện thoại, SIM đứng tên mình cho người khác dùng là vi phạm luật. Hãy báo nhà mạng hủy hợp đồng.'},
-      {it:'credit', ic:'credit', t:'Trả hết nợ thẻ tín dụng, tiền mua trả góp trước khi bay.', a:'safe', why:'Có TTS về nước còn nợ thẻ 12 man (120.000 yên) và cố tình không trả. Khoản nợ này bị ghi lại, sau này bạn có thể rất khó quay lại Nhật.'},
+      {it:'credit', ic:'credit', t:'Trả hết nợ thẻ tín dụng, tiền mua trả góp trước khi bay.', a:'safe', why:'Có Thực tập sinh về nước còn nợ thẻ 12 man (120.000 yên) và cố tình không trả. Khoản nợ này bị ghi lại, sau này bạn có thể rất khó quay lại Nhật.'},
       {t:'Để lại hóa đơn điện, nước chưa trả vì đằng nào cũng về.', a:'trap', why:'Thanh toán đủ mọi khoản trước khi về. Trả đủ rồi về thì bạn nhẹ lòng, Kohai sang sau cũng được tin tưởng hơn.'},
-      {it:'broom', ic:'broom', t:'Dọn sạch phòng KTX, vứt rác đúng ngày.', a:'safe', why:'Khi về nước, TTS tự trả tiền dọn phòng và vứt rác. Phòng sạch là món quà cho Kohai.'},
+      {it:'broom', ic:'broom', t:'Dọn sạch phòng KTX, vứt rác đúng ngày.', a:'safe', why:'Khi về nước, Thực tập sinh tự trả tiền dọn phòng và vứt rác. Phòng sạch là món quà cho Kohai.'},
       {it:'idcard', ic:'idcard', t:'Nộp lại thẻ cư trú tại sân bay khi rời Nhật hẳn.', a:'safe', why:'Khi rời Nhật hẳn, bạn nộp lại thẻ cư trú ở quầy kiểm tra hộ chiếu tại sân bay.'},
       {it:'coin', ic:'coin', t:'Làm thủ tục nhận lại tiền hưu trí (Nenkin) trong 2 năm sau khi rời Nhật.', a:'safe', why:'Đây là quyền lợi của bạn: nhận lại một phần tiền hưu trí đã đóng.'},
       {t:'Muốn về sớm thì tự đặt vé bay, không cần báo ai.', a:'trap', why:'Nếu mệt hay nhớ nhà quá, bạn nói với Công ty và Esuhai trước, mọi người sẽ cùng bạn tìm cách. Tự đặt vé bỏ về thì nhiều giấy tờ và quyền lợi của bạn bị dở dang.'}
@@ -1016,7 +1016,7 @@ f3:{ai:8, t:'Lời hứa của bạn', d:'Trang cuối cùng do chính bạn vi�
 /* ===== TRẠM 6 ===== */
 w6:{ai:6, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh', mins:1, steps:[
   {k:'tf', items:[
-    {t:'Kẻ lừa đảo thường là người lạ, mình không quen.', a:false, why:'Nhiều vụ anh chị TTS bị lừa bắt đầu từ người quen: bạn học cũ, đồng hương, người yêu qua mạng.'},
+    {t:'Kẻ lừa đảo thường là người lạ, mình không quen.', a:false, why:'Nhiều vụ anh chị Thực tập sinh bị lừa bắt đầu từ người quen: bạn học cũ, đồng hương, người yêu qua mạng.'},
     {t:'Nhật Bản an toàn nên không cần cảnh giác như ở Việt Nam.', a:false, why:'Kẻ xấu nhắm vào người mới sang, chưa rành tiếng và luật. An toàn là khi mình biết tự bảo vệ.'},
     {t:'Lời mời càng gấp, càng dặn mình giữ bí mật thì càng đáng ngờ.', a:true, why:'Gấp để bạn không kịp hỏi ai, bí mật để không ai kịp can ngăn.'}
   ]}
@@ -1046,7 +1046,7 @@ a61:{ai:6, t:'Ba lời nhờ quen thuộc', d:'Ba kiểu lừa đảo hay gặp,
       'Bán, cho thuê, cho mượn tài khoản hay thẻ rút tiền là phạm luật. Từ 10/7/2026, mức phạt tăng lên đến 3 năm tù hoặc 5 triệu yên.',
       'Đưa điện thoại, SIM đứng tên mình cho người khác dùng là vi phạm Luật phòng chống sử dụng trái phép điện thoại di động.',
       'Sắp về nước? Đóng tài khoản ngân hàng và hủy hợp đồng điện thoại trước khi đi.',
-      'Năm 2026, có hai bạn TTS năm thứ hai phải về nước sớm vì cho mượn tài khoản và đưa hộ chiếu cho người khác để vay tiền. Chỉ cần cho mượn tài khoản là đã phạm luật.'],
+      'Năm 2026, có hai bạn Thực tập sinh năm thứ hai phải về nước sớm vì cho mượn tài khoản và đưa hộ chiếu cho người khác để vay tiền. Chỉ cần cho mượn tài khoản là đã phạm luật.'],
       src:'Luật phòng chống chuyển giao tiền do phạm tội (犯罪収益移転防止法), Điều 28 · Luật phòng chống sử dụng trái phép điện thoại di động · '+SRC_SOTAY+', mục 8(2)'},
     fix:'Báo ngay ngân hàng để khóa tài khoản, báo Hiệp hội hoặc Esuhai, rồi đến đồn cảnh sát trình báo. Báo càng sớm, càng dễ chứng minh bạn là người bị lợi dụng.'},
   {k:'branch', title:'Lời nhờ 2 · Người yêu qua mạng',
@@ -1058,13 +1058,13 @@ a61:{ai:6, t:'Ba lời nhờ quen thuộc', d:'Ba kiểu lừa đảo hay gặp,
       push:['Ơ, tớ tưởng cậu quý tớ… 😢','Có một thùng nhỏ thôi mà. Tớ không biết nhờ ai nữa.'],
       good:'Tớ vẫn không nhận được. Cậu đổi ngày giao hàng nhé.', bad:'Vậy cho tớ suy nghĩ thêm nhé.',
       bres:{them:['Tớ lỡ ghi địa chỉ của cậu rồi, mai hàng tới nha!'], t:'Chưa nói "không" là họ coi như đồng ý', p:'Bạn ngại nên trả lời lửng lơ, và Linh cứ thế gửi hàng đến.'},
-      end:'Linh giận dỗi rồi biến mất. Bạn kể với người hướng dẫn và biết thêm: nhiều anh chị TTS đã gặp chiêu này.'}, real:1,
+      end:'Linh giận dỗi rồi biến mất. Bạn kể với người hướng dẫn và biết thêm: nhiều anh chị Thực tập sinh đã gặp chiêu này.'}, real:1,
     ctx:'Bạn quen Linh qua một ứng dụng hẹn hò được hơn 1 tháng. Hai người nói chuyện mỗi tối, rất hợp nhau. Một hôm Linh nhắn:',
     from:'Linh', sub:'Quen qua ứng dụng hẹn hò',
     msgs:['[Tên] ơi, tớ đặt ít đồ online mà hôm nay có việc bận không ở nhà.','Cho tớ gửi về địa chỉ KTX của cậu nhé. Cậu nhận rồi gửi tiếp giúp tớ.','Tớ gửi cậu 5.000 yên tiền công nha 😊'],
-    flags:['Chưa gặp ngoài đời đã nhờ việc liên quan đến hàng hóa, địa chỉ','Trả tiền công cho một việc quá dễ','Hàng không gửi thẳng cho người đặt mà phải qua tay bạn'],
+    flags:['Chưa gặp nhau ngoài đời lần nào mà đã nhờ nhận hàng, xin địa chỉ','Trả tiền công cho một việc quá dễ','Hàng không gửi thẳng cho người đặt mà phải qua tay bạn'],
     opts:[
-      {t:'Từ chối nhẹ nhàng, rồi kể chuyện với người hướng dẫn hoặc Esuhai.', ok:1, out:{t:'Linh lộ mục đích thật', p:'Bị từ chối, Linh giận dỗi rồi biến mất. Người hướng dẫn kể cho bạn: chiêu "quen qua mạng, nhờ nhận hàng" này nhiều anh chị TTS đã gặp.'}},
+      {t:'Từ chối nhẹ nhàng, rồi kể chuyện với người hướng dẫn hoặc Esuhai.', ok:1, out:{t:'Linh lộ mục đích thật', p:'Bị từ chối, Linh giận dỗi rồi biến mất. Người hướng dẫn kể cho bạn: chiêu "quen qua mạng, nhờ nhận hàng" này nhiều anh chị Thực tập sinh đã gặp.'}},
       {t:'Nhận giúp. Người yêu nhờ mà, lại còn có tiền công nữa.', ok:0, out:{t:'2 tuần sau…', p:'Thùng hàng là đồ mua bằng thẻ tín dụng bị đánh cắp. Cảnh sát đến KTX vì địa chỉ nhận hàng là của bạn. Bạn bị đưa về đồn để hỏi chuyện, Công ty phải đến đón về. Còn Linh thì xóa tài khoản.', r:3}},
       {t:'Nhận giúp lần này thôi, và nhất định không lấy tiền công cho đỡ ngại.', ok:0, out:{t:'Giúp một lần cũng đủ gặp rắc rối', p:'Không lấy tiền công vẫn là nhận và chuyển hàng giúp một người bạn chưa từng gặp. Chỉ một lần, địa chỉ KTX và tên bạn đã nằm trong hồ sơ vụ việc.', r:3}}
     ],
@@ -1078,19 +1078,19 @@ a61:{ai:6, t:'Ba lời nhờ quen thuộc', d:'Ba kiểu lừa đảo hay gặp,
     chat:{swap:1,
       note:'Bạn đang ở năm thứ nhất, lương chưa nhiều. Một tài khoản lạ trong nhóm Facebook nhắn riêng cho bạn.',
       rep:['Dạ, em đi thử một buổi cho biết ạ.','Em không làm ạ. Em chỉ được làm ở Công ty đã đăng ký.','Em chỉ làm ngày nghỉ thôi thì được không ạ?'],
-      res:[{them:['Ok em, 8 giờ sáng Chủ nhật ở ga nhé.'], when:'Buổi đầu tiên', t:'Cảnh sát dừng xe kiểm tra', p:'Không ai biết hàng bạn chở từ đâu ra. Bạn vừa làm việc trái phép, vừa có thể bị xem là người cùng tham gia phạm tội.'}, null,
+      res:[{them:['Ok em, 8 giờ sáng Chủ nhật ở ga nhé.'], when:'Buổi đầu tiên', t:'Cảnh sát chặn xe lại để kiểm tra', p:'Không ai biết hàng bạn chở từ đâu ra. Bạn vừa làm việc trái phép, vừa có thể bị xem là người cùng tham gia phạm tội.'}, null,
         {them:['Được chứ, ngày nghỉ càng nhiều việc.'], when:'Bạn nhận lời', t:'Ngày nghỉ cũng không được', p:'Thẻ cư trú ghi rõ: Không được làm việc ngoài hoạt động đã đăng ký. Ngày làm hay ngày nghỉ đều như nhau.'}],
       push:['Ở đây ai cũng làm thêm hết, có sao đâu em.','Hay em giới thiệu cho anh một bạn khác đi, anh gửi em 1 man.'],
       good:'Em không làm và cũng không giới thiệu ai ạ.', bad:'Để em hỏi bạn cùng phòng giúp anh.',
       bres:{them:['Cảm ơn em! Có người là anh gửi tiền liền.'], t:'Bạn cùng phòng bị kéo vào', p:'Bạn không đi làm, nhưng lời giới thiệu của bạn có thể đưa bạn mình vào bẫy.'},
-      end:'Bạn chụp màn hình gửi người hướng dẫn. Cả nhóm TTS trong Công ty được nhắc để cùng tránh.'}, real:1,
+      end:'Bạn chụp màn hình gửi người hướng dẫn. Cả nhóm Thực tập sinh trong Công ty được nhắc để cùng tránh.'}, real:1,
     ctx:'Bạn đang ở năm thứ nhất, lương chưa nhiều. Trong nhóm Facebook người Việt ở tỉnh, có tài khoản "Việc Thơm" nhắn riêng:',
     from:'Việc Thơm', sub:'Nhắn từ nhóm Facebook',
     msgs:['Cuối tuần rảnh không em? Chạy xe đạp giao hàng quanh ga thôi.','3 man một ngày, trả tiền mặt ngay cuối buổi.','Không cần thẻ cư trú, em nhớ đừng nói với Công ty nha.'],
-    flags:['Tiền nhiều bất thường cho việc rất nhẹ','Không cần giấy tờ, trả tiền mặt: không có gì để chứng minh','Dặn giấu Công ty'],
+    flags:['Tiền nhiều bất thường cho việc rất nhẹ','Không giấy tờ, lại trả tiền mặt, nên có chuyện gì thì bạn không có bằng chứng','Dặn bạn giấu Công ty'],
     opts:[
-      {t:'Đi thử một buổi cuối tuần cho biết, không ai biết đâu.', ok:0, out:{t:'Buổi đầu tiên…', p:'Bạn được giao chở mấy thùng hàng. Cảnh sát dừng xe kiểm tra: hàng không rõ nguồn gốc, bạn không giải thích được. Bạn vừa làm việc ngoài tư cách lưu trú, vừa có thể bị xem là đồng phạm.', r:4}},
-      {t:'Từ chối, chụp màn hình gửi người hướng dẫn hoặc Esuhai.', ok:1, out:{t:'Một tin nhắn giúp cho cả nhóm phòng tránh', p:'Người hướng dẫn cảm ơn bạn và nhắc cả nhóm TTS trong Công ty. Không ai trong nhóm bị kéo vào.'}},
+      {t:'Đi thử một buổi cuối tuần cho biết, không ai biết đâu.', ok:0, out:{t:'Buổi đầu tiên…', p:'Bạn được giao chở mấy thùng hàng. Cảnh sát chặn xe lại để kiểm tra: hàng không rõ nguồn gốc, bạn không giải thích được. Bạn vừa làm việc ngoài tư cách lưu trú, vừa có thể bị xem là đồng phạm.', r:4}},
+      {t:'Từ chối, chụp màn hình gửi người hướng dẫn hoặc Esuhai.', ok:1, out:{t:'Một tin nhắn giúp cho cả nhóm phòng tránh', p:'Người hướng dẫn cảm ơn bạn và nhắc cả nhóm Thực tập sinh trong Công ty. Không ai trong nhóm bị kéo vào.'}},
       {t:'Nhận, nhưng chỉ làm ngày nghỉ để không ảnh hưởng Công ty.', ok:0, out:{t:'Ngày nghỉ cũng không được', p:'Thẻ cư trú của bạn ghi rõ: không được làm việc ngoài hoạt động đã đăng ký. Ngày làm hay ngày nghỉ đều như nhau. Bật kiếm tiền TikTok hay bán hàng online cũng bị tính là thu nhập ngoài.', r:2}}
     ],
     law:{t:'Thẻ cư trú cho phép bạn làm việc ở đúng một nơi: nơi đã đăng ký.', p:[
@@ -1111,7 +1111,7 @@ a62:{ai:6, t:'Soi bài đăng tuyển người', d:'Tìm dấu hiệu đáng ng�
       {t:'Lương 35 man/tháng, việc nhẹ nhàng.', f:1, why:'Gần gấp đôi lương thường mà việc lại "nhẹ". Việc nhẹ lương cao gần như luôn là bẫy.'},
       {t:' Có phòng ở gần ga.'},
       {t:' Không cần thẻ cư trú, không cần hộ chiếu.', f:1, why:'Nơi làm việc hợp pháp luôn phải kiểm tra giấy tờ. Không cần giấy tờ nghĩa là làm chui.'},
-      {t:' TTS đang làm ở chỗ khác vẫn nhận.', f:1, why:'Mời TTS bỏ Công ty đang làm, tức là rủ bỏ trốn.'},
+      {t:' Thực tập sinh đang làm ở chỗ khác vẫn nhận.', f:1, why:'Mời Thực tập sinh bỏ Công ty đang làm, tức là rủ bỏ trốn.'},
       {t:' Làm từ thứ Hai đến thứ Sáu.'},
       {t:' Xe đón tận nơi trong đêm, nhắn riêng, không nói với ai.', f:1, why:'Việc làm đàng hoàng thì không cần đón trong đêm hay giấu ai. Đây là cách làm của người đưa lao động đi trái phép.'}
     ],
@@ -1119,7 +1119,7 @@ a62:{ai:6, t:'Soi bài đăng tuyển người', d:'Tìm dấu hiệu đáng ng�
       'Bỏ nơi thực tập để làm chỗ khác là vi phạm luật cư trú, có thể bị phạt và bị trục xuất.',
       'Lời giới thiệu "việc nhẹ, lương cao" thường không có hợp đồng, không có bảo hiểm, và công việc nguy hiểm.'],
       src:L_XNC+' · '+SRC_SOTAY+', mục 5'}},
-  {k:'hoso', ten:'Hồ sơ vụ 600 man', mo:'Một cô gái 28 tuổi, từng là TTS, phải ra tòa ở Tokyo năm 2026. Bạn mở năm món trong hồ sơ để tìm hiểu vì sao.',
+  {k:'hoso', ten:'Hồ sơ vụ 600 man', mo:'Một cô gái 28 tuổi, từng là Thực tập sinh, phải ra tòa ở Tokyo năm 2026. Bạn mở năm món trong hồ sơ để tìm hiểu vì sao.',
     ban:['tin','toa','bo','tui','dan'], chot:'dan',
     mon:[
       {k:'bo', ten:'Giấy báo vắng mặt', moc:'Bỏ nơi làm việc', t:'Cô ấy tự ý bỏ nơi làm việc. Không còn giấy tờ hợp lệ, cô cũng không kiếm được việc khác.', hl:'Việc này còn xảy ra sớm hơn. Bạn nhớ lại xem vì sao cô ấy cần tiền.',
@@ -1138,15 +1138,15 @@ a62:{ai:6, t:'Soi bài đăng tuyển người', d:'Tìm dấu hiệu đáng ng�
     ket:['Bạn đã tìm ra cơ hội cuối cùng','Việc nào bắt bạn giấu tên, xóa tin nhắn hay nói dối thì dừng ngay. Chưa chắc thì hỏi người hướng dẫn, Esuhai, hoặc gọi #9110.'],
     luat:['Lừa lấy tiền của người khác có thể bị phạt đến 10 năm tù. Người chỉ đi lấy tiền cũng bị bắt và xét xử về tội này.','Nói "tôi chỉ đi lấy đồ giúp" không có nghĩa là bạn sẽ được bỏ qua.'],
     src:'Bộ luật Hình sự Nhật Bản, Điều 246 (tội lừa đảo)',
-    that:'cô gái 28 tuổi từng là TTS và đã bỏ nơi làm việc. Người giao việc là người cô quen qua mạng. Cô đã cùng người khác lừa ông cụ 76 tuổi để lấy 600 man. Cô được trả 3 man. Tháng 9/2026, cô ra tòa và nhận là đã làm. Khi báo đăng ngày 23/11/2026, bài viết chưa nói mức án.',
+    that:'cô gái 28 tuổi từng là Thực tập sinh và đã bỏ nơi làm việc. Người giao việc là người cô quen qua mạng. Cô đã cùng người khác lừa ông cụ 76 tuổi để lấy 600 man. Cô được trả 3 man. Tháng 9/2026, cô ra tòa và nhận là đã làm. Khi báo đăng ngày 23/11/2026, bài viết chưa nói mức án.',
     dung:'tên "Chị Ly", lời tin nhắn, tờ giấy dặn dò, giấy báo vắng mặt và cảnh giao tiền.',
     link:'https://www.kyodo.co.jp/col/2026-11-23_4050945/',
     cards:[
       {ic:'remit', t:'Gửi tiền về nhà qua công ty chuyển tiền có giấy phép (như DCOM, SBI Remit), có hóa đơn.', a:'safe', why:'Ở Nhật, chỉ ngân hàng và công ty chuyển tiền được cấp phép mới được nhận chuyển tiền ra nước ngoài. Phí cao hơn chút nhưng được pháp luật bảo vệ.'},
       {ic:'cash', t:'Đưa tiền mặt cho người quen chuyển về Việt Nam giúp, tỷ giá cao hơn ngân hàng.', a:'trap', why:'Người này không có giấy phép chuyển tiền. Nếu mất, bạn không đòi lại được. Bạn còn có thể vô tình giúp kẻ xấu che giấu tiền phạm pháp (rửa tiền).'},
-      {ic:'tiktok', t:'Bật chế độ kiếm tiền trên TikTok, Facebook để có thêm thu nhập.', a:'trap', why:'Đó là thu nhập ngoài công việc đã đăng ký. Đã có bạn TTS phải về nước vì việc này.'},
+      {ic:'tiktok', t:'Bật chế độ kiếm tiền trên TikTok, Facebook để có thêm thu nhập.', a:'trap', why:'Đó là thu nhập ngoài công việc đã đăng ký. Đã có bạn Thực tập sinh phải về nước vì việc này.'},
       {ic:'iphone', t:'Mua iPhone giá chỉ một nửa trên Facebook, người bán yêu cầu chuyển khoản trước.', a:'trap', why:'Chiêu bán hàng qua mạng hay gặp: nhận tiền rồi biến mất. Tài khoản nhận tiền thường là tài khoản mua lại của người đã về nước.'},
-      {ic:'bank', t:'Trước ngày về nước, ra ngân hàng làm thủ tục đóng tài khoản.', a:'safe', why:'Đúng như Sổ tay TTS của OTIT hướng dẫn. Tài khoản đã đóng thì không ai lợi dụng được.'},
+      {ic:'bank', t:'Trước ngày về nước, ra ngân hàng làm thủ tục đóng tài khoản.', a:'safe', why:'Đúng như Sổ tay Thực tập sinh của OTIT hướng dẫn. Tài khoản đã đóng thì không ai lợi dụng được.'},
       {ic:'quake', t:'Chia sẻ ngay bài "Động đất lớn, sắp có sóng thần" từ một trang lạ trên Facebook.', a:'trap', why:'Năm nào cũng có tin động đất giật tít, dùng ảnh cũ để câu like. Tin quan trọng hãy kiểm tra với Hiệp hội hoặc trang chính thức trước khi tin và chia sẻ.'},
       {ic:'idcard', t:'Cho bạn cùng phòng mượn thẻ cư trú để đi làm hợp đồng điện thoại.', a:'trap', why:'Thẻ mang tên bạn. Nếu vào tay người khác, nó có thể bị dùng để làm giấy tờ giả. Vì vậy, bạn không cho ai mượn hay giữ hộ.'}
     ], srcThe:'Luật Ngân hàng và Luật Dịch vụ thanh toán Nhật Bản (chuyển tiền chỉ qua đơn vị được cấp phép) · '+L_XNC+' · '+SRC_SOTAY+', mục 8(2) và 9'}
@@ -1208,37 +1208,38 @@ var QA_CH = [
 var QA = [
   {c:'the', q:'Đi gần KTX thôi có cần mang thẻ cư trú không?', a:'Có. Ra khỏi nhà là phải mang theo thẻ cư trú, đi gần hay xa đều vậy. Không mang theo có thể bị phạt đến 200.000 yên.', s:'Luật Quản lý xuất nhập cảnh, Điều 23 và Điều 75-3', ai:2},
   {c:'the', q:'Chụp ảnh thẻ cư trú trong điện thoại có thay được thẻ không?', a:'Không. Ảnh chỉ để dự phòng khi lỡ mất thẻ. Ra ngoài phải mang thẻ thật. Đừng gửi ảnh thẻ cho người lạ hay đăng lên mạng.', s:'Luật Quản lý xuất nhập cảnh, Điều 23', ai:2},
-  {c:'the', q:'Công ty muốn giữ hộ hộ chiếu, thẻ cư trú thì sao?', a:'Không ai được giữ hộ, kể cả Công ty hay Hiệp hội. Lễ phép xin giữ lại; nếu không được, báo Hiệp hội, Esuhai hoặc OTIT. Công ty không được gây khó cho bạn vì bạn đã báo.', s:'Luật Thực tập kỹ năng, Điều 48 · Luật Ikusei Shuro (quy định tương tự)', ai:4},
+  {c:'the', q:'Công ty muốn giữ hộ hộ chiếu, thẻ cư trú thì sao?', a:'Không ai được giữ hộ, kể cả Công ty hay Hiệp hội. Bạn lễ phép xin được tự giữ. Nếu không được thì bạn báo Hiệp hội, Esuhai hoặc OTIT. Công ty không được gây khó cho bạn vì bạn đã báo.', s:'Luật Thực tập kỹ năng, Điều 48 · Luật Ikusei Shuro (quy định tương tự)', ai:4},
   {c:'the', q:'Mất thẻ cư trú phải làm gì?', a:'Báo người hướng dẫn, khai báo mất đồ ở đồn cảnh sát để lấy giấy xác nhận, rồi xin cấp lại tại Cục Quản lý xuất nhập cảnh trong 14 ngày kể từ khi phát hiện mất.', s:'Luật Quản lý xuất nhập cảnh · Sổ tay hướng dẫn cư trú và lao động 2024', ai:2},
   {c:'the', q:'Chuyển chỗ ở có phải khai báo không?', a:'Có, trong 14 ngày tại tòa hành chính nơi ở mới. Đổi số phòng trong cùng tòa nhà cũng phải cập nhật.', s:'Luật Quản lý xuất nhập cảnh (khai báo địa chỉ trong 14 ngày)', ai:2},
   {c:'the', q:'Thẻ cư trú gộp My Number có bắt buộc không?', a:'Không. Từ 14/6/2026 có thể đăng ký thẻ gộp, nhưng việc này là tự nguyện. Giữ hai thẻ riêng như cũ vẫn được.', s:'Luật Quản lý xuất nhập cảnh sửa đổi năm 2024 (hiệu lực 14/6/2026)', ai:2},
   {c:'viec', q:'Bật kiếm tiền TikTok nhưng tự đăng ký đóng thuế thì có được không?', a:'Không. Vấn đề không nằm ở thuế mà ở thẻ cư trú: bạn chỉ được làm việc đã đăng ký. Chia sẻ cuộc sống thì được, bật kiếm tiền thì không.', s:'Luật Quản lý xuất nhập cảnh, Điều 19', ai:2},
-  {c:'viec', q:'Cuối tuần làm thêm ở chỗ khác có được không?', a:'Không. TTS và Ikusei Shuro chỉ làm ở nơi đã đăng ký. Làm thêm chỗ khác là làm việc ngoài tư cách lưu trú, có thể bị phạt tù đến 1 năm hoặc phạt tiền đến 2 triệu yên.', s:'Luật Quản lý xuất nhập cảnh, Điều 19 và Điều 73', ai:6},
+  {c:'viec', q:'Cuối tuần làm thêm ở chỗ khác có được không?', a:'Không. Thực tập sinh và Ikusei Shuro chỉ làm ở nơi đã đăng ký. Làm thêm chỗ khác là làm việc ngoài tư cách lưu trú, có thể bị phạt tù đến 1 năm hoặc phạt tiền đến 2 triệu yên.', s:'Luật Quản lý xuất nhập cảnh, Điều 19 và Điều 73', ai:6},
   {c:'viec', q:'Vì sao sang năm thứ 2 tiền thực lĩnh lại giảm?', a:'Vì thuế cư trú bắt đầu được trừ. Thuế này tính trên thu nhập năm trước nên năm đầu thường chưa phải đóng.', s:'Luật Thuế địa phương Nhật Bản (地方税法)', ai:4},
   {c:'viec', q:'Tiền hưu trí (Nenkin) bị trừ hằng tháng có mất không?', a:'Không mất hết. Khi về nước, bạn làm thủ tục nhận lại một phần (tính tối đa 5 năm đóng), nộp trong 2 năm sau khi rời Nhật.', s:'Luật Bảo hiểm hưu trí phúc lợi (khoản nhận lại một lần khi rời Nhật)', ai:4},
-  {c:'viec', q:'Tăng ca mà không được trả tiền tăng ca thì làm sao?', a:'Ghi lại ngày giờ làm, hỏi người hướng dẫn trước để chắc không hiểu nhầm. Nếu đúng là không được trả, báo Hiệp hội, Esuhai hoặc OTIT.', s:'Luật Tiêu chuẩn lao động, Điều 37', ai:4},
-  {c:'viec', q:'Ikusei Shuro có được chuyển việc không?', a:'Được, khi đã làm đủ 1 hoặc 2 năm tùy ngành ở nơi đầu tiên, đậu kỳ thi kỹ năng và đủ trình độ tiếng Nhật (từ A2.1, khoảng N4). TTS chỉ được chuyển khi có lý do bắt buộc: Công ty ngừng hoạt động, không trả lương, hoặc bạn bị bạo hành, quấy rối. Bạn báo Hiệp hội hoặc OTIT.', s:'Luật Ikusei Shuro (hiệu lực 1/4/2027) · Luật Thực tập kỹ năng', ai:4},
-  {c:'viec', q:'Bị Senpai nói "về nước đi" nhiều lần, có nên chịu đựng?', a:'Không. Ghi lại cụ thể và báo sớm cho người hướng dẫn, Hiệp hội hoặc Esuhai. Bị nhắc vì làm sai thì lắng nghe và sửa; bị bắt nạt thì không im lặng.', s:'Luật phòng chống quấy rối quyền lực nơi làm việc (パワハラ防止法)', ai:4},
+  {c:'viec', q:'Tăng ca mà không được trả tiền tăng ca thì làm sao?', a:'Bạn ghi lại ngày giờ đã làm, rồi hỏi người hướng dẫn trước, vì có thể chỉ là tính nhầm. Nếu đúng là không được trả, bạn báo Hiệp hội, Esuhai hoặc OTIT.', s:'Luật Tiêu chuẩn lao động, Điều 37', ai:4},
+  {c:'viec', q:'Ikusei Shuro có được chuyển việc không?', a:'Được, khi đã làm đủ 1 hoặc 2 năm tùy ngành ở nơi đầu tiên, đậu kỳ thi kỹ năng và đủ trình độ tiếng Nhật (từ A2.1, khoảng N4). Thực tập sinh chỉ được chuyển khi có lý do bắt buộc: Công ty ngừng hoạt động, không trả lương, hoặc bạn bị bạo hành, quấy rối. Bạn báo Hiệp hội hoặc OTIT.', s:'Luật Ikusei Shuro (hiệu lực 1/4/2027) · Luật Thực tập kỹ năng', ai:4},
+  {c:'viec', q:'Bị Senpai nói "về nước đi" nhiều lần, có nên chịu đựng?', a:'Không nên. Bạn ghi lại ngày nào, ai nói gì, rồi báo sớm cho người hướng dẫn, Hiệp hội hoặc Esuhai. Bị nhắc vì làm sai thì mình nghe và sửa, còn bị bắt nạt thì đừng im lặng.', s:'Luật phòng chống quấy rối quyền lực nơi làm việc (パワハラ防止法)', ai:4},
   {c:'ktx', q:'Bố mẹ sang thăm có ngủ lại KTX được không?', a:'Không. Người ngoài không được vào ở trong KTX, hợp đồng thuê nhà ghi rõ số người ở. Muốn đón người thân, hỏi trước quy định của Công ty.', s:'Quy định của Công ty, Hiệp hội (tùy nơi) · hợp đồng thuê nhà', ai:3},
   {c:'ktx', q:'Đi chơi xa 7 ngày dịp lễ mà không báo có bị coi là bỏ trốn không?', a:'Có thể bị hiểu nhầm, vì không ai liên lạc được với bạn. Đi xa, trọ ở ngoài thì bạn báo trước cho Công ty và Hiệp hội. Nếu lỡ đi rồi, bạn gọi ngay cho người hướng dẫn, báo mình đang ở đâu và ngày nào về.', s:'Quy định của Công ty, Hiệp hội (tùy nơi)', ai:3},
   {c:'ktx', q:'18, 19 tuổi có được hút thuốc, uống rượu ở Nhật không?', a:'Không. Ở Nhật phải đủ 20 tuổi mới được hút thuốc (kể cả thuốc lá điện tử) và uống rượu bia.', s:'Luật cấm người dưới 20 tuổi hút thuốc, uống rượu', ai:3},
-  {c:'ktx', q:'Nghi bạn cùng phòng lục đồ, có được gắn camera không?', a:'Không tự ý gắn. Camera trong nơi người khác sinh hoạt là xâm phạm quyền riêng tư. Khóa đồ quý và báo người hướng dẫn.', s:'Quy định của Công ty, Hiệp hội (tùy nơi)', ai:3},
+  {c:'ktx', q:'Nghi bạn cùng phòng lục đồ, có được gắn camera không?', a:'Không. Gắn camera ở chỗ người khác sinh hoạt là xâm phạm quyền riêng tư. Bạn cất đồ quý vào tủ có khóa và báo người hướng dẫn.', s:'Quy định của Công ty, Hiệp hội (tùy nơi)', ai:3},
   {c:'ktx', q:'Vứt rác sai có bị phạt không?', a:'Thường túi rác bị để lại kèm nhãn nhắc nhở. Vứt sai nhiều lần thì chủ nhà có thể không cho thuê tiếp. Đổ trộm rác, vứt bừa nơi công cộng mới là phạm pháp và bị phạt rất nặng.', s:'Luật xử lý chất thải Nhật Bản (廃棄物処理法)', ai:3},
   {c:'pho', q:'Xe đạp điện có cần bằng lái không?', a:'Xe đạp trợ lực (phải đạp mới chạy) thì không cần. Xe tự chạy bằng ga, không cần đạp, thường là xe máy: cần bằng lái, biển số, bảo hiểm. Không chắc thì hỏi Hiệp hội trước khi mua.', s:'Luật Giao thông đường bộ Nhật Bản', ai:5},
-  {c:'pho', q:'Vừa đạp xe vừa dùng điện thoại bị phạt bao nhiêu?', a:'Từ 1/4/2026, phạt "vé xanh" 12.000 yên với người từ 16 tuổi. Đeo tai nghe 5.000 yên, không đèn 5.000 yên, chở người 3.000 yên.', s:'Luật Giao thông đường bộ Nhật Bản (vé xanh từ 1/4/2026)', ai:5},
+  {c:'pho', q:'Vừa đạp xe vừa dùng điện thoại bị phạt bao nhiêu?', a:'Từ 1/4/2026, người từ 16 tuổi bị phạt 12.000 yên (gọi là "vé xanh"). Đeo tai nghe hoặc không bật đèn khi trời tối thì bị phạt 5.000 yên, chở người thì 3.000 yên.', s:'Luật Giao thông đường bộ Nhật Bản (vé xanh từ 1/4/2026)', ai:5},
   {c:'pho', q:'Xe đạp hay đồ người ta bỏ đi có được lấy không?', a:'Không. Lấy xe đạp bỏ đi, đồ ở điểm rác, quả hay rau nhà người khác đều có thể bị xem là trộm cắp.', s:'Bộ luật Hình sự Nhật Bản (tội trộm cắp)', ai:5},
   {c:'pho', q:'Thấy trẻ lạc có nên cho kẹo, dắt đi tìm bố mẹ?', a:'Không nên. Bạn đứng gần trông chừng, rồi báo nhân viên hoặc đồn cảnh sát nhỏ (Kōban). Người lạ cho kẹo, dắt trẻ đi dễ bị xem là đáng ngờ.', s:'', ai:5},
-  {c:'pho', q:'Bằng lái xe Việt Nam có dùng được ở Nhật không?', a:'Không dùng trực tiếp được. TTS không được lái xe máy, ô tô khi chưa có bằng lái Nhật.', s:'Luật Giao thông đường bộ Nhật Bản', ai:5},
+  {c:'pho', q:'Bằng lái xe Việt Nam có dùng được ở Nhật không?', a:'Không dùng trực tiếp được. Thực tập sinh không được lái xe máy, ô tô khi chưa có bằng lái Nhật.', s:'Luật Giao thông đường bộ Nhật Bản', ai:5},
   {c:'tien', q:'Sắp về nước, có được bán tài khoản ngân hàng, điện thoại không?', a:'Không. Bán, cho mượn tài khoản, đưa điện thoại đứng tên mình cho người khác dùng đều phạm luật. Trước khi về hãy đóng tài khoản và hủy hợp đồng điện thoại.', s:'Luật phòng chống chuyển giao tiền do phạm tội, Điều 28', ai:6},
   {c:'tien', q:'Gửi tiền về nhà qua người quen cho tỷ giá tốt có sao không?', a:'Không nên. Người đó không có giấy phép chuyển tiền, mất thì bạn không đòi lại được. Bạn còn có thể vô tình giúp kẻ xấu che giấu tiền phạm pháp. Hãy dùng ngân hàng hoặc công ty chuyển tiền có giấy phép.', s:'Luật Ngân hàng và Luật Dịch vụ thanh toán Nhật Bản', ai:6},
   {c:'tien', q:'Người yêu quen qua mạng nhờ nhận hàng hộ thì sao?', a:'Bạn nên từ chối. Hàng đó có thể được mua bằng tiền hoặc thẻ của người bị lừa. Nhận rồi gửi tiếp thì bạn có thể bị xem là đồng phạm, dù không biết bên trong có gì.', s:'Bộ luật Hình sự Nhật Bản (tội lừa đảo)', ai:6},
-  {c:'tien', q:'Chơi bài ăn tiền qua mạng với bạn bè có sao không?', a:'Không được chơi. Đánh bạc ăn tiền là phạm luật ở Nhật, kể cả lô đề, cá độ online. TTS bị phát hiện thì rất dễ bị dừng chương trình và phải về nước.', s:'Bộ luật Hình sự Nhật Bản, Điều 185 (tội đánh bạc)', ai:7},
+  {c:'tien', q:'Chơi bài ăn tiền qua mạng với bạn bè có sao không?', a:'Không được chơi. Đánh bạc ăn tiền là phạm luật ở Nhật, kể cả lô đề, cá độ online. Thực tập sinh bị phát hiện thì rất dễ bị dừng chương trình và phải về nước.', s:'Bộ luật Hình sự Nhật Bản, Điều 185 (tội đánh bạc)', ai:7},
   {c:'tien', q:'Bị đòi nợ, bị đe dọa thì làm gì?', a:'Bị đe dọa thì gọi 110. Sau đó báo Hiệp hội hoặc Esuhai. Đừng vay nóng để trả nợ, và đừng đưa giấy tờ cho ai giữ.', s:'Luật hạn chế lãi suất Nhật Bản · Bộ luật Hình sự (tội cưỡng đoạt)', ai:7},
   {c:'ve', q:'Có được về nước tạm thời để làm đám cưới không?', a:'Được, nếu bạn trao đổi trước với Công ty, Hiệp hội và Esuhai để xếp ngày nghỉ. Khi người thân mất hoặc nguy kịch, hãy báo ngay để được hỗ trợ về sớm.', s:'Quy định của chương trình thực tập (tùy Hiệp hội, Công ty)', ai:3},
   {c:'ve', q:'Đi du lịch nước ngoài trong kỳ nghỉ dài được không?', a:'Được, nhưng phải báo trước với Công ty, và mang theo hộ chiếu, thẻ cư trú để vào lại Nhật. Nếu ngày bạn chọn làm ảnh hưởng nhiều đến công việc, Công ty có thể đề nghị bạn nghỉ vào ngày khác.', s:'Luật Tiêu chuẩn lao động, Điều 39 (ngày phép năm)', ai:3},
   {c:'ve', q:'Trước khi về nước cần làm những gì?', a:'Đóng tài khoản ngân hàng, hủy hợp đồng điện thoại, trả hết nợ thẻ tín dụng, thuế cư trú và hóa đơn, báo chuyển đi ở tòa hành chính, dọn sạch phòng, nộp lại thẻ cư trú ở sân bay, làm thủ tục nhận lại Nenkin trong 2 năm.', s:'Luật Quản lý xuất nhập cảnh (nộp lại thẻ cư trú) · Luật phòng chống chuyển giao tiền do phạm tội', ai:8},
+  {c:'the', q:'Các tên viết tắt trong khóa là gì?', a:'KTX là ký túc xá. OTIT là Tổ chức Thực tập kỹ năng quốc tế của Nhật, có đường dây tiếng Việt. DOLAB là Cục Quản lý lao động ngoài nước của Việt Nam. My Number là mã số cá nhân ở Nhật, dùng cho thuế và bảo hiểm. Nenkin là bảo hiểm hưu trí. 1 man là 10.000 yên.', s:'', ai:1},
   {c:'goi', q:'Báo thẳng cho cảnh sát, không qua Công ty, có bị phạt không?', a:'Không. Bị bạo lực, đe dọa hay bị giữ giấy tờ thì bạn gọi thẳng cảnh sát hoặc OTIT, và không ai được gây khó cho bạn vì đã báo. Chuyện chưa gấp thì bạn báo từng bước, từ người gần mình nhất.', s:'Luật Thực tập kỹ năng, Điều 49 · Luật Ikusei Shuro (quy định tương tự)', ai:6},
-  {c:'goi', q:'Đường dây tiếng Việt của OTIT là số nào?', a:'0120-250-168, miễn phí. Thứ Hai đến Thứ Sáu 11:00–19:00, Thứ Bảy 9:00–17:00. Khẩn cấp: nghe hướng dẫn rồi bấm phím 1.', s:'OTIT (Tổ chức Thực tập kỹ năng quốc tế)', ai:6},
+  {c:'goi', q:'Đường dây tiếng Việt của OTIT là số nào?', a:'0120-250-168, miễn phí. Thứ Hai đến Thứ Sáu 11:00–19:00, Thứ Bảy 9:00–17:00. Nếu khẩn cấp, bạn nghe hướng dẫn xong thì bấm phím 1.', s:'OTIT (Tổ chức Thực tập kỹ năng quốc tế)', ai:6},
   {c:'goi', q:'Muốn hỏi cảnh sát mà chưa khẩn cấp thì gọi số nào?', a:'Gọi #9110 (đường dây tư vấn của cảnh sát). Khẩn cấp thì gọi 110, cấp cứu và cứu hỏa gọi 119.', s:'Cảnh sát Nhật Bản', ai:6}
 ];
 

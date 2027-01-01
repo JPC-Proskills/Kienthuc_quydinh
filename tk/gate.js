@@ -27,7 +27,7 @@
       '<label>Họ và tên<input class="inp" id="gName" maxlength="60" autocomplete="name" placeholder="Nguyễn Văn An" value="'+esc(p.name==='Bạn'?'':p.name)+'"></label>'+
       '<label>Ngày sinh<input class="inp" id="gDob" type="date" autocomplete="bday" value="'+esc(p.dob)+'"></label>'+
       '<label>Email Teams của trường<input class="inp" id="gMail" type="email" maxlength="78" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ten@kaizen.edu.vn" value="'+esc(p.teamsEmail)+'"></label>'+
-      '<div class="gate__r"><label>Lớp<input class="inp" id="gCls" maxlength="20" autocomplete="off" value="'+esc(p.cls)+'"></label><label>Diện'+sel('gPath',PS.cfg.PATHS,p.path,'Chọn diện')+'</label></div>'+
+      '<div><label>Lớp<input class="inp" id="gCls" maxlength="20" autocomplete="off" value="'+esc(p.cls)+'"></label></div><label>Bạn đi Nhật theo diện nào?'+sel('gPath',PS.cfg.PATHS,p.path,'Chọn diện')+'</label>'+
       '<label>Thầy cô phụ trách'+(T1.length?sel('gTch',T1,r.teacher,'Chọn thầy cô'):'<input class="inp" id="gTch" maxlength="60" autocomplete="off" placeholder="Ví dụ: cô Lan" value="'+esc(r.teacher||'')+'">')+'</label>'+
       '<p class="gate__e" id="gErr" role="alert"></p><button class="btn btn--full" type="submit">Lưu và lấy mã thiết bị</button></form>');
   }
