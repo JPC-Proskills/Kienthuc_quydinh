@@ -975,7 +975,7 @@ a61:{ai:6, t:'Ba lời nhờ quen thuộc', d:'Ba kiểu lừa đảo hay gặp,
   {k:'cost'},
   {k:'say', who:'hau', mood:'cheer', text:'Bạn để ý không? Cả ba lần, không ai bảo bạn làm việc xấu. Họ chỉ nhờ "giúp một chút", nhưng lại cần tài khoản, địa chỉ hoặc công sức của bạn. Nhớ điều này, [Tên] sẽ nhận ra nhiều kiểu lừa khác nữa!'}
 ]},
-a62:{ai:6, t:'Soi bài đăng tuyển người', d:'Tìm dấu hiệu đáng ngờ, phân biệt bẫy và việc an toàn', mins:5, steps:[
+a62:{ai:6, t:'Soi bài đăng tuyển người', d:'Tìm dấu hiệu đáng ngờ, mở hồ sơ một vụ có thật', mins:6, steps:[
   {k:'flags', intro:'Bài đăng này xuất hiện trong một nhóm Facebook người Việt ở Nhật. Có 5 dấu hiệu bẫy. Chạm vào từng câu đáng ngờ.',
     from:'Hội Việc Làm Người Việt Kansai', sub:'Bài đăng trong nhóm · 2 giờ trước',
     segs:[
@@ -992,7 +992,28 @@ a62:{ai:6, t:'Soi bài đăng tuyển người', d:'Tìm dấu hiệu đáng ng�
       'Bỏ nơi thực tập để làm chỗ khác là vi phạm luật cư trú, sẽ bị cưỡng chế trục xuất.',
       'Lời giới thiệu "việc nhẹ, lương cao" thường không hợp đồng, không bảo hiểm, công việc nguy hiểm.'],
       src:L_XNC+' · '+SRC_SOTAY+', mục 5'}},
-  {k:'swipe', intro:'Mỗi thẻ là một việc. Chọn "Bẫy" hoặc "An toàn". Trên điện thoại, bạn có thể quẹt trái (bẫy) hoặc phải (an toàn).',
+  {k:'hoso', ten:'Hồ sơ vụ 600 man', mo:'Một cô gái 28 tuổi, từng là TTS, phải ra tòa ở Tokyo năm 2026. Bạn mở năm món trong hồ sơ để tìm hiểu vì sao.',
+    ban:['tin','toa','bo','tui','dan'], chot:'dan',
+    mon:[
+      {k:'bo', ten:'Giấy báo vắng mặt', moc:'Bỏ nơi làm việc', t:'Cô ấy tự ý bỏ nơi làm việc. Không còn giấy tờ hợp lệ, cô cũng không kiếm được việc khác.', hl:'Việc này còn xảy ra sớm hơn. Bạn nhớ lại xem vì sao cô ấy cần tiền.',
+        d:['Dừng ở đây là tốt nhất.','Cô ấy gọi OTIT hoặc Esuhai để xin đổi chỗ làm, nên vẫn còn tư cách lưu trú. Sau lúc này vẫn còn cơ hội để dừng, bạn thử tìm tiếp nhé.']},
+      {k:'tin', ten:'Tin nhắn trên mạng', moc:'Nhận tin nhắn', t:'Một người quen qua mạng rủ làm việc nhẹ. Đi lấy đồ một lần được 3 man.', hl:'Lúc nhận tin nhắn này, cô ấy đang không có việc làm.',
+        d:['Dừng ở đây cũng tốt.','Việc nhẹ mà trả nhiều tiền thì không nhận, rồi chặn luôn. Sau lúc này vẫn còn một cơ hội nữa, bạn thử tìm tiếp nhé.']},
+      {k:'dan', ten:'Tờ giấy dặn dò', moc:'Nghe dặn dò', t:'Mặc áo vest, không nói tên thật, lấy xong thì xóa tin nhắn. Việc bình thường đâu cần giấu như vậy.', hl:'Người ta chỉ dặn dò sau khi cô ấy đã nhận lời qua tin nhắn.',
+        d:['Đây là cơ hội cuối cùng.','Phải giấu tên và xóa tin nhắn là dấu hiệu lừa đảo rất rõ. Cô ấy không đi nữa và gọi #9110 để hỏi cảnh sát, thì ông cụ vẫn còn nguyên tiền.']},
+      {k:'tui', ten:'Chiếc túi giấy', moc:'Đi lấy túi', t:'Trong túi là 600 man. Ông cụ 76 tuổi đưa tiền vì bị lừa rằng đầu tư sẽ có lãi.', hl:'Trước khi đi lấy túi, cô ấy phải biết đi đâu và nói gì.',
+        d:['Lúc này thì muộn rồi.','Ông cụ đã đưa tiền, và cô ấy đã tham gia vụ lừa đảo. Vẫn nên gọi 110 và trả lại tiền ngay, nhưng cô ấy vẫn phải chịu trách nhiệm.']},
+      {k:'toa', ten:'Giấy gọi ra tòa', moc:'Ra tòa', t:'Tháng 9/2026, cô ấy bị xét xử về tội lừa đảo. Cô khóc và nhận là mình đã làm.', hl:'Ra tòa là việc cuối cùng trong câu chuyện này.',
+        d:['Không dừng được nữa.','Đến lúc này, chuyện xảy ra tiếp theo là do tòa quyết định. Bạn thử một lúc sớm hơn nhé.']}
+    ],
+    hoi:'Cơ hội cuối để dừng lại là lúc nào?', cach:'Tìm lúc muộn nhất mà ông cụ vẫn chưa mất tiền. Chạm vào một lúc để đặt dấu dừng.',
+    can:'Cô ấy chỉ nhận 3 man. Ông cụ mất 600 man, còn cô phải ra tòa vì tội lừa đảo.',
+    ket:['Bạn đã tìm ra cơ hội cuối cùng','Việc nào bắt bạn giấu tên, xóa tin nhắn hay nói dối thì dừng ngay. Chưa chắc thì hỏi người hướng dẫn, Esuhai, hoặc gọi #9110.'],
+    luat:['Lừa lấy tiền của người khác có thể bị phạt đến 10 năm tù. Người chỉ đi lấy tiền cũng bị bắt và xét xử về tội này.','Nói "tôi chỉ đi lấy đồ giúp" không có nghĩa là bạn sẽ được bỏ qua.'],
+    src:'Bộ luật Hình sự Nhật Bản, Điều 246 (tội lừa đảo)',
+    that:'cô gái 28 tuổi từng là TTS, bỏ nơi làm việc, quen người ra lệnh qua mạng, cùng người khác lừa ông cụ 76 tuổi lấy 600 man và được trả 3 man. Tháng 9/2026 cô ra tòa và nhận là đã làm. Khi báo đăng ngày 23/11/2026, bài viết chưa nói mức án.',
+    dung:'tên "Chị Ly", lời tin nhắn, tờ giấy dặn dò, giấy báo vắng mặt và cảnh giao tiền.',
+    link:'https://www.kyodo.co.jp/col/2026-11-23_4050945/',
     cards:[
       {ic:'remit', t:'Gửi tiền về nhà qua công ty chuyển tiền có giấy phép (như DCOM, SBI Remit), có hóa đơn.', a:'safe', why:'Ở Nhật, chỉ ngân hàng và công ty chuyển tiền được cấp phép mới được nhận chuyển tiền ra nước ngoài. Phí cao hơn chút nhưng được pháp luật bảo vệ.'},
       {ic:'cash', t:'Đưa tiền mặt cho người quen chuyển về Việt Nam giúp, tỷ giá cao hơn ngân hàng.', a:'trap', why:'Người này không có giấy phép chuyển tiền. Nếu mất, bạn không đòi lại được. Bạn còn có thể vô tình giúp kẻ xấu che giấu tiền phạm pháp (rửa tiền).'},
@@ -1001,7 +1022,7 @@ a62:{ai:6, t:'Soi bài đăng tuyển người', d:'Tìm dấu hiệu đáng ng�
       {ic:'bank', t:'Trước ngày về nước, ra ngân hàng làm thủ tục đóng tài khoản.', a:'safe', why:'Đúng như Sổ tay TTS của OTIT hướng dẫn. Tài khoản đã đóng thì không ai lợi dụng được.'},
       {ic:'quake', t:'Chia sẻ ngay bài "Động đất lớn, sắp có sóng thần" từ một trang lạ trên Facebook.', a:'trap', why:'Năm nào cũng có tin động đất giật tít, dùng ảnh cũ để câu like. Tin quan trọng hãy kiểm tra với Hiệp hội hoặc trang chính thức trước khi tin và chia sẻ.'},
       {ic:'idcard', t:'Cho bạn cùng phòng mượn thẻ cư trú để đi làm hợp đồng điện thoại.', a:'trap', why:'Thẻ mang tên bạn. Nếu vào tay người khác, nó có thể bị dùng để làm giấy tờ giả. Vì vậy, bạn không cho ai mượn hay giữ hộ.'}
-    ], src:'Luật Ngân hàng và Luật Dịch vụ thanh toán Nhật Bản (chuyển tiền chỉ qua đơn vị được cấp phép) · '+L_XNC+' · '+SRC_SOTAY+', mục 8(2) và 9'}
+    ], srcThe:'Luật Ngân hàng và Luật Dịch vụ thanh toán Nhật Bản (chuyển tiền chỉ qua đơn vị được cấp phép) · '+L_XNC+' · '+SRC_SOTAY+', mục 8(2) và 9'}
 ]},
 a63:{ai:6, t:'Gặp chuyện thì gọi ai?', d:'Biết liên hệ đúng người khi nghi bị lừa', mins:4, steps:[
   {k:'channels'},
