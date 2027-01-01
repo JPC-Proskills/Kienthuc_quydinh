@@ -268,7 +268,7 @@ function writtenWords(){
     var x=S.d['x.'+id+'.'+i]||{};
     if(s.k==='write'||s.cu) (s.fields||s.cu).concat(s.opt?[s.opt]:[]).forEach(function(f){ n+=words(x[f.key]); });
     if(s.k==='luong') n+=words((S.d['x.'+id+'.2']||{}).luat);
-  }); });
+  }); var cw=ACTS[id].cuw; if(cw) cw.f.forEach(function(f){ n+=words((S.d['x.'+id+'.'+cw.i]||{})[f.key]); }); });
   return n;
 }
 function statsHTML(){

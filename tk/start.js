@@ -4,6 +4,7 @@
 var TK_GO = PS.goParam();
 NAV.start(location.pathname);   /* PS1.3.55: bỏ ?demo, ?go khỏi địa chỉ; đếm mục lịch sử cho nút ‹ */
 if(TK_OK){
+  if(S.seals[8] && !S.done.f4){ S.done.f4=S.seals[8]; save(true); }   /* ai đã về đích trước khi có "Ca trực của Senpai" thì vẫn giữ vé */
   if(ASK_DEMO) PS.demoAsk(function(ok){ if(ok) enterDemo(); else location.replace(location.pathname); });
   else if(WANT_DEMO && !S.demo) enterDemo();
   else if(!S.gate){
