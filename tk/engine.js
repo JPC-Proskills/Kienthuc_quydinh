@@ -169,7 +169,7 @@ function pointToast(xp, ins, msg){
 /* ---------- thanh điều hướng nổi ---------- */
 /* PS1.3.58 (PA3): thanh đáy chung · Trang chủ | Bản đồ (vòng nhịp học hôm nay) | Hỏi nhanh | Sổ tay; trong chặng: ‹ trạm | n/t | Hỏi nhanh | Sổ tay */
 function updateNav(){
-  var on=!!(S.gate && S.onb), a, ai, o, ask=[{act:'ask', ic:'ask', t:'Hỏi nhanh', label:'Hỏi nhanh Chú Tanaka', on:askOpen}];
+  var on=!!(S.gate && S.onb), a, ai, o, ask=[{act:'ask', ic:'ask', t:'Hỏi nhanh', label:'Hỏi nhanh chú Tanaka', on:askOpen}];
   if(V.v==='act' && (a=ACTS[V.id])){ ai=aiOf(a.ai); o={act:1, back:ai.vn, items:ask, dot:S.d.nbDot}; if(a.warm) o.title='Khởi động'; else o.step=[ai.acts.indexOf(V.id)+1, ai.acts.length]; }
   else { var tgt=pace()*3, d=todayDone(); o={map:{t:'Bản đồ', ic:'map', ring:Math.min(1,d/tgt), ok:d>=tgt, on:1}, items:ask, dot:S.d.nbDot}; }
   var tl=document.getElementById('psnav'), hl=tl && tl.querySelector('.tour-hl'), hk=hl ? (hl.classList.contains('psnav__nb')?'.psnav__nb':'[data-act="ask"]') : '';
@@ -231,7 +231,7 @@ function nodeHTML(a, kind){
       act='data-act="ai" data-n="'+n+'"';
     }
   }
-  if(!meta) meta='<span>'+(n===8?'Vé hoàn thành và lời cam kết':'3 chặng')+'</span>';
+  if(!meta) meta='<span>'+(n===8?'Vé hoàn thành và lời hứa':'3 chặng')+'</span>';
   var tint=a.col, nxc=nextTarget(), isCur=!lock && ((n===0&&!startDone())||(nxc&&nxc.n===n&&startDone()));
   return '<button class="node'+(lock?' lock':'')+(isCur?' cur':'')+'" style="--nc:'+tint+';--nc2:'+shade(tint)+'" '+(lock?'data-act="locked" data-n="'+n+'"':act)+' data-node="'+n+'">'+
     '<span class="tile" style="background:linear-gradient(150deg,'+tint+','+shade(tint)+')">'+icon(a.ic,28)+'</span>'+
@@ -294,7 +294,7 @@ function vAi(n){
   if(a.kinh){
     var all=openAll() || acts.every(actDone), got=!!S.seals[n];
     h+='<button class="stp chest'+(all?'':' lock')+'" data-act="'+(all?'chest':'lockedAct')+'" data-n="'+n+'"><span class="stp__n">'+icon('scroll',20)+'</span>'+
-      '<span><b>'+(got?'Đã nhận: '+esc(a.badge.n):(all?(n===8?'Nhận vé hoàn thành!':'Nhận huy hiệu!'):(n===8?'Vé hoàn thành':'Thẻ ghi nhớ của trạm')))+'</b><small>'+(got?esc(a.badge.d):(all?(n===8?'Nhận đủ bộ thẻ ghi nhớ và vé hoàn thành':'Nhận thẻ và cài huy hiệu vào sổ hành trình'):'Xong 3 chặng để mở'))+'</small></span>'+(all&&!got?'<span class="chip chip--y">Mới</span>':'')+'</button>';
+      '<span><b>'+(got?'Đã nhận: '+esc(a.badge.n):(all?(n===8?'Nhận vé hoàn thành!':'Nhận huy hiệu!'):(n===8?'Vé hoàn thành':'Thẻ ghi nhớ của trạm')))+'</b><small>'+(got?esc(a.badge.d):(all?(n===8?'Nhận đủ bộ thẻ ghi nhớ và vé hoàn thành':'Nhận thẻ và cài huy hiệu vào sổ hành trình'):'Xong '+acts.length+' chặng để mở'))+'</small></span>'+(all&&!got?'<span class="chip chip--y">Mới</span>':'')+'</button>';
   }
   h+='</div>';
   if(n===8) h+=todoHTML();

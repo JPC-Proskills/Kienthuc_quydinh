@@ -4,19 +4,19 @@
    PHẦN 5c · HỎI NHANH · DEMO · BÁO CÁO · PDF · AI · HƯỚNG DẪN · NHẮC HỌC
    ========================================================= */
 
-/* ---------- Hỏi nhanh Chú Tanaka ---------- */
+/* ---------- Hỏi nhanh chú Tanaka ---------- */
 var askOpen=false, askCh=null, askQ='';
 function openAsk(ch){
   if(nbOpen) closeNb(true);
   askCh=ch||null; askQ='';
   if(!askOpen){ askOpen=true;
-    sheetBack('askClose'); var el=document.createElement('div'); el.className='nb'; el.id='ask'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Hỏi nhanh Chú Tanaka'); document.body.appendChild(el); document.body.style.overflow='hidden'; sheetDrag(el,function(){ closeAsk(); }); }
+    sheetBack('askClose'); var el=document.createElement('div'); el.className='nb'; el.id='ask'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Hỏi nhanh chú Tanaka'); document.body.appendChild(el); document.body.style.overflow='hidden'; sheetDrag(el,function(){ closeAsk(); }); }
   drawAsk(); updateNav();
 }
 function closeAsk(fromPop){ var el=$('#ask'); if(el) el.remove(); $$('.sheetback').forEach(function(b){ b.remove(); }); askOpen=false; document.body.style.overflow=''; updateNav(); }
 function qaHit(q,s){ var n=norm(q.q+' '+q.a); return norm(s).length<2 || s.split(/\s+/).every(function(w){ return n.indexOf(norm(w))>=0; }); }
 function drawAsk(){
-  var h='<div class="nb__in"><div class="grab"></div><div class="nb__top"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px">'+av('tan','')+'</div><div><h2 style="font-size:20px">Hỏi nhanh Chú Tanaka</h2><p class="small muted" style="margin:0">'+QA.length+' câu hỏi học viên hay hỏi nhất</p></div></div><button class="nb__x" data-act="askClose" aria-label="Đóng">'+icon('close',20)+'</button></div>'+
+  var h='<div class="nb__in"><div class="grab"></div><div class="nb__top"><div style="display:flex;gap:10px;align-items:center"><div style="width:48px">'+av('tan','')+'</div><div><h2 style="font-size:20px">Hỏi nhanh chú Tanaka</h2><p class="small muted" style="margin:0">'+QA.length+' câu hỏi học viên hay hỏi nhất</p></div></div><button class="nb__x" data-act="askClose" aria-label="Đóng">'+icon('close',20)+'</button></div>'+
     '<div class="qsearch">'+icon('search',18)+'<input class="inp" id="askIn" placeholder="Gõ để tìm, ví dụ: xe đạp, thẻ cư trú, Nenkin" value="'+esc(askQ)+'" autocomplete="off"></div><div id="askBody"></div></div>';
   $('#ask').innerHTML=h; drawAskBody();
   var inp=$('#askIn'); inp.addEventListener('input',function(){ askQ=inp.value; drawAskBody(); });
@@ -76,7 +76,7 @@ function solveStep(id,i,s){
 }
 var DEMO_TXT={
   bua:'Em từ chối ngay, không đưa gì đứng tên mình, và nhắn cho người hướng dẫn ở Công ty biết.',
-  tuchoi:'Tớ quý cậu lắm, nhưng thứ gì đứng tên tớ thì tớ không đưa ai được. Mình cùng hỏi chị Hiệp hội xem có cách nào khác giúp cậu nhé.',
+  tuchoi:'Tớ quý cậu lắm, nhưng thứ gì đứng tên tớ thì tớ không đưa ai được. Mình cùng hỏi chị ở Hiệp hội xem có cách nào khác giúp cậu nhé.',
   cong:'Em không đóng đồng nào, báo thầy cô và tự kiểm tra giấy phép doanh nghiệp trên trang DOLAB.',
   bome:'Con biết chú muốn giúp, nhưng con chỉ đóng tiền cho công ty có giấy phép, có hợp đồng và phiếu thu thôi ạ.',
   xuong:'Em ghi lại sự việc, hỏi người hướng dẫn trước, nếu đúng là vi phạm thì báo Hiệp hội hoặc Esuhai.',
@@ -122,7 +122,7 @@ function teacherEmail(){ return String((S.demo ? (S.prof||{}).teacher : PS.profi
 function teacher(){ var e=teacherEmail(); if(!e) return null; for(var i=0;i<TEACHERS.length;i++){ if(String(TEACHERS[i][1]).toLowerCase()===e) return TEACHERS[i]; } return null; }
 function tName(){ var t=teacher(); return t ? t[0] : 'thầy cô'; }
 function tPron(){ var t=teacher(); return t ? (t[0].indexOf('Thầy')===0?'thầy':'cô') : 'thầy cô'; }
-function teacherSelect(id){ var e=teacherEmail(); return '<select class="inp" id="'+id+'"><option value="">Chọn thầy cô hướng dẫn lớp bạn</option>'+TEACHERS.map(function(x){ return '<option value="'+esc(x[1])+'"'+(String(x[1]).toLowerCase()===e?' selected':'')+'>'+esc(x[0])+'</option>'; }).join('')+'</select>'; }
+function teacherSelect(id){ var e=teacherEmail(); return '<select class="inp" id="'+id+'"><option value="">Chọn thầy cô phụ trách lớp bạn</option>'+TEACHERS.map(function(x){ return '<option value="'+esc(x[1])+'"'+(String(x[1]).toLowerCase()===e?' selected':'')+'>'+esc(x[0])+'</option>'; }).join('')+'</select>'; }
 function setTeacher(v){ if(v===''||v==null) return; if(S.demo){ S.prof=S.prof||{}; S.prof.teacher=v; save(true); } else PS.setProfile({teacher:v}); }
 function passedList(){ return AIS.filter(function(a){ return S.seals[a.n]; }); }
 function copyText(t, ok){
@@ -186,7 +186,7 @@ function brag(){
 var TOUR=[
   {q:'.bko', t:'Đây là sổ hành trình của bạn. Chạm vào bìa để mở sổ, xem mục tiêu, lời tự nhắc và những huy hiệu đã nhận.'},
   {q:'.dmap', t:'Bản đồ hành trình từ Việt Nam sang Nhật Bản. Đường xanh đậm là đoạn bạn đã đi, trạm nền vàng là nơi bạn đang học.'},
-  {q:'#psnav [data-act="ask"]', nav:1, t:'Nút "Hỏi nhanh" ở thanh dưới: hỏi Chú Tanaka những câu học viên hay hỏi, bất cứ lúc nào.'},
+  {q:'#psnav [data-act="ask"]', nav:1, t:'Nút "Hỏi nhanh" ở thanh dưới: hỏi chú Tanaka những câu học viên hay hỏi, bất cứ lúc nào.'},
   {q:'#psnav .psnav__nb', nav:1, t:'Giờ bạn thử nhé: bấm Sổ tay (ảnh đại diện của bạn, góc dưới bên phải) để xem điểm và bài làm của mình.', tap:1}
 ];
 var tourI=-1;
@@ -225,7 +225,7 @@ function rmIcs(){
   var s=rmStart();
   var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Proskills//HP05//VI','BEGIN:VEVENT','UID:hanhtrang-hp05-'+Date.now()+'@proskills','DTSTAMP:'+icsDate(new Date()),'DTSTART:'+icsDate(s),'DURATION:PT20M','RRULE:'+rrule(),'SUMMARY:Học HP05 · Hành trang sang Nhật','DESCRIPTION:Mở khóa học và đi tiếp một chặng.','BEGIN:VALARM','TRIGGER:-PT5M','ACTION:DISPLAY','DESCRIPTION:Đến giờ học rồi!','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='Nhac-hoc-HP05.ics'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
-  toast('Mở tập tin vừa tải để thêm lời nhắc vào lịch.',5000);
+  toast('Mở tệp vừa tải để thêm lời nhắc vào lịch.',5000);
 }
 
 /* ---------- Việc có thể làm thêm (ở Nhật Bản) ---------- */

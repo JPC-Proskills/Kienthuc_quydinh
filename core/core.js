@@ -623,7 +623,7 @@
       ' aria-label="Đến hạn sao lưu">!</span>';
   };
   PS.backupTeamsHTML = function () {
-    return '<p class="ps-small"><b>Giữ thêm một bản trên Teams:</b> Mở Teams bằng tài khoản trường, tạo chat với chính mình rồi đính kèm tệp JSON vừa tải. Khi đổi máy, tải lại tệp từ chat này và chọn Khôi phục trong Sổ tay.</p>';
+    return '<p class="ps-small"><b>Giữ thêm một bản trên Teams:</b> Mở Teams bằng tài khoản trường, tạo cuộc trò chuyện với chính mình rồi gửi tệp sao lưu vừa tải vào đó. Khi đổi máy, bạn tải lại tệp này, mở Sổ tay › Cài đặt rồi chọn Khôi phục.</p>';
   };
   function backupStatus() {
     var local = +PS.prefs().lastBackup || 0;
@@ -692,7 +692,7 @@
     D.body.appendChild(inp); inp.click();
   };
   PS.restoreAsk = function (o) {
-    if (!validBackup(o)) { PS.toast('Tập tin này không phải bản sao lưu của Proskills.'); return; }
+    if (!validBackup(o)) { PS.toast('Tệp này không phải bản sao lưu của khóa học. Bạn chọn lại tệp đã tải nhé.'); return; }
     var ids = Object.keys(o.mods);
     PS.dialog({
       icon: 'upload', title: 'Khôi phục bài làm',
@@ -728,7 +728,7 @@
     });
   };
   PS.restoreApply = function (o, picked) {
-    if (!validBackup(o) || !PS.storageOK) { PS.toast('Chưa thể khôi phục. Kiểm tra tệp và quyền lưu trên thiết bị.'); return false; }
+    if (!validBackup(o) || !PS.storageOK) { PS.toast('Chưa khôi phục được. Bạn kiểm tra lại tệp, rồi mở khóa học bằng Chrome hoặc Safari và thử lại nhé.'); return false; }
     var current = PS.profile();
     if (PS.usesOfficialRoster && PS.deviceToken() && picked.indexOf('profile') >= 0 && !sameSid(current.sid, o.profile && o.profile.sid)) {
       PS.toast('Chọn bản sao lưu cùng mã học viên với thiết bị đã xác thực.'); return false;
@@ -810,7 +810,7 @@
     var m = PS.mod(id), name = m ? m.title : id;
     PS.dialog({
       icon: 'trash', title: 'Xóa bài làm ' + esc(name) + '?',
-      html: '<p>Chỉ xóa bài làm, điểm và con dấu của <b>' + esc(name) + '</b> trên máy này. Thông tin của bạn giữ nguyên.</p><p class="ps-small">Nên tải bản sao lưu trước. Đã xóa thì không lấy lại được nếu không có bản sao lưu.</p>',
+      html: '<p>Chỉ xóa bài làm, điểm và huy hiệu của <b>' + esc(name) + '</b> trên máy này. Thông tin của bạn giữ nguyên.</p><p class="ps-small">Nên tải bản sao lưu trước. Đã xóa thì không lấy lại được nếu không có bản sao lưu.</p>',
       buttons: [
         { t: PS.icon('save', 18) + ' Tải sao lưu trước', cls: 'ps-btn--soft', fn: function () { PS.backup(); return false; } },
         { t: 'Xóa và làm lại', cls: 'ps-btn--danger', fn: function () { PS.resetModule(id); PS.toast('Đã xóa bài làm ' + esc(name) + '.'); setTimeout(function () { if (after) after(); else W.location.reload(); }, 700); } },
@@ -978,7 +978,7 @@
       '<button type="button" class="ps-btn ps-btn--sm" data-psact="backup">Sao lưu ngay</button></section>';
     if (PS.usesOfficialRoster && PS.deviceToken()) h += '<p class="ps-device-confirmed">' + PS.icon('check', 18, 2.5) + ' Đã xác thực thiết bị</p>';
     h += row('info', 'user', 'Thông tin của bạn', infoStatus(), infoBody());
-    if (PS.teachers().length) h += row('tch', 'people', 'Thầy cô hướng dẫn', t ? esc(t.name) : 'Chưa chọn', '<div class="ps-form"><label>Thầy cô hướng dẫn lớp bạn' + PS.teacherSelect('data-psset="teacher"') + '</label></div><p class="ps-small">Giáo viên nhận bài của bạn. Đổi khi bạn chuyển lớp.</p>');
+    if (PS.teachers().length) h += row('tch', 'people', 'Thầy cô phụ trách', t ? esc(t.name) : 'Chưa chọn', '<div class="ps-form"><label>Thầy cô phụ trách lớp bạn' + PS.teacherSelect('data-psset="teacher"') + '</label></div><p class="ps-small">Giáo viên nhận bài của bạn. Đổi khi bạn chuyển lớp.</p>');
     if (ctx === 'hub') h += row('rep', 'send', 'Nộp bài & phản hồi', repStatus(), repBody());
     if (ctx === 'module' && m && W.PSCourseReports) h += W.PSCourseReports.button(m.id);
     if (opts.pace) h += row('pace', 'flame', 'Nhịp học và lời nhắc', opts.pace.status || '', opts.pace.body || '');
@@ -988,7 +988,7 @@
       '<button type="button" data-psact="fs" data-v="l" role="radio" aria-checked="' + PS.fontBig() + '"' + (PS.fontBig() ? ' class="on"' : '') + '>Lớn</button></span></div></div>';
     (opts.extra || []).forEach(function (x) { h += row(x.k, x.ic || 'spark', x.title, x.status || '', x.body || ''); });
     h += row('safe', 'shield', 'Sao lưu và khôi phục', lb ? 'Lần cuối ' + fmtDate(lb) : 'Chưa sao lưu',
-      '<p class="ps-small">Một tập tin chứa <b>thông tin và bài làm của bạn</b>. Khi đổi máy, xóa dữ liệu trình duyệt hay chuyển sang ứng dụng, chọn Khôi phục rồi mở lại tập tin đó.</p>' +
+      '<p class="ps-small">Một tệp chứa <b>thông tin và bài làm của bạn</b>. Khi đổi máy, xóa dữ liệu trình duyệt hay chuyển sang ứng dụng, chọn Khôi phục rồi mở lại tệp đó.</p>' +
       '<p class="ps-small" data-backup-status role="status">' + esc(backupStatus()) + '</p>' +
       '<div class="ps-btnrow"><button type="button" class="ps-btn ps-btn--sm" data-psact="backup">' + PS.icon('save', 16) + ' Sao lưu</button><button type="button" class="ps-btn ps-btn--sm ps-btn--soft" data-psact="restore">' + PS.icon('upload', 16) + ' Khôi phục</button></div>' +
       PS.backupTeamsHTML() +
@@ -1038,7 +1038,7 @@
       var patch = {}; patch[k] = v; PS.setProfile(patch);
       var st = $('.ps-srow[data-k="' + (k === 'teacher' ? 'tch' : 'info') + '"] .ps-srow__st', rootEl);
       if (st) st.innerHTML = k === 'teacher' ? (PS.teacher() ? esc(PS.teacher().name) : 'Chưa chọn') : infoStatus();
-      PS.toast(k === 'teacher' ? 'Đã lưu thầy cô hướng dẫn.' : 'Đã cập nhật thông tin.');
+      PS.toast(k === 'teacher' ? 'Đã lưu thầy cô phụ trách.' : 'Đã cập nhật thông tin.');
       if (opts.onChange) opts.onChange(k);
     });
   };
@@ -1077,7 +1077,7 @@
   };
 
   /* =========================================================
-     PS1.4.0 · HỒ SƠ HỌC TẬP GỬI THẦY CÔ (một tập tin JSON cho mọi khóa)
+     PS1.4.0 · HỒ SƠ HỌC TẬP GỬI THẦY CÔ (một tệp JSON cho mọi khóa)
      1) Lõi tự ghi thời gian trên mọi trang có nạp core.js, khóa lưu ps.trk:
         d[ngày] = { o: giây mở màn hình, a: giây có thao tác, n: số lần vào học, m: { mod: [o, a] } }
         h[0..23] = giây có thao tác theo giờ trong ngày

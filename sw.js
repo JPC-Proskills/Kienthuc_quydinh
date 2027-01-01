@@ -1,6 +1,6 @@
 /* Hành trang sang Nhật (HP05) · service worker: mở nhanh và học được khi mất mạng.
    Mỗi lần sửa khóa: đổi VERSION cho trùng APP_VER trong config.js và các ?v= trong index.html. */
-const VERSION = '1.21.4';
+const VERSION = '1.21.5';
 const BASE = new URL(self.registration.scope);
 const PREFIX = 'nbdk-' + encodeURIComponent(BASE.pathname) + '-';
 const SHELL = PREFIX + 'shell-' + VERSION;
@@ -35,7 +35,7 @@ async function fromCache(request) {
 }
 async function offlinePage() {
   const r = await caches.match(abs('offline.html'));
-  return r || new Response('Bạn đang mất mạng. Hãy kết nối lại để mở lần đầu.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  return r || new Response('Máy đang mất mạng. Bạn kết nối lại rồi mở khóa học nhé.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
 function networkFirst(event, resource = event.request) {
   const request = event.request;

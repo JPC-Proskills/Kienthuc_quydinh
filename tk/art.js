@@ -211,7 +211,7 @@ function okReceipt(){
   return '<div class="okrec"><div class="okrec__h"><b>PHIẾU THU</b><small>Số 0125/PT</small></div>'+
     '<p><span>Đơn vị thu:</span> Doanh nghiệp phái cử ABC (Giấy phép hoạt động dịch vụ số …)</p>'+
     '<p><span>Nội dung:</span> Tiền dịch vụ theo Hợp đồng số 123/HĐ</p>'+
-    '<p><span>Hình thức:</span> Chuyển khoản vào tài khoản Công ty</p>'+
+    '<p><span>Hình thức:</span> Chuyển khoản vào tài khoản doanh nghiệp</p>'+
     '<div class="okrec__seal">'+sealSVG('印',54)+'</div><div class="okrec__tag">Phiếu thu đúng: có tên, giấy phép, con dấu doanh nghiệp, khoản ghi theo hợp đồng.</div></div>';
 }
 

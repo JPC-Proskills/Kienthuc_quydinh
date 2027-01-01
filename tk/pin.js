@@ -30,7 +30,7 @@ function pinImgs(cb){
 /* giấy màu bay khi xong trạm */
 function hoaGiay(n){ var h='', c=['#F4B63B','#E0558E','#14A874','#3B85C6','#F5B6C8']; for(var j=0;j<(n||26);j++) h+='<i style="left:'+(j*100/(n||26)+1).toFixed(1)+'%;background:'+c[j%5]+';animation-delay:'+(.3+(j*7%11)/10).toFixed(1)+'s"></i>'; return '<div class="giay" aria-hidden="true">'+h+'</div>'; }
 
-/* ---------- Âm thanh: tiếng hộp nhạc, tạo bằng Web Audio, không cần tập tin ---------- */
+/* ---------- Âm thanh: tiếng hộp nhạc, tạo bằng Web Audio, không cần tệp ---------- */
 var TIENG=(function(){
   var n=function(s){var m=/^([A-G])(#?)(\d)$/.exec(s),k={C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2}[m[1]]+(m[2]?1:0);return 440*Math.pow(2,(k+(m[3]-4)*12)/12);};
   function s(c,o,f,t,d,v,ty,at,f2){var a=c.createOscillator(),g=c.createGain(),T=c.currentTime+t+.02;a.type=ty||'sine';a.frequency.setValueAtTime(f,T);if(f2)a.frequency.exponentialRampToValueAtTime(f2,T+d*.7);
