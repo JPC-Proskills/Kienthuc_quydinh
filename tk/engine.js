@@ -128,7 +128,7 @@ function go(v, opt){
   if(v!=='ai' && v!=='act'){ S.d._aivMark=null; S.d.dlgOpen=null; }
   if(v==='ai' && from!=='act' && S.gate && S.onb){
     var vao=function(){ aiTransition(nv.n, function(){ render(true); }); };
-    if(BAYF[nv.n] && !noMotion()) bayChieu(vao,nv.n); else vao();   /* phim ngắn trước Trạm 02 và Trạm 06, mỗi lần bấm vào trạm (tk/bay.js, tk/dem.js) */
+    if(BAYF[nv.n] && !noMotion()) bayChieu(vao,nv.n); else vao();   /* phim ngắn trước Trạm 02, Trạm 06 và Đích, mỗi lần bấm vào trạm (tk/bay.js, tk/dem.js, tk/sang.js) */
     return; }
   render(true);
 }

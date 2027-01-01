@@ -76,6 +76,20 @@ var TIENG=(function(){
       z(c,o,11.42,.42,500,.3,.6,5000);z(c,o,11.85,.5,1700,.42,.6,240);s(c,o,96,11.85,.5,.34,'sine',.005,40);lap(c,o,11.9);hop(c,o,n('G5'),11.95);hop(c,o,n('C6'),12.03);hop(c,o,n('E6'),12.11);hop(c,o,n('G6'),12.2);
       tach(c,o,12.5);s(c,o,130,12.54,.2,.26,'sine',.004,70);
       s(c,o,1900,13.1,.22,.07,'sine',.004,140);hat(c,o,hop,[['C5',0,.7],['E5',1,.7],['G5',2,.8],['C6',3.5],['E6',5,.8]],.16,13.5);lap(c,o,14.3);},
+    sang:function(c,o){   /* phim Ngày đầu tiên đi làm, mốc theo SANGM trong tk/sang.js */
+      var nen=function(L,t,d,v){L.forEach(function(x){s(c,o,n(x),t,d,v||.045,'triangle',d*.3);s(c,o,n(x)*1.004,t,d,(v||.045)*.6,'sine',d*.3);});}, chim=function(t,f){for(var i=0;i<3;i++)s(c,o,f*(1+i*.06),t+i*.09,.08,.05,'sine',.01,f*1.35);};
+      var tr=function(t){z(c,o,t,.05,3800,.07,2);}, di=function(a,b,d){for(var x=a;x<b;x+=d)tr(x);};
+      chim(.3,2600);chim(.95,3000);chim(1.5,2500);nen(['C4','G4','E5'],0,2.3);hat(c,o,hop,[['G5',0,.6],['C6',1,.7],['E6',2,.7],['D6',3.5,.6],['G6',4.5,.7]],.3,.35);z(c,o,.1,1.9,500,.05,.5,1100);      /* bình minh, chim hót */
+      z(c,o,2.3,.75,900,.24,.7,4200);lap(c,o,2.85);nen(['F4','A4','C5','F5'],2.2,2,.05);hat(c,o,hop,[['A5',0],['C6',1],['F6',2]],.2,2.95);      /* kéo rèm, nắng ùa vào */
+      [4.36,4.66,4.96,5.26].forEach(function(t,i){s(c,o,150,t,.16,.3,'sine',.004,70);z(c,o,t,.06,900,.16,1.5);hop(c,o,n(['C5','E5','G5','C6'][i]),t+.02,.8);});lap(c,o,5.32);      /* từng món vào ba lô */
+      var C=[['C3',5.6],['G3',6.02],['A3',6.44],['E3',6.86],['F3',7.28],['G3',7.7]];C.forEach(function(x){s(c,o,n(x[0]),x[1],.36,.17,'triangle',.01);s(c,o,n(x[0])*2,x[1]+.21,.16,.07,'triangle',.01);});di(5.6,8.1,.105);
+      hat(c,o,hop,[['E5',0],['G5',1],['C6',2],['B5',3],['G5',3.5],['A5',4],['C6',5],['E6',6],['D6',7],['C6',8],['D6',9],['G6',10]],.21,5.65);nen(['C4','E4','G4'],5.6,1.3,.03);nen(['F4','A4','C5'],6.9,1.3,.03);z(c,o,6,1.7,420,.13,.5,900);
+      hop(c,o,n('E7'),7.5,.45);hop(c,o,n('E7'),7.64,.45);      /* chuông xe đạp */
+      s(c,o,1500,8.35,.35,.035,'triangle',.05,900);z(c,o,8.3,.45,1800,.16,1.2,500);nen(['A3','C5','E5'],8.1,1.9,.035);hat(c,o,hop,[['E5',0,.6],['G5',1,.6],['E5',2,.6],['A5',3,.6],['G5',4,.6],['C6',5,.6]],.25,8.45);      /* phanh, chờ các em qua đường */
+      nen(['F4','A4','C5'],9.9,.8,.05);nen(['G4','B4','D5'],10.65,.9,.055);s(c,o,n('F2'),9.9,.7,.16,'sine',.05);s(c,o,n('G2'),10.65,.8,.17,'sine',.05);hat(c,o,hop,[['C6',0],['D6',1],['F6',2],['G6',3],['B5',4],['D6',5],['G6',6]],.2,9.98);
+      hop(c,o,n('C6'),11.74,.8);hop(c,o,n('E6'),11.84,.8);hop(c,o,n('G5'),12.34,.8);hop(c,o,n('C6'),12.44,.8);nen(['C4','E4','G4'],11.4,1.6,.045);
+      [13.05,13.25].forEach(function(t){s(c,o,1760,t,.06,.08,'sine');});z(c,o,13.5,.05,4200,.34,1);s(c,o,2400,13.5,.04,.12,'triangle');z(c,o,13.58,.07,2600,.26,1);      /* máy ảnh */
+      nen(['C4','E4','G4','C5','E5'],13.55,1.8,.05);s(c,o,n('C3'),13.55,1.6,.16,'sine',.03);hat(c,o,hop,[['G5',0],['C6',1],['E6',2],['G6',3],['C7',5]],.13,13.6);lap(c,o,14.2);},
     vao:function(c,o){hat(c,o,hop,[['C5',0,.6],['E5',1,.6],['G5',2,.6],['C6',3,.7]],.15,.15);},
     not:function(c,o,i){hop(c,o,n(['C5','D5','E5','G5','A5','C6'][i%6]),0,.7);}
   };
@@ -83,7 +97,7 @@ var TIENG=(function(){
 var SFO=null;
 function sfx(k,i){
   if(!sndOn()) return; var c=ac(); if(!c) return;
-  if(k==='badge'||k==='stamp'||k==='bay'||k==='dem'){ if(SFO) SFO.disconnect(); SFO=null; }   /* nhạc dài: tắt tiếng đang chạy để không chồng lên nhau */
+  if(k==='badge'||k==='stamp'||k==='bay'||k==='dem'||k==='sang'){ if(SFO) SFO.disconnect(); SFO=null; }   /* nhạc dài: tắt tiếng đang chạy để không chồng lên nhau */
   if(!SFO){ SFO=c.createGain(); SFO.gain.value=.6; SFO.connect(c.destination); }
   (TIENG[k]||TIENG.tap)(c,SFO,i);
 }
