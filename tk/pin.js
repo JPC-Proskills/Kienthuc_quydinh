@@ -62,6 +62,16 @@ var TIENG=(function(){
       z(c,o,9.1,1,600,.3,.5,4200);nen(['G4','B4','D5','G5'],9.8,2.2,.055);s(c,o,98,9.8,2,.18,'sine',.3);hat(c,o,hop,[['G5',0],['B5',1],['D6',2],['G6',3],['D6',5],['G6',6]],.27,10);
       z(c,o,12.13,.17,2100,.36,2,900);z(c,o,12.15,1.3,520,.34,.5,150);s(c,o,70,12.13,.35,.22,'sine',.005,42);      /* bánh chạm đường băng */
       nen(['C4','E4','G4','C5','E5'],12.8,2.3,.05);hat(c,o,hop,[['G5',0],['C6',1],['E6',2],['G6',4],['C6',5.5]],.24,12.9);hop(c,o,n('E6'),14.35,.7);hop(c,o,n('C6'),14.62,.7);},
+    dem:function(c,o){   /* phim Tin nhắn lúc nửa đêm, mốc theo DEMM trong tk/dem.js */
+      z(c,o,0,3.2,3400,.1,.35,2600);z(c,o,2.7,2.4,900,.05,.4,700);s(c,o,55,.1,4.6,.13,'sine',1.2);      /* mưa ngoài phố, rồi mưa nghe từ trong phòng */
+      z(c,o,.62,1.7,140,.5,.7,60);hat(c,o,hop,[['A4',0,.5],['C5',1,.5],['E5',2,.5],['D5',4,.5]],.42,.8);z(c,o,2.1,.9,300,.16,.6,1800);
+      var rg=function(t){for(var i=0;i<2;i++){s(c,o,155,t+i*.17,.13,.14,'square',.01,150);z(c,o,t+i*.17,.12,420,.1,2);}};      /* điện thoại rung */
+      rg(3.75);hop(c,o,n('E6'),3.75,.7);hop(c,o,n('B6'),3.87,.6);
+      rg(4.9);hop(c,o,n('E6'),4.9,.6);rg(5.52);hop(c,o,n('G6'),5.52,.6);hop(c,o,n('D#6'),6.17,.5);
+      s(c,o,98,5,3.8,.07,'triangle',2.4,138);s(c,o,104,6.3,2.5,.06,'triangle',1.8,147);
+      [0,1,2].forEach(function(i){var t=7.33+i*.62;s(c,o,62,t,.17,.34,'sine',.008,44);s(c,o,56,t+.19,.16,.22,'sine',.008,40);});      /* nhịp tim */
+      z(c,o,8.42,.42,500,.26,.6,4600);z(c,o,8.87,.22,1500,.4,.7,300);s(c,o,90,8.87,.35,.3,'sine',.005,45);hop(c,o,n('G5'),8.9);hop(c,o,n('C6'),8.98);hop(c,o,n('E6'),9.06);
+      s(c,o,1900,9.7,.22,.07,'sine',.004,140);hat(c,o,hop,[['C5',0,.7],['E5',1,.7],['G5',2,.8],['C6',3.5]],.16,10.05);lap(c,o,10.6);},
     vao:function(c,o){hat(c,o,hop,[['C5',0,.6],['E5',1,.6],['G5',2,.6],['C6',3,.7]],.15,.15);},
     not:function(c,o,i){hop(c,o,n(['C5','D5','E5','G5','A5','C6'][i%6]),0,.7);}
   };
@@ -69,7 +79,7 @@ var TIENG=(function(){
 var SFO=null;
 function sfx(k,i){
   if(!sndOn()) return; var c=ac(); if(!c) return;
-  if(k==='badge'||k==='stamp'||k==='bay'){ if(SFO) SFO.disconnect(); SFO=null; }   /* nhạc dài: tắt tiếng đang chạy để không chồng lên nhau */
+  if(k==='badge'||k==='stamp'||k==='bay'||k==='dem'){ if(SFO) SFO.disconnect(); SFO=null; }   /* nhạc dài: tắt tiếng đang chạy để không chồng lên nhau */
   if(!SFO){ SFO=c.createGain(); SFO.gain.value=.6; SFO.connect(c.destination); }
   (TIENG[k]||TIENG.tap)(c,SFO,i);
 }

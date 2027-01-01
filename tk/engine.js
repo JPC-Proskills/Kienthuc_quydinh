@@ -128,7 +128,7 @@ function go(v, opt){
   if(v!=='ai' && v!=='act'){ S.d._aivMark=null; S.d.dlgOpen=null; }
   if(v==='ai' && from!=='act' && S.gate && S.onb){
     var vao=function(){ aiTransition(nv.n, function(){ render(true); }); };
-    if(nv.n===BAYN && !noMotion()) bayChieu(vao); else vao();   /* chuyến bay sang Nhật, mỗi lần bấm vào Trạm 02 (tk/bay.js) */
+    if(BAYF[nv.n] && !noMotion()) bayChieu(vao,nv.n); else vao();   /* phim ngắn trước Trạm 02 và Trạm 06, mỗi lần bấm vào trạm (tk/bay.js, tk/dem.js) */
     return; }
   render(true);
 }
@@ -300,7 +300,7 @@ function vAi(n){
       '<span><b>'+(got?'Đã nhận: '+esc(a.badge.n):(all?(n===8?'Nhận vé hoàn thành!':'Nhận huy hiệu!'):(n===8?'Vé hoàn thành':'Thẻ ghi nhớ của trạm')))+'</b><small>'+(got?esc(a.badge.d):(all?(n===8?'Nhận đủ bộ thẻ ghi nhớ và vé hoàn thành':'Nhận thẻ và cài huy hiệu vào sổ hành trình'):'Xong '+acts.length+' chặng để mở'))+'</small></span>'+(all&&!got?'<span class="chip chip--y">Mới</span>':'')+'</button>';
   }
   h+='</div>';
-  if(n===BAYN) h+='<button class="btn btn--soft btn--full" style="margin-top:14px" data-act="bayLai">Xem lại chuyến bay sang Nhật</button>';
+  if(BAYF[n]) h+='<button class="btn btn--soft btn--full" style="margin-top:14px" data-act="bayLai" data-n="'+n+'">'+esc(BAYF[n].lai)+'</button>';
   if(n===8) h+=todoHTML();
   var nxa=nextTarget();
   if(n===0 && startDone() && nxa) h+='<div style="margin-top:16px"><button class="btn btn--full invite" data-act="ai" data-n="'+nxa.n+'">'+esc(nxa.label)+'</button></div>';
