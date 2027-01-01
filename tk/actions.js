@@ -71,6 +71,9 @@ document.addEventListener('click', function(e){
     case 'ord': ordTap(i); break;
     case 'tikOpen': tikOpen(t.getAttribute('data-u')); return;
     case 'mcq': mcqPick(i,j); break;
+    case 'sl': slTap(t.getAttribute('data-k')); break;
+    case 'sla': slPick(+t.getAttribute('data-i')); break;
+    case 'sln': slNext(); break;
     case 'exp': expTap(t.getAttribute('data-k')); break;
     case 'spot': spotOpen(t.getAttribute('data-k')); break;
     case 'spa': spotAns(j); break;
