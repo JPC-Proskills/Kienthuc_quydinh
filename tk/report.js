@@ -139,29 +139,10 @@ function copyText(t, ok){
   else { fallbackCopy(t); done(); }
 }
 function fallbackCopy(t){ var a=document.createElement('textarea'); a.value=t; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); }catch(e){} a.remove(); }
-function vdPNG(){
-  var seals=AIS.map(function(a){ return [a, !!S.seals[a.n]]; });
-  drawPNG(900,620,function(g,W,H){
-    var gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#3B85C6'); gr.addColorStop(1,'#235784'); g.fillStyle=gr; g.fillRect(0,0,W,430);
-    g.fillStyle='#F4B63B'; g.font='700 30px "Be Vietnam Pro",sans-serif'; g.fillText('Sổ hành trình',50,72);
-    g.fillStyle='rgba(255,255,255,.75)'; g.font='500 20px "M PLUS Rounded 1c","Be Vietnam Pro",sans-serif'; g.fillText('旅のしおり · '+COURSE,50,104);
-    g.fillStyle='#fff'; g.font='800 46px "Be Vietnam Pro",sans-serif'; g.fillText('Việt Nam',50,180); g.textAlign='right'; g.fillText('Nhật Bản',W-50,180); g.textAlign='left';
-    g.setLineDash([10,10]); g.strokeStyle='#F4B63B'; g.lineWidth=3; g.beginPath(); g.moveTo(275,166); g.lineTo(W-290,166); g.stroke(); g.setLineDash([]);
-    g.fillStyle='rgba(255,255,255,.72)'; g.font='500 20px "Be Vietnam Pro",sans-serif'; g.fillText('Học viên',50,240); g.fillText('Lớp · Diện',520,240);
-    g.fillStyle='#fff'; g.font='700 30px "Be Vietnam Pro",sans-serif'; g.fillText(String(S.name),50,280); g.fillText(S.cls+' · '+S.path,520,280);
-    g.fillStyle='rgba(255,255,255,.72)'; g.font='500 20px "Be Vietnam Pro",sans-serif'; g.fillText('Lên đường '+fmtDate(S.created)+'   ·   '+passedList().length+'/7 trạm   ·   '+doneCount()+'/'+TOTAL_ACTS+' chặng',50,350);
-    g.fillStyle='#FFF7E3'; g.fillRect(0,430,W,H-430);
-    seals.forEach(function(s,i){ var cx=95+i*118, cy=525; g.save(); g.translate(cx,cy);
-      if(s[1]){ g.rotate(-0.14); g.strokeStyle='#C8372D'; g.lineWidth=5; g.beginPath(); g.arc(0,0,46,0,Math.PI*2); g.stroke(); g.lineWidth=2; g.beginPath(); g.arc(0,0,37,0,Math.PI*2); g.stroke(); g.fillStyle='#C8372D'; g.font='800 40px "M PLUS Rounded 1c","Hiragino Sans",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(s[0].badge.k,0,2); }
-      else { g.setLineDash([6,6]); g.strokeStyle='#E1C27A'; g.lineWidth=2; g.beginPath(); g.arc(0,0,44,0,Math.PI*2); g.stroke(); g.setLineDash([]); g.fillStyle='#B99545'; g.font='600 24px "Be Vietnam Pro",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(String(s[0].n),0,2); }
-      g.restore(); });
-  }, 'Van-diep_'+norm(S.name)+'.png');
-}
-
 /* ---------- Bản ghi chép (để in và xuất PDF) ---------- */
 function repSection(a){
   if(!a.acts || !a.acts.some(actDone)) return '';
-  var h='<section class="rsec"><div class="rsec__h"><span class="kseal'+(a.k.length>1?' k2':'')+'" style="width:44px;height:44px;border-radius:12px;box-shadow:none"><span style="font-size:'+(a.k.length>1?14:20)+'px">'+a.k+'</span></span><div><small>'+(a.n===8?'ĐIỂM ĐÍCH':'TRẠM '+pad(a.n))+'</small><b>'+esc(a.vn)+'</b></div>'+(S.seals[a.n]?'<span class="rsec__seal">'+sealSVG(a.badge.k,40)+'</span>':'')+'</div>';
+  var h='<section class="rsec"><div class="rsec__h"><span class="rsec__pin">'+pinSVG(a.n,48)+'</span><div><small>'+(a.n===8?'ĐIỂM ĐÍCH':'TRẠM '+pad(a.n))+'</small><b>'+esc(a.vn)+'</b></div></div>';
   var choices=[], writes=[];
   a.acts.forEach(function(id){ ACTS[id].steps.forEach(function(s,i){
     var x=S.d['x.'+id+'.'+i], fx=firstX(id,i); if(!x && !fx) return; x=x||{}; fx=fx||{};
@@ -181,7 +162,7 @@ function vRep(){
     (goalText()?'':'')+'<div class="noprint repbar"><button class="btn" data-act="pdf">'+icon('download',18)+' Tải PDF</button>'+(window.PSCourseReports?window.PSCourseReports.button(TK_ID):'')+(S.seals[8]?'<button class="btn btn--soft" data-act="brag">Ảnh khoe vé</button>':'')+'<button class="btn btn--link" data-act="printA4">In khổ A4 bằng trình duyệt</button></div>'+
     '<section class="rsec rsec--top"><small>BẢN GHI CHÉP · '+esc(COURSE)+'</small><h1 style="font-size:28px;margin:4px 0 10px">Hành trang sang Nhật</h1>'+
     '<div class="rgrid"><div><small>Học viên</small><b>'+esc(S.name)+'</b></div><div><small>Lớp · Diện</small><b>'+esc(S.cls)+' · '+esc(S.path)+'</b></div><div><small>Lên đường</small><b>'+fmtDate(S.created)+'</b></div></div>'+
-    (goalText()?'<div class="rgoal"><small>Mục tiêu của tôi</small><p>'+esc(goalText())+'</p></div>':'')+'<div class="tiles rtiles" style="margin-top:12px"><div class="tl dau"><small>Con dấu</small><b>'+doneCount()+'<span style="font-size:14px;color:var(--muted)">/'+TOTAL_ACTS+'</span></b></div><div class="tl xp"><small>XP</small><b>'+xpTotal()+'</b></div><div class="tl ins"><small>Insight</small><b>'+insTotal()+'</b></div><div class="tl fire"><small>Chuỗi ngày</small><b>'+streak()+'</b></div></div></section>'+
+    (goalText()?'<div class="rgoal"><small>Mục tiêu của tôi</small><p>'+esc(goalText())+'</p></div>':'')+'<div class="tiles rtiles" style="margin-top:12px"><div class="tl dau"><small>Chặng đã xong</small><b>'+doneCount()+'<span style="font-size:14px;color:var(--muted)">/'+TOTAL_ACTS+'</span></b></div><div class="tl xp"><small>XP</small><b>'+xpTotal()+'</b></div><div class="tl ins"><small>Insight</small><b>'+insTotal()+'</b></div><div class="tl fire"><small>Chuỗi ngày</small><b>'+streak()+'</b></div></div></section>'+
     AIS.map(repSection).join('')+repSection(FINAL)+
     (S.seals[8]?'<section class="rsec">'+ticketHTML()+'</section>':'')+statsHTML()+
     '<p class="ver">In lúc '+fmtTime(Date.now())+' ngày '+fmtDate(Date.now())+' · Phiên bản '+VERSION+'</p></div>';
@@ -193,7 +174,7 @@ function loadScript2(){}
 function brag(){
   if(!S.seals[8]){ toast('Đi hết hành trình rồi mới có ảnh khoe vé nhé.'); return; }
   var img=new Image();
-  img.onload=function(){ drawPNG(1080,1350,function(g,W,H){
+  img.onload=function(){ pinImgs(function(ph){ drawPNG(1080,1350,function(g,W,H){
     var gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#3B85C6'); gr.addColorStop(1,'#235784'); g.fillStyle=gr; g.fillRect(0,0,W,H);
     g.strokeStyle='rgba(244,182,59,.7)'; g.lineWidth=4; roundRect(g,40,40,W-80,H-80,40); g.stroke();
     g.drawImage(img,W/2-150,110,300,300);
@@ -201,16 +182,16 @@ function brag(){
     g.fillStyle='#fff'; g.font='800 84px "Be Vietnam Pro",sans-serif'; g.fillText('Hành trang',W/2,580); g.fillText('sang Nhật',W/2,680);
     g.font='500 36px "Be Vietnam Pro",sans-serif'; g.fillStyle='rgba(255,255,255,.85)'; g.fillText(String(S.name),W/2,760);
     g.fillStyle='#FFF7E3'; roundRect(g,90,820,W-180,220,30); g.fill();
-    AIS.forEach(function(a,i){ var cx=165+i*125, cy=930; g.save(); g.translate(cx,cy); g.rotate(-0.14); g.strokeStyle='#C8372D'; g.lineWidth=5; g.beginPath(); g.arc(0,0,50,0,Math.PI*2); g.stroke(); g.lineWidth=2; g.beginPath(); g.arc(0,0,40,0,Math.PI*2); g.stroke(); g.fillStyle='#C8372D'; g.font='800 44px "M PLUS Rounded 1c","Hiragino Sans",sans-serif'; g.textBaseline='middle'; g.fillText(a.badge.k,0,2); g.restore(); });
+    ph.forEach(function(m,i){ try{ g.drawImage(m,110+i*125,873,112,112); }catch(e){} });
     g.textBaseline='alphabetic'; g.fillStyle='#fff'; g.font='italic 600 46px "Be Vietnam Pro",sans-serif'; g.fillText('Đi đến nơi, về đến chốn.',W/2,1140);
     g.font='500 30px "Be Vietnam Pro",sans-serif'; g.fillStyle='rgba(255,255,255,.75)'; g.fillText(COURSE+' · Proskills · JPC',W/2,1250);
-  }, 'Khoe-ve_'+norm(S.name)+'.png'); };
+  }, 'Khoe-ve_'+norm(S.name)+'.png'); }); };
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(hau('cheer').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" '));
 }
 
 /* ---------- Hướng dẫn lần đầu (~90 giây) ---------- */
 var TOUR=[
-  {q:'.bko', t:'Đây là sổ hành trình của bạn. Chạm vào bìa để mở sổ, xem mục tiêu, lời tự nhắc và những con dấu đã nhận.'},
+  {q:'.bko', t:'Đây là sổ hành trình của bạn. Chạm vào bìa để mở sổ, xem mục tiêu, lời tự nhắc và những huy hiệu đã nhận.'},
   {q:'.dmap', t:'Bản đồ hành trình từ Việt Nam sang Nhật Bản. Đường xanh đậm là đoạn bạn đã đi, trạm nền vàng là nơi bạn đang học.'},
   {q:'#psnav [data-act="ask"]', nav:1, t:'Nút "Hỏi nhanh" ở thanh dưới: hỏi Chú Tanaka những câu học viên hay hỏi, bất cứ lúc nào.'},
   {q:'#psnav .psnav__nb', nav:1, t:'Giờ bạn thử nhé: bấm Sổ tay (ảnh đại diện của bạn, góc dưới bên phải) để xem điểm và bài làm của mình.', tap:1}
@@ -249,7 +230,7 @@ function gcalUrl(){ var s=rmStart(), e=new Date(s.getTime()+20*60000);
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Học HP05 · Hành trang sang Nhật')+'&dates='+icsDate(s)+'/'+icsDate(e)+'&recur='+encodeURIComponent('RRULE:'+rrule())+'&details='+encodeURIComponent('Mở khóa học và đi tiếp một chặng.'); }
 function rmIcs(){
   var s=rmStart();
-  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Proskills//HP05//VI','BEGIN:VEVENT','UID:nbdk-hp05-'+Date.now()+'@proskills','DTSTAMP:'+icsDate(new Date()),'DTSTART:'+icsDate(s),'DURATION:PT20M','RRULE:'+rrule(),'SUMMARY:Học HP05 · Hành trang sang Nhật','DESCRIPTION:Mở khóa học và đi tiếp một chặng.','BEGIN:VALARM','TRIGGER:-PT5M','ACTION:DISPLAY','DESCRIPTION:Đến giờ học rồi!','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Proskills//HP05//VI','BEGIN:VEVENT','UID:hanhtrang-hp05-'+Date.now()+'@proskills','DTSTAMP:'+icsDate(new Date()),'DTSTART:'+icsDate(s),'DURATION:PT20M','RRULE:'+rrule(),'SUMMARY:Học HP05 · Hành trang sang Nhật','DESCRIPTION:Mở khóa học và đi tiếp một chặng.','BEGIN:VALARM','TRIGGER:-PT5M','ACTION:DISPLAY','DESCRIPTION:Đến giờ học rồi!','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='Nhac-hoc-HP05.ics'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
   toast('Mở tập tin vừa tải để thêm lời nhắc vào lịch.',5000);
 }

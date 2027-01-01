@@ -244,7 +244,7 @@ function homeLine(){
   if(!anyDone(0)) return T('[Tên] ơi, Shin đang chờ ở điểm Lên đường. Mình đi thôi!');
   if(!startDone()) return T('Còn một chặng nữa ở điểm Lên đường là xong phần chuẩn bị đó [Tên]!');
   var nx=nextTarget();
-  if(nx){ var a=aiOf(nx.n); if(aiDone(nx.n)) return T('Bạn đã xong cả 3 chặng của trạm '+a.vn+'. Nhận thẻ ghi nhớ để đóng dấu vào sổ hành trình nhé [Tên]!'); return T((anyDone(nx.n)?'Mình đang ở trạm ':'Trạm ')+a.vn+(anyDone(nx.n)?'. Đi tiếp thôi [Tên]!':' mở rồi. Đi thôi [Tên]!')); }
+  if(nx){ var a=aiOf(nx.n); if(aiDone(nx.n)) return T('Bạn đã xong cả 3 chặng của trạm '+a.vn+'. Nhận huy hiệu rồi cài vào sổ hành trình nhé [Tên]!'); return T((anyDone(nx.n)?'Mình đang ở trạm ':'Trạm ')+a.vn+(anyDone(nx.n)?'. Đi tiếp thôi [Tên]!':' mở rồi. Đi thôi [Tên]!')); }
   return T('[Tên] đã sẵn sàng sang Nhật rồi! Vé hoàn thành ở ngay trên sổ hành trình.');
 }
 function vHome(){
@@ -294,7 +294,7 @@ function vAi(n){
   if(a.kinh){
     var all=openAll() || acts.every(actDone), got=!!S.seals[n];
     h+='<button class="stp chest'+(all?'':' lock')+'" data-act="'+(all?'chest':'lockedAct')+'" data-n="'+n+'"><span class="stp__n">'+icon('scroll',20)+'</span>'+
-      '<span><b>'+(got?'Đã nhận: '+esc(a.badge.n):(all?(n===8?'Nhận vé hoàn thành!':'Nhận thẻ ghi nhớ!'):(n===8?'Vé hoàn thành':'Thẻ ghi nhớ của trạm')))+'</b><small>'+(got?esc(a.badge.d):(all?(n===8?'Nhận đủ bộ thẻ ghi nhớ và vé hoàn thành':'Nhận thẻ, huy hiệu và đóng dấu sổ hành trình'):'Xong 3 chặng để mở'))+'</small></span>'+(all&&!got?'<span class="chip chip--y">Mới</span>':'')+'</button>';
+      '<span><b>'+(got?'Đã nhận: '+esc(a.badge.n):(all?(n===8?'Nhận vé hoàn thành!':'Nhận huy hiệu!'):(n===8?'Vé hoàn thành':'Thẻ ghi nhớ của trạm')))+'</b><small>'+(got?esc(a.badge.d):(all?(n===8?'Nhận đủ bộ thẻ ghi nhớ và vé hoàn thành':'Nhận thẻ và cài huy hiệu vào sổ hành trình'):'Xong 3 chặng để mở'))+'</small></span>'+(all&&!got?'<span class="chip chip--y">Mới</span>':'')+'</button>';
   }
   h+='</div>';
   if(n===8) h+=todoHTML();
@@ -367,7 +367,7 @@ function finishAct(){
   if(first){ S.done[id]=Date.now(); }
   var gx=addXP('done.'+id, a.warm?10:20, true);
   save(true);
-  stampFx(a.warm?'早':'済'); sfx('stamp');
+  pinFx(a.warm?'Khởi động xong!':'Giỏi lắm!'); sfx('stamp');
   var ai=aiOf(a.ai);
   var msg = a.warm ? 'Khởi động xong!' : 'Xong chặng!';
   setTimeout(function(){
@@ -386,9 +386,9 @@ function endNav(ai, nx){
     {t:'Tiếp theo '+icon('next',16), cls:'ps-btn--go', fn:function(){ setTimeout(function(){ go('act',{id:nx}); },0); return true; }},
     {t:'Về '+esc(ai.vn), cls:'ps-btn--soft'}] });
 }
-function stampFx(k){
+function pinFx(t){
   if(noMotion()) return;
-  var d=document.createElement('div'); d.className='stampov'; d.innerHTML='<div>'+sealSVG(k,150)+'</div>';
+  var d=document.createElement('div'); d.className='stampov'; d.innerHTML='<div>'+pinSVG(0,150)+'<b>'+esc(t)+'</b></div>';
   document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 1500);
 }
 function gotoNeed(q){

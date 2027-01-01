@@ -64,7 +64,7 @@ function safeList(){
 }
 STEP.safe = {
   view:function(){ return '<div class="card"><h3>Giữ bài làm an toàn</h3><p class="hint" style="margin-top:4px">Bài làm của bạn lưu ngay trên máy này, không cần tài khoản.</p>'+safeList()+'</div>'+
-    sayHTML('hau','cheer',T('Xong rồi! [Tên] bấm "Hoàn thành" để nhận con dấu đầu tiên nhé.')); },
+    sayHTML('hau','cheer',T('Xong rồi! [Tên] bấm "Hoàn thành" để nhận huy hiệu đầu tiên nhé.')); },
   state:function(){ return {ok:true}; }
 };
 

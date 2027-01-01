@@ -3,28 +3,11 @@
 /* =========================================================
    PHẦN 5d · ÂM THANH · ĐỌC TIẾNG NHẬT · DẠNG BÀI CÓ HÌNH
    ========================================================= */
-/* Âm thanh tạo bằng Web Audio, thang ngũ cung, không cần tập tin */
-var AC=null, AVOL=0.16;
+/* Các tiếng của khóa nằm ở tk/pin.js */
+var AC=null;
 function sndOn(){ return PS.soundOn(); }   /* công tắc âm thanh chung của Proskills */
 function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC=null; } } if(AC && AC.state==='suspended') AC.resume(); return AC; }
 window.addEventListener('pointerdown', function(){ if(sndOn()) ac(); }, {once:true, passive:true});
-function tone(f,t0,dur,type,vol,attack){ var c=ac(); if(!c) return; var o=c.createOscillator(), g=c.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,c.currentTime+t0);
-  g.gain.setValueAtTime(0.0001,c.currentTime+t0); g.gain.exponentialRampToValueAtTime((vol||1)*AVOL,c.currentTime+t0+(attack||0.01)); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+dur);
-  o.connect(g); g.connect(c.destination); o.start(c.currentTime+t0); o.stop(c.currentTime+t0+dur+0.05); }
-function noise(t0,dur,freq,vol,sweep){ var c=ac(); if(!c) return; var n=c.sampleRate*dur, b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0); for(var i=0;i<n;i++) d[i]=Math.random()*2-1;
-  var s=c.createBufferSource(); s.buffer=b; var f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.setValueAtTime(freq,c.currentTime+t0); if(sweep) f.frequency.exponentialRampToValueAtTime(sweep,c.currentTime+t0+dur); f.Q.value=0.9;
-  var g=c.createGain(); g.gain.setValueAtTime((vol||1)*AVOL,c.currentTime+t0); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+dur);
-  s.connect(f); f.connect(g); g.connect(c.destination); s.start(c.currentTime+t0); }
-function sfx(k){
-  if(!sndOn()) return; if(!ac()) return;
-  if(k==='ok'){ tone(784,0,.18,'triangle',.9); tone(1047,.09,.35,'triangle',.8); }
-  else if(k==='no'){ tone(196,0,.22,'sine',.9); tone(165,.08,.28,'sine',.6); }
-  else if(k==='tap'){ tone(1319,0,.06,'sine',.35); }
-  else if(k==='whoosh'){ noise(0,.32,500,.5,2400); }
-  else if(k==='stamp'){ noise(0,.12,180,1.2,90); tone(70,0,.25,'sine',1.6); [220,330,415,523].forEach(function(f,i){ tone(f,.08,1.6-i*.2,'sine',.45-i*.08,.005); }); }
-  else if(k==='badge'){ [523,587,659,784,880,1047].forEach(function(f,i){ tone(f,i*.09,.5,'sine',.7); tone(f*2,i*.09,.25,'sine',.12); }); }
-  else if(k==='open'){ [392,523,659,784].forEach(function(f,i){ tone(f,i*.07,.4,'triangle',.6); }); noise(.25,.5,4000,.25,8000); }
-}
 /* Đọc tiếng Nhật bằng giọng có sẵn trong máy */
 function jaVoice(){ try{ return speechSynthesis.getVoices().filter(function(v){ return /^ja/i.test(v.lang); })[0]||null; }catch(e){ return null; } }
 function speak(t){
@@ -132,17 +115,15 @@ function paceHTML(){
     [1,2,3].map(function(n){ return '<button class="chp'+(pace()===n?' sel':'')+'" data-act="pace" data-n="'+n+'">'+n+' trạm/ngày'+(n===1?' (mặc định)':'')+'</button>'; }).join('')+'</div><p class="small" style="margin:10px 0 0">'+paceLine()+'</p></div>';
 }
 /* --- Khoảnh khắc xong trạm --- */
-function petals(n){ var h=''; for(var i=0;i<(n||18);i++){ h+='<i class="petal" style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*1.6).toFixed(2)+'s;animation-duration:'+(3+Math.random()*2.5).toFixed(2)+'s;transform:scale('+(0.6+Math.random()*0.7).toFixed(2)+')"></i>'; } return '<div class="petals" aria-hidden="true">'+h+'</div>'; }
 function victory(n){
   var a=aiOf(n); if(!a || !a.boss) return;
-  var mood=a.boss==='yeu'?'deflated':'angry';
   var ov=document.createElement('div'); ov.className='ov vic'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
-  ov.innerHTML=petals(22)+'<div class="ov__box"><div class="vic__boss"><div class="vic__av">'+av(a.boss,mood)+'</div><div class="vic__smoke"></div></div>'+
+  ov.innerHTML=hoaGiay()+'<div class="ov__box"><div class="vic__shin">'+av('hau','cheer')+'</div>'+
     '<p class="kicker">TRẠM '+pad(n)+' · '+esc(a.vn)+'</p><h2>'+T('[Tên] đã nhận ra '+CHAR[a.boss].n.charAt(0).toLowerCase()+CHAR[a.boss].n.slice(1)+'!')+'</h2>'+
-    '<p class="muted">Ba chặng đã xong. Thẻ ghi nhớ của trạm đang chờ bạn.</p>'+
-    '<button class="btn btn--gold btn--full invite" data-act="chest" data-n="'+n+'">Nhận thẻ ghi nhớ</button></div>';
+    '<p class="muted">Ba chặng đã xong. Huy hiệu và thẻ ghi nhớ của trạm đang chờ bạn.</p>'+
+    '<button class="btn btn--gold btn--full invite" data-act="chest" data-n="'+n+'">Nhận huy hiệu</button></div>';
   $$('.ov').forEach(function(o){ o.remove(); });
-  document.body.appendChild(ov); sfx('stamp'); setTimeout(function(){ sfx('badge'); },900);
+  document.body.appendChild(ov); sfx('badge');
 }
 /* --- Nghi thức nhận vé hoàn thành (Nhật Bản) --- */
 var CER={i:0,lines:[]};
@@ -159,11 +140,11 @@ function cerTap(){
   if(CER.i===0) p.innerHTML='';
   if(CER.i<CER.lines.length){
     var el=document.createElement('p'); el.className='cer__line'; el.textContent=CER.lines[CER.i]; p.appendChild(el); CER.i++;
-    tone(523+CER.i*60,0,.8,'sine',.5);
+    sfx('not',CER.i);
     if(CER.i<CER.lines.length){ var h=document.createElement('p'); h.className='cer__hint sm'; h.textContent='Chạm tiếp'; p.appendChild(h); setTimeout(function(){ var hs=$$('#cerPaper .cer__hint'); hs.slice(0,-1).forEach(function(x){ x.remove(); }); },10); }
     else {
       CER.done=1; $$('#cerPaper .cer__hint').forEach(function(x){ x.remove(); });
-      setTimeout(function(){ var s=document.createElement('div'); s.className='cer__seal'; s.innerHTML=sealSVG('志',86); p.appendChild(s); sfx('stamp');
+      setTimeout(function(){ var s=document.createElement('div'); s.className='cer__seal'; s.innerHTML=pinSVG(8,86); p.appendChild(s); sfx('stamp');
         $('#cerEnd').innerHTML='<p class="cer__by">'+esc(S.name)+' · '+fmtDate(Date.now())+'</p><button class="btn btn--gold btn--full invite" data-act="claim" data-n="8">Nhận vé hoàn thành</button>'; }, 900);
     }
   }
@@ -231,7 +212,7 @@ function a4Sections(){
   var top='<section class="rsec rsec--top"><small>BẢN GHI CHÉP · '+esc(COURSE)+'</small><h1>Hành trang sang Nhật</h1>'+
     '<div class="rgrid"><div><small>Học viên</small><b>'+esc(S.name)+'</b></div><div><small>Lớp · Diện</small><b>'+esc(S.cls)+' · '+esc(S.path)+'</b></div><div><small>Lên đường</small><b>'+fmtDate(S.created)+'</b></div></div>'+
     (goalText()?'<div class="rgoal"><small>Mục tiêu của tôi</small><p>'+esc(goalText())+'</p></div>':'')+
-    '<div class="tiles rtiles"><div class="tl dau"><small>Con dấu</small><b>'+doneCount()+'<span>/'+TOTAL_ACTS+'</span></b></div><div class="tl xp"><small>XP</small><b>'+xpTotal()+'</b></div><div class="tl ins"><small>Insight</small><b>'+insTotal()+'</b></div><div class="tl fire"><small>Chuỗi ngày</small><b>'+streak()+'</b></div></div></section>';
+    '<div class="tiles rtiles"><div class="tl dau"><small>Chặng đã xong</small><b>'+doneCount()+'<span>/'+TOTAL_ACTS+'</span></b></div><div class="tl xp"><small>XP</small><b>'+xpTotal()+'</b></div><div class="tl ins"><small>Insight</small><b>'+insTotal()+'</b></div><div class="tl fire"><small>Chuỗi ngày</small><b>'+streak()+'</b></div></div></section>';
   var out=[top]; AIS.forEach(function(a){ var h=repSection(a); if(h) out.push(h); }); var f=repSection(FINAL); if(f) out.push(f);
   if(S.seals[8]) out.push('<section class="rsec">'+ticketHTML()+'</section>');
   out.push(statsHTML());
@@ -388,22 +369,22 @@ function openChest(n){
   if(n===8 && !S.seals[8]){ ceremony(); return; }
   var got=!!S.seals[n];
   var ov=document.createElement('div'); ov.className='ov chest'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
-  ov.innerHTML='<div class="ov__box"><div class="badgeBig">'+sealSVG(a.badge.k,110)+'</div>'+
+  ov.innerHTML='<div class="ov__box"><div class="badgeBig">'+pinSVG(n,124)+'</div>'+
     '<p class="kicker">Huy hiệu mới</p><h2>'+esc(a.badge.n)+'</h2><p class="muted">'+esc(a.badge.d)+'</p>'+kinhHTML(a)+
-    '<button class="btn btn--gold btn--full" data-act="'+(got?'closeOv':'claim')+'" data-n="'+n+'">'+(got?'Đóng':(n===8?'Nhận vé hoàn thành':'Đóng dấu vào sổ hành trình'))+'</button></div>';
+    '<button class="btn btn--gold btn--full" data-act="'+(got?'closeOv':'claim')+'" data-n="'+n+'">'+(got?'Đóng':(n===8?'Nhận vé hoàn thành':'Cài vào sổ hành trình'))+'</button></div>';
   ov.addEventListener('click', function(e){ if(e.target===ov) ov.remove(); });
   document.body.appendChild(ov); sfx('open');
 }
 function kinhHTML(a){
   var k=a.kinh, col=a.col||'#C98A12';
-  return '<div class="bk" style="--kc:'+col+'"><div class="bk__h"><span class="bk__seal">'+sealSVG(a.badge?a.badge.k:a.k,40)+'</span><div><small>'+(a.n===8?'ĐỦ BỘ THẺ GHI NHỚ':'TRẠM '+pad(a.n)+' · '+esc(a.vn))+'</small><h3>'+esc(k.t)+'</h3></div></div>'+
+  return '<div class="bk" style="--kc:'+col+'"><div class="bk__h"><span class="bk__seal">'+pinSVG(a.n,44)+'</span><div><small>'+(a.n===8?'ĐỦ BỘ THẺ GHI NHỚ':'TRẠM '+pad(a.n)+' · '+esc(a.vn))+'</small><h3>'+esc(k.t)+'</h3></div></div>'+
     '<ul>'+k.p.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+
     (a.n===8 && myKinh() ? '<div class="bk__mine"><small>Lời hứa bạn đã viết</small><p>"'+esc(myKinh())+'"</p></div>' : '')+
     '<div class="bk__prov"><span class="jp">'+k.jp+'</span> '+spk(k.jp)+'<small>'+esc(k.ro)+'</small><p>'+esc(k.vi)+'</p></div></div>';
 }
 function myKinh(){ var x=S.d['x.f3.1']||{}; return String(x.kinh||'').trim(); }
 function ticketHTML(){
-  var seals=AIS.map(function(a){ return '<div class="seal on">'+sealSVG(a.badge?a.badge.k:a.k,40)+'</div>'; }).join('');
+  var seals=AIS.map(function(a){ return '<div class="seal on">'+pinSVG(a.n,40)+'</div>'; }).join('');
   return '<div class="ticket" id="ticket"><div class="ticket__h"><small>VÉ HOÀN THÀNH · '+esc(COURSE)+'</small><b>Hành trang sang Nhật</b></div><div class="ticket__b">'+
     '<div class="row2"><div><small>Học viên</small><strong>'+esc(S.name)+'</strong></div><div><small>Lớp · Diện</small><strong>'+esc(S.cls)+' · '+esc(S.path)+'</strong></div></div>'+
     '<div class="row2" style="margin-top:6px"><div><small>Lên đường</small><strong>'+fmtDate(S.created)+'</strong></div><div><small>Về đích</small><strong>'+fmtDate(S.seals[8]||Date.now())+'</strong></div></div>'+
@@ -419,7 +400,7 @@ function openTicket(){
 }
 function ticketSave(){
   var q=myKinh();
-  drawPNG(900, q?720:600, function(g,W,H){
+  pinImgs(function(ph){ drawPNG(900, q?720:600, function(g,W,H){
     var gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#FFF9EA'); gr.addColorStop(1,'#FFEFC4'); g.fillStyle=gr; g.fillRect(0,0,W,H);
     g.fillStyle='#1F67AE'; g.fillRect(0,0,W,150);
     g.fillStyle='#F4B63B'; g.font='700 24px "Be Vietnam Pro",sans-serif'; g.fillText('VÉ HOÀN THÀNH · '+COURSE,48,58);
@@ -428,20 +409,18 @@ function ticketSave(){
     g.fillText('Lên đường',48,296); g.fillText('Về đích',500,296);
     g.fillStyle='#1A2B42'; g.font='700 32px "Be Vietnam Pro",sans-serif'; g.fillText(String(S.name),48,246); g.fillText(S.cls+' · '+S.path,500,246);
     g.fillText(fmtDate(S.created),48,336); g.fillText(fmtDate(S.seals[8]||Date.now()),500,336);
-    AIS.forEach(function(a,i){ var cx=90+i*120, cy=440; g.save(); g.translate(cx,cy); g.rotate(-0.14);
-      g.strokeStyle='#C8372D'; g.lineWidth=5; g.beginPath(); g.arc(0,0,46,0,Math.PI*2); g.stroke(); g.lineWidth=2; g.beginPath(); g.arc(0,0,37,0,Math.PI*2); g.stroke();
-      g.fillStyle='#C8372D'; g.font='800 40px "M PLUS Rounded 1c","Hiragino Sans",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(a.badge.k,0,2); g.restore(); });
+    ph.forEach(function(m,i){ try{ g.drawImage(m,40+i*120,392,100,100); }catch(e){} });
     g.textAlign='left'; g.textBaseline='alphabetic';
     if(q){ g.fillStyle='#5A3B00'; g.font='italic 500 25px "Be Vietnam Pro",sans-serif'; wrapText(g,'"'+q+'"',48,560,W-96,34); }
     g.fillStyle='#8A6A1F'; g.font='500 20px "Be Vietnam Pro",sans-serif'; g.fillText('Proskills · JPC · Đi đến nơi, về đến chốn',48,H-40);
-  }, 'Ve-hoan-thanh_'+norm(S.name)+'.png');
+  }, 'Ve-hoan-thanh_'+norm(S.name)+'.png'); });
 }
 function claim(n){
   if(!S.seals[n]){ S.seals[n]=Date.now(); if(n!==8) S.d.sealNew=n; }
-  var g=addXP('chest.'+n,n===8?100:50,true); save(true); sfx('badge');
+  var g=addXP('chest.'+n,n===8?100:50,true); save(true); sfx(n===8?'badge':'pin');
   $$('.ov').forEach(function(o){ o.remove(); });
   go('home'); window.scrollTo(0,0);
   if(n===8){ setTimeout(openTicket, noMotion()?50:600); if(g) setTimeout(function(){ pointToast(g,0,'Đã về đích!'); }, 900); }
-  else if(g) setTimeout(function(){ pointToast(g,0,'Sổ hành trình đã có dấu Trạm '+n+'!'); }, 700);
+  else if(g) setTimeout(function(){ pointToast(g,0,'Sổ hành trình có thêm huy hiệu Trạm '+n+'!'); }, 700);
 }
 

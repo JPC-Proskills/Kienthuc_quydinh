@@ -1,6 +1,6 @@
-/* TK · Hành trang sang Nhật · tk/book.js · SỔ HÀNH TRÌNH: bìa sổ, sổ lò xo gáy trên, bấm vào thì bìa lật lên, hiện trang ghi chú của học viên và trang con dấu.
+/* TK · Hành trang sang Nhật · tk/book.js · SỔ HÀNH TRÌNH: bìa sổ, sổ lò xo gáy trên, bấm vào thì bìa lật lên, hiện trang ghi chú của học viên và trang huy hiệu.
    Trang ghi chú lấy từ: S.goal (chặng Lên đường), S.d.slogan, S.d.memo (tự viết trong sổ), các bước 'write' trong khóa. */
-var BK={open:0, p:0};   /* p: 0 = mục tiêu và slogan; giữa = các trang tự nhắc; trang cuối = con dấu */
+var BK={open:0, p:0};   /* p: 0 = mục tiêu và slogan; giữa = các trang tự nhắc; trang cuối = huy hiệu */
 /* mọi điều học viên đã tự viết trong khóa, mới nhất ở trên */
 function bookNotes(){
   var L=[];
@@ -74,8 +74,8 @@ function bookPage(){
         (!G.length?'<li class="no">Mỗi khi bạn viết lời nhắc ở một trạm, câu đó sẽ tự hiện ở đây.</li>':'')+'</ul>';
   } else {
     var got=AIS.filter(function(a){ return S.seals[a.n]; }).length;
-    h+='<h3>Con dấu đã nhận</h3><p class="bko__n">'+(got===7?'Đủ cả 7 con dấu rồi, giỏi quá!':(got?'Bạn có '+got+'/7 con dấu.':'Qua mỗi trạm, bạn nhận một con dấu.'))+'</p><div class="bko__g">'+AIS.map(function(a){ var on=S.seals[a.n];
-      return '<div class="'+(on?'on':'')+(S.d.sealNew===a.n?' drop':'')+'">'+(on?sealSVG(a.badge?a.badge.k:a.k,54):'<span>'+a.n+'</span>')+'<b>'+esc(a.vn)+'</b></div>'; }).join('')+'</div>'+
+    h+='<h3>Huy hiệu đã nhận</h3><p class="bko__n">'+(got===7?'Đủ cả 7 huy hiệu rồi, giỏi quá!':(got?'Bạn có '+got+'/7 huy hiệu.':'Qua mỗi trạm, bạn nhận một huy hiệu.'))+'</p><div class="bko__g">'+AIS.map(function(a){ var on=S.seals[a.n];
+      return '<div class="'+(on?'on':'')+(S.d.sealNew===a.n?' drop':'')+'">'+(on?pinSVG(a.n,58):'<span>'+a.n+'</span>')+'<b>'+esc(a.vn)+'</b></div>'; }).join('')+'</div>'+
       '<p class="bko__n">Lên đường ngày '+fmtDate(S.created)+(S.seals[8]?', về đích ngày '+fmtDate(S.seals[8]):'')+'.</p>';
   }
   return h+'</div><div class="bko__nav"><button type="button" data-act="'+(BK.p?'bkTurn':'bkClose')+'" data-i="-1">'+(BK.p?'‹ Trang trước':'Gấp sổ lại')+'</button><small>'+(BK.p+1)+'/'+(last+1)+'</small><button type="button" data-act="'+(BK.p<last?'bkTurn':'bkClose')+'" data-i="1">'+(BK.p<last?'Trang sau ›':'Gấp sổ lại')+'</button></div></div>';
@@ -84,7 +84,7 @@ function bookHTML(){
   if(S.d.sealNew){ BK.open=1; BK.p=99; }
   var nx=nextTarget(), got=AIS.filter(function(a){ return S.seals[a.n]; }).length;
   return '<section class="bkw" aria-label="Sổ hành trình"><div class="bko'+(BK.open?' open':'')+'" id="book">'+(BK.open?bookPage():'')+bookCover()+'</div>'+
-    '<div class="bkw__x"><p>'+(S.seals[8]?'Bạn đã về đích ngày '+fmtDate(S.seals[8]):'Con dấu <b>'+got+'/7</b><span class="bkw__d">'+AIS.map(function(a){ return '<i class="'+(S.seals[a.n]?'on':'')+'"></i>'; }).join('')+'</span>')+'</p>'+
+    '<div class="bkw__x"><p>'+(S.seals[8]?'Bạn đã về đích ngày '+fmtDate(S.seals[8]):'Huy hiệu <b>'+got+'/7</b><span class="bkw__d">'+AIS.map(function(a){ return '<i class="'+(S.seals[a.n]?'on':'')+'"></i>'; }).join('')+'</span>')+'</p>'+
     (S.seals[8]?'<button class="btn btn--full" data-act="ticket">Xem vé hoàn thành</button>':(nx?'<button class="btn btn--full invite" data-act="ai" data-n="'+nx.n+'">'+esc(nx.label)+'</button>':''))+'</div></section>';
 }
 /* --- Lật giấy: tờ giấy được cắt thành nhiều dải ngang, mép dưới nhấc lên trước, cong dần rồi vòng qua gáy lò xo ---
@@ -161,7 +161,7 @@ function gateIntro(done){
   el.innerHTML='<div class="gin__b"><div class="bko" id="ginBook"><div class="bko__page gin__p"><span class="gin__s">'+hau('hi','wave hop')+'</span><h3>'+T('Chào [Tên]!')+'</h3><p class="hand">Từ hôm nay, cuốn sổ này là của bạn.</p><p class="hand">Bạn viết mục tiêu, slogan và những điều tự nhắc mình vào đây nhé.</p></div>'+bookCover({tag:'div'})+'</div></div>'+
     '<button class="trn__skip" data-act="ginSkip">Bỏ qua '+icon('next',14)+'</button>';
   document.body.appendChild(el);
-  [523,587,659].forEach(function(f,i){ tone(f,.3+i*.3,.6,'sine',.35); });
+  sfx('vao');
   var T0=setTimeout(function(){ var g=$('#ginBook'); flipSheet(g,g.querySelector('.bko__face'),1); g.classList.add('open'); sfx('open'); },1300);
   var fin=function(){ clearTimeout(T0); clearTimeout(T1); clearTimeout(T2); if(!el.parentNode) return; el.remove(); done(); };
   var T1=setTimeout(function(){ el.classList.add('out'); },5600), T2=setTimeout(fin,6100);

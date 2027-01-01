@@ -134,7 +134,7 @@ var IC = {
 };
 function icon(k,sz,sw){ sz=sz||22; return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[k]||'')+'</svg>'; }
 
-/* con dấu đỏ son trên sổ hành trình */
+/* con dấu của doanh nghiệp, chỉ dùng trên phiếu thu mẫu */
 function sealSVG(k, sz){
   sz=sz||48; var fs = k.length>1 ? 30 : 44;
   return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-8 50 50)">'+

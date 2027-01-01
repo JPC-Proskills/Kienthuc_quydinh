@@ -35,7 +35,7 @@ function nbOverview(){
   for(var i=0;i<7;i++){ var k=dkey(d), m=S.days[k]||0; days.push([k,m,d.getDay()]); if(m>mx) mx=m; d.setDate(d.getDate()+1); }
   var wd=['CN','T2','T3','T4','T5','T6','T7'];
   return '<div class="tiles">'+
-    '<div class="tl dau" data-t="dn"><small>'+icon('seal',16)+' Con dấu</small><b><span data-n="'+dn+'">'+dn+'</span><span style="font-size:16px;color:var(--muted)">/'+TOTAL_ACTS+'</span></b></div>'+
+    '<div class="tl dau" data-t="dn"><small>'+icon('seal',16)+' Chặng đã xong</small><b><span data-n="'+dn+'">'+dn+'</span><span style="font-size:16px;color:var(--muted)">/'+TOTAL_ACTS+'</span></b></div>'+
     '<div class="tl xp" data-t="xp"><small>'+icon('star',16)+' XP</small><b data-n="'+xp+'">'+xp+'</b></div>'+
     '<div class="tl ins" data-t="ins"><small>'+icon('bulb',16)+' Insight</small><b data-n="'+ins+'">'+ins+'</b></div>'+
     '<div class="tl fire" data-t="sk"><small>'+icon('flame',16)+' Chuỗi ngày học</small><b data-n="'+sk+'">'+sk+'</b></div></div>'+

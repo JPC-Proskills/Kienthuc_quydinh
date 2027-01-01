@@ -20,7 +20,7 @@ var AIS = [
     shield:'Theo luật Việt Nam, công ty phái cử (công ty đưa bạn sang Nhật) phải cho bạn biết mọi khoản phí và không được dùng cò. Bạn có quyền hỏi và xem kỹ trước khi ký.',
     bossLine:'Có người tự nhận là "người quen có đường dây", hứa đi nhanh, bao đậu, chỉ cần bạn đóng tiền riêng cho họ.',
     acts:['a11','a12','a13'], warm:'w1',
-    badge:{k:'道', n:'Đi Đúng Đường', d:'Bạn chọn đúng đường ngay từ trước ngày bay.'},
+    badge:{n:'Đi Đúng Đường', d:'Bạn chọn đúng đường ngay từ trước ngày bay.'},
     kinh:{t:'Thẻ ghi nhớ số 1 · Đi Đúng Đường', p:[
       'Chỉ đi qua doanh nghiệp phái cử có giấy phép còn hạn. Bạn kiểm tra giấy phép trên trang web của DOLAB (Cục Quản lý lao động ngoài nước).',
       'Đọc kỹ hợp đồng. Mọi khoản phí phải ghi rõ trong hợp đồng, đóng cho doanh nghiệp và có phiếu thu.',
@@ -31,7 +31,7 @@ var AIS = [
     shield:'Không ai được giữ thẻ cư trú, hộ chiếu của bạn, kể cả Công ty: tấm thẻ ấy luôn nằm trong tay bạn.',
     bossLine:'Trong đầu mình hay có những câu như: "quên thẻ một hôm thôi mà", "cho bạn mượn một lần thôi", "bật kiếm tiền TikTok/Youtube ai biết".',
     acts:['a21','a22','a23'], warm:'w2',
-    badge:{k:'証', n:'Giữ Thẻ', d:'Bạn biết giữ và đọc thẻ cư trú đúng cách.'},
+    badge:{n:'Giữ Thẻ', d:'Bạn biết giữ và đọc thẻ cư trú đúng cách.'},
     kinh:{t:'Thẻ ghi nhớ số 2 · Giữ Thẻ', p:[
       'Thẻ cư trú luôn mang theo người. Không cho mượn, không gửi ai giữ hộ, không đăng ảnh thẻ lên mạng.',
       'Thẻ ghi rõ bạn được làm gì: chỉ làm ở nơi đã đăng ký (Công ty tiếp nhận) và không được kiếm thêm thu nhập nào khác.',
@@ -42,7 +42,7 @@ var AIS = [
     shield:'Hợp đồng thuê nhà và nội quy giúp bạn có chỗ ở ổn định, yên tĩnh, và giữ chỗ ở cho các em Kohai sau này.',
     bossLine:'Ở KTX, suy nghĩ này xuất hiện ngay trong phòng: "ngủ nhờ một đêm thôi mà", "ai cũng vứt rác vậy mà".',
     acts:['a31','a32','a33'], warm:'w3',
-    badge:{k:'和', n:'Hòa Khí', d:'Bạn giữ được nhà chung yên ổn cho mình và cho Kohai.'},
+    badge:{n:'Hòa Khí', d:'Bạn giữ được nhà chung yên ổn cho mình và cho Kohai.'},
     kinh:{t:'Thẻ ghi nhớ số 3 · Hòa Khí', p:[
       'Không đưa người ngoài vào ở KTX. Đi xa, trọ ở ngoài thì báo trước cho Công ty và Hiệp hội.',
       'Giữ yên lặng sau 10 giờ tối, phân loại rác đúng ngày, giữ chỗ ở sạch sẽ.',
@@ -53,7 +53,7 @@ var AIS = [
     shield:'Luật lao động Nhật bảo vệ giờ làm, tiền tăng ca, ngày phép của bạn. Nếu bị đối xử sai, bạn có quyền báo lên cơ quan chức năng. Công ty không được vì vậy mà gây khó cho bạn.',
     bossLine:'Ở xưởng, suy nghĩ này có hai kiểu: "ăn gian năm phút ai biết" và "bị bắt nạt thì cứ chịu, nói ra mất việc".',
     acts:['a41','a42','a43'], warm:'w4',
-    badge:{k:'誠', n:'Ngay Thẳng', d:'Bạn trung thực với Công ty và biết bảo vệ quyền lợi đúng cách.'},
+    badge:{n:'Ngay Thẳng', d:'Bạn trung thực với Công ty và biết bảo vệ quyền lợi đúng cách.'},
     kinh:{t:'Thẻ ghi nhớ số 4 · Ngay Thẳng', p:[
       'Đọc hiểu phiếu lương: lấy tổng thu nhập trừ thuế, bảo hiểm và tiền nhà thì ra thực lĩnh, là số tiền bạn thật sự nhận. Tiền hưu trí được nhận lại một phần khi về nước.',
       'Trung thực từng phút chấm công, từng món đồ của Công ty. Lỗi của mình thì nhận và sửa.',
@@ -64,7 +64,7 @@ var AIS = [
     shield:'Luật giao thông và quy định nơi công cộng giữ an toàn cho chính bạn trên đường, ngoài biển, giữa phố.',
     bossLine:'Ra phố, mình dễ tự nhủ: "đồ bỏ đi mà", "ai cũng đi vỉa hè", "biển cấm chỉ để dọa thôi".',
     acts:['a51','a52','a53'], warm:'w5',
-    badge:{k:'慎', n:'Cẩn Trọng', d:'Bạn đi giữa phố Nhật mà không "vấp" luật nào.'},
+    badge:{n:'Cẩn Trọng', d:'Bạn đi giữa phố Nhật mà không "vấp" luật nào.'},
     kinh:{t:'Thẻ ghi nhớ số 5 · Cẩn Trọng', p:[
       'Không lấy thứ không phải của mình: xe đạp bỏ đi, đồ ở điểm rác, rau quả nhà người khác, sò ốc ở vùng cấm.',
       'Xe đạp: đi bên trái lòng đường, bật đèn, không điện thoại, không tai nghe, không chở người. Xe tự chạy bằng ga thường cần bằng lái, chưa chắc thì hỏi trước khi mua.',
@@ -75,7 +75,7 @@ var AIS = [
     shield:'Luật Nhật trừng phạt kẻ lừa đảo. Bị lừa mà báo sớm, cảnh sát và Hiệp hội đứng về phía bạn.',
     bossLine:'"Giúp anh một chút thôi", "thử một lần xem"… Họ không bảo bạn làm việc xấu. Họ chỉ xin dùng những thứ đứng tên bạn.',
     acts:['a61','a62','a63'], warm:'w6',
-    badge:{k:'眼', n:'Tinh Mắt', d:'Bạn đã nhận ra ba kiểu lừa đảo hay gặp.'},
+    badge:{n:'Tinh Mắt', d:'Bạn đã nhận ra ba kiểu lừa đảo hay gặp.'},
     kinh:{t:'Thẻ ghi nhớ số 6 · Tinh Mắt', p:[
       'Tài khoản, thẻ, điện thoại, địa chỉ đứng tên mình: không bán, không cho thuê, không cho mượn.',
       'Chỉ làm việc ở nơi đã đăng ký. Ai mời việc nhẹ lương cao rồi dặn bạn giấu Công ty thì đó là bẫy.',
@@ -86,7 +86,7 @@ var AIS = [
     shield:'Luật Nhật không cho lấy lãi quá cao và phạt người đòi nợ bằng cách đe dọa. Nếu bị dọa, bạn gọi cảnh sát.',
     bossLine:'Lúc đầu bạn được thắng, sau đó nợ cứ dày lên. Khi bạn cùng đường, kẻ lừa đảo nhắn tới: "Muốn trả nợ không? Có việc này kiếm được tiền…"',
     acts:['a71','a72','a73'], warm:'w7',
-    badge:{k:'克', n:'Tự Chủ', d:'Bạn làm chủ được đồng tiền và thời gian của mình.'},
+    badge:{n:'Tự Chủ', d:'Bạn làm chủ được đồng tiền và thời gian của mình.'},
     kinh:{t:'Thẻ ghi nhớ số 7 · Tự Chủ', p:[
       'Không đánh bạc ăn tiền: lô đề, cá độ, đánh bài, kể cả qua mạng hay với bạn bè.',
       'Không vay nóng (vay ngoài với lãi rất cao). Không nên cho vay tiền hay chơi hụi. Bị đòi nợ, đe dọa: báo cảnh sát, Hiệp hội, Esuhai.',
@@ -96,7 +96,7 @@ var AIS = [
 var FINAL = {n:8, gain:'Đến đích rồi, [Tên] giỏi quá! Xong chặng cuối, bạn có thẻ liên hệ khẩn cấp, có lời hứa của riêng mình và sẵn sàng sang Nhật làm việc.', k:'準備完了', kana:'じゅんびかんりょう', ro:'Junbi kanryō · Đã chuẩn bị xong', vn:'Sẵn sàng', d:'Đủ hành trang để sang Nhật làm việc', ic:'peak', col:'#C98A12',
   intro:'[Tên] đã qua đủ 7 trạm, sắp sẵn sàng sang Nhật rồi. Còn ba việc nữa thôi: xem trước những việc cần làm khi hết hợp đồng, làm thẻ liên hệ khẩn cấp và viết lời hứa của mình.',
   acts:['f1','f2','f3'],
-  badge:{k:'志', n:'Sẵn Sàng Sang Nhật', d:'Bạn đã chuẩn bị đủ hành trang để sang Nhật làm việc.'},
+  badge:{n:'Sẵn Sàng Sang Nhật', d:'Bạn đã chuẩn bị đủ hành trang để sang Nhật làm việc.'},
   kinh:{t:'Đủ bộ thẻ ghi nhớ · Lời hứa của bạn', p:[
     'Bảy thẻ đầu là quy định cần nhớ. Trang cuối là lời hứa bạn tự viết.',
     'Thu xếp chu toàn trước khi về nước: đóng tài khoản, hủy điện thoại, trả hết nợ, làm thủ tục Nenkin.',
