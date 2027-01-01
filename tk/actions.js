@@ -66,6 +66,7 @@ document.addEventListener('click', function(e){
     case 'swNext': swNext(); break;
     case 'chip': chipTap(i,j); break;
     case 'sitCheck': sitCheck(i); break;
+    case 'gd': callAct(t.getAttribute('data-k'), t.getAttribute('data-i')); break;
     case 'rcf': rcTap(t.getAttribute('data-k')); break;
     case 'ord': ordTap(i); break;
     case 'tikOpen': tikOpen(t.getAttribute('data-u')); return;
