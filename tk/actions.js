@@ -55,6 +55,8 @@ document.addEventListener('click', function(e){
       else drawNb(S.d.seen); break;
     case 'cerTap': cerTap(); break;
     case 'veh': vehAns(i,t.getAttribute('data-v')); break;
+    case 'rd': rideAns(+t.getAttribute('data-j')); break;
+    case 'rdn': rideNext(); break;
     case 'sign': signAns(i,j); break;
     case 'scn': scnTap(t.getAttribute('data-k')); break;
     case 'mood': var cid=t.getAttribute('data-c'), ms=CHAR[cid].moods, mi=(+t.getAttribute('data-m')+1)%ms.length; t.setAttribute('data-m',mi); t.innerHTML=av(cid,ms[mi]); sfx('tap'); break;

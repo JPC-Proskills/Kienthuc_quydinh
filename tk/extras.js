@@ -69,6 +69,7 @@ function vehAns(i,v){ var x=xs(CUR.id,CUR.i); x.a=x.a||{}; var r=x.a[i]=x.a[i]||
 STEP.signs = {
   view:function(s,x){
     x.a=x.a||{};
+    if(s.ride) return rideHTML(s,x);
     var h='<p class="hint">'+esc(s.intro)+'</p><div class="sgrid" id="sgrid">';
     s.items.forEach(function(it,i){
       var r=x.a[i]||{bad:[]};
@@ -80,7 +81,7 @@ STEP.signs = {
     if(s.items.every(function(it,i){ return x.a[i]&&x.a[i].ok; })) h+=srcLine(s.src);
     return h;
   },
-  state:function(s,x){ x.a=x.a||{}; var n=s.items.filter(function(it,i){ return !(x.a[i]&&x.a[i].ok); }).length; return n?{ok:false,msg:'Còn '+n+' biển chưa đọc đúng',q:'#sgrid'}:{ok:true}; }
+  state:function(s,x){ x.a=x.a||{}; var n=s.items.filter(function(it,i){ return !(x.a[i]&&x.a[i].ok); }).length; return n?{ok:false,msg:'Còn '+n+' biển chưa đọc đúng',q:s.ride?'#rd':'#sgrid'}:{ok:true}; }
 };
 function signAns(i,j){ var s=CUR.s, x=xs(CUR.id,CUR.i); x.a=x.a||{}; var r=x.a[i]=x.a[i]||{bad:[]}; if(r.ok) return;
   if(j===s.items[i].a){ r.ok=1; sfx('ok'); if(!r.bad.length) addXP('sign.'+CUR.id+'.'+i,3,true); } else { if(r.bad.indexOf(j)<0) r.bad.push(j); sfx('no'); }
