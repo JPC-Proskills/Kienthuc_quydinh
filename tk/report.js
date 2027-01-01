@@ -24,14 +24,14 @@ function drawAsk(){
 function qaItem(q){
   var a=aiOf(q.ai), open=aiOpen(q.ai);
   return '<details class="qa"><summary><span>'+esc(q.q)+'</span>'+icon('next',16)+'</summary><div class="qa__a"><p>'+esc(q.a)+'</p>'+
-    (q.s?'<div class="src">'+icon('scroll',15)+'<span>Căn cứ: '+esc(q.s)+'</span></div>':'')+
+    (q.s?'<div class="src">'+icon('scroll',15)+'<span>Theo: '+esc(q.s)+'</span></div>':'')+
     (open?'<button class="chip chip--go" data-act="askGo" data-n="'+q.ai+'">Xem lại ở '+esc(a.vn)+' '+icon('next',12)+'</button>':'<span class="chip chip--lock">'+icon('lock',12)+' Học ở '+esc(a.vn)+'</span>')+'</div></details>';
 }
 function drawAskBody(){
   var b=$('#askBody'), h='';
   if(askQ.trim().length>=2){
     var hits=QA.filter(function(q){ return qaHit(q,askQ); });
-    h='<p class="small muted">'+hits.length+' kết quả cho "'+esc(askQ)+'"</p>'+(hits.length?hits.map(qaItem).join(''):'<div class="card empty">Chưa có câu này. Hỏi người hướng dẫn, Hiệp hội hoặc Esuhai nhé.</div>');
+    h='<p class="small muted">'+hits.length+' kết quả cho "'+esc(askQ)+'"</p>'+(hits.length?hits.map(qaItem).join(''):'<div class="card empty">Ở đây chưa có câu này. Bạn hỏi người hướng dẫn, Hiệp hội hoặc Esuhai nhé.</div>');
   } else if(askCh){
     var ch=QA_CH.filter(function(c){ return c.k===askCh; })[0];
     h='<button class="back" data-act="askCh" data-k="">'+icon('back',18)+' Tất cả chủ đề</button><h3 style="margin:0 0 10px">'+esc(ch.t)+'</h3>'+QA.filter(function(q){ return q.c===askCh; }).map(qaItem).join('');

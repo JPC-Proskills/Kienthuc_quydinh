@@ -786,7 +786,7 @@
         } catch (err) { recovered = false; }
       });
       PS.toast(recovered ? 'Chưa khôi phục được. Bài cũ đã được giữ lại. Kiểm tra dung lượng rồi thử lại.' :
-        'Khôi phục bị gián đoạn. Hãy giữ tệp sao lưu và kiểm tra bài trước khi tiếp tục.');
+        'Khôi phục chưa xong thì bị dừng. Bạn giữ tệp sao lưu và xem lại bài trước khi học tiếp nhé.');
       return false;
     }
     W.PS_NOSAVE = 1;
@@ -810,7 +810,7 @@
     var m = PS.mod(id), name = m ? m.title : id;
     PS.dialog({
       icon: 'trash', title: 'Xóa bài làm ' + esc(name) + '?',
-      html: '<p>Chỉ xóa bài làm, điểm và huy hiệu của <b>' + esc(name) + '</b> trên máy này. Thông tin của bạn giữ nguyên.</p><p class="ps-small">Nên tải bản sao lưu trước. Đã xóa thì không lấy lại được nếu không có bản sao lưu.</p>',
+      html: '<p>Chỉ xóa bài làm, điểm và huy hiệu của <b>' + esc(name) + '</b> trên máy này. Thông tin của bạn giữ nguyên.</p><p class="ps-small">Bạn nên tải bản sao lưu trước. Nếu không có bản sao lưu, xóa rồi là mất luôn.</p>',
       buttons: [
         { t: PS.icon('save', 18) + ' Tải sao lưu trước', cls: 'ps-btn--soft', fn: function () { PS.backup(); return false; } },
         { t: 'Xóa và làm lại', cls: 'ps-btn--danger', fn: function () { PS.resetModule(id); PS.toast('Đã xóa bài làm ' + esc(name) + '.'); setTimeout(function () { if (after) after(); else W.location.reload(); }, 700); } },

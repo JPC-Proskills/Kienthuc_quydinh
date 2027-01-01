@@ -132,7 +132,7 @@ function cerTap(){
 /* =========================================================
    PHẦN 5f · MỤC TIÊU CÁ NHÂN · CÁI GIÁ CỦA 3 MAN · PDF KHỔ A4
    ========================================================= */
-var GOALS=[['nha','Tiết kiệm xây, sửa nhà cho bố mẹ'],['no','Trả nợ, đỡ đần gia đình'],['nghe','Học nghề, lên Kỹ năng đặc định'],['von','Có vốn làm ăn khi về nước'],['khac','Một mục tiêu khác']];
+var GOALS=[['nha','Để dành tiền xây nhà, sửa nhà cho bố mẹ'],['no','Trả nợ, đỡ đần gia đình'],['nghe','Học nghề, lên Kỹ năng đặc định'],['von','Có vốn làm ăn khi về nước'],['khac','Một mục tiêu khác']];
 STEP.goal = {
   view:function(s,x){
     var g=S.goal||{};
@@ -178,7 +178,7 @@ STEP.cost = {
     var r=x.q||{};
     h+='<div class="mcq" id="costq"><div class="mcq__q">Lương thực lĩnh 14 man, còn 12 tháng hợp đồng. Nếu bị cho về nước, riêng tiền lương bạn mất khoảng bao nhiêu?</div><div class="opts">'+
       ['Khoảng 17 man, vì chỉ mất một tháng lương','Khoảng 168 man','Khoảng 42 man, vì chỉ tính tiền tăng ca và thưởng'].map(function(o,j){ var cl=r.ok&&j===1?' good':((r.bad||[]).indexOf(j)>=0?' bad':''); return '<button class="opt'+cl+'" data-act="costq" data-j="'+j+'" '+(r.ok?'disabled':'')+'><i>'+'ABC'[j]+'</i><span>'+o+'</span></button>'; }).join('')+'</div>'+
-      (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> 14 man × 12 tháng = 168 man, chưa kể cơ hội quay lại Nhật.</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Chưa đúng.</span> Nhân lương mỗi tháng với số tháng còn lại.</div>':''))+'</div>';
+      (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> 14 man × 12 tháng = 168 man, chưa kể bạn có thể mất cơ hội quay lại Nhật.</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Chưa đúng.</span> Nhân lương mỗi tháng với số tháng còn lại.</div>':''))+'</div>';
     return h;
   },
   state:function(s,x){ return (x.q&&x.q.ok)?{ok:true}:{ok:false,msg:'Trả lời câu hỏi tính toán',q:'#costq'}; },

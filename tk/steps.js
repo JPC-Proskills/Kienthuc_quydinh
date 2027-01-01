@@ -19,7 +19,7 @@ function ladderHTML(hit){
 }
 function revealHTML(s,ok){ if((s.foe||'ho')!=='ho' || !s.from) return ''; return '<div class="reveal"><div class="av">'+av('ho',ok?'angry':'sly')+'</div><span>Lời của "'+esc(s.from)+'" giống hộp quà 0 đồng: nghe hấp dẫn, nhưng có bẫy bên dưới.</span></div>'; }
 function fixHTML(t){ return '<div class="fix"><b>Nếu lỡ rồi thì sao?</b><p>'+esc(t)+'</p></div>'; }
-function srcLine(t){ if(!t) return ''; return '<div class="src">'+icon('scroll',15)+'<span>Căn cứ: '+esc(t)+'</span></div>'; }
+function srcLine(t){ if(!t) return ''; return '<div class="src">'+icon('scroll',15)+'<span>Theo: '+esc(t)+'</span></div>'; }
 
 var STEP = {};
 
@@ -88,11 +88,11 @@ function oneHTML(s,x){
   var N=s.items.length, nOK=s.items.filter(function(it,i){ return x.a[i]&&x.a[i].ok; }).length, k=x.sh!=null?x.sh:s.items.findIndex(function(it,i){ return !(x.a[i]&&x.a[i].ok); });
   var bin=function(j,tag,at,cl){ var n=s.items.filter(function(it,i){ return it.a===j&&x.a[i]&&x.a[i].ok; }).length; return '<'+tag+' class="one__b'+cl+'"'+at+'><i>'+icon(s.ci[j],20)+(n?'<em>'+n+'</em>':'')+'</i><span>'+(s.cats[j].indexOf(' · ')>0?'<small class="jp">'+esc(s.cats[j].split(' · ')[0])+'</small>'+esc(s.cats[j].split(' · ')[1]):esc(s.cats[j]).replace('Công ty','Công&nbsp;ty'))+'</span></'+tag+'>'; };
   if(k<0) return '<div class="chat__good one__w"><b>'+icon('check',18,3)+' Bạn xếp đúng cả '+N+' '+s.dv+'</b><p>'+esc(s.sum)+'</p></div>'+
-    s.cats.map(function(c,j){ return '<details class="chat__d one__w"><summary>'+esc(c)+' ('+s.items.filter(function(it){ return it.a===j; }).length+')</summary><ul>'+s.items.filter(function(it){ return it.a===j; }).map(function(it){ return '<li><b>'+esc(it.t)+'</b> '+esc(it.why)+(it.src?' <small>Căn cứ: '+esc(it.src)+'</small>':'')+'</li>'; }).join('')+'</ul></details>'; }).join('');
+    s.cats.map(function(c,j){ return '<details class="chat__d one__w"><summary>'+esc(c)+' ('+s.items.filter(function(it){ return it.a===j; }).length+')</summary><ul>'+s.items.filter(function(it){ return it.a===j; }).map(function(it){ return '<li><b>'+esc(it.t)+'</b> '+esc(it.why)+(it.src?' <small>Theo: '+esc(it.src)+'</small>':'')+'</li>'; }).join('')+'</ul></details>'; }).join('');
   var it=s.items[k], r=x.a[k]||{}, bad=r.bad||[], h='<div class="one__n"><b>'+(x.sh!=null?nOK:nOK+1)+'/'+N+'</b><span><i style="width:'+Math.round(nOK/N*100)+'%"></i></span></div>'+
     '<div class="one__c'+(bad.length||r.ok?'':' moi')+'" id="one">'+CMX(s.pics[k])+'<p>'+esc(it.t)+'</p></div>'+(r.ok?'':'<p class="chat__q one__w">'+esc(s.ask)+'</p>')+
     '<div class="one__g'+(s.cats.length>3?' one__g--2':'')+'">'+s.cats.map(function(c,j){ return r.ok&&j!==it.a&&s.cats.length>3?'':r.ok?bin(j,'div','',j===it.a?' ok':' mo'):bin(j,'button',' data-act="cls" data-i="'+k+'" data-j="'+j+'"'+(bad.indexOf(j)>=0?' disabled':''),''); }).join('')+'</div>';
-  if(r.ok) return h+'<div class="chat__good one__w" id="onew"><b>'+icon('check',18,3)+' Đúng rồi</b><p>'+esc(it.why)+'</p>'+(it.src?'<small>Căn cứ: '+esc(it.src)+'</small>':'')+'</div><button class="btn btn--gold btn--full one__w" data-act="one">'+(nOK<N?'Thẻ tiếp theo':'Xem lại tất cả')+'</button>';
+  if(r.ok) return h+'<div class="chat__good one__w" id="onew"><b>'+icon('check',18,3)+' Đúng rồi</b><p>'+esc(it.why)+'</p>'+(it.src?'<small>Theo: '+esc(it.src)+'</small>':'')+'</div><button class="btn btn--gold btn--full one__w" data-act="one">'+(nOK<N?'Thẻ tiếp theo':'Xem lại tất cả')+'</button>';
   return h+(bad.length?'<div class="gd__fb one__w" role="status" id="onew">'+esc(s.hint[bad[bad.length-1]])+'</div>':'');
 }
 function oneNext(){ var x=xs(CUR.id,CUR.i); x.sh=null; save(); drawStep(); var o=$('#one'); if(o) slGo('#one'); else window.scrollTo({top:0,behavior:noMotion()?'auto':'smooth'}); }
@@ -365,9 +365,9 @@ STEP.channels = {
       ['siren','Cảnh sát 110 · Cấp cứu, cứu hỏa 119','Khi có nguy hiểm trước mắt.','em'],
       ['siren','Cảnh sát tư vấn #9110','Khi cần hỏi cảnh sát nhưng chưa khẩn cấp.']
     ];
-    return sayHTML('hau','hi',T('Gặp chuyện khó thì không cần tự xử lý một mình. [Tên] xem trước nên gọi ai trong từng trường hợp nhé.'))+
+    return sayHTML('hau','hi',T('Gặp chuyện khó thì bạn đừng lo một mình. [Tên] xem trước nên gọi ai trong từng trường hợp nhé.'))+
       '<div class="dial"><div class="dial__top"><span>9:41</span><b>Danh bạ khẩn cấp</b><span>'+icon('phone',14)+'</span></div><div class="dial__sos"><div><b>110</b><small>Cảnh sát</small></div><div><b>119</b><small>Cấp cứu · cứu hỏa</small></div></div><div class="chan">'+C.map(function(c){ return '<div class="'+(c[3]||'')+'"><span class="ic">'+icon(c[0],20)+'</span><span><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></span></div>'; }).join('')+'</div></div>'+
-      '<div class="fix"><b>Bỏ túi nhanh</b><p>Thường thì báo từng bước, bắt đầu từ người gần mình nhất. Nhưng khi bị bạo lực, đe dọa hay bị giữ giấy tờ, bạn được gọi thẳng cảnh sát hoặc OTIT. Luật không cho Công ty hay Hiệp hội gây khó cho bạn vì bạn đã báo vi phạm.</p></div>'+
+      '<div class="fix"><b>Bỏ túi nhanh</b><p>Thường thì báo từng bước, bắt đầu từ người gần mình nhất. Nhưng khi bị bạo lực, đe dọa hay bị giữ giấy tờ, bạn được gọi thẳng cảnh sát hoặc OTIT. Luật không cho Công ty hay Hiệp hội làm khó bạn vì bạn đã báo vi phạm.</p></div>'+
       '<p class="small muted">Khi chế độ Ikusei Shuro bắt đầu (4/2027), tên tổ chức và số điện thoại có thể thay đổi. Esuhai sẽ cập nhật cho bạn.</p>'+
       srcLine(L_TTKN+', Điều 49 (quyền tố cáo) · '+SRC_SOTAY+', mục 13–14');
   },
@@ -445,7 +445,7 @@ var RC_FIELDS = [
   {k:'han', lbl:'Thời hạn lưu trú', why:'Ngày cuối cùng bạn được ở Nhật, trừ khi đã gia hạn. Nếu ở quá ngày này mà chưa gia hạn, bạn đang ở Nhật trái phép (cư trú bất hợp pháp).'},
   {k:'lam', lbl:'Hạn chế làm việc', why:'Ô này ghi bạn chỉ được làm công việc đã đăng ký. Vì vậy, bạn không được làm thêm, bán hàng hay bật kiếm tiền trên mạng.'},
   {k:'hl', lbl:'Thẻ có hiệu lực đến', why:'Sau ngày này thì thẻ không dùng được nữa. Bạn nhớ xem ngày này để làm thủ tục trước khi hết hạn.'},
-  {k:'dc', lbl:'Địa chỉ (mặt sau)', why:'Trong 14 ngày sau khi có chỗ ở, bạn phải đến tòa hành chính (市役所, nơi làm giấy tờ của thành phố) để khai báo địa chỉ. Địa chỉ được ghi ở mặt sau thẻ. Bạn chỉ sống ở nơi Công ty chỉ định.'}
+  {k:'dc', lbl:'Địa chỉ (mặt sau)', why:'Trong 14 ngày sau khi có chỗ ở, bạn phải đến tòa hành chính (市役所, nơi làm giấy tờ của thành phố) để khai báo địa chỉ. Địa chỉ được ghi ở mặt sau thẻ. Bạn ở đúng chỗ Công ty đã sắp xếp nhé.'}
 ];
 function rcVal(k){
   var p=S.path||'';
