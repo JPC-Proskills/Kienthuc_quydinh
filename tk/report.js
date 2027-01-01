@@ -51,6 +51,7 @@ function solveStep(id,i,s){
     case 'tf': x.a={}; s.items.forEach(function(it,k){ x.a[k]=it.a; }); break;
     case 'branch': var r=s.opts.findIndex(function(o){ return o.ok; }); x={pick:r,solved:1,tried:(i%2?[ (r+1)%3 ]:[]),fixSeen:1}; break;
     case 'flags': x.f=[]; s.segs.forEach(function(g,k){ if(g.f) x.f.push(k); }); x.c=[]; break;
+    case 'hoso': x={mo:{},xep:[],thu:{},xong:1}; s.mon.forEach(function(m){ x.mo[m.k]=1; x.xep.push(m.k); }); x.thu[s.chot]=1; break;
     case 'swipe': x={q:[],ok:s.cards.map(function(c,k){ return k; }),shown:null}; break;
     case 'sits': x.r={}; s.sits.forEach(function(st,k){ x.r[k]={sel:st.must.length?st.must.slice():[st.good[0]],ok:1}; }); break;
     case 'order': x={mix:s.items.map(function(t,k){ return k; }).reverse(),seq:s.items.map(function(t,k){ return k; })}; break;
