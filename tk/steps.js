@@ -655,57 +655,8 @@ function vAns(j){ var s=CUR.s, x=xs(CUR.id,CUR.i), g=s.segs[x.seg]; x.a=x.a||{};
   save(); drawStep(); }
 function vNext(){ var x=xs(CUR.id,CUR.i); x.seg++; save(); drawStep(); setTimeout(function(){ var c=$('#vcard'); if(c) c.scrollIntoView({behavior:noMotion()?'auto':'smooth',block:'start'}); },60); }
 
-/* --- bài toán vay nóng --- */
-STEP.calc = {
-  view:function(s,x){
-    var m=x.m||1, paid=3*m;
-    var bars=''; for(var i=1;i<=12;i++){ bars+='<i class="'+(i<=m?'on':'')+'" style="height:'+(8+i*6)+'px"></i>'; }
-    var h=sayHTML('ngu','tempt', '"Cần tiền gấp hả? Vay 15 man đi, tháng chỉ 3 man tiền lãi thôi."')+
-      '<div class="card calc" id="calc"><p class="small muted" style="margin:0 0 6px"><span class="real">Dựa trên chuyện đã từng xảy ra</span> Vay 15 man, bị trừ ngay tiền lãi tháng đầu nên chỉ cầm về 12 man.</p>'+
-      '<div class="calc__row"><span>Tiền thực cầm về</span><b>12 man</b></div>'+
-      '<div class="calc__row"><span>Số tháng chưa trả được gốc</span><b>'+m+' tháng</b></div>'+
-      '<input type="range" min="1" max="12" value="'+m+'" class="calc__r" id="calcR" aria-label="Số tháng">'+
-      '<div class="calc__bars">'+bars+'</div>'+
-      '<div class="calc__row big"><span>Tổng tiền lãi phải trả</span><b class="'+(paid>=12?'neg':'')+'">'+paid+' man</b></div>'+
-      '<div class="calc__row"><span>Nợ gốc vẫn còn nguyên</span><b class="neg">15 man</b></div>'+
-      (paid>=12?'<p class="small" style="margin:6px 0 0;color:#B23A28;font-weight:600">Chỉ sau '+Math.min(m,4)+' tháng, tiền lãi đã bằng toàn bộ số tiền bạn cầm về, mà nợ gốc vẫn nguyên.</p>':'<p class="small muted" style="margin:6px 0 0">Kéo thanh trượt để xem chuyện gì xảy ra theo thời gian.</p>')+'</div>';
-    var r=x.q||{};
-    h+='<div class="mcq" id="calcq"><div class="mcq__q">Lãi 3 man mỗi tháng trên khoản vay 15 man là bao nhiêu phần trăm một năm?</div><div class="opts">'+
-      ['Khoảng 20% một năm','Khoảng 60% một năm','Khoảng 240% một năm'].map(function(o,j){ var cl=r.ok&&j===2?' good':((r.bad||[]).indexOf(j)>=0?' bad':''); return '<button class="opt'+cl+'" data-act="cq" data-j="'+j+'" '+(r.ok||!x.slid?'disabled':'')+'><i>'+'ABC'[j]+'</i><span>'+o+'</span></button>'; }).join('')+'</div>'+
-      (!x.slid?'<p class="small muted" style="margin:8px 0 0">Kéo thanh trượt trước để mở câu hỏi.</p>':'')+
-      (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> 3 man mỗi tháng là 20%/tháng, tức 240%/năm. Ở Nhật, lãi suất cho vay bị giới hạn khoảng 15 đến 20% một năm. Cho vay như vậy là cho vay nặng lãi bất hợp pháp.</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Chưa đúng.</span> Lấy 3 chia 15 ra 0,2, tức là 20% mỗi tháng. Sau đó nhân với 12 tháng.</div>':''))+'</div>';
-    if(r.ok) h+=lawHTML({t:'Vay nóng là cái bẫy khiến nợ tăng rất nhanh.', p:[
-      'Lãi suất cho vay ở Nhật bị luật giới hạn khoảng 15 đến 20% một năm. Vượt mức đó là cho vay nặng lãi bất hợp pháp.',
-      'Năm 2026, một bạn TTS nghiện game đến mức nghỉ làm, rồi vay nóng 15 man mà không trả nổi. Bạn ấy bị lấy cả thẻ ngân hàng, phải bán máy tính và cuối cùng về nước.',
-      'Bị đòi nợ, đe dọa: báo cảnh sát, Hiệp hội, Esuhai. Đừng vay chỗ mới để đắp chỗ cũ, đừng cầm cố giấy tờ.'],
-      src:'Luật hạn chế lãi suất Nhật Bản (利息制限法), Điều 1 · Luật Xuất vốn (出資法)'});
-    return h;
-  },
-  state:function(s,x){ return (x.q&&x.q.ok)?{ok:true}:{ok:false,msg:x.slid?'Trả lời câu hỏi lãi suất':'Kéo thanh trượt số tháng',q:x.slid?'#calcq':'#calc'}; },
-  wire:function(s,x){ var r=$('#calcR'); if(!r) return; r.addEventListener('input',function(){ x.m=+r.value; x.slid=1; save(); var y=window.scrollY; drawStep(); window.scrollTo(0,y); var r2=$('#calcR'); if(r2) r2.focus(); }); }
-};
-function calcAns(j){ var x=xs(CUR.id,CUR.i); x.q=x.q||{bad:[]}; if(x.q.ok) return; if(j===2){ x.q.ok=1; sfx('ok'); if(!x.q.bad.length) addXP('calc.'+CUR.id,10,true); } else { if(x.q.bad.indexOf(j)<0) x.q.bad.push(j); sfx('no'); } save(); drawStep(); }
-
-/* --- tự đo mức chơi game (riêng tư, không đúng sai) --- */
+/* --- câu tự đo mức chơi game, hiện ở tk/luong.js --- */
 var GAMECHK=['Tôi thường chơi game quá giờ ngủ mình định.','Tôi từng đi học hoặc đi làm muộn vì thức khuya chơi game.','Tôi thấy bứt rứt, khó chịu khi không được chơi.','Tôi từng nạp tiền vào game nhiều hơn mình định.','Tôi bỏ bữa, bỏ giờ tự học để chơi.','Tôi từng nói với người khác là mình chơi ít hơn thực tế.'];
-STEP.check = {
-  view:function(s,x){
-    x.c=x.c||[];
-    var n=x.c.length, band = n<=1 ? ['ok','Bạn đang làm chủ','Giữ thói quen này. Giải trí là để nạp năng lượng cho việc chính.'] : (n<=3 ? ['mid','Cần đặt giới hạn','Bạn nên đặt giờ chơi rõ ràng và nhờ một người bạn nhắc.'] : ['hi','Nên nói chuyện với ai đó','Hãy chia sẻ với thầy cô hoặc người thân. Tự điều chỉnh sớm thì mọi thứ còn dễ.']);
-    var h=sayHTML('hau','hi',T('Chơi game không có gì sai, [Tên] ạ. Điều quan trọng là mình làm chủ game hay game làm chủ mình. Phần này chỉ mình bạn thấy, không có đúng hay sai.'))+
-      '<div class="card" id="chk"><h3 style="font-size:16px;margin-bottom:8px">Tự đo: đánh dấu những câu đúng với bạn</h3>'+
-      GAMECHK.map(function(t,i){ var on=x.c.indexOf(i)>=0; return '<button class="chkr'+(on?' on':'')+'" data-act="chk" data-i="'+i+'" aria-pressed="'+on+'"><i>'+(on?icon('check',14,3):'')+'</i><span>'+esc(t)+'</span></button>'; }).join('')+
-      (x.seen?'<div class="band band--'+band[0]+'"><b>'+band[1]+'</b><span>'+band[2]+'</span></div>':'<button class="btn btn--sm btn--soft" data-act="chkSee" style="margin-top:8px">Xem kết quả</button>')+'</div>';
-    if(x.seen){
-      h+='<div class="wfield card" id="wf_luat"><div class="formula">Luật chơi game của tôi ở Nhật là…</div><textarea class="inp" data-w="luat" placeholder="Ví dụ: Chỉ chơi sau khi học xong, tắt máy trước 23 giờ, không nạp quá 1.000 yên một tháng.">'+esc(x.luat||'')+'</textarea><div class="wc" id="wc_luat"></div></div>'+
-        '<p class="small muted">Năm 2026 đã có nhiều ca nghiện game dẫn đến bỏ học, nghỉ làm, vay nợ và phải về nước. Quản lý bản thân là kỹ năng sống còn khi xa nhà.</p>';
-    }
-    return h;
-  },
-  state:function(s,x){ if(!x.seen) return {ok:false,msg:'Tự đo rồi bấm "Xem kết quả"',q:'#chk'}; return words(x.luat)>=4?{ok:true}:{ok:false,msg:'Viết luật chơi game của bạn',q:'#wf_luat'}; },
-  wire:function(s,x){ var t=$('textarea[data-w=luat]'); if(!t) return; t.addEventListener('input',function(){ x.luat=t.value; save(); drawBar(); if(words(t.value)>=20){ var g=setIns('w.'+CUR.id+'.luat',5); if(g) pointToast(0,g); } }); }
-};
-function chkTap(i){ var x=xs(CUR.id,CUR.i); x.c=x.c||[]; var k=x.c.indexOf(i); if(k>=0) x.c.splice(k,1); else x.c.push(i); save(); drawStep(); }
 
 /* --- Túi liên hệ khẩn cấp: thẻ cá nhân lưu thành ảnh --- */
 var SOS_FIX=[['110','Cảnh sát (khẩn cấp)'],['119','Cứu thương, cứu hỏa'],['#9110','Cảnh sát tư vấn (không khẩn cấp)'],['0120-250-168','OTIT, tiếng Việt, miễn phí · khẩn cấp bấm 1']];

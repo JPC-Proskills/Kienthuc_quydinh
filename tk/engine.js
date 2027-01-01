@@ -310,6 +310,7 @@ function xs(id,i){ var k='x.'+id+'.'+i; if(!S.d[k]) S.d[k]={}; return S.d[k]; }
 function vAct(id){
   var a=ACTS[id]; if(!a || !actOpen(id)){ V={v:'home'}; return vHome(); }
   var ai=aiOf(a.ai), st=stOf(id), idx=ai.acts.indexOf(id);
+  if(st.i>=a.steps.length) st.i=a.steps.length-1;   /* bài nay ít bước hơn lúc học viên học dở */
   var lbl = a.warm ? (a.ai?'TRẠM '+pad(a.ai)+' · ':'')+'KHỞI ĐỘNG' : (a.ai===0?'CHUẨN BỊ':(a.ai===8?'SẴN SÀNG':'TRẠM '+pad(a.ai)))+' · CHẶNG '+(idx+1);
   var prog=a.steps.map(function(s,i){ return '<i class="'+(i<st.i?'on':(i===st.i?'cur':''))+'"></i>'; }).join('');
   return '<div class="wrap">'+

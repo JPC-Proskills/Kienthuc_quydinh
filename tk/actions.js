@@ -59,6 +59,7 @@ document.addEventListener('click', function(e){
     case 'hs': hsDo(t.getAttribute('data-j')); break;
     case 'dt': dtDo(t.getAttribute('data-j')); break;
     case 'xl': xlDo(t.getAttribute('data-j')); break;
+    case 'lg': lgDo(t.getAttribute('data-j')); break;
     case 'noi': noiDo(t.getAttribute('data-j')); break;
     case 'sign': signAns(i,j); break;
     case 'scn': scnTap(t.getAttribute('data-k')); break;
@@ -86,9 +87,6 @@ document.addEventListener('click', function(e){
     case 'vwatched': vWatched(); break;
     case 'vans': vAns(j); break;
     case 'vnext': vNext(); break;
-    case 'cq': calcAns(j); break;
-    case 'chk': chkTap(i); break;
-    case 'chkSee': xs(CUR.id,CUR.i).seen=1; save(); drawStep(); break;
     case 'sosSave': sosSave(); break;
     case 'ticket': openTicket(); break;
     case 'ticketSave': ticketSave(); break;
