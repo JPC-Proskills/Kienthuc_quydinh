@@ -73,7 +73,7 @@ var LAYER_COL=['#193955','#22527B','#2C6AA0','#3A7DB8','#3F7DBA'];
 STEP.layers = {
   view:function(){
     var L=[['Luật Nhật Bản','lao động, dân sự, hình sự: áp dụng cho mọi người'],['Luật cư trú cho người nước ngoài','khác nhau theo từng diện: Thực tập sinh, Ikusei Shuro, Kỹ năng đặc định'],['Luật Việt Nam','cho người lao động đi làm việc ở nước ngoài'],['Quy định của Hiệp hội','đơn vị quản lý bạn tại Nhật'],['Quy định của Công ty và KTX','nơi bạn làm việc và nơi bạn ở']];
-    return sayHTML('tan','hi', 'Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Làm sai một việc có thể vi phạm nhiều quy định cùng lúc. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.', 'say--tan')+
+    return sayHTML('tan','hi', 'Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Có khi chỉ làm sai một việc mà vi phạm nhiều tầng. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.', 'say--tan')+
       '<div class="layers">'+L.map(function(l,i){ return '<div class="layer" style="background:'+LAYER_COL[i]+'"><i>'+(i+1)+'</i><span>'+esc(l[0])+'<br><span style="font-weight:400;font-size:13px;opacity:.85">'+esc(l[1])+'</span></span></div>'; }).join('')+'</div>'+
       '<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Ai đang là Thực tập sinh vào ngày đó vẫn được thực tập tiếp. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ. Còn Kỹ năng đặc định là diện đi làm bạn có thể xin sau khi xong chương trình và đủ điều kiện.</p></div>'+
       '';
@@ -191,8 +191,8 @@ STEP.branch = {
     if(x.solved) return {ok:true};
     if(s.chat) return {ok:false, msg:(x.pick!=null||x.b2)?'Quay lại lúc nhắn tin và trả lời khác đi':'Trả lời tin nhắn để đi tiếp', q:'#opts'};
     if(s.comic) return {ok:false, msg:x.pick!=null?'Bạn chọn lại khung cuối để đi tiếp nhé':'Chọn khung cuối để đi tiếp', q:'#opts'};
-    if(x.pick!=null) return {ok:false, msg:'Bấm "Thử chọn lại" để chọn lối khác', q:'[data-act=retry]'};
-    return {ok:false, msg:'Chọn một lối đi', q:'#opts'};
+    if(x.pick!=null) return {ok:false, msg:'Bấm "Thử chọn lại" để chọn cách khác', q:'[data-act=retry]'};
+    return {ok:false, msg:'Chọn một cách làm', q:'#opts'};
   }
 };
 function branchPick(i){
@@ -636,7 +636,7 @@ STEP.video = {
     if(watched && g.q){
       h+='<div class="mcq" id="vq"><div class="mcq__q">'+esc(g.q)+'</div><div class="opts">'+
         g.o.map(function(o,j){ var cl=r.ok&&j===g.a?' good':((r.bad||[]).indexOf(j)>=0?' bad':''); return '<button class="opt'+cl+'" data-act="vans" data-j="'+j+'" '+(r.ok?'disabled':'')+'><i>'+'ABC'[j]+'</i><span>'+esc(o)+'</span></button>'; }).join('')+'</div>'+
-        (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> '+esc(g.why)+'</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Chưa phải lựa chọn an toàn.</span> Nghĩ thêm một chút rồi chọn lại nhé.</div>':''))+'</div>';
+        (r.ok?'<div class="fb ok"><span class="verdict">Đúng rồi!</span> '+esc(g.why)+'</div>':((r.bad||[]).length?'<div class="fb no"><span class="verdict">Cách này chưa an toàn.</span> Nghĩ thêm một chút rồi chọn lại nhé.</div>':''))+'</div>';
       if(r.ok) h+='<button class="btn btn--soft btn--full" data-act="vnext">Xem đoạn tiếp theo '+icon('next',18)+'</button>';
     }
     if(watched && !g.q) h+='<div class="out out--good"><div class="out__t">'+icon('check',20)+' Bạn đã xem hết phim</div><p>Phim kết thúc bằng những câu "もしもあの時…" (giá như lúc đó…). Ở chặng sau, bạn sẽ xếp lại các việc trong phim theo thứ tự, để thấy mọi chuyện bắt đầu từ đâu.</p></div>'+'<div class="src">'+icon('scroll',15)+'<span>Phim: '+esc(s.src)+'</span></div>';
