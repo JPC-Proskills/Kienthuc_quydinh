@@ -15,7 +15,7 @@ function hau(mood,q){
 /* ---- Chú Tanaka: hi · serious · praise · worry (không râu) ---- */
 function tanaka(mood){
   mood=mood||'hi';
-  var brow = mood==='serious' ? '<path d="M41 61h12M67 61h12" stroke="#3B2A22" stroke-width="2.8" stroke-linecap="round"/>' :
+  var brow = mood==='serious' ? '<path d="M41 60.500q6-1.500 12 1.500M67 62q6-3 12-1.500" fill="none" stroke="#3B2A22" stroke-width="2.8" stroke-linecap="round"/>' :
     (mood==='worry' ? '<path d="M42 62q6-1 11-5M78 62q-6-1-11-5" stroke="#3B2A22" stroke-width="2.6" fill="none" stroke-linecap="round"/>' :
     '<path d="M42 62q6-3 11 0M67 62q6-3 11 0" stroke="#3B2A22" stroke-width="2.6" fill="none" stroke-linecap="round"/>');
   var eyes = mood==='praise' ? '<path d="M44 71q4-5 8 0M68 71q4-5 8 0" stroke="#2A2A2A" stroke-width="3" fill="none" stroke-linecap="round"/>' :

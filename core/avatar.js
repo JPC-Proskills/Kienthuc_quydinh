@@ -135,7 +135,7 @@
       lash: both(function (x, s) { return p('M' + (x - 3.6) + ' 50.2Q' + x + ' 46.8 ' + (x + 3.6) + ' 50.2', L) + c(x, 50.3, 1.6, H) + p('M' + (x - 3.4 * s) + ' 49.6l' + (-1.6 * s) + ' -1.2', L); }),
       happy: both(function (x) { return p('M' + (x - 3) + ' 51Q' + x + ' 47 ' + (x + 3) + ' 51', L); }),
       down: both(function (x) { return p('M' + (x - 3) + ' 49.5Q' + x + ' 52.5 ' + (x + 3) + ' 49.5', L); }),
-      sleepy: both(function (x) { return p('M' + (x - 3.2) + ' 49.6H' + (x + 3.2), L) + p('M' + (x - 2) + ' 49.8A2 2 0 0 0 ' + (x + 2) + ' 49.8Z', H); }),
+      sleepy: both(function (x) { return p('M' + (x - 3) + ' 49.8Q' + x + ' 52.4 ' + (x + 3) + ' 49.8', L); }),
       wide: both(function (x) { return c(x, 49.8, 3.2, L) + c(x, 50.2, 1.5, H); }),
       side: both(function (x) { return p('M' + (x - 3.6) + ' 50.2Q' + x + ' 46 ' + (x + 3.6) + ' 50.2Q' + x + ' 53.6 ' + (x - 3.6) + ' 50.2Z', L) + c(x + 1.6, 49.2, 1.4, H); }),
       big: both(function (x) { return c(x, 50, 2.6, H); }),

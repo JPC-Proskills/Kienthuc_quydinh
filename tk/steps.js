@@ -360,8 +360,9 @@ STEP.channels = {
 
 /* --- chọn người liên hệ theo tình huống --- */
 STEP.sits = {
+  wire:function(s,x){ if(s.sits[0].c) callWire(s,x); },
   view:function(s,x){
-    x.r=x.r||{};
+    x.r=x.r||{}; if(s.sits[0].c) return callHTML(s,x);
     var h='<p class="hint">'+esc(s.intro)+'</p>';
     s.sits.forEach(function(st,i){
       var r=x.r[i]=x.r[i]||{sel:[]};
@@ -375,7 +376,7 @@ STEP.sits = {
     return h;
   },
   state:function(s,x){ x.r=x.r||{}; var first=-1, left=0; s.sits.forEach(function(st,i){ if(!(x.r[i]&&x.r[i].ok)){ left++; if(first<0) first=i; } });
-    return left ? {ok:false, msg:'Còn '+left+' tình huống', q:'#sit'+first} : {ok:true}; }
+    return left ? {ok:false, msg:'Còn '+left+' tình huống', q:s.sits[0].c?'#gd,#gdok':'#sit'+first} : {ok:true}; }
 };
 function chipTap(i,j){ var x=xs(CUR.id,CUR.i); var r=x.r[i]; if(r.ok) return; var k=r.sel.indexOf(j); if(k>=0) r.sel.splice(k,1); else r.sel.push(j); r.fb=''; save(); drawStep(); }
 function sitCheck(i){
