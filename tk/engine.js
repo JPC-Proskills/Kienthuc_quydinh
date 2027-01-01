@@ -327,7 +327,7 @@ function wireAct(){
   var st=stOf(V.id);
   CUR={id:V.id, i:st.i, s:a.steps[st.i]};
   drawStep();
-  if(!S.d.tip1){ S.d.tip1=1; save(); setTimeout(function(){ toast('Mẹo: chạm vào dòng trạng thái ở cuối trang để đến ngay phần còn thiếu.', 6000); }, 900); }
+  if(!S.d.tip1){ S.d.tip1=1; save(); setTimeout(function(){ toast('Mẹo: chạm vào dòng chữ nhỏ ở cuối trang để đến ngay phần chưa làm.', 6000); }, 900); }
 }
 function drawStep(){
   var r=STEP[CUR.s.k].view(CUR.s, xs(CUR.id,CUR.i));
