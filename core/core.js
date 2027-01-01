@@ -864,7 +864,7 @@
     var opts = (CFG.PATHS || []).map(function (x) { return '<option' + (p.path === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('');
     var change = '<div class="ps-form ps-row2"><label>Lớp tiếng Nhật<input class="ps-inp" data-psset="cls" maxlength="20" value="' + esc(p.cls) + '"></label>' +
       '<label>Lớp Kiến thức nghề (nếu có)<input class="ps-inp" data-psset="clsKtn" maxlength="30" placeholder="Ví dụ: KTN 85A" value="' + esc(p.clsKtn) + '"></label>' +
-      '<label>Diện<select class="ps-inp" data-psset="path"><option value="">Chọn diện</option>' + opts + '</select></label></div>';
+      '<label>Bạn đi Nhật theo diện nào?<select class="ps-inp" data-psset="path"><option value="">Chọn diện</option>' + opts + '</select></label></div>';
     return fixed + change;
   }
   function loadOfficialClasses(rowEl) {

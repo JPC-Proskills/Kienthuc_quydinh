@@ -72,7 +72,7 @@ STEP.safe = {
 var LAYER_COL=['#193955','#22527B','#2C6AA0','#3A7DB8','#3F7DBA'];
 STEP.layers = {
   view:function(){
-    var L=[['Luật Nhật Bản','lao động, dân sự, hình sự: áp dụng cho mọi người'],['Luật cư trú cho người nước ngoài','khác nhau theo từng diện: TTS, Ikusei Shuro, Kỹ năng đặc định'],['Luật Việt Nam','cho người lao động đi làm việc ở nước ngoài'],['Quy định của Hiệp hội','đơn vị quản lý bạn tại Nhật'],['Quy định của Công ty và KTX','nơi bạn làm việc và nơi bạn ở']];
+    var L=[['Luật Nhật Bản','lao động, dân sự, hình sự: áp dụng cho mọi người'],['Luật cư trú cho người nước ngoài','khác nhau theo từng diện: Thực tập sinh, Ikusei Shuro, Kỹ năng đặc định'],['Luật Việt Nam','cho người lao động đi làm việc ở nước ngoài'],['Quy định của Hiệp hội','đơn vị quản lý bạn tại Nhật'],['Quy định của Công ty và KTX','nơi bạn làm việc và nơi bạn ở']];
     return sayHTML('tan','hi', 'Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Làm sai một việc có thể vi phạm nhiều quy định cùng lúc. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.', 'say--tan')+
       '<div class="layers">'+L.map(function(l,i){ return '<div class="layer" style="background:'+LAYER_COL[i]+'"><i>'+(i+1)+'</i><span>'+esc(l[0])+'<br><span style="font-weight:400;font-size:13px;opacity:.85">'+esc(l[1])+'</span></span></div>'; }).join('')+'</div>'+
       '<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Ai đang là Thực tập sinh vào ngày đó vẫn được thực tập tiếp. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ. Còn Kỹ năng đặc định là diện đi làm bạn có thể xin sau khi xong chương trình và đủ điều kiện.</p></div>'+
@@ -463,7 +463,7 @@ STEP.rcard = {
       '<div class="rc rc--real" id="rcard"><div class="rc__h"><b>在留カード <small>RESIDENCE CARD</small></b><span>No. AB12345678CD</span></div>'+
       '<div class="rc__g"><div class="rc__f">'+btn(F('ten'))+btn(F('tc'))+btn(F('han'))+btn(F('lam'))+btn(F('hl'))+'</div>'+
       '<button class="rc__ph'+(x.seen.indexOf('ten')>=0?' on':'')+'" data-act="rcf" data-k="ten" aria-label="Ảnh"><svg viewBox="0 0 60 72"><rect width="60" height="72" rx="4" fill="#CDE0F0"/><circle cx="30" cy="28" r="13" fill="#8FA1B0"/><path d="M8 72q4-24 22-24t22 24z" fill="#8FA1B0"/></svg></button></div>'+
-      '</div><div class="rc rc--real rc--back"><div class="rc__h"><b>Mặt sau</b><span>住居地記載欄 · 資格外活動許可欄</span></div>'+btn(F('dc'))+'<div class="rc__perm"><small>Ô xin phép hoạt động ngoài tư cách</small><span>(TTS thường để trống)</span></div></div>'+
+      '</div><div class="rc rc--real rc--back"><div class="rc__h"><b>Mặt sau</b><span>住居地記載欄 · 資格外活動許可欄</span></div>'+btn(F('dc'))+'<div class="rc__perm"><small>Ô ghi giấy phép làm thêm</small><span>(Thực tập sinh thường để trống)</span></div></div>'+
       '<p class="rc__note">Hình minh họa để học, không phải mẫu thẻ thật.</p>';
     if(x.seen.length){
       h+='<div class="found-list">'+x.seen.map(function(k,i){ var f=F(k); return '<div><i style="background:var(--ok)">'+(i+1)+'</i><span><b>'+esc(f.lbl)+'</b> · '+esc(f.why)+'</span></div>'; }).join('')+'</div>';
@@ -510,7 +510,7 @@ STEP.age = {
       (by?'<div class="agecard"><b>'+(y20>cy?y20:'20+')+'</b><span>'+(y20>cy?'Năm bạn đủ 20 tuổi theo luật Nhật':'Bạn đã qua mốc 20 tuổi')+'</span></div>':'')+
       lawHTML({t:'Ở Nhật: đủ 20 tuổi mới được hút thuốc, uống rượu.', p:[
         'Tuổi trưởng thành ở Nhật là 18, nhưng hút thuốc và uống rượu vẫn phải đủ 20 tuổi.',
-        'Đã có TTS 18 tuổi bị nhắc nhở, phải viết cam kết vì hút thuốc. Có nhóm uống rượu cùng bạn chưa đủ tuổi, suýt phải gọi cấp cứu.',
+        'Đã có Thực tập sinh 18 tuổi bị nhắc nhở, phải viết cam kết vì hút thuốc. Có nhóm uống rượu cùng bạn chưa đủ tuổi, suýt phải gọi cấp cứu.',
         'Hút thuốc trong nhà vệ sinh, trong giờ làm, nhất là ở xưởng thực phẩm, có thể bị cho nghỉ việc ngay.'],
         src:'Luật cấm người dưới 20 tuổi hút thuốc và Luật cấm người dưới 20 tuổi uống rượu của Nhật Bản'});
   },

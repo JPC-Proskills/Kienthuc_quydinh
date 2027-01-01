@@ -182,7 +182,7 @@ function updateNav(){
 function sayHTML(who, mood, text, cls){
   return '<div class="say say--'+who+' '+(cls||'')+'"><div class="say__av">'+av(who,mood)+'</div><div class="say__b"><b class="who">'+esc(CHAR[who].n)+'</b>'+text+'</div></div>';
 }
-function foot(){ return '<footer class="foot">'+esc(COURSE)+' · Bài làm tự lưu trên trình duyệt thiết bị này</footer>'; }
+function foot(){ return '<footer class="foot">'+esc(COURSE)+' · Bài làm tự lưu trên máy này</footer>'; }
 
 /* =========================================================
    PHẦN 4 · CÁC MÀN HÌNH
@@ -227,7 +227,7 @@ function nodeHTML(a, kind){
       var mins=acts.reduce(function(s,x){ return s+ACTS[x].mins; },0);
       meta='<span>'+acts.length+' chặng · '+mins+' phút '+dots+'</span>';
       var full = n===0 ? startDone() : (aiDone(n) && S.seals[n]);
-      chip = full ? '<span class="chip chip--ok">'+icon('check',13)+' Đã qua</span>' : (dn ? '<span class="chip chip--go">Đang đi</span>' : '<span class="chip chip--y">Mở cửa</span>');
+      chip = full ? '<span class="chip chip--ok">'+icon('check',13)+' Đã qua</span>' : (dn ? '<span class="chip chip--go">Đang đi</span>' : '<span class="chip chip--y">Đã mở</span>');
       act='data-act="ai" data-n="'+n+'"';
     }
   }
