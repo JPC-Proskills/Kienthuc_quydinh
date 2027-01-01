@@ -24,7 +24,7 @@ var VEH=[
   {k:'bike', n:'Xe đạp thường', need:0, why:'Xe đạp thường không cần bằng lái. Nhớ luật: đi bên trái lòng đường, bật đèn, không dùng điện thoại, không đeo tai nghe khi đang đạp xe.'},
   {k:'assist', n:'Xe đạp trợ lực', need:0, why:'Có pin và mô tơ nhưng phải đạp mới chạy, mô tơ chỉ hỗ trợ. Không cần bằng lái.'},
   {k:'moped', n:'Xe có tay ga, có bàn đạp', need:1, why:'Nhìn giống xe đạp, nhưng tự chạy bằng ga không cần đạp nên thường được xếp là xe máy: cần bằng lái, biển số, bảo hiểm bắt buộc.'},
-  {k:'scooter', n:'Xe máy 50cc', need:1, why:'Xe máy cần bằng lái Nhật, biển số và bảo hiểm bắt buộc. Bằng lái Việt Nam không dùng trực tiếp được.'}
+  {k:'scooter', n:'Xe máy 50cc', need:1, why:'Xe máy cần bằng lái Nhật, biển số và bảo hiểm bắt buộc. Bằng lái Việt Nam phải đổi sang bằng lái Nhật thì mới dùng được.'}
 ];
 
 /* --- Biển báo nói gì? --- */
@@ -168,7 +168,7 @@ STEP.cost = {
     var bar=function(v,max,cl){ return '<i class="'+cl+'" style="width:'+Math.max(2,Math.min(100,v/max*100)).toFixed(1)+'%"></i>'; };
     var mx=Math.max(lost,3);
     var h=sayHTML('ho','sweet','"Chỉ là cái tài khoản em không dùng nữa thôi mà. 3 man tiền tươi đó!"')+
-      '<div class="card cost" id="cost"><h3 style="font-size:17px;margin-bottom:6px">Cái giá thật của 3 man</h3><p class="small muted" style="margin:0 0 8px">Số liệu minh họa. Bạn kéo các thanh theo hoàn cảnh của mình.</p>'+
+      '<div class="card cost" id="cost"><h3 style="font-size:17px;margin-bottom:6px">Cái giá thật của 3 man</h3><p class="small muted" style="margin:0 0 8px">Đây là số ví dụ. Bạn kéo các thanh cho giống hoàn cảnh của mình nhé.</p>'+
       '<label class="cost__r"><span>Lương thực lĩnh mỗi tháng ở Nhật</span><b>'+x.l+' man</b><input type="range" min="10" max="22" value="'+x.l+'" data-c="l"></label>'+
       '<label class="cost__r"><span>Số tháng hợp đồng còn lại nếu bị cho về nước</span><b>'+x.m+' tháng</b><input type="range" min="1" max="36" value="'+x.m+'" data-c="m"></label>'+
       '<label class="cost__r"><span>Số năm làm Kỹ năng đặc định bạn có thể mất (tính lương khoảng 18 man, tức 180.000 yên một tháng)</span><b>'+x.y+' năm</b><input type="range" min="0" max="5" value="'+x.y+'" data-c="y"></label>'+
@@ -301,15 +301,15 @@ function nbSettings(){
 /* --- Năm tầng quy định: chạm để mở --- */
 var LAYERS5=[
   ['Luật Nhật Bản','Luật chung của nước Nhật (lao động, dân sự, hình sự, giao thông), áp dụng cho mọi người đang ở Nhật.','Trộm cắp dù chỉ 100 yên, đánh bạc ăn tiền, vừa đạp xe vừa dùng điện thoại.','Bị cảnh sát điều tra, có thể bị phạt tiền hoặc phạt tù, và thường phải về nước.'],
-  ['Luật cư trú cho người nước ngoài','Luật Quản lý xuất nhập cảnh: quy định bạn được ở Nhật bao lâu, được làm gì theo tư cách lưu trú (Thực tập sinh, Ikusei Shuro, Kỹ năng đặc định).','Luôn mang thẻ cư trú; chỉ làm ở nơi đã đăng ký; khai báo địa chỉ trong 14 ngày.','Bị phạt, bị thu hồi tư cách lưu trú, có thể bị trục xuất và cấm nhập cảnh nhiều năm.'],
+  ['Luật cư trú cho người nước ngoài','Luật Quản lý xuất nhập cảnh: quy định bạn được ở Nhật bao lâu, được làm gì theo tư cách lưu trú (Thực tập sinh, Ikusei Shuro, Kỹ năng đặc định).','Luôn mang thẻ cư trú, chỉ làm ở nơi đã đăng ký, khai báo địa chỉ trong 14 ngày.','Bị phạt, bị thu hồi tư cách lưu trú, có thể bị trục xuất và cấm nhập cảnh nhiều năm.'],
   ['Luật Việt Nam','Luật số 69/2020/QH14 về người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng.','Đi qua doanh nghiệp có giấy phép, thực hiện đúng hợp đồng đã ký, không ở lại nước ngoài trái phép.','Có thể bị phạt tiền, phải bồi thường theo hợp đồng và khó được đi nước ngoài làm việc lần sau.'],
-  ['Quy định của Hiệp hội','Nội quy của đơn vị quản lý bạn tại Nhật (Hiệp hội, Nghiệp đoàn). Mỗi nơi có thể khác nhau.','Không nên cho vay mượn tiền, chơi hụi; mua điện thoại nên báo trước người hướng dẫn.','Bị nhắc nhở, lập biên bản; vi phạm nặng có thể bị dừng chương trình.'],
-  ['Quy định của Công ty và KTX','Nội quy nơi làm việc và hợp đồng thuê nhà ở ký túc xá.','Đúng giờ; không quay phim trong xưởng khi chưa được phép; không đưa người ngoài vào ở; giữ yên lặng sau 22 giờ.','Bị nhắc nhở, lập biên bản, mất lòng tin; có thể ảnh hưởng đến chỗ ở của cả nhóm.']
+  ['Quy định của Hiệp hội','Nội quy của đơn vị quản lý bạn tại Nhật (Hiệp hội, Nghiệp đoàn). Mỗi nơi có thể khác nhau.','Không nên cho vay mượn tiền, chơi hụi. Trước khi mua điện thoại nên báo người hướng dẫn.','Bị nhắc nhở, lập biên bản. Vi phạm nặng có thể bị dừng chương trình.'],
+  ['Quy định của Công ty và KTX','Nội quy nơi làm việc và hợp đồng thuê nhà ở ký túc xá.','Đi làm đúng giờ, không quay phim trong xưởng khi chưa được phép, không đưa người ngoài vào ở, giữ yên lặng sau 22 giờ.','Bị nhắc nhở, lập biên bản, mất lòng tin, có thể ảnh hưởng đến chỗ ở của cả nhóm.']
 ];
 STEP.layers = {
   view:function(s,x){
     x.seen=x.seen||[];
-    var h=sayHTML('tan','hi','Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Làm sai một việc có thể vi phạm nhiều quy định cùng lúc. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.','say--tan')+
+    var h=sayHTML('tan','hi','Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Có khi chỉ làm sai một việc mà vi phạm nhiều tầng. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.','say--tan')+
       '<p class="hint">Chạm vào từng tầng để xem tầng đó quy định gì. Trong khóa, KTX là ký túc xá, 1 man là 10.000 yên.</p><div class="counter">'+icon('eye',18)+' Đã xem '+x.seen.length+'/5 tầng</div><div class="layers" id="layers">';
     LAYERS5.forEach(function(l,i){
       var op=x.open===i, sn=x.seen.indexOf(i)>=0;
