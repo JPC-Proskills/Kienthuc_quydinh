@@ -693,6 +693,24 @@ a51:{ai:5, t:'Bản đồ phố', d:'Sáu góc phố và bốn biển báo', min
         src:''}
     ]},
   {k:'signs', intro:'Bốn biển báo bạn sẽ gặp ngay tuần đầu ở Nhật. Bấm nút loa để nghe cách đọc.',
+    ride:[
+      {t:'Bạn đạp xe đi làm. Đến ngã tư thì thấy biển này.', q:'Bạn làm gì?', o:[
+        ['Đi chậm lại, không thấy xe thì qua luôn','xe','Một ô tô rẽ ra, bạn phải phanh gấp. Biển này yêu cầu dừng hẳn, không phải đi chậm.'],
+        ['Đi tiếp, vì biển này dành cho ô tô','ca','Cảnh sát gọi bạn lại. Xe đạp cũng phải dừng ở biển này.'],
+        ['Dừng hẳn, nhìn hai bên rồi mới đi']], a:2},
+      {t:'Vỉa hè có biển này. Phía trước có một bà cụ đang đi bộ.', q:'Bạn đi thế nào?', o:[
+        ['Lên vỉa hè, đi chậm và nhường bà cụ'],
+        ['Lên vỉa hè, bấm chuông cho bà cụ tránh','gi','Bà cụ giật mình. Trên vỉa hè, xe đạp phải nhường người đi bộ.'],
+        ['Lên vỉa hè, đạp nhanh cho qua khỏi bà cụ','gi','Suýt nữa thì va vào bà cụ. Trên vỉa hè, xe đạp phải đi chậm.']], a:0},
+      {t:'Ngày nghỉ, bạn ra biển. Lối xuống đê có biển này.', q:'Bạn làm gì?', o:[
+        ['Vào chụp một tấm ảnh rồi ra ngay','so','Sóng đánh lên bất ngờ. Chỗ này cấm vào vì nguy hiểm, vào một phút cũng không được.'],
+        ['Quay xe, tìm chỗ được phép vào'],
+        ['Vào luôn, vì không có ai canh','so','Sóng đánh lên bất ngờ mà không ai biết để giúp bạn. Không có người canh thì vẫn là cấm.']], a:1},
+      {t:'Bạn ghé siêu thị mua đồ. Trước cửa có biển này.', q:'Bạn để xe ở đâu?', o:[
+        ['Để ngay đây, mua 5 phút rồi ra','gy','Lúc quay ra, xe đã bị dán giấy nhắc. Để ở đây thì xe có thể bị mang đi.'],
+        ['Để cạnh mấy chiếc xe đang đỗ sẵn','gy','Cả dãy xe đều bị dán giấy nhắc. Người khác để sai không có nghĩa là mình được để.'],
+        ['Tìm bãi để xe đạp của siêu thị']], a:2}],
+    done:'Bạn đã đến nơi an toàn. Gặp biển lạ thì bạn dừng lại, tra nghĩa hoặc hỏi người hướng dẫn.',
     items:[
       {k:'tomare', jp:'止まれ', ro:'Tomare', o:['Đi chậm lại, nhường đường cho xe khác','Dừng hẳn lại, kể cả xe đạp, rồi mới đi tiếp','Chỉ ô tô phải dừng hẳn, còn xe đạp thì được đi tiếp'], a:1, why:'Biển tam giác đỏ ngược 止まれ yêu cầu dừng hẳn. Xe đạp cũng phải dừng; không dừng là lỗi vi phạm, có thể bị phạt.'},
       {k:'hodo', jp:'自転車通行可', ro:'Jitensha tsūkō ka', o:['Cấm xe đạp đi vào vỉa hè này','Xe đạp được đi trên vỉa hè này, nhưng phải nhường người đi bộ','Đường dành riêng cho xe đạp, người đi bộ phải tránh sang lề khác'], a:1, why:'Vỉa hè có biển này thì xe đạp được đi, nhưng phải đi chậm và nhường người đi bộ. Không có biển, bạn đi dưới lòng đường, bên trái.'},
