@@ -619,7 +619,8 @@ a42:{ai:4, t:'Ba tình huống ở nơi làm việc', d:'Trung thực với Côn
     fix:'Lỡ đã nộp rồi: lễ phép xin lại thẻ cư trú để mang theo người, rồi gọi Hiệp hội, Esuhai hoặc đường dây tiếng Việt của OTIT 0120-250-168.'}
 ]},
 a43:{ai:4, t:'Phải trái phân minh', d:'Lỗi của mình, vi phạm của Công ty, hay chuyện bình thường?', mins:5, steps:[
-  {k:'classify', intro:'Mỗi chuyện dưới đây thuộc nhóm nào? Chạm vào nhóm đúng.',
+  {k:'classify', one:1, pics:['v_0','v_1','v_2','v_3','v_4','v_5','v_6'], ci:['user','building','check'], ask:'Chuyện này thuộc nhóm nào?', hint:['Trong chuyện này, bạn không làm gì sai. Bạn thử nhóm khác nhé.','Công ty không làm sai trong chuyện này. Bạn đọc kỹ lại nhé.','Chuyện này không bình thường đâu. Đây là lỗi của mình, hay quyền lợi của mình bị ảnh hưởng?'],
+    sum:'Lỗi của mình thì mình sửa. Thấy quyền lợi bị ảnh hưởng thì hỏi Công ty trước, chưa xong thì tìm Hiệp hội.', intro:'Mỗi chuyện dưới đây thuộc nhóm nào? Chạm vào nhóm đúng.',
     cats:['Mình cần điều chỉnh','Cần trao đổi lại với Công ty','Bình thường ở Nhật'],
     items:[
       {t:'Bị nhắc nhiều lần vì đến muộn 5 phút.', a:0, why:'Đúng giờ là tác phong cơ bản. Lắng nghe và sửa.', src:''},
