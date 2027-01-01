@@ -128,7 +128,7 @@ function go(v, opt){
   if(v!=='ai' && v!=='act'){ S.d._aivMark=null; S.d.dlgOpen=null; }
   if(v==='ai' && from!=='act' && S.gate && S.onb){
     var vao=function(){ aiTransition(nv.n, function(){ render(true); }); };
-    if(nv.n===BAYN && !(S.d.tr&&S.d.tr[BAYN]) && !noMotion()) bayChieu(vao); else vao();   /* chuyến bay sang Nhật, chỉ ở lần đầu vào Trạm 02 (tk/bay.js) */
+    if(nv.n===BAYN && !noMotion()) bayChieu(vao); else vao();   /* chuyến bay sang Nhật, mỗi lần bấm vào Trạm 02 (tk/bay.js) */
     return; }
   render(true);
 }
