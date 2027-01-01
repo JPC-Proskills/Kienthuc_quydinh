@@ -26,27 +26,6 @@ var VEH=[
   {k:'moped', n:'Xe có tay ga, có bàn đạp', need:1, why:'Nhìn giống xe đạp, nhưng tự chạy bằng ga không cần đạp nên thường được xếp là xe gắn máy: cần bằng lái, biển số, bảo hiểm bắt buộc.'},
   {k:'scooter', n:'Xe máy 50cc', need:1, why:'Xe máy cần bằng lái Nhật, biển số và bảo hiểm bắt buộc. Bằng lái Việt Nam không dùng trực tiếp được.'}
 ];
-STEP.vehicles = {
-  view:function(s,x){
-    x.a=x.a||{};
-    var h=sayHTML('tan','hi','Bốn chiếc xe này đều có ở Nhật. Chiếc nào phải có bằng lái mới được đi trên đường? Cháu chọn cho từng xe nhé.','say--tan')+'<div class="vgrid" id="vgrid">';
-    VEH.forEach(function(v,i){
-      var r=x.a[i]||{};
-      h+='<div class="vcard'+(r.ok?' ok':'')+'"><div class="vimg">'+vehSVG(v.k)+'</div><b>'+esc(v.n)+'</b>'+
-        (r.ok?'<div class="fb ok"><span class="verdict">'+(v.need?'Cần bằng lái.':'Không cần bằng.')+'</span> '+esc(v.why)+'</div>':
-          '<div class="vbtns"><button class="btn btn--sm btn--soft" data-act="veh" data-i="'+i+'" data-v="1">Cần bằng lái</button><button class="btn btn--sm btn--soft" data-act="veh" data-i="'+i+'" data-v="0">Không cần</button></div>'+
-          ((r.bad)?'<div class="fb no"><span class="verdict">Chưa đúng.</span> Nhìn kỹ: xe có tay ga không? Có phải đạp mới chạy không?</div>':''))+'</div>';
-    });
-    h+='</div>';
-    var all=VEH.every(function(v,i){ return x.a[i]&&x.a[i].ok; });
-    if(all) h+=srcLine('Luật Giao thông đường bộ Nhật Bản (道路交通法)');
-    return h;
-  },
-  state:function(s,x){ x.a=x.a||{}; var f=VEH.findIndex(function(v,i){ return !(x.a[i]&&x.a[i].ok); }); return f<0?{ok:true}:{ok:false,msg:'Còn '+VEH.filter(function(v,i){ return !(x.a[i]&&x.a[i].ok); }).length+' xe chưa chọn đúng',q:'#vgrid'}; }
-};
-function vehAns(i,v){ var x=xs(CUR.id,CUR.i); x.a=x.a||{}; var r=x.a[i]=x.a[i]||{}; if(r.ok) return;
-  if(+v===VEH[i].need){ r.ok=1; sfx('ok'); if(!r.bad) addXP('veh.'+CUR.id+'.'+i,3,true); } else { r.bad=1; sfx('no'); }
-  save(); drawStep(); }
 
 /* --- Biển báo nói gì? --- */
 STEP.signs = {

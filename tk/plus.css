@@ -249,3 +249,10 @@
 .giay i{display:block;position:absolute;top:-16px;width:11px;height:11px;border-radius:3px 9px;animation:pinG 3.4s linear both}}
 @keyframes pinIn{0%{opacity:0;transform:translateY(-60px) rotateY(540deg) scale(.7)}70%{opacity:1;transform:translateY(5px) rotateY(0) scale(1.05)}100%{transform:none}}
 @keyframes pinOut{to{opacity:0;transform:scale(.9)}}@keyframes pinB{0%{opacity:0;transform:translateY(8px)}}@keyframes pinN{50%{transform:translateY(-9px)}}@keyframes pinG{to{transform:translateY(105vh) rotate(420deg)}}
+/* khám chiếc xe lạ */
+.xl__v{position:relative;overflow:hidden}.xl__v>svg{display:block;width:100%;height:auto}.xl__c p{min-height:92px}
+.xl__d{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}.xl__d i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:rgba(31,103,174,.85);box-shadow:0 2px 6px rgba(26,43,66,.35);color:#fff;font:800 14px/1 var(--h);font-style:normal}.xl__d.la i{background:#D9503F}.xl__d.bt i{background:#1A9A6A}.xl__d.chon i{box-shadow:0 0 0 4px rgba(244,182,59,.75)}
+.xl__n{margin:10px 0 0;font-size:15px;text-align:center}.xl__g{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-height:60px}.xl__x{display:flex;gap:10px;align-items:flex-start;margin-top:10px}.xl__x svg{width:84px;height:auto;flex:none}.xl__x p{margin:0;min-width:0}
+.xl-g{opacity:0}.on .xl-g{opacity:1}
+@media(prefers-reduced-motion:no-preference){.xl__d:not(.la):not(.bt) i{animation:xlD 1.8s ease-in-out infinite}.on .xl-w{animation:xlW .35s linear infinite}.on .xl-r{animation:xlR .14s linear infinite}.on .xl-g{animation:xlG .4s linear infinite}}
+@keyframes xlD{50%{transform:scale(1.18)}}@keyframes xlW{to{transform:rotate(360deg)}}@keyframes xlR{50%{transform:translateY(1px)}}@keyframes xlG{0%{transform:translateX(6px)}100%{transform:translateX(-6px)}}
