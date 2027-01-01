@@ -5,7 +5,7 @@
    ========================================================= */
 var PS_CONFIG = {
   APP: 'Hành trình NB',
-  APP_VER: '1.14.0',          /* sửa khóa thì đổi số này, VERSION trong sw.js và các ?v= trong index.html */
+  APP_VER: '1.15.0',          /* sửa khóa thì đổi số này, VERSION trong sw.js và các ?v= trong index.html */
   KEY: 'hp05.',              /* tiền tố nơi lưu bài trên máy; đổi là mất bài đã lưu */
   DEMO_PASS: '',
   TEACHERS: [],
