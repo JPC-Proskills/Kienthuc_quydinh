@@ -290,7 +290,7 @@ function redoGo(id){
   if(!S.d['first.'+id]){ var snap={}; a.steps.forEach(function(s,i){ var x=S.d['x.'+id+'.'+i]; if(x) snap[i]=JSON.parse(JSON.stringify(x)); }); S.d['first.'+id]=snap; }
   a.steps.forEach(function(s,i){
     var k='x.'+id+'.'+i, x=S.d[k]||{};
-    if(s.k==='write'){ var keep={}; s.fields.concat(s.opt?[s.opt]:[]).forEach(function(f){ if(x[f.key]) keep[f.key]=x[f.key]; }); S.d[k]=keep; }
+    if(s.k==='write'||s.cu){ var keep={}; (s.fields||s.cu).concat(s.opt?[s.opt]:[]).forEach(function(f){ if(x[f.key]) keep[f.key]=x[f.key]; }); S.d[k]=keep; }
     else if(s.k==='check'){ S.d[k]={c:x.c||[],luat:x.luat||''}; }
     else if(s.k==='sos'||s.k==='goal'){ /* giữ nguyên */ }
     else delete S.d[k];
@@ -307,7 +307,7 @@ function writtenWords(){
   var n=words(goalText());
   Object.keys(ACTS).forEach(function(id){ ACTS[id].steps.forEach(function(s,i){
     var x=S.d['x.'+id+'.'+i]||{};
-    if(s.k==='write') s.fields.concat(s.opt?[s.opt]:[]).forEach(function(f){ n+=words(x[f.key]); });
+    if(s.k==='write'||s.cu) (s.fields||s.cu).concat(s.opt?[s.opt]:[]).forEach(function(f){ n+=words(x[f.key]); });
     if(s.k==='check') n+=words(x.luat);
   }); });
   return n;

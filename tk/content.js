@@ -630,7 +630,7 @@ a42:{ai:4, t:'Ba tình huống ở nơi làm việc', d:'Trung thực với Côn
       src:L_TTKN+', Điều 48 (cấm giữ hộ chiếu, thẻ cư trú) và Điều 49 (quyền tố cáo); '+L_IKU+' có quy định tương tự · '+SRC_SOTAY+', mục 14'},
     fix:'Lỡ đã nộp rồi: lễ phép xin lại thẻ cư trú để mang theo người, rồi gọi Hiệp hội, Esuhai hoặc đường dây tiếng Việt của OTIT 0120-250-168.'}
 ]},
-a43:{ai:4, t:'Phải trái phân minh', d:'Lỗi của mình, vi phạm của Công ty, hay chuyện bình thường?', mins:5, steps:[
+a43:{ai:4, t:'Phải trái phân minh', d:'Lỗi của ai, và cách đòi lại tiền làm thêm bị thiếu', mins:7, steps:[
   {k:'classify', one:1, pics:['v_0','v_1','v_2','v_3','v_4','v_5','v_6'], ci:['user','building','check'], ask:'Chuyện này thuộc nhóm nào?', dv:'chuyện', hint:['Trong chuyện này, bạn không làm gì sai. Bạn thử nhóm khác nhé.','Công ty không làm sai trong chuyện này. Bạn đọc kỹ lại nhé.','Chuyện này không bình thường đâu. Đây là lỗi của mình, hay quyền lợi của mình bị ảnh hưởng?'],
     sum:'Lỗi của mình thì mình sửa. Thấy quyền lợi bị ảnh hưởng thì hỏi Công ty trước, chưa xong thì tìm Hiệp hội.', intro:'Mỗi chuyện dưới đây thuộc nhóm nào? Chạm vào nhóm đúng.',
     cats:['Mình cần điều chỉnh','Cần trao đổi lại với Công ty','Bình thường ở Nhật'],
@@ -645,9 +645,38 @@ a43:{ai:4, t:'Phải trái phân minh', d:'Lỗi của mình, vi phạm của C�
     ]},
   {k:'say', who:'tan', mood:'', src:L_TTKN+' · '+L_IKU,
     text:'Có chuyện ở xưởng, cháu hỏi người hướng dẫn trước để chắc mình không hiểu nhầm. Còn chuyện đổi chỗ làm thì tùy chương trình. Thực tập sinh chỉ được đổi khi có lý do bắt buộc, ví dụ Công ty ngừng hoạt động, không trả lương, hoặc cháu bị bạo hành, quấy rối. Cháu báo Hiệp hội trước, Hiệp hội không giúp thì gọi OTIT. Ikusei Shuro được xin đổi khi đã làm đủ 1 hoặc 2 năm tùy ngành, đậu kỳ thi kỹ năng và đủ trình độ tiếng Nhật (từ A2.1, khoảng N4). Đổi chỗ chưa chắc lương cao hơn, nên cháu suy nghĩ kỹ nhé.'},
-  {k:'write', intro:'Viết một lời nhắc cho những ngày ở xưởng.',
-    fields:[{key:'xuong', label:'Khi gặp chuyện ở xưởng mà chưa rõ lỗi của ai, tôi sẽ…', ph:'Ví dụ: …ghi lại sự việc, hỏi người hướng dẫn trước, nếu là vi phạm thì báo Hiệp hội hoặc Esuhai.', req:1, min:5}],
-    opt:{key:'bannat', label:'Nếu thấy một bạn cùng nhóm bị bắt nạt, bạn sẽ làm gì?', ph:'Ví dụ: Mình sẽ hỏi chuyện bạn, đi cùng bạn đến gặp người hướng dẫn, không nói "mình không biết".'}}
+  {k:'doitien', ten:'Đòi lại tiền làm thêm', mo:'Dũng làm ở công trường, tuần nào cũng làm sáu ngày. Bạn chạm vào từng ngày trong sổ của Dũng để đếm giờ.',
+    ngay:[['Thứ 2',8,'8h đến 17h'],['Thứ 3',8,'8h đến 17h'],['Thứ 4',8,'8h đến 17h'],['Thứ 5',8,'8h đến 17h'],['Thứ 6',8,'8h đến 17h'],['Thứ 7',8,'8h đến 17h']],
+    qua:'Giờ nghỉ trưa không tính. Luật quy định một tuần làm 40 giờ, nên phần màu vàng là giờ làm thêm.',
+    phieu:'Phiếu lương của Dũng lại ghi 0 giờ làm thêm.',
+    gio:{q:'Mỗi tuần, Dũng bị thiếu tiền của mấy giờ làm thêm?', o:[
+      ['0 giờ, vì ngày nào Dũng cũng chỉ làm 8 tiếng',0,'Mỗi ngày thì đúng 8 tiếng, nhưng cộng cả tuần là 48 giờ. Phần quá 40 giờ vẫn là làm thêm.'],
+      ['8 giờ',1],
+      ['48 giờ',0,'40 giờ đầu đã nằm trong lương cơ bản rồi. Bạn chỉ tính phần vượt quá 40 giờ.']]},
+    tien:['Mỗi tuần thiếu 12.000 yên.','Lương của Dũng là 1.200 yên một giờ, giờ làm thêm được trả ít nhất 1,25 lần: 1.200 × 1,25 × 8 giờ. Mỗi tuần một ít, để 92 tuần thì thành khoảng 110 man.'],
+    giayHoi:'Dũng nên mang theo ba thứ nào để người khác kiểm tra được?', giayXong:'Người khác nhìn vào là thấy ngay Dũng đã làm mấy giờ và được trả bao nhiêu.',
+    giay:[{k:'fb',t:'Bài than phiền trên Facebook',no:'Bài đăng chỉ cho thấy Dũng đang bực, không cho biết Dũng đã làm mấy giờ.'},
+      {k:'so',t:'Sổ tự ghi giờ làm mỗi ngày',ok:1},
+      {k:'nghe',t:'Lời bạn kể: "Công ty tớ trả cao hơn"',no:'Mỗi Công ty có mức lương khác nhau, nên lời kể này không chứng minh được gì.'},
+      {k:'phieu',t:'Phiếu lương các tháng',ok:1},
+      {k:'anh',t:'Ảnh chụp mình ở công trường',no:'Ảnh này cho thấy Dũng có ở công trường, nhưng không cho biết Dũng làm từ mấy giờ đến mấy giờ.'},
+      {k:'hd',t:'Hợp đồng lao động',ok:1}],
+    luot:[{v:'hoi',t:'Dũng gặp người hướng dẫn trước, vì cũng có thể Công ty tính nhầm.',q:'Dũng nên nói thế nào?',o:[
+        ['"Sao Công ty ăn chặn tiền của em?"',0,'Nghe câu này, người hướng dẫn sẽ thấy mình bị trách. Chưa biết có phải nhầm không, nên hỏi trước đã.'],
+        ['"Dạ không có gì đâu ạ."',0,'Dũng không nói thì người hướng dẫn không biết là lương đang bị thiếu.'],
+        ['"Thứ Bảy em có đi làm mà phiếu lương ghi 0 giờ làm thêm. Anh xem giúp em với ạ."',1]]},
+      {v:'dap',t:'Người hướng dẫn xem qua rồi trả lời như vậy. Tháng sau, phiếu lương vẫn ghi 0 giờ.',q:'Dũng nên làm gì tiếp?',o:[
+        ['Nghỉ làm thứ Bảy tới để phản đối',0,'Tự ý nghỉ là vi phạm nội quy. Lúc đó Dũng lại thành người có lỗi.'],
+        ['Mang giấy tờ nhờ Hiệp hội hoặc OTIT giúp',1],
+        ['Bỏ sang chỗ khác trả nhiều tiền hơn',0,'Bỏ đi thì Dũng mất tư cách lưu trú, và càng khó đòi lại số tiền này.']]}],
+    can:'Dũng được hướng dẫn báo lên cơ quan thanh tra lao động. Họ đến kiểm tra, rồi Công ty trả lại số tiền còn thiếu.',
+    ket:['Dũng lấy lại được tiền vì có giấy tờ','Từ tháng lương đầu tiên, bạn ghi lại giờ làm mỗi ngày và giữ phiếu lương. Thấy thiếu thì hỏi người hướng dẫn trước, chưa xong thì gọi Hiệp hội, Esuhai hoặc OTIT 0120-250-168.'],
+    luat:['Làm quá 8 giờ một ngày hoặc quá 40 giờ một tuần là làm thêm, và được trả ít nhất 1,25 lần. Có ngành hoặc mùa được xếp giờ khác, nên bạn hỏi lại Công ty trước khi kết luận.','Bạn có quyền báo cho cơ quan thanh tra lao động. Công ty không được đuổi việc hay gây khó cho bạn vì đã báo.'],
+    src:L_LD+', Điều 32, 37 và 104',
+    that:'một TTS làm ở công ty xây dựng báo là mình không được trả tiền làm thêm. Cơ quan thanh tra lao động đến kiểm tra, thấy Công ty không trả phần tiền tăng thêm cho số giờ quá 40 giờ một tuần. Sau đó Công ty trả khoảng 110 man. Bộ Lao động Nhật Bản công bố vụ này vào tháng 9/2026.',
+    dung:'tên Dũng, sổ giờ làm, mức lương, số tuần và các lời nói. Tài liệu không kể bạn TTS đã hỏi những ai trước khi báo.',
+    link:'https://www.mhlw.go.jp/content/11202000/001747791.pdf',
+    cu:[{key:'xuong', label:'Khi gặp chuyện ở xưởng mà chưa rõ lỗi của ai, tôi sẽ…', ph:'Ví dụ: …ghi lại sự việc, hỏi người hướng dẫn trước, nếu là vi phạm thì báo Hiệp hội hoặc Esuhai.', req:1, min:5}].concat([{key:'bannat', label:'Nếu thấy một bạn cùng nhóm bị bắt nạt, bạn sẽ làm gì?', ph:'Ví dụ: Mình sẽ hỏi chuyện bạn, đi cùng bạn đến gặp người hướng dẫn, không nói "mình không biết".'}])}
 ]},
 
 /* ===== TRẠM 5 ===== */

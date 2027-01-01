@@ -51,6 +51,7 @@ function solveStep(id,i,s){
     case 'tf': x.a={}; s.items.forEach(function(it,k){ x.a[k]=it.a; }); break;
     case 'branch': var r=s.opts.findIndex(function(o){ return o.ok; }); x={pick:r,solved:1,tried:(i%2?[ (r+1)%3 ]:[]),fixSeen:1}; break;
     case 'flags': x.f=[]; s.segs.forEach(function(g,k){ if(g.f) x.f.push(k); }); x.c=[]; break;
+    case 'doitien': x={ng:{},g:[],gok:1,tv:1,tui:['so','phieu','hd'],bok:1,n:2,w:[],xong:1}; s.ngay.forEach(function(d,i){ x.ng[i]=1; }); break;
     case 'hoso': x={mo:{},xep:[],thu:{},xong:1}; s.mon.forEach(function(m){ x.mo[m.k]=1; x.xep.push(m.k); }); x.thu[s.chot]=1; break;
     case 'swipe': x={q:[],ok:s.cards.map(function(c,k){ return k; }),shown:null}; break;
     case 'sits': x.r={}; s.sits.forEach(function(st,k){ x.r[k]={sel:st.must.length?st.must.slice():[st.good[0]],ok:1}; }); break;
@@ -166,7 +167,7 @@ function repSection(a){
     var x=S.d['x.'+id+'.'+i], fx=firstX(id,i); if(!x && !fx) return; x=x||{}; fx=fx||{};
     if(s.k==='branch' && fx.solved) choices.push([s.title, (fx.tried||[]).length]);
     if(s.k==='video' && fx.a) s.segs.forEach(function(g,k){ if(g.q && fx.a[k] && fx.a[k].ok) choices.push([g.lbl,(fx.a[k].bad||[]).length]); });
-    if(s.k==='write') s.fields.concat(s.opt?[s.opt]:[]).forEach(function(f){ if(x[f.key]) writes.push([f.label,x[f.key]]); });
+    if(s.k==='write'||s.cu) (s.fields||s.cu).concat(s.opt?[s.opt]:[]).forEach(function(f){ if(x[f.key]) writes.push([f.label,x[f.key]]); });
     if(s.noi && (x.noi||[]).filter(Boolean).length===s.noi.luot.length) writes.push(['Tập nói lời từ chối','Đã nói đủ ba câu từ chối.']);
     if(s.k==='check' && x.luat) writes.push(['Luật chơi game của tôi',x.luat]);
   }); });
