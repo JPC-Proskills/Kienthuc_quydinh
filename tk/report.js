@@ -68,7 +68,7 @@ function solveStep(id,i,s){
     case 'vehicles': x.a={0:{ok:1},1:{ok:1},2:{ok:1},3:{ok:1}}; break;
     case 'signs': x.a={}; s.items.forEach(function(it,k){ x.a[k]={ok:1,bad:[]}; }); break;
     case 'scene': x.seen=s.spots.map(function(p){ return p.k; }); break;
-    case 'write': s.fields.concat(s.opt?[s.opt]:[]).forEach(function(f){ x[f.key]=DEMO_TXT[f.key]||'Em sẽ hỏi người hướng dẫn trước, làm đúng quy định và báo cáo sớm khi có chuyện.'; }); break;
+    case 'write': s.fields.concat(s.opt?[s.opt]:[]).forEach(function(f){ x[f.key]=DEMO_TXT[f.key]||'Em sẽ hỏi người hướng dẫn trước, làm đúng quy định và báo cáo sớm khi có chuyện.'; }); if(s.noi){ x.noi=[1,1,1]; x.tick=[1,1,1]; x.cach='noi'; } break;
   }
   return x;
 }
@@ -166,6 +166,7 @@ function repSection(a){
     if(s.k==='branch' && fx.solved) choices.push([s.title, (fx.tried||[]).length]);
     if(s.k==='video' && fx.a) s.segs.forEach(function(g,k){ if(g.q && fx.a[k] && fx.a[k].ok) choices.push([g.lbl,(fx.a[k].bad||[]).length]); });
     if(s.k==='write') s.fields.concat(s.opt?[s.opt]:[]).forEach(function(f){ if(x[f.key]) writes.push([f.label,x[f.key]]); });
+    if(s.noi && (x.noi||[]).filter(Boolean).length===s.noi.luot.length) writes.push(['Tập nói lời từ chối','Đã nói đủ ba câu từ chối.']);
     if(s.k==='check' && x.luat) writes.push(['Luật chơi game của tôi',x.luat]);
   }); });
   if(choices.length) h+='<div class="rsec__t">Ngã rẽ</div><ul class="rsec__l">'+choices.map(function(c){ return '<li><span>'+esc(c[0])+'</span><b class="'+(c[1]?'re':'ok')+'">'+(c[1]?'Chọn lại '+c[1]+' lần':'Đúng ngay')+'</b></li>'; }).join('')+'</ul>';
