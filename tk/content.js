@@ -142,7 +142,13 @@ s1:{ai:0, t:'Gặp người đồng hành', d:'Làm quen Shin, chú Tanaka và b
 ]},
 s2:{ai:0, t:'Năm tầng quy định', d:'Sang Nhật, bạn phải tuân thủ 5 tầng quy định này cùng lúc', mins:4, steps:[
   {k:'layers'},
-  {k:'classify', intro:'Mỗi quy định dưới đây thuộc tầng nào? Chạm vào ô để chọn.',
+  {k:'classify', one:1, pics:['u_0','u_1','u_2','u_3','u_4'], ci:['scroll','card','star','people','house'], ask:'Quy định này thuộc tầng nào?', dv:'quy định', hint:[
+      'Luật này áp dụng cho mọi người ở Nhật. Quy định vừa rồi chỉ dành cho một nhóm người thôi.',
+      'Luật này nói về tư cách lưu trú và việc làm của người nước ngoài. Bạn thử tầng khác nhé.',
+      'Luật này quản lý doanh nghiệp và thủ tục trước khi bạn đi Nhật. Bạn thử tầng khác nhé.',
+      'Hiệp hội có quy định riêng để TTS tránh rắc rối. Nhưng điều vừa rồi đến từ tầng khác.',
+      'Công ty và KTX có nội quy cho nơi làm, nơi ở. Nhưng điều vừa rồi đến từ tầng khác.'],
+    sum:'Ở Nhật, bạn tuân thủ cả năm tầng cùng lúc. Chưa chắc việc nào được làm thì hỏi người hướng dẫn trước.', intro:'Mỗi quy định dưới đây thuộc tầng nào? Chạm vào ô để chọn.',
     cats:['Luật Nhật Bản','Luật cư trú cho người nước ngoài','Luật Việt Nam','Hiệp hội','Công ty và KTX'],
     items:[
       {t:'Không được lấy xe đạp bỏ ngoài đường, kể cả xe cũ hỏng.', a:0, why:'Lấy đồ không phải của mình là trộm cắp theo luật Nhật, áp dụng cho mọi người.', src:L_HS},
@@ -164,7 +170,13 @@ w1:{ai:1, warm:1, t:'Khởi động 30 giây', d:'Đúng hay sai? Ba câu nhanh'
 ]},
 a11:{ai:1, t:'Ai là ai trên đường đi?', d:'Biết đúng người lo đúng việc cho mình', mins:4, steps:[
   {k:'say', who:'hau', mood:'hi', text:'Đường sang Nhật của [Tên] có nhiều bên cùng lo, mỗi bên một việc. Biết ai làm gì thì khi cần, bạn tìm đúng người.'},
-  {k:'classify', intro:'Mỗi mô tả dưới đây là việc của bên (tổ chức) nào? Chạm vào tên đúng.',
+  {k:'classify', one:1, pics:['w_0','w_1','w_2','w_3','w_4'], ci:['book','seal','people','shield','gear'], ask:'Đây là bên nào?', dv:'mô tả', hint:[
+      'Esuhai và JPC lo đào tạo và đưa bạn sang Nhật. Mô tả này nói về bên khác.',
+      'DOLAB là cơ quan Việt Nam, quản lý doanh nghiệp phái cử. Mô tả này nói về bên khác.',
+      'Hiệp hội quản lý và hỗ trợ bạn khi ở Nhật. Mô tả này nói về bên khác.',
+      'OTIT là cơ quan của Nhật, chuyên đi kiểm tra và tư vấn. Mô tả này nói về bên khác.',
+      'Công ty tiếp nhận là nơi bạn đi làm mỗi ngày. Mô tả này nói về bên khác.'],
+    sum:'Có chuyện ở Nhật, bạn hỏi người hướng dẫn ở Công ty trước, rồi đến Hiệp hội và Esuhai. Cần tư vấn thêm thì gọi OTIT.', intro:'Mỗi mô tả dưới đây là việc của bên (tổ chức) nào? Chạm vào tên đúng.',
     cats:['Esuhai và JPC','DOLAB','Hiệp hội','OTIT','Công ty tiếp nhận'],
     items:[
       {t:'Đào tạo tiếng Nhật, kỹ năng trước khi đi và phái cử bạn sang Nhật.', a:0, why:'Bạn học ở JPC, Esuhai là doanh nghiệp phái cử có người đại diện ở Nhật để hỗ trợ bạn.', src:''},
@@ -619,7 +631,7 @@ a42:{ai:4, t:'Ba tình huống ở nơi làm việc', d:'Trung thực với Côn
     fix:'Lỡ đã nộp rồi: lễ phép xin lại thẻ cư trú để mang theo người, rồi gọi Hiệp hội, Esuhai hoặc đường dây tiếng Việt của OTIT 0120-250-168.'}
 ]},
 a43:{ai:4, t:'Phải trái phân minh', d:'Lỗi của mình, vi phạm của Công ty, hay chuyện bình thường?', mins:5, steps:[
-  {k:'classify', one:1, pics:['v_0','v_1','v_2','v_3','v_4','v_5','v_6'], ci:['user','building','check'], ask:'Chuyện này thuộc nhóm nào?', hint:['Trong chuyện này, bạn không làm gì sai. Bạn thử nhóm khác nhé.','Công ty không làm sai trong chuyện này. Bạn đọc kỹ lại nhé.','Chuyện này không bình thường đâu. Đây là lỗi của mình, hay quyền lợi của mình bị ảnh hưởng?'],
+  {k:'classify', one:1, pics:['v_0','v_1','v_2','v_3','v_4','v_5','v_6'], ci:['user','building','check'], ask:'Chuyện này thuộc nhóm nào?', dv:'chuyện', hint:['Trong chuyện này, bạn không làm gì sai. Bạn thử nhóm khác nhé.','Công ty không làm sai trong chuyện này. Bạn đọc kỹ lại nhé.','Chuyện này không bình thường đâu. Đây là lỗi của mình, hay quyền lợi của mình bị ảnh hưởng?'],
     sum:'Lỗi của mình thì mình sửa. Thấy quyền lợi bị ảnh hưởng thì hỏi Công ty trước, chưa xong thì tìm Hiệp hội.', intro:'Mỗi chuyện dưới đây thuộc nhóm nào? Chạm vào nhóm đúng.',
     cats:['Mình cần điều chỉnh','Cần trao đổi lại với Công ty','Bình thường ở Nhật'],
     items:[
@@ -730,7 +742,12 @@ a52:{ai:5, t:'Hai bánh xe', d:'Xe đạp ở Nhật: tiện, nhưng có luật'
     text:'Xe đạp ở Nhật được đăng ký theo tên người dùng. Năm 2026, một nhóm TTS đổi xe cho nhau mà không báo. Sau đó có người dùng một chiếc để đi trộm đồ, và Hiệp hội bị hỏi vì xe đứng tên Hiệp hội. Cháu nhớ nhé: mất xe thì báo cảnh sát, còn cho, bán hay đổi xe thì báo Hiệp hội.'}
 ]},
 a53:{ai:5, t:'Phép lịch sự nơi công cộng', d:'Bốn từ tiếng Nhật bạn sẽ gặp trên áp phích', mins:5, steps:[
-  {k:'classify', intro:'Mỗi hành vi dưới đây thuộc loại nào? Đây là những từ bạn sẽ gặp trên áp phích ở ga tàu và nơi làm việc.',
+  {k:'classify', one:1, pics:['x_0','x_1','x_2','x_3','x_4'], ci:['sound','eye','siren','building'], ask:'Hành vi này gọi là gì?', dv:'hành vi', hint:[
+      'Gây phiền nhiễu là làm phiền những người xung quanh. Chuyện này nhắm vào một người cụ thể.',
+      'Đeo bám là theo dõi, chờ đợi, nhắn tin liên tục. Chuyện này không phải vậy.',
+      'Sàm sỡ là chạm vào người khác trái ý họ. Trong chuyện này không ai bị đụng chạm.',
+      'Quấy rối nơi làm việc là lời nói, hành động ở chỗ làm khiến đồng nghiệp khó chịu. Bạn đọc lại chuyện này nhé.'],
+    sum:'Mình thấy vui không có nghĩa là người kia cũng vui. Thấy họ khó chịu thì dừng lại ngay.', intro:'Mỗi hành vi dưới đây thuộc loại nào? Đây là những từ bạn sẽ gặp trên áp phích ở ga tàu và nơi làm việc.',
     cats:['迷惑行為 · Gây phiền nhiễu','ストーカー · Đeo bám','痴漢 · Sàm sỡ','セクハラ · Quấy rối nơi làm việc'],
     items:[
       {t:'Gọi điện, cười đùa ồn ào trên tàu điện.', a:0, why:'Làm phiền người khác nơi công cộng.'},

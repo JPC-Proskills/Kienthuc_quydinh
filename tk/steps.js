@@ -86,13 +86,13 @@ STEP.layers = {
    x.a giữ như cũ nên bài đã lưu vẫn dùng được; x.sh là thẻ vừa chọn đúng, đang xem giải thích */
 function oneHTML(s,x){
   var N=s.items.length, nOK=s.items.filter(function(it,i){ return x.a[i]&&x.a[i].ok; }).length, k=x.sh!=null?x.sh:s.items.findIndex(function(it,i){ return !(x.a[i]&&x.a[i].ok); });
-  var bin=function(j,tag,at,cl){ var n=s.items.filter(function(it,i){ return it.a===j&&x.a[i]&&x.a[i].ok; }).length; return '<'+tag+' class="one__b'+cl+'"'+at+'><i>'+icon(s.ci[j],20)+(n?'<em>'+n+'</em>':'')+'</i><span>'+esc(s.cats[j]).replace('Công ty','Công&nbsp;ty')+'</span></'+tag+'>'; };
-  if(k<0) return '<div class="chat__good one__w"><b>'+icon('check',18,3)+' Bạn xếp đúng cả '+N+' chuyện</b><p>'+esc(s.sum)+'</p></div>'+
+  var bin=function(j,tag,at,cl){ var n=s.items.filter(function(it,i){ return it.a===j&&x.a[i]&&x.a[i].ok; }).length; return '<'+tag+' class="one__b'+cl+'"'+at+'><i>'+icon(s.ci[j],20)+(n?'<em>'+n+'</em>':'')+'</i><span>'+(s.cats[j].indexOf(' · ')>0?'<small class="jp">'+esc(s.cats[j].split(' · ')[0])+'</small>'+esc(s.cats[j].split(' · ')[1]):esc(s.cats[j]).replace('Công ty','Công&nbsp;ty'))+'</span></'+tag+'>'; };
+  if(k<0) return '<div class="chat__good one__w"><b>'+icon('check',18,3)+' Bạn xếp đúng cả '+N+' '+s.dv+'</b><p>'+esc(s.sum)+'</p></div>'+
     s.cats.map(function(c,j){ return '<details class="chat__d one__w"><summary>'+esc(c)+' ('+s.items.filter(function(it){ return it.a===j; }).length+')</summary><ul>'+s.items.filter(function(it){ return it.a===j; }).map(function(it){ return '<li><b>'+esc(it.t)+'</b> '+esc(it.why)+(it.src?' <small>Căn cứ: '+esc(it.src)+'</small>':'')+'</li>'; }).join('')+'</ul></details>'; }).join('');
   var it=s.items[k], r=x.a[k]||{}, bad=r.bad||[], h='<div class="one__n"><b>'+(x.sh!=null?nOK:nOK+1)+'/'+N+'</b><span><i style="width:'+Math.round(nOK/N*100)+'%"></i></span></div>'+
     '<div class="one__c'+(bad.length||r.ok?'':' moi')+'" id="one">'+CMX(s.pics[k])+'<p>'+esc(it.t)+'</p></div>'+(r.ok?'':'<p class="chat__q one__w">'+esc(s.ask)+'</p>')+
-    '<div class="one__g">'+s.cats.map(function(c,j){ return r.ok?bin(j,'div','',j===it.a?' ok':' mo'):bin(j,'button',' data-act="cls" data-i="'+k+'" data-j="'+j+'"'+(bad.indexOf(j)>=0?' disabled':''),''); }).join('')+'</div>';
-  if(r.ok) return h+'<div class="chat__good one__w" id="onew"><b>'+icon('check',18,3)+' Đúng rồi</b><p>'+esc(it.why)+'</p>'+(it.src?'<small>Căn cứ: '+esc(it.src)+'</small>':'')+'</div><button class="btn btn--gold btn--full one__w" data-act="one">'+(nOK<N?'Chuyện tiếp theo':'Xem lại tất cả')+'</button>';
+    '<div class="one__g'+(s.cats.length>3?' one__g--2':'')+'">'+s.cats.map(function(c,j){ return r.ok&&j!==it.a&&s.cats.length>3?'':r.ok?bin(j,'div','',j===it.a?' ok':' mo'):bin(j,'button',' data-act="cls" data-i="'+k+'" data-j="'+j+'"'+(bad.indexOf(j)>=0?' disabled':''),''); }).join('')+'</div>';
+  if(r.ok) return h+'<div class="chat__good one__w" id="onew"><b>'+icon('check',18,3)+' Đúng rồi</b><p>'+esc(it.why)+'</p>'+(it.src?'<small>Căn cứ: '+esc(it.src)+'</small>':'')+'</div><button class="btn btn--gold btn--full one__w" data-act="one">'+(nOK<N?'Thẻ tiếp theo':'Xem lại tất cả')+'</button>';
   return h+(bad.length?'<div class="gd__fb one__w" role="status" id="onew">'+esc(s.hint[bad[bad.length-1]])+'</div>':'');
 }
 function oneNext(){ var x=xs(CUR.id,CUR.i); x.sh=null; save(); drawStep(); var o=$('#one'); if(o) slGo('#one'); else window.scrollTo({top:0,behavior:noMotion()?'auto':'smooth'}); }
@@ -115,7 +115,7 @@ STEP.classify = {
     return h;
   },
   state:function(s,x){ x.a=x.a||{}; var left=s.items.filter(function(it,i){ return !(x.a[i]&&x.a[i].ok); }).length;
-    if(s.one) return left?{ok:false,msg:'Còn '+left+' chuyện chưa xếp',q:'#one'}:{ok:true};
+    if(s.one) return left?{ok:false,msg:'Còn '+left+' '+s.dv+' chưa xếp',q:'#one'}:{ok:true};
     if(!left) return {ok:true};
     var first=s.items.findIndex(function(it,i){ return !(x.a[i]&&x.a[i].ok); });
     return {ok:false, msg:'Còn '+left+' quy định chưa xếp', q:'#cls'+first}; }
