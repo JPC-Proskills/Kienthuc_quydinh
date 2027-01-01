@@ -60,6 +60,7 @@ document.addEventListener('click', function(e){
     case 'dt': dtDo(t.getAttribute('data-j')); break;
     case 'xl': xlDo(t.getAttribute('data-j')); break;
     case 'lg': lgDo(t.getAttribute('data-j')); break;
+    case 'sp': spDo(t.getAttribute('data-j')); break;
     case 'noi': noiDo(t.getAttribute('data-j')); break;
     case 'sign': signAns(i,j); break;
     case 'scn': scnTap(t.getAttribute('data-k')); break;

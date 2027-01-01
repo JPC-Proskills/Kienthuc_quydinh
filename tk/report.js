@@ -62,6 +62,7 @@ function solveStep(id,i,s){
     case 'street': x={done:{},bad:{},cur:s.spots[s.spots.length-1].k}; s.spots.forEach(function(p){ x.done[p.k]=1; }); break;
     case 'tikme': x.a={}; s.qs.forEach(function(q,k){ x.a[k]={ok:1,bad:[]}; }); S.d.tik=S.d.tik||{}; S.d.tik[s.url]={o:Date.now()-86400000}; break;
     case 'video': x={seg:s.segs.length-1,w:{},a:{}}; s.segs.forEach(function(g,k){ x.w[k]=1; x.a[k]={ok:1,bad:k===1?[1]:[]}; }); break;
+    case 'senpai': x={g:1,xong:1,x:{}}; s.em.forEach(function(e){ x.x[e.k]=1; }); break;
     case 'luong': x={p:{nha:80000,an:30000,danh:30000},v:{vi:7680,an:0,danh:0},bd:1,d:30,e:5,dg:0,tt:3,no:0,noan:0,ch:[0,1,1,0,1],het:1,xong:1}; break;
     case 'sos': x={saved:1}; break;
     case 'goal': break;
@@ -78,16 +79,8 @@ var DEMO_TXT={
   tuchoi:'Tớ quý cậu lắm, nhưng thứ gì đứng tên tớ thì tớ không đưa ai được. Mình cùng hỏi chị Hiệp hội xem có cách nào khác giúp cậu nhé.',
   cong:'Em không đóng đồng nào, báo thầy cô và tự kiểm tra giấy phép doanh nghiệp trên trang DOLAB.',
   bome:'Con biết chú muốn giúp, nhưng con chỉ đóng tiền cho công ty có giấy phép, có hợp đồng và phiếu thu thôi ạ.',
-  bua2:'Em kiểm tra ví nhỏ có đủ thẻ cư trú, thẻ bảo hiểm và thẻ ngân hàng.',
-  tiktok:'Em sẽ chia sẻ món ăn tự nấu và cảnh mùa thu gần KTX, không quay trong xưởng, không bật kiếm tiền.',
-  phong:'Chia lịch dọn dẹp mỗi tuần, giữ yên lặng sau 22 giờ, ai dùng đồ của người khác phải hỏi trước.',
-  mauthuan:'Mình nói chuyện một chút được không? Mình hơi khó chịu khi đồ bị dời chỗ. Cậu thấy mình nên làm thế nào?',
   xuong:'Em ghi lại sự việc, hỏi người hướng dẫn trước, nếu đúng là vi phạm thì báo Hiệp hội hoặc Esuhai.',
   bannat:'Em hỏi chuyện bạn, đi cùng bạn đến gặp người hướng dẫn, không nói là mình không biết.',
-  pho:'Em không cười theo, kéo bạn ra và nhắc nhẹ là người ta không vui đâu.',
-  pho2:'Ở Việt Nam em hay đi xe trên vỉa hè. Sang Nhật em sẽ đi dưới lòng đường bên trái và không đeo tai nghe.',
-  gianhu:'Giá như lúc đó Minh nghe lời Thảo, đi cùng bạn đến gặp thầy cô ngay hôm đó.',
-  gianhu2:'Em sẽ không bao giờ phải nói "giá như mình đã từ chối ván bài đầu tiên".',
   kinh:'Không bao giờ cho mượn thẻ, tài khoản, điện thoại. Nghi ngờ thì hỏi người hướng dẫn trước. Đi đến nơi, về đến chốn để bố mẹ yên lòng.',
   tang:'Tặng mẹ, vì mẹ đã vay tiền cho em đi học mà chưa từng than một câu.'
 };
@@ -150,7 +143,8 @@ function repSection(a){
     if(s.k==='write'||s.cu) (s.fields||s.cu).concat(s.opt?[s.opt]:[]).forEach(function(f){ if(x[f.key]) writes.push([f.label,x[f.key]]); });
     if(s.noi && (x.noi||[]).filter(Boolean).length===s.noi.luot.length) writes.push(['Tập nói lời từ chối','Đã nói đủ ba câu từ chối.']);
     if(s.k==='luong'){ var cu=S.d['x.'+id+'.2']; if(cu && cu.luat) writes.push(['Luật chơi game của tôi',cu.luat]); }   /* bài viết ở bản cũ */
-  }); });
+  }); var cw=ACTS[id].cuw, cx=cw&&S.d['x.'+id+'.'+cw.i]; if(cx) cw.f.forEach(function(f){ if(cx[f.key]) writes.push([f.label,cx[f.key]]); });   /* bài viết ở bản cũ, nay thay bằng tk/senpai.js */
+  });
   if(choices.length) h+='<div class="rsec__t">Ngã rẽ</div><ul class="rsec__l">'+choices.map(function(c){ return '<li><span>'+esc(c[0])+'</span><b class="'+(c[1]?'re':'ok')+'">'+(c[1]?'Chọn lại '+c[1]+' lần':'Đúng ngay')+'</b></li>'; }).join('')+'</ul>';
   if(writes.length) h+='<div class="rsec__t">Lời của bạn</div>'+writes.map(function(w){ return '<div class="rsec__w"><small>'+esc(w[0])+'</small><p>'+esc(w[1])+'</p></div>'; }).join('');
   if(a.kinh && S.seals[a.n]) h+='<div class="rsec__t">'+esc(a.kinh.t)+'</div><ul class="rsec__k">'+a.kinh.p.map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ul>';

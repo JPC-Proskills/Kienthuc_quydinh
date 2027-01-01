@@ -128,7 +128,7 @@ var CMX = (function(){
     p_5:[80,80,'<rect width="80" height="80" fill="#DCE4EE"/>'+ca()]
   };
   var cm=function(k){ var a=S[k]; return '<svg viewBox="0 0 '+a[0]+' '+a[1]+'" aria-hidden="true">'+a[2]+'</svg>'; };
-  cm.kit={L:L,P:P,G:G,W:W,ca:ca,ql:ql,ken:ken,mo:mo,ko:ko,lo:lo,chu:chu};   /* đồ vẽ dùng lại ở tk/ride.js */
+  cm.kit={L:L,P:P,G:G,W:W,ca:ca,ql:ql,ken:ken,mo:mo,ko:ko,lo:lo,chu:chu,hd:hd};   /* đồ vẽ dùng lại ở tk/ride.js */
   return cm;
 })();
 function comicHTML(s,x){
