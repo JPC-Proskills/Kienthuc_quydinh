@@ -46,6 +46,7 @@ document.addEventListener('click', function(e){
     case 'need': if(t.classList.contains('need')) gotoNeed(t.getAttribute('data-q')); break;
     case 'carPrev': carMove(-1); break;
     case 'carNext': carMove(1); break;
+    case 'one': oneNext(); break;
     case 'cls': clsPick(i,j); break;
     case 'tf': var x=xs(CUR.id,CUR.i); x.a=x.a||{}; x.a[i]=t.getAttribute('data-v')==='1'; sfx(x.a[i]===CUR.s.items[i].a?'ok':'no'); save(); drawStep(); break;
     case 'speak': speak(t.getAttribute('data-t')); break;

@@ -195,3 +195,12 @@
 .sl__x{background:#FFF1EC;border:0;border-radius:10px;padding:10px}.sl__x--ok{background:var(--ok-t)}.sl__x s{color:#66788A}.sl__x em{font-style:normal;font-weight:700;color:#0B7A53;white-space:nowrap}
 .sl__w{margin:9px 6px 4px;font-size:15px;line-height:1.5}.sl__w b{color:#0B7A53}.sl__n{max-width:480px;margin:14px auto 0}
 .sl .psr>span:last-child{white-space:nowrap}.sl .gd__fb{margin:4px 0 8px}
+
+/* phân loại từng thẻ một */
+.one__w,.one__n,.one__c,.one__g{max-width:480px;margin-left:auto;margin-right:auto}.one__n{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:14px}.one__n span{flex:1;height:7px;border-radius:9px;background:#DCE6EE;overflow:hidden}.one__n span i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.one__c{border:1px solid #CBD9E5;border-radius:20px;overflow:hidden;background:#fff}.one__c svg{display:block;width:100%;height:auto}.one__c p{margin:0;padding:11px 14px 13px;font-size:16px;line-height:1.45;font-weight:600}
+.one__g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.one__c+.one__g{margin-top:10px}.one__b{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px;padding:10px 6px;border:1.5px solid var(--c);border-radius:16px;background:#fff;color:var(--c-d);font:600 13.5px/1.3 var(--f);text-align:center}button.one__b{cursor:pointer}button.one__b:active{background:#EAF3FB}
+.one__b i{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#E3EEF7;font-style:normal}.one__b em{position:absolute;top:-6px;right:-8px;min-width:19px;height:19px;border-radius:10px;background:var(--c);color:#fff;font:700 12px/19px var(--f)}
+.one__b:disabled{border-color:#D5DEE6;background:#F3F6F8;color:#66788A;cursor:default}.one__b.ok{border-color:#1A9A6A;background:var(--ok-t);color:#0B5E41}.one__b.ok i{background:#C6EEDC}.one__b.ok em{background:#0B7A53}.one__b.mo{border-color:#DCE5EC;color:#66788A}
+.one__w.chat__good{margin-top:10px}.one__w.chat__good small,.chat__d.one__w small{display:block;margin-top:5px;color:#4B6075;font-size:13px;font-weight:400}.btn.one__w{display:block;width:100%;margin-top:12px}.chat__d.one__w{margin-top:8px}.chat__d.one__w li b{display:block;font-weight:600}
+@media(prefers-reduced-motion:no-preference){button.one__b{transition:background .15s}.one__c.moi{animation:oneV .32s ease-out}@keyframes oneV{from{transform:translateX(26px);opacity:0}to{transform:none;opacity:1}}}
