@@ -67,7 +67,7 @@ function solveStep(id,i,s){
     case 'sos': x={saved:1}; break;
     case 'goal': break;
     case 'cost': x={l:14,m:12,y:3,q:{ok:1,bad:[]}}; break;
-    case 'vehicles': x.a={0:{ok:1},1:{ok:1},2:{ok:1},3:{ok:1}}; break;
+    case 'xela': x={d:{},w:[],ga:1,lok:1,xong:1}; s.diem.forEach(function(d){ x.d[d.k]=1; }); break;
     case 'signs': x.a={}; s.items.forEach(function(it,k){ x.a[k]={ok:1,bad:[]}; }); break;
     case 'scene': x.seen=s.spots.map(function(p){ return p.k; }); break;
     case 'write': s.fields.concat(s.opt?[s.opt]:[]).forEach(function(f){ x[f.key]=DEMO_TXT[f.key]||'Em sẽ hỏi người hướng dẫn trước, làm đúng quy định và báo cáo sớm khi có chuyện.'; }); if(s.noi){ x.noi=[1,1,1]; x.tick=[1,1,1]; x.cach='noi'; } break;

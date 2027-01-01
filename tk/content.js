@@ -747,8 +747,32 @@ a51:{ai:5, t:'Bản đồ phố', d:'Sáu góc phố và bốn biển báo', min
       {k:'churin', jp:'駐輪禁止', ro:'Chūrin kinshi', o:['Cấm đi xe đạp qua đây, phải dắt bộ cho đến hết đoạn','Bãi đỗ xe đạp miễn phí','Cấm đỗ xe đạp ở đây, xe có thể bị thu giữ'], a:2, why:'Đỗ xe đạp ở nơi cấm, xe có thể bị chính quyền thu giữ và bạn phải trả phí để lấy lại.'}
     ], src:'Luật Giao thông đường bộ Nhật Bản (道路交通法) · quy định về đỗ xe đạp của địa phương'}
 ]},
-a52:{ai:5, t:'Hai bánh xe', d:'Xe đạp ở Nhật: tiện, nhưng có luật', mins:8, steps:[
-  {k:'vehicles'},
+a52:{ai:5, t:'Hai bánh xe', d:'Khám một chiếc xe lạ, và luật đi xe đạp', mins:9, steps:[
+  {k:'xela', ten:'Khám chiếc xe lạ', mo:'Linh thấy bài rao "xe đạp điện 3 man, không cần bằng lái" nên nhờ bạn đi xem cùng. Chiếc xe có bốn điểm lạ. Bạn chạm vào các chấm để khám xe.',
+    diem:[{k:'ga',x:180,y:46,la:1,t:'có tay ga',p:'Xe đạp không có tay ga. Vặn chỗ này thì xe tự chạy, giống xe máy.'},
+      {k:'man',x:222,y:34,la:1,t:'chạy tới 45 km/h',p:'Xe đạp trợ lực đúng chuẩn chỉ hỗ trợ đến 24 km/h. Nhanh hơn nữa thì bạn phải tự đạp.'},
+      {k:'tem',x:134,y:110,la:1,t:'không có tem TS',p:'Cảnh sát Nhật khuyên nên mua xe đạp trợ lực có tem này, vì đó là loại đã được kiểm tra đạt chuẩn.'},
+      {k:'bien',x:40,y:108,la:1,t:'chỗ này trống, không có biển số',p:'Xe tự chạy bằng ga thì phải gắn biển số ở phía sau. Xe này không có.'},
+      {k:'pin',x:190,y:112,t:'có pin',p:'Xe đạp trợ lực cũng có pin, nên chỗ này không lạ.'},
+      {k:'dap',x:164,y:158,t:'có bàn đạp',p:'Xe đạp nào cũng có. Nhưng có bàn đạp chưa chắc đã là xe đạp, bạn xem thêm các chỗ khác nhé.'},
+      {k:'gio',x:258,y:78,t:'có giỏ để đồ',p:'Xe đạp đi chợ ở Nhật thường có giỏ như vậy.'}],
+    ga:'Người bán dựng chân chống lên để bánh sau không chạm đất. Không ai đạp cả. Bạn giữ nút để vặn ga xem sao.',
+    gaXong:'Bánh xe tự quay, kim lên tới 45 km/h mà không ai đạp.',
+    loai:{q:'Vậy chiếc này là xe gì?',o:[
+      ['Xe đạp, vì có bàn đạp và giỏ',0,'Bàn đạp và giỏ không quyết định đó là xe gì. Bạn nhìn lại xem bánh xe quay nhờ đâu.'],
+      ['Xe đạp trợ lực, vì có pin',0,'Xe đạp trợ lực cũng có pin, nhưng phải đạp thì mô tơ mới chạy. Chiếc này không đạp vẫn chạy.'],
+      ['Xe máy, vì vặn ga là tự chạy',1]]},
+    mua:{t:'Người bán bảo Linh: cứ đạp như xe đạp, đừng vặn ga thì không ai nói gì.',q:'Bạn khuyên Linh thế nào?',o:[
+      ['Mua, rồi chỉ đạp chứ không vặn ga',0,'Chỉ đạp thôi vẫn bị tính là đang lái xe máy, nên Linh vẫn cần bằng lái, biển số và bảo hiểm.'],
+      ['Mua, rồi tháo tay ga ra',0,'Linh không biết xe đã bị sửa những gì. Tháo tay ga chưa chắc xe đã đúng chuẩn xe đạp.'],
+      ['Không mua, ra cửa hàng xe đạp chọn chiếc có tem TS',1]]},
+    can:'Linh mua một chiếc xe đạp trợ lực ở cửa hàng. Xe có tem TS, phải đạp mới chạy, và được đăng ký chống trộm theo tên Linh.',
+    ket:['Không đạp mà vẫn chạy thì đó là xe máy','Trước khi mua xe cũ, bạn xem tay ga, tốc độ, tem TS và biển số. Chưa chắc thì chụp ảnh gửi người hướng dẫn hỏi trước.'],
+    luat:['Xe tự chạy bằng mô tơ thì cần bằng lái, biển số, bảo hiểm bắt buộc, mũ bảo hiểm, gương và đèn xi nhan. Lúc chỉ dùng bàn đạp, xe vẫn được tính là xe máy.','Người lái phải có đủ các thứ trên trước khi chạy ra đường. Vì vậy bạn cần hỏi kỹ xe là loại gì trước khi mua.'],
+    src:'Luật Giao thông đường bộ Nhật Bản (道路交通法) · Hướng dẫn của Sở Cảnh sát Tokyo về xe điện có bàn đạp',
+    that:'cảnh sát Osaka bắt hai người đàn ông, trong đó có một người Việt 27 tuổi, vì nghi họ sửa xe đạp trợ lực thành xe máy và tìm khách qua mạng. Cảnh sát cho rằng khoảng 170 chiếc đã bị sửa. Khi báo đăng ngày 31/7/2026, bài viết chưa nói kết quả xử lý.',
+    dung:'Linh, người bán, chiếc xe trong hình, giá 3 man và các lời nói.',
+    link:'https://kumanichi.com/articles/2020253'},
   {k:'branch', title:'Chiếc "xe đạp điện" của anh họ',
     chat:{okt:'Bạn đã hỏi trước khi mua',
       note:'Anh họ bán lại chiếc "xe đạp điện" giá 2 man. Xe có tay ga, không cần đạp vẫn chạy được 30 km/h.',

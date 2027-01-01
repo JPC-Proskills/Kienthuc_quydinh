@@ -54,11 +54,11 @@ document.addEventListener('click', function(e){
       if($('#nbBody .ps-set')){ $$('#nbBody [data-act="pace"]').forEach(function(b){ b.classList.toggle('sel', +b.getAttribute('data-n')===n); }); var pl=$('#paceLn'); if(pl) pl.innerHTML=paceLine(); var pst=$('.ps-srow[data-k="pace"] .ps-srow__st'); if(pst) pst.textContent=pace()+' trạm/ngày'; }
       else drawNb(S.d.seen); break;
     case 'cerTap': cerTap(); break;
-    case 'veh': vehAns(i,t.getAttribute('data-v')); break;
     case 'rd': rideAns(+t.getAttribute('data-j')); break;
     case 'rdn': rideNext(); break;
     case 'hs': hsDo(t.getAttribute('data-j')); break;
     case 'dt': dtDo(t.getAttribute('data-j')); break;
+    case 'xl': xlDo(t.getAttribute('data-j')); break;
     case 'noi': noiDo(t.getAttribute('data-j')); break;
     case 'sign': signAns(i,j); break;
     case 'scn': scnTap(t.getAttribute('data-k')); break;
