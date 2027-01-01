@@ -4,8 +4,8 @@
    r.st: '' chọn số, 'goi' đang gọi, 'noi' đang nói, r.ok xong; r.who đang gọi ai; r.pad mở bàn phím; r.w các câu đã nói sai; r.fb lời nhắc */
 var CALLEE=[
   {n:'Người hướng dẫn', s:'Ở Công ty', x:'chị', hi:'Alo, chị nghe đây. Có chuyện gì vậy em?'},
-  {n:'Hiệp hội', s:'Đơn vị quản lý', x:'anh', hi:'Hiệp hội xin nghe. Em cần giúp gì?'},
-  {n:'Esuhai tại Nhật', s:'Nói tiếng Việt', x:'chị', hi:'Esuhai nghe đây em. Em kể chị nghe nhé.'},
+  {n:'Hiệp hội', s:'Đơn vị quản lý', x:'anh', hi:'Hiệp hội nghe đây em. Có chuyện gì, em kể anh nghe.'},
+  {n:'Esuhai tại Nhật', s:'Nói tiếng Việt', x:'chị', hi:'Chị ở Esuhai đây. Em cứ nói tiếng Việt thoải mái nhé, có chuyện gì vậy em?'},
   {n:'OTIT', s:'0120-250-168', x:'tôi', hi:''},
   {n:'Cảnh sát', s:'110', x:'tôi', hi:'110 xin nghe. Có vụ việc (đánh nhau, trộm cắp, đe dọa) hay tai nạn giao thông?', ja:'事件ですか、事故ですか。'},
   {n:'Cảnh sát tư vấn', s:'#9110', x:'tôi', hi:'Đường dây tư vấn của cảnh sát xin nghe. Bạn cần hỏi chuyện gì?'},

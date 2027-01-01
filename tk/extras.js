@@ -136,7 +136,7 @@ var GOALS=[['nha','Để dành tiền xây nhà, sửa nhà cho bố mẹ'],['no
 STEP.goal = {
   view:function(s,x){
     var g=S.goal||{};
-    return sayHTML('hau','think',T('Trước khi lên đường, cho mình hỏi bạn một câu: Sau những năm tháng ở Nhật, [Tên] muốn mang về điều gì nhất? Mình sẽ nhớ mục tiêu này suốt hành trình.'))+
+    return sayHTML('hau','think',T('Trước khi đi, cho mình hỏi cái này nhé: sau mấy năm ở Nhật, [Tên] muốn mang về điều gì nhất? Mình sẽ nhớ giúp bạn suốt chặng đường.'))+
       '<div class="card" id="goalbox"><div class="formula">Viết thật ngắn gọn nhé: mục tiêu của tôi là…</div>'+
       '<textarea class="inp" id="goalT" placeholder="Viết 1–2 câu bằng lời của bạn.">'+esc(g.t||'')+'</textarea>'+
       '<p class="small" style="margin:8px 0 0;color:var(--ink-2)">'+icon('bulb',14)+' Nếu đã học khóa Career Design, bạn xem lại điều mình viết ở ga Nhìn Xa và ga Ước Mơ nhé.</p>'+
@@ -309,7 +309,7 @@ var LAYERS5=[
 STEP.layers = {
   view:function(s,x){
     x.seen=x.seen||[];
-    var h=sayHTML('tan','hi','Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Có khi chỉ làm sai một việc mà vi phạm nhiều tầng. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.','say--tan')+
+    var h=sayHTML('tan','hi','Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Có khi chỉ làm sai một việc mà vi phạm nhiều tầng. Ví dụ, ai bỏ trốn thì người đó vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.','say--tan')+
       '<p class="hint">Chạm vào từng tầng để xem tầng đó quy định gì. Trong khóa, KTX là ký túc xá, 1 man là 10.000 yên.</p><div class="counter">'+icon('eye',18)+' Đã xem '+x.seen.length+'/5 tầng</div><div class="layers" id="layers">';
     LAYERS5.forEach(function(l,i){
       var op=x.open===i, sn=x.seen.indexOf(i)>=0;

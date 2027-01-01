@@ -6,7 +6,7 @@
    ========================================================= */
 function lawHTML(L,mood){
   var by=L.by||'tan';
-  return '<div class="law"><div class="law__h"><div class="av">'+av(by, mood||(by==='tan'?'serious':'think'))+'</div><div><small'+(by==='hau'?' style="color:var(--c)"':'')+'>'+(by==='tan'?'Chú Tanaka giải thích':'Shin ghi chú')+'</small><b>'+esc(L.t)+'</b></div></div>'+
+  return '<div class="law"><div class="law__h"><div class="av">'+av(by, mood||(by==='tan'?'serious':'think'))+'</div><div><small'+(by==='hau'?' style="color:var(--c)"':'')+'>'+(by==='tan'?'Sổ tay của chú Tanaka':'Shin ghi chú')+'</small><b>'+esc(L.t)+'</b></div></div>'+
     (L.img==='veh'?vehRow():(L.img==='rec'?okReceipt():''))+'<ul>'+L.p.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+srcLine(L.src)+'</div>';
 }
 function ladderHTML(hit){
@@ -73,7 +73,7 @@ var LAYER_COL=['#193955','#22527B','#2C6AA0','#3A7DB8','#3F7DBA'];
 STEP.layers = {
   view:function(){
     var L=[['Luật Nhật Bản','lao động, dân sự, hình sự: áp dụng cho mọi người'],['Luật cư trú cho người nước ngoài','khác nhau theo từng diện: Thực tập sinh, Ikusei Shuro, Kỹ năng đặc định'],['Luật Việt Nam','cho người lao động đi làm việc ở nước ngoài'],['Quy định của Hiệp hội','đơn vị quản lý bạn tại Nhật'],['Quy định của Công ty và KTX','nơi bạn làm việc và nơi bạn ở']];
-    return sayHTML('tan','hi', 'Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Có khi chỉ làm sai một việc mà vi phạm nhiều tầng. Ví dụ, nếu bỏ trốn thì cháu vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.', 'say--tan')+
+    return sayHTML('tan','hi', 'Sang Nhật, cháu phải tuân thủ <b>năm tầng quy định</b> cùng một lúc. Có khi chỉ làm sai một việc mà vi phạm nhiều tầng. Ví dụ, ai bỏ trốn thì người đó vừa phạm luật cư trú của Nhật, vừa phá hợp đồng với Công ty, vừa vi phạm luật Việt Nam.', 'say--tan')+
       '<div class="layers">'+L.map(function(l,i){ return '<div class="layer" style="background:'+LAYER_COL[i]+'"><i>'+(i+1)+'</i><span>'+esc(l[0])+'<br><span style="font-weight:400;font-size:13px;opacity:.85">'+esc(l[1])+'</span></span></div>'; }).join('')+'</div>'+
       '<div class="fix"><b>Bỏ túi nhanh</b><p>Từ 1/4/2027, chế độ Ikusei Shuro thay thế Thực tập sinh. Ai đang là Thực tập sinh vào ngày đó vẫn được thực tập tiếp. Luật Nhật, luật cư trú và luật Việt Nam vẫn áp dụng như nhau. Chỗ nào Thực tập sinh và Ikusei Shuro có quy định khác nhau, khóa học sẽ ghi rõ. Còn Kỹ năng đặc định là diện đi làm bạn có thể xin sau khi xong chương trình và đủ điều kiện.</p></div>'+
       '';
@@ -134,7 +134,7 @@ STEP.ladder = {
     return '<h3>Thang hậu quả</h3><p class="hint" style="margin-top:4px">Mỗi trạm có vài tình huống để bạn thử. Chọn sai cũng không sao, bạn được chọn lại. Chú Tanaka sẽ chỉ cho bạn biết, nếu chuyện đó xảy ra thật thì hậu quả ở nấc nào.</p>'+
       ladderHTML(null)+
 
-      sayHTML('hau','cheer',T('Nhưng [Tên] đừng lo. Bạn biết trước chiếc thang này để không bao giờ phải bước lên đó.'));
+      sayHTML('hau','cheer',T('Nhìn cái thang này mình cũng thấy run. Nhưng [Tên] đừng lo, biết trước rồi thì bạn sẽ tránh được.'));
   },
   state:function(){ return {ok:true}; }
 };
@@ -166,7 +166,7 @@ STEP.branch = {
       s.msgs.map(function(m){ return '<div class="bub">'+T(m)+'</div>'; }).join('')+'</div>' : '')+
       (s.whisper ? (x.solved ? sayHTML('yeu','deflated', '<span>"'+T(s.whisper)+'"</span><br><b style="font-style:normal;color:#3F7A22">Bạn đã bỏ qua suy nghĩ này!</b>') : sayHTML('yeu','whisper', '<span>"'+T(s.whisper)+'"</span>')) : '');
     if(!x.solved){
-      h+= x.soi ? sayHTML('hau','soi','<b>Shin thấy những dấu hiệu này:</b><ul class="soi__ul">'+s.flags.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>','say--soi')
+      h+= x.soi ? sayHTML('hau','soi','<b>Shin thấy mấy điểm lạ:</b><ul class="soi__ul">'+s.flags.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>','say--soi')
                : '<button class="soi" data-act="soi">'+icon('eye',20)+'<span>Soi kỹ cùng Shin: xem dấu hiệu đáng ngờ</span></button>';
     }
     h+='<p class="hint" style="margin-top:4px"><b>Bạn sẽ làm gì?</b></p><div class="opts" id="opts">';
@@ -365,7 +365,7 @@ STEP.channels = {
       ['siren','Cảnh sát 110 · Cấp cứu, cứu hỏa 119','Khi có nguy hiểm trước mắt.','em'],
       ['siren','Cảnh sát tư vấn #9110','Khi cần hỏi cảnh sát nhưng chưa khẩn cấp.']
     ];
-    return sayHTML('hau','hi',T('Gặp chuyện khó thì bạn đừng lo một mình. [Tên] xem trước nên gọi ai trong từng trường hợp nhé.'))+
+    return sayHTML('hau','hi',T('Gặp chuyện khó thì đừng ôm một mình, [Tên] nhé! Mình cùng xem trước: gặp chuyện gì thì gọi ai.'))+
       '<div class="dial"><div class="dial__top"><span>9:41</span><b>Danh bạ khẩn cấp</b><span>'+icon('phone',14)+'</span></div><div class="dial__sos"><div><b>110</b><small>Cảnh sát</small></div><div><b>119</b><small>Cấp cứu · cứu hỏa</small></div></div><div class="chan">'+C.map(function(c){ return '<div class="'+(c[3]||'')+'"><span class="ic">'+icon(c[0],20)+'</span><span><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></span></div>'; }).join('')+'</div></div>'+
       '<div class="fix"><b>Bỏ túi nhanh</b><p>Thường thì báo từng bước, bắt đầu từ người gần mình nhất. Nhưng khi bị bạo lực, đe dọa hay bị giữ giấy tờ, bạn được gọi thẳng cảnh sát hoặc OTIT. Luật không cho Công ty hay Hiệp hội làm khó bạn vì bạn đã báo vi phạm.</p></div>'+
       '<p class="small muted">Khi chế độ Ikusei Shuro bắt đầu (4/2027), tên tổ chức và số điện thoại có thể thay đổi. Esuhai sẽ cập nhật cho bạn.</p>'+
@@ -504,8 +504,8 @@ STEP.age = {
   view:function(){
     var by=parseInt(S.by,10), cy=new Date().getFullYear(), y20=by+20;
     var line = (by && y20>cy) ?
-      T('[Tên] sinh năm ')+by+'. Ở Nhật, phải đến năm <b>'+y20+'</b> cháu mới đủ 20 tuổi. Từ giờ đến lúc đó, không hút thuốc (kể cả thuốc lá điện tử), không uống rượu bia, kể cả trong các buổi liên hoan.' :
-      T('[Tên] đã đủ 20 tuổi theo luật Nhật. Nhưng nhớ: chỉ hút thuốc ở khu vực cho phép, không uống rượu rồi đi xe đạp, và đừng rủ bạn chưa đủ 20 tuổi cùng uống.');
+      T('[Tên] sinh năm ')+by+'. Ở Nhật, phải đến năm <b>'+y20+'</b> cháu mới đủ 20 tuổi. Từ giờ đến lúc đó, cháu đừng hút thuốc (kể cả thuốc lá điện tử), đừng uống rượu bia. Đi liên hoan với Công ty cũng vậy nhé.' :
+      T('[Tên] đã đủ 20 tuổi theo luật Nhật rồi. Nhưng cháu nhớ nhé: chỉ hút thuốc ở nơi cho phép, uống rượu rồi thì đừng đi xe đạp, và đừng rủ bạn chưa đủ 20 tuổi uống cùng.');
     return sayHTML('tan','', line, 'say--tan')+
       (by?'<div class="agecard"><b>'+(y20>cy?y20:'20+')+'</b><span>'+(y20>cy?'Năm bạn đủ 20 tuổi theo luật Nhật':'Bạn đã qua mốc 20 tuổi')+'</span></div>':'')+
       lawHTML({t:'Ở Nhật: đủ 20 tuổi mới được hút thuốc, uống rượu.', p:[
@@ -664,7 +664,7 @@ var SOS_FIELDS=[['hd','Người hướng dẫn ở Công ty'],['hh','Hiệp hộ
 STEP.sos = {
   view:function(s,x){
     S.d.sos=S.d.sos||{};
-    var h=sayHTML('hau','cheer',T('Mình làm cho [Tên] một tấm thẻ liên hệ khẩn cấp, gọn như một trang sổ tay. Điền số bạn đã biết, chưa biết thì để trống, sau này sửa trong Sổ tay › Cài đặt.'))+
+    var h=sayHTML('hau','cheer',T('Mình làm sẵn cho [Tên] một tấm thẻ liên hệ khẩn cấp đây. Bạn biết số nào thì điền số đó. Chưa biết thì cứ để trống, sau này sửa trong Sổ tay › Cài đặt.'))+
       '<div class="card form" id="sosform" style="margin-top:0">'+SOS_FIELDS.map(function(f){ return '<label>'+esc(f[1])+'<input class="inp" data-sos="'+f[0]+'" maxlength="40" value="'+esc(S.d.sos[f[0]]||'')+'" placeholder="Tên hoặc số điện thoại"></label>'; }).join('')+'</div>'+
       sosCardHTML()+
       '<div class="btnrow" style="justify-content:center"><button class="btn" data-act="sosSave">'+icon('download',18)+' Lưu thẻ thành ảnh</button></div>'+
