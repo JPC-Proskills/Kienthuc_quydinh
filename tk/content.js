@@ -1175,7 +1175,7 @@ a63:{ai:6, t:'Gặp chuyện thì gọi ai?', d:'Biết liên hệ đúng ngư�
             ['Bạn tôi nợ tiền nên họ đến đòi thôi ạ.',0,'Có ai bị đe dọa không? Bạn đang ở đâu?','Họ đang dọa đánh. Hãy nói điều nguy hiểm đó trước.'],
             ['Tôi sợ quá, đến nhanh đi!',0,'Bạn bình tĩnh nhé. Có chuyện gì? Bạn đang ở đâu?','Cảnh sát cần biết hai điều: chuyện gì và ở đâu.'],
             ['Có vụ việc ạ! Có người dọa đánh chúng tôi. Địa chỉ của tôi là…',1,'Cảnh sát đến ngay. Bạn khóa cửa, ở trong phòng và đừng cúp máy.']],
-          ja:['Câu tiếng Nhật nên thuộc','Jiken desu. Tasukete kudasai.','事件です。助けてください。(Jiken desu. Tasukete kudasai.)Nghĩa là: "Có vụ việc. Xin giúp tôi." Cảnh sát có thể nối máy với phiên dịch, bạn đừng cúp máy nhé.'],
+          ja:['Câu tiếng Nhật nên thuộc','Jiken desu. Tasukete kudasai.','事件です。助けてください。Nghĩa là: "Có vụ việc. Xin giúp tôi." Cảnh sát có thể nối máy với phiên dịch, bạn đừng cúp máy nhé.'],
           no:{0:'Nhóm người đó đang ở trước cửa và dọa đánh. Gọi cảnh sát trước, rồi báo người hướng dẫn sau.', 1:'Nhóm người đó đang ở trước cửa và dọa đánh. Gọi cảnh sát trước, rồi báo Hiệp hội sau.', 2:'Nhóm người đó đang ở trước cửa và dọa đánh. Gọi cảnh sát trước, rồi báo Esuhai sau.', 3:'Đang nguy hiểm trước mắt. Bạn cần người đến ngay, hãy gọi cảnh sát trước.', 5:'#9110 là số tư vấn khi chưa khẩn cấp. Lúc này đang nguy hiểm, bạn gọi số khác nhé.', 6:'Chờ người trên mạng trả lời thì quá muộn. Hãy gọi số khẩn cấp.', 7:'Mở cửa nói chuyện một mình rất nguy hiểm. Hãy gọi số khẩn cấp.'}}, good:[4,0,1,2], ok:[3,5], bad:[6,7], must:[4],
         why:'Bị đe dọa là khẩn cấp: gọi 110 trước. Sau đó báo Công ty, Hiệp hội hoặc Esuhai.'}
     ]},
