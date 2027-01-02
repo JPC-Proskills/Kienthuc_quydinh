@@ -3,7 +3,9 @@
    Mốc từng cảnh ở BAYM: cận cảnh Shin bên cửa sổ · cận cảnh bánh xe · toàn cảnh cất cánh · trên biển mây ·
    từ trong khoang nhìn xuống biển · bay vào bờ biển Nhật · bánh xe chạm đường băng · dừng trước Trạm 02.
    Tiếng đi theo đúng các mốc này (TIENG.bay trong tk/pin.js). Tự hiện mỗi lần bấm vào Trạm 02, có nút Bỏ qua (go() trong tk/engine.js). */
-var BAYN=2;   /* phim tự chạy trước khi vào trạm này */
+/* Phim chiếu trước khi vào trạm: BAYF[số trạm]={T: dài mấy giây, ve(t), hinh(), san(B) chuẩn bị thêm, tieng, mau, ten, lai: chữ nút xem lại}.
+   Phim Trạm 06 ở tk/dem.js. Máy chiếu chung (bayChieu) ở cuối tệp này. */
+var BAYF={};
 var BAY=null, BAYT=15, BAYM=[0,1.6,2.9,5,7.1,9.9,11.9,12.7];
 
 /* ---------- Hình: mỗi hình [khung x, y, rộng, cao, cỡ vẽ lớn nhất, nội dung SVG] ---------- */
@@ -57,7 +59,7 @@ function bayHinh(){
 }
 /* đổi SVG thành ảnh điểm sẵn, mỗi khung hình chỉ còn dán ảnh nên máy yếu vẫn mượt */
 function bayNap(B, cb){
-  var H=bayHinh(), ks=Object.keys(H), left=ks.length;
+  var H=B.f.hinh(), ks=Object.keys(H), left=ks.length;
   ks.forEach(function(k){ var h=H[k], r=B.s*B.r*h[4], m=new Image(), w=Math.ceil(h[2]*r), c=Math.ceil(h[3]*r);
     m.onload=function(){ try{ var v=document.createElement('canvas'); v.width=w; v.height=c; v.getContext('2d').drawImage(m,0,0,w,c); B.h[k]={v:v,x:h[0],y:h[1],w:h[2],c:h[3]}; }catch(e){} if(!--left) cb(); };
     m.onerror=function(){ if(!--left) cb(); };
@@ -225,21 +227,23 @@ function bayVe(t){
 
 /* ---------- Chiếu ---------- */
 function bayCo(B){ var c=B.c; B.W=window.innerWidth; B.H=window.innerHeight; B.r=Math.min(B.rm||2,window.devicePixelRatio||1); B.s=Math.max(.7,Math.min(1.7,Math.min(B.W/380,B.H/720))); c.width=Math.round(B.W*B.r); c.height=Math.round(B.H*B.r); if(!B.c2){ B.c2=document.createElement('canvas'); B.g2=B.c2.getContext('2d'); } B.c2.width=c.width; B.c2.height=c.height; B.vg=null; }
-function bayChieu(cb){
-  if(BAY) return;
-  var el=document.createElement('div'); el.className='bay'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Chuyến bay từ Việt Nam sang Nhật Bản');
+BAYF[2]={T:BAYT, ve:bayVe, hinh:bayHinh, tieng:'bay', mau:'#8CC6EC', ten:'Chuyến bay từ Việt Nam sang Nhật Bản', lai:'Xem lại chuyến bay sang Nhật',
+  san:function(B){ var l=B.h.lung; if(l){ var v=document.createElement('canvas'); v.width=l.v.width; v.height=l.v.height; var x=v.getContext('2d'); x.drawImage(l.v,0,0); x.globalCompositeOperation='source-in'; x.fillStyle='#16324F'; x.fillRect(0,0,v.width,v.height); B.h.bong=v; } }};
+function bayChieu(cb,n){
+  var f=BAYF[n]; if(BAY||!f) return;
+  var el=document.createElement('div'); el.className='bay'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label',f.ten); el.style.background=f.mau;
   el.innerHTML='<canvas aria-hidden="true"></canvas><button type="button" class="bay__bo" data-act="bayBo">Bỏ qua '+icon('next',15)+'</button>';
   document.body.appendChild(el); document.documentElement.classList.add('trn-on');
-  var B=BAY={el:el,c:el.firstChild,h:{},cb:cb,t:0}; B.g=B.c.getContext('2d'); bayCo(B);
-  B.rs=function(){ bayCo(B); if(B.san) bayVe(B.t); }; window.addEventListener('resize',B.rs);
-  B.mt=document.querySelector('meta[name=theme-color]'); if(B.mt){ B.mc=B.mt.content; B.mt.content='#8CC6EC'; }   /* thanh trên cùng của điện thoại cùng màu trời */
+  var B=BAY={f:f,el:el,c:el.firstChild,h:{},cb:cb,t:0}; B.g=B.c.getContext('2d'); bayCo(B);
+  B.rs=function(){ bayCo(B); if(B.san) f.ve(B.t); }; window.addEventListener('resize',B.rs);
+  B.mt=document.querySelector('meta[name=theme-color]'); if(B.mt){ B.mc=B.mt.content; B.mt.content=f.mau; }   /* thanh trên cùng của điện thoại cùng màu trời */
   el.querySelector('.bay__bo').focus({preventScroll:true});
   var chay=function(){ if(BAY!==B||B.san) return; B.san=1;
-    var l=B.h.lung; if(l){ var v=document.createElement('canvas'); v.width=l.v.width; v.height=l.v.height; var x=v.getContext('2d'); x.drawImage(l.v,0,0); x.globalCompositeOperation='source-in'; x.fillStyle='#16324F'; x.fillRect(0,0,v.width,v.height); B.h.bong=v; }
-    sfx('bay'); var tr=0, tb=16.7, dem=0;
+    try{ if(f.san) f.san(B); }catch(e){}
+    sfx(f.tieng); var tr=0, tb=16.7, dem=0;
     (function k(n){ if(BAY!==B) return; if(tr){ var d=Math.min(100,n-tr); tb+=(d-tb)*.12; B.t+=(Math.abs(d-tb)<7?tb:d)/1000;   /* làm đều nhịp khung hình */
         if(++dem>24&&tb>24&&B.r>1){ B.rm=B.r>1.5?1.5:1; dem=0; bayCo(B); } }   /* máy yếu: giảm độ nét để vẫn mượt */
-      tr=n; if(B.t>=BAYT){ bayXong(); return; } try{ bayVe(B.t); }catch(e){ bayXong(); return; } requestAnimationFrame(k); })(0); };
+      tr=n; if(B.t>=f.T){ bayXong(); return; } try{ f.ve(B.t); }catch(e){ bayXong(); return; } requestAnimationFrame(k); })(0); };
   /* phóng toàn màn hình; iPhone và trình duyệt không cho thì phim vẫn phủ kín cửa sổ */
   try{ var fs=el.requestFullscreen||el.webkitRequestFullscreen, pr=fs&&!document.fullscreenElement&&fs.call(el,{navigationUI:'hide'}); if(pr&&pr.then) pr.then(function(){ if(BAY!==B) bayThu(el); },function(){}); }catch(e){}
   bayNap(B,chay); setTimeout(chay,2500);
@@ -247,6 +251,6 @@ function bayChieu(cb){
 function bayThu(el){ try{ if((document.fullscreenElement||document.webkitFullscreenElement)===el){ var p=(document.exitFullscreen||document.webkitExitFullscreen).call(document); if(p&&p.catch) p.catch(function(){}); } }catch(e){} }
 function bayXong(){
   var B=BAY; if(!B) return; BAY=null; window.removeEventListener('resize',B.rs); document.documentElement.classList.remove('trn-on'); if(B.mt) B.mt.content=B.mc;
-  if(B.t<BAYT && SFO){ SFO.disconnect(); SFO=null; }   /* bỏ qua giữa chừng thì tắt luôn tiếng */
+  if(B.t<B.f.T && SFO){ SFO.disconnect(); SFO=null; }   /* bỏ qua giữa chừng thì tắt luôn tiếng */
   bayThu(B.el); B.el.classList.add('out'); setTimeout(function(){ B.el.remove(); },360); if(B.cb) B.cb();
 }

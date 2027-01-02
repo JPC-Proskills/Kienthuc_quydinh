@@ -105,7 +105,7 @@ document.addEventListener('click', function(e){
     case 'dlgOpen': S.d.dlgOpen=+t.getAttribute('data-n'); render(false); break;
     case 'trnSkip': endTransition(); break;
     case 'bayBo': bayXong(); break;
-    case 'bayLai': bayChieu(); break;
+    case 'bayLai': bayChieu(null,n); break;
     case 'redoAsk': redoAsk(t.getAttribute('data-id')); break;
     case 'redoGo': redoGo(t.getAttribute('data-id')); break;
     case 'costq': costAns(j); break;
